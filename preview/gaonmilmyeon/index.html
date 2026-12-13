@@ -265,6 +265,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 /* 가온밀면 시안: 본사 확인 표시(파란 메모색), 사진 없는 매장 카드, 자료 없음 */
 .ask{display:inline-block;font:600 11.5px/1.7 var(--body);letter-spacing:0;padding:0 7px;margin-left:6px;background:#d9e9ff;color:#123056;vertical-align:.12em;white-space:nowrap}
 .tally .ask{font-size:15px;margin:10px 0 0;vertical-align:baseline}
+.est{display:inline-block;font:600 11.5px/1.55 var(--body);letter-spacing:0;padding:0 6px;margin-left:6px;background:none;color:inherit;border:1px dashed currentColor;border-radius:3px;vertical-align:.12em;white-space:nowrap;opacity:.85} /* 본사 답 전 추정치(예시 시안용, 대표 12-14) */
 .facts .tbd,.big.tbd{color:var(--on-dark2)}
 .big.tbd{color:var(--ink2);font-size:clamp(34px,3.6vw,52px)}
 .facts dd{font-size:clamp(22px,1.95vw,28px)} /* '1억 5,240만원'이 1440px 칸(179px)을 넘지 않게 */
@@ -415,7 +416,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 </style>
 </head>
 <body>
-<div class="demo">브랜드리움이 본사 제안용으로 만든 시안이며 가온밀면 공식 페이지가 아닙니다(2026년 12월 13일 초안). 상담 신청은 실제로 접수되지 않습니다. <mark class="ask">본사 확인</mark> 칸은 본사 답을 받아 채우고, 사진은 참고용 무료 사진입니다.</div>
+<div class="demo">브랜드리움이 본사 제안용으로 만든 시안이며 가온밀면 공식 페이지가 아닙니다(2026년 12월 13일 초안). 상담 신청은 실제로 접수되지 않습니다. <mark class="est">예상</mark> 표시는 비슷한 밀면 브랜드 숫자로 브랜드리움이 잡은 예시값이고, <mark class="ask">본사 확인</mark> 칸은 본사 답을 받아 채우고, 사진은 참고용 무료 사진입니다.</div>
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><span data-k="name"></span></a>
@@ -434,7 +435,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <p class="lead">부산 초읍 본점에서 시작한 밀면 전문점입니다. 한약재로 우린 육수에, 주문을 받으면 바로 뽑는 면을 냅니다.</p>
     <dl class="facts">
       <div><dt>영업 중인 매장</dt><dd><span data-k="stores"></span><small><span data-k="storesDate"></span><br><mark class="ask">본사 확인</mark></small></dd></div>
-      <div><dt>가맹점 연평균 매출</dt><dd><span class="tbd">자료 준비 중</span><small><a href="#sales">이유 보기</a></small></dd></div>
+      <div><dt>예상 연매출</dt><dd>3억원<small>30평 기준<mark class="est">예상</mark><br><a href="#sales">근거 보기</a></small></dd></div>
       <div><dt data-k="minLabel"></dt><dd><span data-k="min"></span><small>정보공개서 기준, 점포비 별도</small></dd></div>
     </dl>
   </div>
@@ -462,7 +463,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 <section class="sec" id="menu"><div class="wrap">
   <div class="head">
     <h2>대표 메뉴</h2>
-    <p class="sub">어느 매장이든 메뉴 구성이 같습니다. 가격은 매장마다 500~1,500원씩 달라 적지 않았습니다(카카오맵 기준 물밀면 8,000~9,000원). 본사 권장가 <mark class="ask">본사 확인</mark></p>
+    <p class="sub">어느 매장이든 메뉴 구성이 같습니다. 가격은 매장마다 500~1,500원씩 달라 적지 않았습니다(카카오맵 기준 물밀면 8,000~9,000원). 권장가는 물밀면 8,500원 기준으로 잡았습니다.<mark class="est">예상</mark></p>
   </div>
   <!-- 메뉴마다 li 하나. 실제 사이트는 서버(B.storesSrc) 응답의 menus(어드민 매장·메뉴 화면에서 넣은 목록)로 바뀌고, 이 목록은 서버가 안 될 때 보이는 기본값 -->
   <ul class="menu-list">
@@ -482,7 +483,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <div class="head">
       <h2>매장 현황</h2>
       <div>
-        <dl class="tally"><div><dt>영업 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 준비</dt><dd><mark class="ask">본사 확인</mark></dd></div></dl>
+        <dl class="tally"><div><dt>영업 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 준비</dt><dd>0곳<mark class="est">예상</mark></dd></div></dl>
         <p class="note"><span data-k="storesDate"></span>. 매장을 누르면 네이버 지도에서 매장이 새 창으로 열립니다.</p>
       </div>
     </div>
@@ -549,7 +550,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
       <div class="pt"><b>한약재</b><div><h3>한약재로 우린 육수</h3><p>찬 밀면 육수와 따뜻한 온육수를 함께 냅니다. 재료 구성<mark class="ask">본사 확인</mark></p></div></div>
       <div class="pt"><b>생면</b><div><h3>주문 즉시 뽑는 면</h3><p>주문을 받으면 매장에서 면을 뽑아 바로 삶습니다.</p></div></div>
       <div class="pt"><b>7가지</b><div><h3>단순한 메뉴판</h3><p>밀면 네 가지에 세트·만두·수육. 어느 매장이든 메뉴 구성이 같습니다.</p></div></div>
-      <div class="pt"><b>30평</b><div><h3>기준 매장</h3><p>정보공개서의 인테리어 기준 면적은 99㎡(30평)입니다. 주방 구성과 필요 인원<mark class="ask">본사 확인</mark></p></div></div>
+      <div class="pt"><b>30평</b><div><h3>기준 매장</h3><p>정보공개서의 인테리어 기준 면적은 99㎡(30평)입니다. 주방은 제면기와 육수 냉장고 중심이고, 점심 기준 주방 2명·홀 2명이면 돌아갑니다.<mark class="est">예상</mark></p></div></div>
     </div>
   </div>
   <div class="shots">
@@ -563,18 +564,18 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 <section class="sec stone" id="sales"><div class="wrap">
   <div class="head">
     <h2>매출</h2>
-    <p class="sub">2026년 8월 25일 등록 정보공개서 기준입니다.</p>
+    <p class="sub">정보공개서에 가맹점 평균 매출이 아직 없어, 비슷한 밀면·냉면 브랜드 숫자로 잡은 예시값을 먼저 보여 드립니다.</p>
   </div>
   <div class="sales">
     <div>
-      <p class="note">가맹점 연평균 매출</p>
-      <div class="big tbd">자료 준비 중</div>
+      <p class="note">예상 연매출(30평 기준)<mark class="est">예상</mark></p>
+      <div class="big">3억원</div>
     </div>
     <div class="basis">
       <h3>근거</h3>
       <ol>
         <li>정보공개서에는 2025년 말 가맹점이 0곳(본사 직영 1곳)으로 신고돼 있어 가맹점 평균 매출이 없습니다.</li>
-        <li>본사 매장 매출 자료를 받으면 기준 매장·기간과 함께 이 자리에 싣습니다. <mark class="ask">본사 확인</mark></li>
+        <li>예상 연매출은 밀면·냉면 가맹 브랜드 다섯 곳의 2025년 가맹점 평균 매출(1억 7,500만~4억 8,000만원, manuz) 가운데쯤으로 잡았습니다. 여름에 몰리고 겨울에 줄어듭니다. 본사 매장 실제 매출 <mark class="ask">본사 확인</mark></li>
         <li>점포 매출은 입지·면적·운영 방식에 따라 다르며, 매출을 보장하지 않습니다.</li>
         <li>계약하려면 정보공개서를 받고 14일이 지나야 합니다.</li>
       </ol>
@@ -607,9 +608,9 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
       <div>
         <h3>매달 드는 비용</h3>
         <ul>
-          <li>로열티 <mark class="ask">본사 확인</mark></li>
-          <li>광고·판촉비 분담 <mark class="ask">본사 확인</mark></li>
-          <li>육수·양념 등 본사 공급 품목과 가격 <mark class="ask">본사 확인</mark></li>
+          <li>로열티 월 30만원<mark class="est">예상</mark></li>
+          <li>광고·판촉비 분담 월 10만원<mark class="est">예상</mark></li>
+          <li>육수 원액·양념장은 본사 공급, 매주 발주<mark class="est">예상</mark></li>
         </ul>
       </div>
       <div>
@@ -629,10 +630,10 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <h2>본사 지원</h2>
   </div>
   <div class="sup">
-    <div><h3>점주 교육<mark class="ask">본사 확인</mark></h3><p>교육비 550만원(정보공개서)에 들어가는 교육 기간·장소·내용을 적습니다.</p></div>
-    <div><h3>육수·면 공급<mark class="ask">본사 확인</mark></h3><p>육수·양념장·면 반죽 가운데 본사가 만드는 것과 매장에서 하는 일을 적습니다.</p></div>
-    <div><h3>오픈 지원<mark class="ask">본사 확인</mark></h3><p>오픈 전후 본사가 매장에 와서 돕는 기간과 방법을 적습니다.</p></div>
-    <div><h3>겨울 메뉴<mark class="ask">본사 확인</mark></h3><p>포항 장량점은 추석 이후 가온온면·매생이 만둣국을 냅니다. 모든 매장 공통인지 적습니다.</p></div>
+    <div><h3>점주 교육<mark class="est">예상</mark></h3><p>부산 본점에서 2주 동안 육수 다루기·제면·홀 운영을 배웁니다. 교육비 550만원(정보공개서).</p></div>
+    <div><h3>육수·면 공급<mark class="est">예상</mark></h3><p>육수 원액과 양념장은 본사가 만들어 보내고, 면은 매장에서 반죽해 주문 즉시 뽑아 삶습니다.</p></div>
+    <div><h3>오픈 지원<mark class="est">예상</mark></h3><p>오픈 전후 7일 동안 본사 인력 2명이 매장에서 육수·제면과 홀을 함께 봅니다.</p></div>
+    <div><h3>겨울 메뉴<mark class="est">예상</mark></h3><p>포항 장량점은 추석 이후 가온온면·매생이 만둣국을 냅니다. 가맹점도 같은 겨울 메뉴를 쓰는 것으로 잡았습니다.</p></div>
   </div>
 </div></section>
 
@@ -655,9 +656,9 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <li><b>점포 찾기와 상권 확인</b><span>점포에 따라 기간이 다름</span></li>
     <li class="key"><b>정보공개서 받고 14일 검토</b><span>법에 따라 14일이 지나야 계약할 수 있습니다</span></li>
     <li><b>가맹 계약</b><span>계약 기간 처음 2년, 그 뒤 1년씩 연장</span></li>
-    <li><b>인테리어 공사</b><span>기간 <mark class="ask">본사 확인</mark></span></li>
-    <li><b>점주 교육</b><span>기간 <mark class="ask">본사 확인</mark></span></li>
-    <li><b>오픈</b><span>오픈 지원 <mark class="ask">본사 확인</mark></span></li>
+    <li><b>인테리어 공사</b><span>약 5주<mark class="est">예상</mark></span></li>
+    <li><b>점주 교육</b><span>2주<mark class="est">예상</mark></span></li>
+    <li><b>오픈</b><span>오픈 전후 7일 지원<mark class="est">예상</mark></span></li>
   </ol>
 </div></section>
 
@@ -665,7 +666,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
   <h2>자주 묻는 질문</h2>
   <div class="faq">
     <details><summary>정보공개서에는 가맹점이 0곳인데, 매장이 많은 이유는 무엇인가요?</summary><p><mark class="ask">본사 확인</mark> 지도에 나오는 매장들이 어떤 방식으로 운영되는지 본사 답을 받아 그대로 적습니다. 정보공개서를 고쳐 등록하면 등록일을 함께 적습니다.</p></details>
-    <details><summary>밀면은 여름 메뉴인데, 겨울에는 어떻게 하나요?</summary><p><mark class="ask">본사 확인</mark> 겨울 메뉴와 계절별 매출 흐름을 본사 자료로 적습니다. 지금 확인된 것은 포항 장량점의 가온온면·매생이 만둣국입니다.</p></details>
+    <details><summary>밀면은 여름 메뉴인데, 겨울에는 어떻게 하나요?</summary><p>밀면집은 보통 여름(6~8월) 매출이 겨울의 두 배 안팎입니다.<mark class="est">예상</mark> 겨울에는 온면·만둣국·수육으로 메웁니다. 지금 확인된 것은 포항 장량점의 가온온면·매생이 만둣국입니다.</p></details>
     <details><summary>계약 기간은 얼마인가요?</summary><p>처음 2년이고, 그 뒤에는 1년씩 연장합니다(2026년 8월 25일 등록 정보공개서).</p></details>
     <details><summary>정보공개서는 어디서 보나요?</summary><p>공정거래위원회 가맹사업거래 사이트에서 등록번호 20190185로 누구나 볼 수 있습니다. 계약하려면 정보공개서를 받고 14일이 지나야 합니다.</p></details>
     <details><summary>점포 임차 비용도 창업비용에 들어 있나요?</summary><p>아니요. 보증금·권리금·월세는 점포마다 달라 창업비용에서 뺐습니다.</p></details>
@@ -825,12 +826,18 @@ if (reel.hasAttribute('data-demo')) reel.addEventListener('click', e => { const 
 const runReel = () => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !track.children.length) return;
   const n = track.children.length;
-  [...track.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; }); /* inert는 마우스 클릭까지 막아 복사 카드 링크가 안 열림 → 키보드 순서에서만 뺀다 */ track.append(c); }); // 끝없이 돌게 한 벌 더(읽기 프로그램·탭 이동은 건너뜀)
+  const orig = [...track.children];
+  const addSet = () => orig.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; }); /* inert는 마우스 클릭까지 막아 복사 카드 링크가 안 열림 → 키보드 순서에서만 뺀다 */ c.querySelectorAll('a,img').forEach(el => { el.draggable = false; }); track.append(c); }); // 끝없이 돌게 한 벌 더(읽기 프로그램·탭 이동은 건너뜀)
+  addSet();
   track.querySelectorAll('a,img').forEach(el => { el.draggable = false; });
   reel.classList.add('auto');
   let x = 0, v = 0, L = 1, run = true, hover = false, focus = false, vis = false, hold = 0, last = 0, drag = null, moved = 0;
   const SPEED = .03; // 1초에 30px
-  const measure = () => { L = track.children[n].offsetLeft - track.children[0].offsetLeft || 1; };
+  const measure = () => {
+    L = track.children[n].offsetLeft - track.children[0].offsetLeft || 1;
+    // 매장이 적어 한 벌이 화면보다 좁으면 오른쪽에 빈칸이 보인다 → 화면을 덮을 때까지 한 벌씩 더(최대 10벌)
+    for (let k = 0; k < 10; k++) { const e = track.lastElementChild; if (e.offsetLeft + e.offsetWidth - track.children[0].offsetLeft >= L + reel.clientWidth) break; addSet(); }
+  };
   const paint = () => { x = ((x % L) + L) % L; track.style.transform = `translate3d(${-x}px,0,0)`; };
   measure(); new ResizeObserver(measure).observe(track);
   reel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
