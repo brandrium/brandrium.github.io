@@ -46,7 +46,7 @@ const prevOf = r => mk(addDays(r.from, -r.days.length), addDays(r.from, -1), '')
 console.assert(range('7').days.length === 7 && addDays('2026-12-31', 1) === '2027-01-01' && range('2026-02').days.length >= 28, 'range');
 
 /* ---------- 상태 ---------- */
-const S = { data: null, err: '', reveal: {}, sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null };
+const S = { data: null, err: '', reveal: {}, sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {} };
 const isOwner = () => (API.me() || {}).role === 'owner';
 const pwValid = (pw, uid) => pw.length >= 8 && pw.length <= 64 && /[a-zA-Z]/.test(pw) && /\d/.test(pw) && pw !== uid; // 서버 pwOk_ 와 같은 규칙
 const sites = () => (S.data ? S.data.sites : []);
@@ -445,6 +445,156 @@ function bindSites() {
   });
 }
 
+/* ---------- 매장·대표 메뉴 ---------- */
+// 사진 주소는 여기 한 곳에서만 만든다(주소 방식을 바꿀 때 이것만 고친다)
+const photoUrl = id => `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w400`;
+const STORE_ST = { open: '운영 중', soon: '오픈 예정' };
+const LINKS = [['place', '네이버 플레이스 링크', 'https://naver.me/…', 'naverhelp'], ['kakao', '카카오맵 링크', 'https://place.map.kakao.com/…', 'kakaohelp']];
+const PHOTO_ERR = ['사진을 다시 올려 주세요.', 'up'];
+const isHttps = v => /^https:\/\//i.test(String(v || '').trim());
+const rowKey = () => Math.random().toString(36).slice(2, 10);
+const blankStore = () => ({ k: rowKey(), name: '', area: '', state: 'open', when: '', tag: '', place: '', kakao: '', photo: '', show: true });
+const blankMenu = () => ({ k: rowKey(), name: '', desc: '', price: '', tag: '', photo: '', show: true });
+const storeSite = () => { const ids = allIds(), q = qs().get('site'); return ids.includes(q) ? q : ids[0]; };
+// 두 목록은 줄 편집·사진 올리기·저장 부품을 같이 쓰고 이 표만 다르다. err: 서버 오류 이름 → [줄 안내, 포커스할 칸]
+const LISTS = {
+  stores: { unit: '매장', count: '곳', max: 60, none: '아직 매장이 없어요.', blank: blankStore, fields: storeFields,
+    err: { name: ['지점명을 적어 주세요.', 'name'], place: ['네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', 'place'], kakao: ['카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', 'kakao'], photo: PHOTO_ERR },
+    pick: ({ name, area, state, when, tag, place, kakao, photo, show }) => ({ name: name.trim(), area, state, when, tag, place: place.trim(), kakao: kakao.trim(), photo, show }),
+    save: (s, l) => API.saveStores(s, l) },
+  menus: { unit: '메뉴', count: '개', max: 30, none: '아직 대표 메뉴가 없어요.', blank: blankMenu, fields: menuFields,
+    err: { name: ['메뉴 이름을 적어 주세요.', 'name'], photo: PHOTO_ERR },
+    pick: ({ name, desc, price, tag, photo, show }) => ({ name: name.trim(), desc, price, tag, photo, show }),
+    save: (s, l) => API.saveMenus(s, l) }
+};
+// 고치는 중인 목록은 목록·사이트마다 S.drafts 에 둔다. 저장 전(dirty)이면 서버에서 새로 받아도 덮지 않는다
+function draftOf(kind, site) {
+  const key = kind + ':' + site, d = S.drafts[key];
+  if (d && d.dirty) return d;
+  return (S.drafts[key] = { dirty: false, list: (S.data[kind] || []).filter(x => x.site === site).map(x => ({ ...LISTS[kind].blank(), ...x, show: !!x.show })) });
+}
+// 사진은 브라우저에서 긴 변 1280px, JPEG 82%로 줄여서 보낸다
+async function shrink(file) {
+  let img;
+  try { img = await createImageBitmap(file); } catch (_) { throw new Error('img'); }
+  const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); // 투명한 PNG가 검게 나오지 않게
+  g.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.82);
+}
+function storeFields(x) {
+  return `<label class="f">지점명<input type="text" data-f="name" value="${esc(x.name)}" maxlength="30" required></label>
+    <label class="f">지역<input type="text" data-f="area" value="${esc(x.area)}" maxlength="30" placeholder="예: 서울 강남구"></label>
+    <label class="f">상태<select data-f="state">${Object.entries(STORE_ST).map(([k, t]) => `<option value="${k}" ${x.state === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label class="f">오픈 시기 (오픈 예정일 때)<input type="text" data-f="when" value="${esc(x.when)}" maxlength="20" placeholder="예: 2027년 1월" ${x.state === 'soon' ? '' : 'disabled'}></label>
+    <label class="f">표시 글 (작은 꼬리표)<input type="text" data-f="tag" value="${esc(x.tag)}" maxlength="20" placeholder="예: 여름철 영업"></label>
+    ${LINKS.map(([f, t, ph, help]) => `<div class="lnk"><label class="f">${t}<input type="url" data-f="${f}" value="${esc(x[f])}" maxlength="300" placeholder="${ph}" aria-describedby="${help}"></label><a data-open="${f}" href="${isHttps(x[f]) ? esc(x[f].trim()) : '#'}" target="_blank" rel="noopener" ${isHttps(x[f]) ? '' : 'hidden'}>열어 보기<span class="sr"> (${t}, 새 창)</span></a></div>`).join('')}`;
+}
+function menuFields(x) {
+  return `<label class="f">메뉴 이름<input type="text" data-f="name" value="${esc(x.name)}" maxlength="30" required></label>
+    <label class="f">설명<input type="text" data-f="desc" value="${esc(x.desc)}" maxlength="80" placeholder="예: 가마솥에 바로 지어 내는 솥밥"></label>
+    <label class="f">가격 표시<input type="text" data-f="price" value="${esc(x.price)}" maxlength="20" placeholder="예: 13,900원" aria-describedby="pricehelp"></label>
+    <label class="f">표시 글 (작은 꼬리표)<input type="text" data-f="tag" value="${esc(x.tag)}" maxlength="12" placeholder="예: 대표"></label>`;
+}
+// 줄 하나: 목록마다 다른 칸 + 같은 사진·공개·순서·삭제 부품
+function rowBox(kind, x, i, n) {
+  const lab = `${i + 1}번째 ${LISTS[kind].unit}`, al = t => `aria-label="${lab} ${t}"`;
+  return `<fieldset class="store" data-k="${x.k}"><legend>${lab}${x.name ? ' · ' + esc(x.name) : ''}</legend>
+  <div class="form">${LISTS[kind].fields(x)}</div>
+  <div class="row photo">${x.photo ? `<img class="thumb" src="${esc(photoUrl(x.photo))}" alt="${lab} 사진" loading="lazy">` : '<span class="thumb muted">사진 없음</span>'}
+    <div class="form1"><label class="f">사진 올리기<input type="file" accept="image/*" data-up aria-describedby="photohelp"></label>
+    <div class="row">${x.photo ? `<button class="btn sm" type="button" data-act="nophoto" ${al('사진 빼기')}>사진 빼기</button>` : ''}<span class="muted" data-upmsg role="status"></span></div></div></div>
+  <div class="row" style="margin-top:12px"><label class="row"><input type="checkbox" data-f="show" ${x.show ? 'checked' : ''}> 공개 (사이트에 보이기)</label><span style="flex:1"></span>
+    <button class="btn sm" type="button" data-act="up" ${i ? '' : 'disabled'} ${al('위로')}>위로</button><button class="btn sm" type="button" data-act="down" ${i < n - 1 ? '' : 'disabled'} ${al('아래로')}>아래로</button><button class="btn sm" type="button" data-act="del" ${al('삭제')}>삭제</button></div>
+</fieldset>`;
+}
+function listBody(kind, site) {
+  const L = LISTS[kind], d = draftOf(kind, site), n = d.list.length;
+  return `${d.list.map((x, i) => rowBox(kind, x, i, n)).join('') || `<p class="muted">${L.none} 아래 '${L.unit} 추가'를 눌러 넣으세요.</p>`}
+    <p class="err" data-err role="alert"></p>
+    <div class="row"><button class="btn" type="button" data-act="add" ${n >= L.max ? 'disabled' : ''}>${L.unit} 추가</button><button class="btn pri" type="button" data-save>${L.unit} 저장하기</button><span class="muted" data-state role="status">${d.dirty ? '저장하지 않은 변경이 있어요.' : n ? `${L.unit} ${n}${L.count}` : ''}</span></div>
+    ${n >= L.max ? `<p class="hint">${ERR[kind]}</p>` : ''}`;
+}
+function vStores() {
+  const site = storeSite();
+  if (!site) return '<div class="top"><div><h1>매장·메뉴</h1></div></div><section class="panel muted">먼저 업체 메뉴에서 업체를 등록하세요.</section>';
+  const others = allIds().filter(x => x !== site && Object.keys(LISTS).some(k => (S.drafts[k + ':' + x] || {}).dirty)).map(siteName);
+  return `<div class="top"><div><h1>매장·메뉴</h1><p class="hint">가맹 사이트에 나오는 지점 목록과 대표 메뉴예요. 고친 뒤 목록마다 아래 '저장하기'를 눌러야 사이트에 반영돼요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
+  ${others.length ? `<div class="alert warn" role="status"><span class="ic" aria-hidden="true">!</span><p>${esc(others.join(', '))} 매장·메뉴에 저장하지 않은 변경이 있어요. 위에서 다시 고르면 이어서 고칠 수 있어요.</p></div>` : ''}
+  <section class="panel" id="stores"><h2>매장</h2>
+    <p class="hint" id="naverhelp">네이버 플레이스 링크: 네이버 지도에서 매장을 열고 '공유' → '링크 복사'로 받은 주소(naver.me/…)를 붙여 넣으세요.</p>
+    <p class="hint" id="kakaohelp">카카오맵 링크: 카카오맵에서 매장을 열고 '공유' → '링크 복사'로 받은 주소(place.map.kakao.com/… 또는 kko.to/…)를 붙여 넣으세요.</p>
+    <p class="hint" id="photohelp" style="margin-bottom:14px">사진: 본사가 쓸 권리가 있는 사진만 올려 주세요(플레이스에 손님이 올린 사진은 쓰면 안 돼요).</p>
+    ${listBody('stores', site)}
+  </section>
+  <section class="panel" id="menus"><h2>대표 메뉴</h2>
+    <p class="hint" id="pricehelp" style="margin-bottom:14px">가격은 매장마다 다르면 비워 두세요.</p>
+    ${listBody('menus', site)}
+  </section>`;
+}
+function bindStores() { Object.keys(LISTS).forEach(bindList); }
+function bindList(kind) {
+  const sec = $('#' + kind); if (!sec) return;
+  const L = LISTS[kind], site = storeSite(), d = S.drafts[kind + ':' + site];
+  const q = s => $(`#${kind} ${s}`); // 다시 그린 뒤에도 새 화면에서 찾도록 매번 찾는다
+  const fsOf = k => q(`fieldset[data-k="${k}"]`);
+  const rowOf = el => { const f = el.closest('[data-k]'); return f ? d.list.find(x => x.k === f.dataset.k) : null; };
+  const mark = () => { d.dirty = true; q('[data-state]').textContent = '저장하지 않은 변경이 있어요.'; };
+  const focusField = (i, f) => { const fs = d.list[i] && fsOf(d.list[i].k), el = fs && $(`[data-f="${f}"],[data-${f}]`, fs); if (el) el.focus(); };
+  sec.addEventListener('input', e => {
+    const t = e.target, f = t.dataset.f, x = rowOf(t);
+    if (!x || !f || t.type === 'checkbox' || t.tagName === 'SELECT') return;
+    x[f] = t.value; mark();
+    const a = $(`[data-open="${f}"]`, t.closest('[data-k]'));
+    if (a) { a.hidden = !isHttps(t.value); if (!a.hidden) a.href = t.value.trim(); }
+  });
+  sec.addEventListener('change', e => {
+    const t = e.target, x = rowOf(t); if (!x) return;
+    if (t.dataset.f === 'show') { x.show = t.checked; mark(); }
+    else if (t.dataset.f === 'state') { x.state = t.value; $('[data-f=when]', t.closest('[data-k]')).disabled = x.state !== 'soon'; mark(); }
+    else if (t.matches('[data-up]') && t.files[0]) upload(x, t);
+  });
+  sec.addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const act = b.dataset.act, x = rowOf(b), i = d.list.indexOf(x);
+    if (act === 'add') d.list.push(L.blank());
+    else if (act === 'up' || act === 'down') { const j = act === 'up' ? i - 1 : i + 1; [d.list[i], d.list[j]] = [d.list[j], d.list[i]]; }
+    else if (act === 'del') d.list.splice(i, 1);
+    else if (act === 'nophoto') x.photo = '';
+    d.dirty = true; render();
+    // 다시 그린 뒤에도 키보드로 쓰던 자리를 잃지 않게 포커스를 돌려 둔다
+    const k = act === 'add' ? d.list[d.list.length - 1].k : act === 'del' ? (d.list[i] || d.list[i - 1] || {}).k : x.k;
+    const fs = k && fsOf(k), want = fs && $(act === 'up' || act === 'down' ? `[data-act="${act}"]` : act === 'nophoto' ? '[data-up]' : 'input', fs);
+    (want && !want.disabled ? want : fs ? $('input', fs) : q('[data-act=add]')).focus();
+  });
+  async function upload(x, input) {
+    const msg = $('[data-upmsg]', input.closest('[data-k]'));
+    d.dirty = true; msg.textContent = '사진을 줄여서 올리는 중…';
+    try {
+      x.photo = await API.uploadPhoto(site, await shrink(input.files[0]));
+      render(); toast('사진을 올렸어요', '저장하기를 눌러야 사이트에 반영돼요.');
+      const fs = fsOf(x.k); if (fs) $('[data-up]', fs).focus();
+    } catch (er) { msg.textContent = ''; const m = q('[data-err]'); if (m) m.textContent = `${d.list.indexOf(x) + 1}번째 ${L.unit} 사진: ${errMsg(er)}`; }
+  }
+  q('[data-save]').addEventListener('click', async e => {
+    const btn = e.currentTarget, err = q('[data-err]'), blank = d.list.findIndex(x => !x.name.trim());
+    if (blank >= 0) { err.textContent = `${blank + 1}번째 ${L.unit}의 ${L.err.name[0]}`; focusField(blank, 'name'); return; }
+    const list = d.list.map(L.pick);
+    btn.disabled = true; err.textContent = '';
+    try {
+      await L.save(site, list);
+      S.data[kind] = (S.data[kind] || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x })));
+      d.dirty = false; toast('저장했어요', `${siteName(site)} ${L.unit} ${list.length}${L.count}`); render(); refresh();
+    } catch (er) {
+      const r = L.err[er.message], row = r && er.i != null;
+      err.textContent = row ? `${er.i + 1}번째 ${L.unit}의 ${r[0]}` : errMsg(er); btn.disabled = false;
+      if (row) focusField(er.i, r[1]);
+    }
+  });
+}
+
 /* ---------- 월간 리포트 ---------- */
 function vReport() {
   const q = qs(), site = q.get('site') || allIds()[0], t = today();
@@ -517,7 +667,7 @@ function bindPw(f, done) {
     try { await API.changePw(d.old, d.pw); f.reset(); err.textContent = ''; done(); } catch (x) { err.textContent = errMsg(x); }
   });
 }
-async function logout() { await API.logout(); S.data = null; S.gate = 'login'; S.gateOk = ''; S.err = ''; render(); }
+async function logout() { await API.logout(); S.data = null; S.drafts = {}; S.gate = 'login'; S.gateOk = ''; S.err = ''; render(); }
 
 function vGate(msg) {
   const m = S.gate, tab = k => `<button class="btn sm" type="button" data-gate="${k}" aria-pressed="${m === k}">${k === 'login' ? '로그인' : '가입 신청'}</button>`;
@@ -647,12 +797,12 @@ function checkNew(first) {
 }
 
 /* ---------- 틀·이동 ---------- */
-const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', none: '찾지 못했어요. 새로고침해 보세요.' };
+const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', none: '찾지 못했어요. 새로고침해 보세요.' };
 const errMsg = e => ERR[e && e.message] || '처리하지 못했어요 (' + esc(e && e.message) + ')';
-const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
-const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'report', 'settings']; // 업체 계정이 보는 메뉴
+const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
+const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'report', 'settings']; // 업체 계정이 보는 메뉴
 const canSee = k => (k !== 'users' || API.isLive()) && (isOwner() || CLIENT_ROUTES.includes(k));
-const BIND = { leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, report: bindReport, users: bindUsers, settings: bindSettings };
+const BIND = { leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, stores: bindStores, report: bindReport, users: bindUsers, settings: bindSettings };
 
 function render() {
   const main = $('#main'), me = API.me();
@@ -684,7 +834,7 @@ async function refresh(first) {
   try { S.data = await API.pull(); S.err = ''; checkNew(first); }
   catch (e) { S.err = e.message; if (!S.data || ['auth', 'temp'].includes(e.message)) S.data = null; }
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
-  if (first || (!typing && location.hash.slice(1).split('?')[0] !== 'settings')) render(); // 설정 화면은 입력 중이던 서버 주소가 지워지지 않게 다시 그리지 않는다
+  if (first || (!typing && !['settings', 'stores'].includes(location.hash.slice(1).split('?')[0]))) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
 }
 
 let lastRoute = '';

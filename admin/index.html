@@ -152,6 +152,15 @@ tbody tr.sel{background:var(--brand-soft)}
 fieldset.sites{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px}
 fieldset.sites legend{font-size:13px;color:var(--sub);font-weight:600;padding:0 4px}
 
+/* 매장 */
+fieldset.store{border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;padding:12px 14px 14px;min-width:0}
+fieldset.store legend{font-weight:750;padding:0 4px}
+.store .lnk{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.store .photo{margin-top:12px;align-items:flex-start}
+.thumb{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;font-size:12.5px;flex:none}
+input[type=file]{max-width:100%;font-size:13.5px}
+.store input:disabled{opacity:.5}
+
 /* 리포트 인쇄 */
 .report h1{font-size:30px}
 .report .big{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:16px 0}
@@ -192,7 +201,8 @@ fieldset.sites legend{font-size:13px;color:var(--sub);font-weight:600;padding:0 
   <main id="main" tabindex="-1"></main>
 </div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-<script src="api.js"></script>
-<script src="app.js"></script>
+<!-- ?v=는 고칠 때마다 날짜로 바꾼다(옛 파일이 캐시에 남아 화면과 코드가 엇갈리지 않게) -->
+<script src="api.js?v=20261214"></script>
+<script src="app.js?v=20261214"></script>
 </body>
 </html>

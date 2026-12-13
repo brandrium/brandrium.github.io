@@ -14,7 +14,7 @@ const API = (() => {
     get: k => { try { return sessionStorage.getItem(k); } catch (_) { return mem['s:' + k] ?? null; } },
     set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) { mem['s:' + k] = v; } }
   };
-  const DB = 'yj_demo_db_v3', INBOX = 'yj_demo_inbox';
+  const DB = 'yj_demo_db_v4', INBOX = 'yj_demo_inbox';
   const EV_TYPES = ['view', 'start', 'call', 'kakao'];
   const SRCS = ['ad', 'blog', 'search', 'sns', 'direct', 'etc'];
 
@@ -49,7 +49,7 @@ const API = (() => {
       const r = await fetch(ep, { method: 'POST', body: JSON.stringify({ a: 'admin', tok, op, ...rest }) });
       j = await r.json();
     } catch (_) { throw new Error('network'); }
-    if (!j.ok) { if (j.error === 'auth' || j.error === 'temp') setSession('', null); throw new Error(j.error || 'server'); } // 로그인이 풀렸으면 로그인 화면으로
+    if (!j.ok) { if (j.error === 'auth' || j.error === 'temp') setSession('', null); throw Object.assign(new Error(j.error || 'server'), { i: j.i }); } // 로그인이 풀렸으면 로그인 화면으로. i = 틀린 줄 번호(매장·메뉴)
     return j;
   }
 
@@ -130,7 +130,11 @@ const API = (() => {
         consent: 'agency-2026-12', status: st, statusAt: now - ago * D, contactedAt: st === 'new' ? '' : now - ago * D + 3 * 36e5, memo: '', dup: false }));
     sites.forEach(s => { delete s.start; delete s.base; delete s.kws; });
     leads.sort((a, b) => b.ts - a.ts);
-    return { v: 1, sites, leads, daily, ads, ranks, retention: 365 };
+    // 대표 메뉴 예시. 가격이 매장마다 다른 메뉴는 가격을 비워 둔다
+    const menus = [['sotdam', '전복 솥밥', '가마솥에 바로 지어 내는 대표 메뉴', '13,900원', '대표', true], ['sotdam', '반찬 정식', '저녁 손님이 많이 찾는 구성', '', '저녁', true],
+      ['sotdam', '계절 솥밥', '철마다 바뀌는 재료', '', '준비 중', false], ['janttuk', '아메리카노', '', '1,500원', '대표', true], ['janttuk', '바닐라 라떼', '', '', '', true]]
+      .map(([site, name, desc, price, tag, show]) => ({ site, name, desc, price, tag, photo: '', show }));
+    return { v: 1, sites, leads, daily, ads, ranks, menus, retention: 365 };
   }
 
   const load = () => { try { const db = JSON.parse(LS.get(DB) || 'null'); if (db && db.v === 1) return db; } catch (_) { /* 깨졌으면 새로 만든다 */ } const db = seed(); LS.set(DB, JSON.stringify(db)); return db; };
@@ -162,7 +166,7 @@ const API = (() => {
   }
 
   const demo = {
-    async pull() { const db = load(); absorb(db); return { now: Date.now(), retention: db.retention, sites: db.sites, leads: db.leads, daily: db.daily, ads: db.ads, ranks: db.ranks }; },
+    async pull() { const db = load(); absorb(db); return { now: Date.now(), retention: db.retention, sites: db.sites, leads: db.leads, daily: db.daily, ads: db.ads, ranks: db.ranks, stores: db.stores || [], menus: db.menus || [] }; },
     async setLead(id, patch) {
       const db = load(), l = db.leads.find(x => x.id === id);
       if (!l) throw new Error('none');
@@ -188,7 +192,10 @@ const API = (() => {
     },
     async addRank(r) { const db = load(); db.ranks.push({ d: r.d, site: r.s, kw: r.kw, where: r.where, rank: r.rank }); save(db); },
     async setUser() { throw new Error('demo'); },
-    async resetPw() { throw new Error('demo'); }
+    async resetPw() { throw new Error('demo'); },
+    async saveStores(site, list) { const db = load(); db.stores = (db.stores || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x }))); save(db); }, // 예시는 검사 없이 저장(검사는 서버가 한다)
+    async saveMenus(site, list) { const db = load(); db.menus = (db.menus || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x }))); save(db); },
+    async uploadPhoto() { throw new Error('demo'); }
   };
 
   const live = {
@@ -198,7 +205,10 @@ const API = (() => {
     async importAds(rows) { return call('importAds', { rows }); },
     async addRank(r) { await call('addRank', { r }); },
     async setUser(user) { await call('setUser', { user }); },
-    async resetPw(id) { return (await call('resetPw', { id })).temp; }
+    async resetPw(id) { return (await call('resetPw', { id })).temp; },
+    async saveStores(site, stores) { await call('saveStores', { site, stores }); },
+    async saveMenus(site, menus) { await call('saveMenus', { site, menus }); },
+    async uploadPhoto(site, data) { return (await call('uploadPhoto', { site, data })).id; }
   };
 
   const isLive = () => !!conn().ep;
@@ -216,6 +226,7 @@ const API = (() => {
     resetDemo() { LS.del(DB); LS.del(INBOX); },
     pull: () => impl().pull(), setLead: (i, p) => impl().setLead(i, p), saveSite: s => impl().saveSite(s),
     importAds: r => impl().importAds(r), addRank: r => impl().addRank(r),
+    saveStores: (s, l) => impl().saveStores(s, l), saveMenus: (s, l) => impl().saveMenus(s, l), uploadPhoto: (s, d) => impl().uploadPhoto(s, d),
     LS, kday, _aggregate: aggregate, _seed: seed
   };
 })();
