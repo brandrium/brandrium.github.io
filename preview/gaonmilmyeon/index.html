@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>가온밀면 가맹 안내 | 한약재 육수와 바로 뽑는 생면</title>
+<title>가온밀면 | 한약재 육수와 바로 뽑는 생면</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="가온밀면 가맹 안내. 부산 초읍 본점에서 시작한 밀면 전문점입니다. 한약재로 우린 육수에, 주문을 받으면 바로 뽑는 면을 냅니다. 정보공개서 창업비용과 매장 현황, 개설 절차를 담았습니다.">
+<meta name="description" content="가온밀면. 부산 초읍 본점에서 시작한 밀면 전문점입니다. 한약재로 우린 육수에, 주문을 받으면 바로 뽑는 면을 냅니다. 정보공개서 창업비용과 매장 현황, 개설 절차를 담았습니다.">
 <meta name="claude:search" content="부산 밀면 브랜드 가온밀면의 가맹점 모집 홈페이지 시안(본사 확인 전 초안)입니다. 진한 육수 갈색 첫 화면에 황금빛 물밀면 사진과 한 줄 상담 띠, 스테인리스 그릇 밀면과 온육수 김을 가는 선으로 그린 그림, 카카오맵 기준 영업 매장 14곳이 옆으로 흐르는 매장 현황, 공정위 정보공개서 창업비용 영수증, 본사 확인이 필요한 칸에 파란 표시가 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,6 @@ img{max-width:100%}
 .top .wrap{display:flex;align-items:center;gap:28px;height:76px;transition:height .25s}
 .top.scrolled .wrap{height:62px}
 .logo{display:flex;align-items:baseline;gap:10px;font:var(--logo-w) 25px/1 var(--display);letter-spacing:-.03em;text-decoration:none;color:var(--on-dark);white-space:nowrap}
-.logo small{font:500 12.5px/1 var(--body);letter-spacing:0;color:var(--on-dark2)}
 .nav{display:flex;gap:30px;margin-left:auto;font-size:14.5px}
 .nav a{position:relative;text-decoration:none;color:var(--on-dark2);transition:color .2s}
 .nav a:hover,.nav a[aria-current=true]{color:var(--on-dark)}
@@ -157,6 +156,18 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 .pt b{display:block;margin-bottom:18px;font:var(--display-w) clamp(32px,3.2vw,50px)/1.1 var(--display);letter-spacing:-.04em;color:var(--accent-t)}
 .pt h3{margin-bottom:6px}
 .pt p{color:var(--ink2);font-size:15.5px}
+/* 대표 메뉴: 메뉴판처럼 한 줄에 사진(있으면)·이름·설명·가격. 사진은 어드민에서 넣고, 없으면 글만 */
+.menu-list{display:grid;gap:0 clamp(32px,5vw,80px);margin:clamp(28px,4vw,48px) 0 0;padding:0;list-style:none}
+@media (min-width:900px){.menu-list{grid-template-columns:1fr 1fr}}
+.mn{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ph tx pr";align-items:start;column-gap:clamp(16px,2vw,24px);padding:22px 0;border-top:1px solid var(--line)}
+.mn:not(:has(.mn-ph)){grid-template-columns:1fr auto;grid-template-areas:"tx pr"}
+.mn-ph{grid-area:ph;width:clamp(92px,9vw,132px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;background:var(--stone);filter:var(--grade)}
+.mn>div{grid-area:tx}
+.mn h3{font:var(--display-w) clamp(19px,1.7vw,23px)/1.35 var(--display);letter-spacing:-.02em}
+.mn-tag{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--accent-t);border-radius:2px;font:600 12px/1.5 var(--body);color:var(--accent-t);vertical-align:3px}
+.mn p{margin-top:4px;color:var(--ink2);font-size:15px;line-height:1.6}
+.mn-price{grid-area:pr;padding-top:4px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:599px){.mn{grid-template-columns:auto 1fr;grid-template-areas:"ph tx" "ph pr"}.mn:not(:has(.mn-ph)){grid-template-columns:1fr;grid-template-areas:"tx" "pr"}.mn-price{padding-top:8px}}
 .shots{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,20px);margin-top:clamp(56px,7vw,104px)}
 .shots figure{position:relative;margin:0;overflow:hidden}
 .shots img{display:block;width:100%;height:clamp(260px,30vw,480px);object-fit:cover}
@@ -308,6 +319,8 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 .foot .credit{font-size:12.5px}
 .foot dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:0}
 .foot dd{margin:0;color:var(--on-dark)}
+.foot .made{grid-column:1/-1;margin:0;padding-top:22px;border-top:1px solid var(--rule-d);font-size:13px}
+.foot .made a{color:var(--on-dark);text-underline-offset:3px}
 .dock{display:none}
 
 /* 큰 화면: 글씨를 한 단계 키운다 */
@@ -370,7 +383,6 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
   .steps li::before{top:7px;left:-5px}
   .steps li::after{top:7px;left:26px}
   .steps b{padding-left:1.5em}
-  .logo small{display:none}
   .top .btn{min-height:40px;padding:0 14px}
   .dock{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--dark) 96%,transparent);border-top:1px solid rgb(255 255 255 / .1)}
   .dock .btn{min-height:48px;padding:0 8px;font-size:15px}
@@ -391,21 +403,10 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 .facts>div:nth-child(2){animation-delay:.72s}
 .facts>div:nth-child(3){animation-delay:.84s}
 .hero-photo img{animation:settle 2.6s var(--ease) both}
-@media (min-width:900px){.motion .hero-photo img{scale:1.1}} /* 스크롤하면 사진이 조금 느리게 내려간다(스크립트가 translate) */
-/* 스크롤 등장 — 스크립트가 html.motion과 대상 클래스를 붙인다(움직임 줄이기 설정이면 안 붙어 처음부터 다 보인다) */
-.motion .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
-.motion .rv.in{opacity:1;transform:none}
-.motion .rv-h{clip-path:inset(0 0 100% 0);transform:translateY(.32em);transition:clip-path 1.1s var(--ease),transform 1.1s var(--ease)}
-.motion .rv-h.in{clip-path:inset(-.4em -.6em -.4em -.6em);transform:none}
-.motion .rv-ph{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease),opacity .25s linear;transition-delay:calc(var(--i,0) * 140ms)}
-.motion .rv-ph img{transform:scale(1.16);transition:transform 2s var(--ease),filter .25s linear;transition-delay:calc(var(--i,0) * 140ms)}
-.motion .rv-ph.in{clip-path:inset(0)}
-.motion .rv-ph.in img{transform:none}
+/* 스크롤 효과는 창업비용 영수증 하나만(대표 12-14 "쓸데없이 많다"). 스크립트가 html.motion을 붙인다 — 움직임 줄이기 설정이면 안 붙어 처음부터 보인다 */
 .motion .rv-print{clip-path:inset(0 -60px 100% -60px);transform:translateY(-22px);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1),transform 1.6s cubic-bezier(.6,0,.2,1)}
 .motion .rv-print.in{clip-path:inset(-60px -60px -80px -60px);transform:none}
-.motion .rv-draw .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease);transition-delay:calc(var(--d,0) * 60ms)}
-.motion .rv-draw.in .dr{stroke-dashoffset:0}
-@media print{.motion :is(.rv,.rv-h,.rv-ph,.rv-print){opacity:1!important;transform:none!important;clip-path:none!important}.motion .dr{stroke-dashoffset:0!important}}
+@media print{.motion .rv-print{transform:none!important;clip-path:none!important}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -417,9 +418,9 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 <div class="demo">브랜드리움이 본사 제안용으로 만든 시안이며 가온밀면 공식 페이지가 아닙니다(2026년 12월 13일 초안). 상담 신청은 실제로 접수되지 않습니다. <mark class="ask">본사 확인</mark> 칸은 본사 답을 받아 채우고, 사진은 참고용 무료 사진입니다.</div>
 
 <header class="top"><div class="wrap">
-  <a class="logo" href="#top"><span data-k="name"></span><small>가맹 안내</small></a>
+  <a class="logo" href="#top"><span data-k="name"></span></a>
   <nav class="nav" id="nav" aria-label="창업 안내 바로가기">
-    <a href="#why">운영</a><a href="#sales">매출</a><a href="#stores">매장</a><a href="#cost">창업비용</a><a href="#support">지원</a><a href="#steps">절차</a><a href="#faq">질문</a>
+    <a href="#why">운영</a><a href="#menu">메뉴</a><a href="#sales">매출</a><a href="#stores">매장</a><a href="#cost">창업비용</a><a href="#support">지원</a><a href="#steps">절차</a><a href="#faq">질문</a>
   </nav>
   <a class="btn" href="#apply">상담 신청</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><i></i></button>
@@ -494,7 +495,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <div class="points">
       <div class="pt"><b>한약재</b><div><h3>한약재로 우린 육수</h3><p>찬 밀면 육수와 따뜻한 온육수를 함께 냅니다. 재료 구성<mark class="ask">본사 확인</mark></p></div></div>
       <div class="pt"><b>생면</b><div><h3>주문 즉시 뽑는 면</h3><p>주문을 받으면 매장에서 면을 뽑아 바로 삶습니다.</p></div></div>
-      <div class="pt"><b>7가지</b><div><h3>단순한 메뉴판</h3><p>물밀면, 비빔면, 촉촉한 비빔면, 땡초듬뿍밀면, 하나반, 만두, 밀면수육. 가격은 매장마다 조금씩 다릅니다.</p></div></div>
+      <div class="pt"><b>7가지</b><div><h3>단순한 메뉴판</h3><p>밀면 네 가지에 세트·만두·수육. 어느 매장이든 메뉴 구성이 같습니다.</p></div></div>
       <div class="pt"><b>30평</b><div><h3>기준 매장</h3><p>정보공개서의 인테리어 기준 면적은 99㎡(30평)입니다. 주방 구성과 필요 인원<mark class="ask">본사 확인</mark></p></div></div>
     </div>
   </div>
@@ -504,6 +505,24 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <figure class="fx fade-y"><img src="https://images.unsplash.com/photo-1697261998662-07476824031b?auto=format&amp;fit=crop&amp;q=75&amp;w=1400" srcset="https://images.unsplash.com/photo-1697261998662-07476824031b?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1697261998662-07476824031b?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w, https://images.unsplash.com/photo-1697261998662-07476824031b?auto=format&amp;fit=crop&amp;q=75&amp;w=1400 1400w, https://images.unsplash.com/photo-1697261998662-07476824031b?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w" sizes="(min-width:1001px) 36vw, 82vw" alt="맑은 육수 위에 삶은 달걀을 올린 면 한 그릇" loading="lazy" decoding="async"></figure>
   </div>
   <p class="note shots-note">사진 자리에 참고용 무료 사진(Unsplash)을 넣었습니다. 가온밀면 메뉴 사진이 아닙니다. 실제 페이지에는 본사 메뉴·매장 사진을 넣습니다.</p>
+</div></section>
+
+<section class="sec" id="menu"><div class="wrap">
+  <div class="head">
+    <h2>대표 메뉴</h2>
+    <p class="sub">어느 매장이든 메뉴 구성이 같습니다. 가격은 매장마다 500~1,500원씩 달라 적지 않았습니다(카카오맵 기준 물밀면 8,000~9,000원). 본사 권장가 <mark class="ask">본사 확인</mark></p>
+  </div>
+  <!-- 메뉴마다 li 하나. 실제 사이트는 서버(B.storesSrc) 응답의 menus(어드민 매장·메뉴 화면에서 넣은 목록)로 바뀌고, 이 목록은 서버가 안 될 때 보이는 기본값 -->
+  <ul class="menu-list">
+    <li class="mn"><div><h3>물밀면</h3><p>한약재로 우린 육수에 주문 즉시 뽑은 면을 냅니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>비빔면</h3><p>양념장에 비벼 먹는 밀면입니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>촉촉한 비빔면</h3><p>본점 메뉴판이 앞세우는 비빔면입니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>땡초듬뿍밀면</h3><p>다진 청양고추를 넉넉히 넣은 물밀면입니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>하나반 세트</h3><p>기본 그릇에 작은 그릇을 하나 더 묶은 세트입니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>만두</h3><p>육즙팡만두·든든만두·모듬만두가 있습니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>밀면수육</h3><p>밀면과 함께 먹는 수육입니다.</p></div><span class="mn-price"></span></li>
+  </ul>
+  <p class="note shots-note" id="menu-note">메뉴 이름은 식신·카카오맵, 설명은 지점 메뉴판과 손님 후기에서 확인했습니다(2026-12-13). 메뉴 사진은 본사 원본을 받아 어드민 매장·메뉴 화면에서 넣습니다. <mark class="ask">본사 확인</mark></p>
 </div></section>
 
 <section class="sec stone" id="sales"><div class="wrap">
@@ -717,6 +736,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <dt>주소</dt><dd>부산광역시 부산진구 새싹로 249-1 2층</dd>
     <dt>개인정보</dt><dd><a href="#apply">개인정보처리방침</a></dd>
   </dl>
+  <p class="made">제작 브랜드리움 <a href="https://brandrium.kr/" target="_blank" rel="noopener">brandrium.kr</a></p>
 </div></footer>
 
 <nav class="dock" aria-label="빠른 상담">
@@ -782,6 +802,17 @@ const storeCard = s => {
     (KAKAO.test(s.kakao || '') ? `<a href="${esc(s.kakao)}" target="_blank" rel="noopener">카카오맵 보기</a>` : '');
   return `<li><div class="store${img ? '' : ' nopic'}"><span class="st-ph">${img || label}</span><span class="st-tag">${esc(s.tag) || '운영 중'}</span><b>${name}</b><span class="st-meta">${area}</span><span class="st-go">${go}</span></div></li>`;
 };
+const menuItem = m => {
+  const img = /^[\w-]{20,100}$/.test(m.img || '') ? `<img class="mn-ph" src="${photoUrl(m.img)}" alt="${esc(B.name)} ${esc(m.name)}" loading="lazy" decoding="async" width="132" height="132">` : '';
+  return `<li class="mn">${img}<div><h3>${esc(m.name)}${m.tag ? `<span class="mn-tag">${esc(m.tag)}</span>` : ''}</h3>${m.desc ? `<p>${esc(m.desc)}</p>` : ''}</div><span class="mn-price">${esc(m.price)}</span></li>`;
+};
+const drawMenus = list => {
+  const ul = $('.menu-list'); if (!ul) return;
+  ul.innerHTML = list.slice(0, 30).map(menuItem).join('');
+  ul.querySelectorAll('img').forEach(i => i.addEventListener('error', () => i.remove(), { once: true })); // 사진이 안 뜨면 글만 남긴다
+  const note = $('#menu-note'); if (note) note.remove(); // 무료 사진 안내는 기본 목록에만 해당
+};
+console.assert(!menuItem({ name: '<img src=x onerror=alert(1)>', img: '"><script>', price: '<b>' }).includes('<img src=x') && !menuItem({ name: 'x', img: '"><script>' }).includes('<script>'), 'menu escape');
 const drawStores = list => {
   track.innerHTML = list.slice(0, 60).map(storeCard).join('');
   track.querySelectorAll('img').forEach(i => i.addEventListener('error', () => { const c = i.closest('.store'); c.classList.add('nopic'); i.outerHTML = `<span class="st-area">${esc(c.querySelector('b').textContent.replace(/(직영|본)?점$/, ''))}</span>`; }, { once: true }));
@@ -847,7 +878,7 @@ const runReel = () => {
   requestAnimationFrame(step);
 };
 (B.storesSrc ? Promise.race([fetch(B.storesSrc).then(r => r.json()), new Promise((_, no) => setTimeout(() => no(new Error('느림')), 4000))])
-  .then(d => { if (d && d.ok && Array.isArray(d.stores) && d.stores.length) drawStores(d.stores); }).catch(() => {}) : Promise.resolve()).then(runReel);
+  .then(d => { if (!d || !d.ok) return; if (Array.isArray(d.stores) && d.stores.length) drawStores(d.stores); if (Array.isArray(d.menus) && d.menus.length) drawMenus(d.menus); }).catch(() => {}) : Promise.resolve()).then(runReel);
 
 const opts = '<option value="">시·도 선택</option>' + B.areas.map(a => `<option>${a}</option>`).join('');
 $('#q-area').innerHTML = opts; $('#f-area').innerHTML = opts;
@@ -911,43 +942,22 @@ $('#ff').addEventListener('submit', e => {
   });
 });
 
-// 스크롤 등장: 구역 제목은 아래에서 드러나고, 내용은 차례로 떠오르고, 사진은 아래에서 열리고, 영수증은 출력되듯 내려오고, 선 그림은 그려지고, 숫자는 0부터 센다.
+// 스크롤 효과는 창업비용 영수증 하나만: 화면에 들어오면 출력되듯 내려오고 합계가 0부터 오른다(대표 12-14 "쓸데없이 많다"로 나머지는 뺐다).
 // 움직임 줄이기 설정이면 아무것도 숨기지 않는다
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const mark = (sel, cls, stagger) => document.querySelectorAll(sel).forEach(el => {
-    if (el.closest('.hero')) return;
-    el.classList.add(cls);
-    if (stagger) el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 6);
-  });
-  mark('.sec h2', 'rv-h');
-  mark('.head .sub, .head .note, .tally, .bars, .reel, .reel-foot, .shots-note, .tabs, .contact, .apply-grid .panel', 'rv');
-  mark('.pt, .sup > div, .voices blockquote, .steps li, .faq details, .extra > div, .get li', 'rv', true);
-  mark('.shots figure', 'rv-ph', true);
-  mark('.receipt', 'rv-print');
-  document.querySelectorAll('.scene svg').forEach(svg => {
-    svg.closest('.scene').classList.add('rv-draw');
-    [...svg.querySelectorAll('path,ellipse,rect,line,polyline,circle')].filter(el => !el.closest('.move') && !el.classList.contains('glow') && !el.hasAttribute('stroke-dasharray'))
-      .forEach((el, i) => { el.setAttribute('pathLength', '1'); el.classList.add('dr'); el.style.setProperty('--d', i); });
-  });
-  // 잘라서 숨긴 것(clip-path)은 화면에 들어와도 '안 보임'으로 잡혀서, 바깥 칸을 지켜보다가 함께 드러낸다
-  const watch = new Map();
-  document.querySelectorAll('.rv, .rv-h, .rv-ph, .rv-print, .rv-draw').forEach(el => {
-    const w = el.matches('.rv-h, .rv-ph, .rv-print') ? el.parentElement : el;
-    watch.set(w, [...(watch.get(w) || []), el]);
-  });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { watch.get(e.target).forEach(el => el.classList.add('in')); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
-  watch.forEach((_, w) => io.observe(w));
+const rc = $('.receipt');
+if (rc && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const sum = rc.querySelector('.sum b'), live = rc.closest('[aria-live]') || rc.querySelector('[aria-live]');
   const countUp = el => {
     const m = el.children.length ? null : el.textContent.match(/^(\D*)(\d[\d,]*)(\D*)$/); if (!m) return;
-    const to = +m[2].replace(/,/g, ''), comma = m[2].includes(','), live = el.closest('[aria-live]'), t0 = performance.now();
+    const to = +m[2].replace(/,/g, ''), t0 = performance.now();
     if (live) live.setAttribute('aria-busy', 'true'); // 세는 동안 읽기 프로그램이 숫자를 줄줄이 읽지 않게
-    const f = t => { const k = Math.min(1, (t - t0) / 1400), n = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = m[1] + (comma ? fmt(n) : n) + m[3]; if (k < 1) requestAnimationFrame(f); else if (live) live.removeAttribute('aria-busy'); };
+    const f = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = m[1] + fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))) + m[3]; if (k < 1) requestAnimationFrame(f); else if (live) live.removeAttribute('aria-busy'); };
     requestAnimationFrame(f);
   };
-  const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } }), { threshold: .6 });
-  document.querySelectorAll('.pt b, .tally dd, .receipt .sum b').forEach(el => cio.observe(el));
-  const hp = $('.hero-photo img');
-  if (hp && matchMedia('(min-width: 900px)').matches) { const par = () => { hp.style.translate = `0 ${(Math.min(scrollY, innerHeight) * .05).toFixed(1)}px`; }; addEventListener('scroll', par, { passive: true }); par(); }
+  rc.classList.add('rv-print');
+  // 잘라서 숨긴 것(clip-path)은 화면에 들어와도 '안 보임'으로 잡혀서 바깥 칸을 지켜본다
+  const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; rc.classList.add('in'); if (sum) countUp(sum); io.disconnect(); }, { threshold: .15 });
+  io.observe(rc.parentElement);
   document.documentElement.classList.add('motion');
 }
 }
