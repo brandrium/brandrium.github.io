@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://brandrium.github.io/sitemap.xml
+Sitemap: https://brandrium.kr/sitemap.xml
