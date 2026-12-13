@@ -420,7 +420,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><span data-k="name"></span></a>
   <nav class="nav" id="nav" aria-label="창업 안내 바로가기">
-    <a href="#why">운영</a><a href="#menu">메뉴</a><a href="#sales">매출</a><a href="#stores">매장</a><a href="#cost">창업비용</a><a href="#support">지원</a><a href="#steps">절차</a><a href="#faq">질문</a>
+    <a href="#menu">메뉴</a><a href="#stores">매장</a><a href="#why">운영</a><a href="#sales">매출</a><a href="#cost">창업비용</a><a href="#support">지원</a><a href="#steps">절차</a><a href="#faq">질문</a>
   </nav>
   <a class="btn" href="#apply">상담 신청</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><i></i></button>
@@ -458,6 +458,59 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <button class="btn" type="submit">상담 신청하기</button>
   </form>
 </div></section>
+
+<section class="sec" id="menu"><div class="wrap">
+  <div class="head">
+    <h2>대표 메뉴</h2>
+    <p class="sub">어느 매장이든 메뉴 구성이 같습니다. 가격은 매장마다 500~1,500원씩 달라 적지 않았습니다(카카오맵 기준 물밀면 8,000~9,000원). 본사 권장가 <mark class="ask">본사 확인</mark></p>
+  </div>
+  <!-- 메뉴마다 li 하나. 실제 사이트는 서버(B.storesSrc) 응답의 menus(어드민 매장·메뉴 화면에서 넣은 목록)로 바뀌고, 이 목록은 서버가 안 될 때 보이는 기본값 -->
+  <ul class="menu-list">
+    <li class="mn"><div><h3>물밀면</h3><p>한약재로 우린 육수에 주문 즉시 뽑은 면을 냅니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>비빔면</h3><p>양념장에 비벼 먹는 밀면입니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>촉촉한 비빔면</h3><p>본점 메뉴판이 앞세우는 비빔면입니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>땡초듬뿍밀면</h3><p>다진 청양고추를 넉넉히 넣은 물밀면입니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>하나반 세트</h3><p>기본 그릇에 작은 그릇을 하나 더 묶은 세트입니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>만두</h3><p>육즙팡만두·든든만두·모듬만두가 있습니다.</p></div><span class="mn-price"></span></li>
+    <li class="mn"><div><h3>밀면수육</h3><p>밀면과 함께 먹는 수육입니다.</p></div><span class="mn-price"></span></li>
+  </ul>
+  <p class="note shots-note" id="menu-note">메뉴 이름은 식신·카카오맵, 설명은 지점 메뉴판과 손님 후기에서 확인했습니다(2026-12-13). 메뉴 사진은 본사 원본을 받아 어드민 매장·메뉴 화면에서 넣습니다. <mark class="ask">본사 확인</mark></p>
+</div></section>
+
+<section class="sec stone" id="stores">
+  <div class="wrap">
+    <div class="head">
+      <h2>매장 현황</h2>
+      <div>
+        <dl class="tally"><div><dt>영업 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 준비</dt><dd><mark class="ask">본사 확인</mark></dd></div></dl>
+        <p class="note"><span data-k="storesDate"></span>. 매장을 누르면 네이버 지도에서 매장이 새 창으로 열립니다.</p>
+      </div>
+    </div>
+  </div>
+  <!-- 카카오맵에 '가온밀면'으로 나오는 영업 매장(2026-12-13). 서버(B.storesSrc)가 답하면 어드민 매장 메뉴에서 넣은 목록(네이버 플레이스·카카오맵·본사 사진)으로 바뀌고, 이 목록은 서버가 안 될 때 보이는 기본값 -->
+  <div class="reel">
+  <ul class="reel-track">
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">초읍</span></span><span class="st-tag">운영 중</span><b>부산본점</b><span class="st-meta">부산 부산진구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%B6%80%EC%82%B0%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/27591560" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">해운대</span></span><span class="st-tag">운영 중</span><b>해운대점</b><span class="st-meta">부산 해운대구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1382418157" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">광안리</span></span><span class="st-tag">운영 중</span><b>광안리직영점</b><span class="st-meta">부산 수영구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EA%B4%91%EC%95%88%EB%A6%AC%EC%A7%81%EC%98%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/523255669" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">남천</span></span><span class="st-tag">운영 중</span><b>남천직영점</b><span class="st-meta">부산 수영구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%82%A8%EC%B2%9C%EC%A7%81%EC%98%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/2057114770" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">명지</span></span><span class="st-tag">운영 중</span><b>명지직영점</b><span class="st-meta">부산 강서구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%AA%85%EC%A7%80%EC%A7%81%EC%98%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/523331075" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">다대포</span></span><span class="st-tag">운영 중</span><b>다대포직영점</b><span class="st-meta">부산 사하구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%8B%A4%EB%8C%80%ED%8F%AC%EC%A7%81%EC%98%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/286166344" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">반여</span></span><span class="st-tag">운영 중</span><b>반여점</b><span class="st-meta">부산 해운대구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%B0%98%EC%97%AC%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/18567222" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">온천천</span></span><span class="st-tag">운영 중</span><b>온천천점</b><span class="st-meta">부산 연제구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EC%98%A8%EC%B2%9C%EC%B2%9C%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1308894322" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">중앙</span></span><span class="st-tag">여름철 영업</span><b>부산중앙점</b><span class="st-meta">부산 중구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%B6%80%EC%82%B0%EC%A4%91%EC%95%99%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1544594847" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">사직</span></span><span class="st-tag">운영 중</span><b>사직점</b><span class="st-meta">부산 동래구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EC%82%AC%EC%A7%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/15658885" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">모라</span></span><span class="st-tag">운영 중</span><b>모라점</b><span class="st-meta">부산 사상구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%AA%A8%EB%9D%BC%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/275547486" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">만덕</span></span><span class="st-tag">운영 중</span><b>만덕점</b><span class="st-meta">부산 북구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%A7%8C%EB%8D%95%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1959788753" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">양산</span></span><span class="st-tag">운영 중</span><b>양산점</b><span class="st-meta">경남 양산시 물금읍</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EC%96%91%EC%82%B0%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/820499963" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store nopic"><span class="st-ph"><span class="st-area">포항 장량</span></span><span class="st-tag">운영 중</span><b>장량점</b><span class="st-meta">경북 포항시 북구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EC%9E%A5%EB%9F%89%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1330589701" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+  </ul>
+  </div>
+  <div class="wrap reel-foot">
+    <p class="note" id="reel-msg" role="status">카카오맵에 '가온밀면'으로 나오는 영업 매장입니다. 일산 '가온밀면&amp;돼지국밥'은 같은 브랜드인지 확인 뒤 넣습니다. 매장 사진과 네이버 플레이스 주소는 어드민 매장 메뉴에서 넣으면 바로 바뀝니다. <mark class="ask">본사 확인</mark></p>
+    <button class="reel-pause" type="button" hidden>멈춤</button>
+  </div>
+</section>
 
 <section class="sec" id="why"><div class="wrap">
   <div class="head">
@@ -507,24 +560,6 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
   <p class="note shots-note">사진 자리에 참고용 무료 사진(Unsplash)을 넣었습니다. 가온밀면 메뉴 사진이 아닙니다. 실제 페이지에는 본사 메뉴·매장 사진을 넣습니다.</p>
 </div></section>
 
-<section class="sec" id="menu"><div class="wrap">
-  <div class="head">
-    <h2>대표 메뉴</h2>
-    <p class="sub">어느 매장이든 메뉴 구성이 같습니다. 가격은 매장마다 500~1,500원씩 달라 적지 않았습니다(카카오맵 기준 물밀면 8,000~9,000원). 본사 권장가 <mark class="ask">본사 확인</mark></p>
-  </div>
-  <!-- 메뉴마다 li 하나. 실제 사이트는 서버(B.storesSrc) 응답의 menus(어드민 매장·메뉴 화면에서 넣은 목록)로 바뀌고, 이 목록은 서버가 안 될 때 보이는 기본값 -->
-  <ul class="menu-list">
-    <li class="mn"><div><h3>물밀면</h3><p>한약재로 우린 육수에 주문 즉시 뽑은 면을 냅니다.</p></div><span class="mn-price"></span></li>
-    <li class="mn"><div><h3>비빔면</h3><p>양념장에 비벼 먹는 밀면입니다.</p></div><span class="mn-price"></span></li>
-    <li class="mn"><div><h3>촉촉한 비빔면</h3><p>본점 메뉴판이 앞세우는 비빔면입니다.</p></div><span class="mn-price"></span></li>
-    <li class="mn"><div><h3>땡초듬뿍밀면</h3><p>다진 청양고추를 넉넉히 넣은 물밀면입니다.</p></div><span class="mn-price"></span></li>
-    <li class="mn"><div><h3>하나반 세트</h3><p>기본 그릇에 작은 그릇을 하나 더 묶은 세트입니다.</p></div><span class="mn-price"></span></li>
-    <li class="mn"><div><h3>만두</h3><p>육즙팡만두·든든만두·모듬만두가 있습니다.</p></div><span class="mn-price"></span></li>
-    <li class="mn"><div><h3>밀면수육</h3><p>밀면과 함께 먹는 수육입니다.</p></div><span class="mn-price"></span></li>
-  </ul>
-  <p class="note shots-note" id="menu-note">메뉴 이름은 식신·카카오맵, 설명은 지점 메뉴판과 손님 후기에서 확인했습니다(2026-12-13). 메뉴 사진은 본사 원본을 받아 어드민 매장·메뉴 화면에서 넣습니다. <mark class="ask">본사 확인</mark></p>
-</div></section>
-
 <section class="sec stone" id="sales"><div class="wrap">
   <div class="head">
     <h2>매출</h2>
@@ -546,41 +581,6 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     </div>
   </div>
 </div></section>
-
-<section class="sec" id="stores">
-  <div class="wrap">
-    <div class="head">
-      <h2>매장 현황</h2>
-      <div>
-        <dl class="tally"><div><dt>영업 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 준비</dt><dd><mark class="ask">본사 확인</mark></dd></div></dl>
-        <p class="note"><span data-k="storesDate"></span>. 매장을 누르면 네이버 지도에서 매장이 새 창으로 열립니다.</p>
-      </div>
-    </div>
-  </div>
-  <!-- 카카오맵에 '가온밀면'으로 나오는 영업 매장(2026-12-13). 서버(B.storesSrc)가 답하면 어드민 매장 메뉴에서 넣은 목록(네이버 플레이스·카카오맵·본사 사진)으로 바뀌고, 이 목록은 서버가 안 될 때 보이는 기본값 -->
-  <div class="reel">
-  <ul class="reel-track">
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">초읍</span></span><span class="st-tag">운영 중</span><b>부산본점</b><span class="st-meta">부산 부산진구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%B6%80%EC%82%B0%EB%B3%B8%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/27591560" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">해운대</span></span><span class="st-tag">운영 중</span><b>해운대점</b><span class="st-meta">부산 해운대구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1382418157" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">광안리</span></span><span class="st-tag">운영 중</span><b>광안리직영점</b><span class="st-meta">부산 수영구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EA%B4%91%EC%95%88%EB%A6%AC%EC%A7%81%EC%98%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/523255669" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">남천</span></span><span class="st-tag">운영 중</span><b>남천직영점</b><span class="st-meta">부산 수영구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%82%A8%EC%B2%9C%EC%A7%81%EC%98%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/2057114770" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">명지</span></span><span class="st-tag">운영 중</span><b>명지직영점</b><span class="st-meta">부산 강서구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%AA%85%EC%A7%80%EC%A7%81%EC%98%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/523331075" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">다대포</span></span><span class="st-tag">운영 중</span><b>다대포직영점</b><span class="st-meta">부산 사하구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%8B%A4%EB%8C%80%ED%8F%AC%EC%A7%81%EC%98%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/286166344" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">반여</span></span><span class="st-tag">운영 중</span><b>반여점</b><span class="st-meta">부산 해운대구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%B0%98%EC%97%AC%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/18567222" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">온천천</span></span><span class="st-tag">운영 중</span><b>온천천점</b><span class="st-meta">부산 연제구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EC%98%A8%EC%B2%9C%EC%B2%9C%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1308894322" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">중앙</span></span><span class="st-tag">여름철 영업</span><b>부산중앙점</b><span class="st-meta">부산 중구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%B6%80%EC%82%B0%EC%A4%91%EC%95%99%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1544594847" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">사직</span></span><span class="st-tag">운영 중</span><b>사직점</b><span class="st-meta">부산 동래구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EC%82%AC%EC%A7%81%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/15658885" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">모라</span></span><span class="st-tag">운영 중</span><b>모라점</b><span class="st-meta">부산 사상구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%AA%A8%EB%9D%BC%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/275547486" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">만덕</span></span><span class="st-tag">운영 중</span><b>만덕점</b><span class="st-meta">부산 북구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EB%A7%8C%EB%8D%95%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1959788753" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">양산</span></span><span class="st-tag">운영 중</span><b>양산점</b><span class="st-meta">경남 양산시 물금읍</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EC%96%91%EC%82%B0%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/820499963" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store nopic"><span class="st-ph"><span class="st-area">포항 장량</span></span><span class="st-tag">운영 중</span><b>장량점</b><span class="st-meta">경북 포항시 북구</span><span class="st-go"><a href="https://map.naver.com/p/search/%EA%B0%80%EC%98%A8%EB%B0%80%EB%A9%B4%20%EC%9E%A5%EB%9F%89%EC%A0%90" target="_blank" rel="noopener">플레이스 보기</a><a href="https://place.map.kakao.com/1330589701" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-  </ul>
-  </div>
-  <div class="wrap reel-foot">
-    <p class="note" id="reel-msg" role="status">카카오맵에 '가온밀면'으로 나오는 영업 매장입니다. 일산 '가온밀면&amp;돼지국밥'은 같은 브랜드인지 확인 뒤 넣습니다. 매장 사진과 네이버 플레이스 주소는 어드민 매장 메뉴에서 넣으면 바로 바뀝니다. <mark class="ask">본사 확인</mark></p>
-    <button class="reel-pause" type="button" hidden>멈춤</button>
-  </div>
-</section>
 
 <section class="sec dark" id="cost"><div class="wrap">
   <div class="head">

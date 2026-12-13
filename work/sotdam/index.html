@@ -412,7 +412,7 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><span data-k="name"></span></a>
   <nav class="nav" id="nav" aria-label="창업 안내 바로가기">
-    <a href="#why">운영</a><a href="#menu">메뉴</a><a href="#sales">매출</a><a href="#stores">매장</a><a href="#cost">창업비용</a><a href="#support">지원</a><a href="#steps">절차</a><a href="#faq">질문</a>
+    <a href="#menu">메뉴</a><a href="#stores">매장</a><a href="#why">운영</a><a href="#sales">매출</a><a href="#cost">창업비용</a><a href="#support">지원</a><a href="#steps">절차</a><a href="#faq">질문</a>
   </nav>
   <a class="btn" href="#apply">상담 신청</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><i></i></button>
@@ -450,6 +450,50 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     <button class="btn" type="submit">상담 신청하기</button>
   </form>
 </div></section>
+
+<section class="sec" id="menu"><div class="wrap">
+  <div class="head">
+    <h2>대표 메뉴</h2>
+    <p class="sub">어느 매장이든 같은 메뉴판입니다. 점심에는 솥밥, 저녁에는 반찬 세트가 많이 나갑니다.</p>
+  </div>
+  <!-- 메뉴마다 li 하나. 실제 사이트는 서버(B.storesSrc) 응답의 menus(어드민 매장·메뉴 화면에서 넣은 목록)로 바뀌고, 이 목록은 서버가 안 될 때 보이는 기본값 -->
+  <ul class="menu-list">
+    <li class="mn"><img class="mn-ph" src="https://images.unsplash.com/photo-1646299501330-c46c84c0c936?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280" srcset="https://images.unsplash.com/photo-1646299501330-c46c84c0c936?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280 1x, https://images.unsplash.com/photo-1646299501330-c46c84c0c936?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=560 2x" alt="돌솥에 담긴 고기 솥밥과 국, 반찬" loading="lazy" decoding="async" width="132" height="132"><div><h3>소고기 솥밥<span class="mn-tag">대표</span></h3><p>얇게 썬 소고기와 버섯을 올려 솥째 냅니다.</p></div><span class="mn-price">12,000원</span></li>
+    <li class="mn"><img class="mn-ph" src="https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280" srcset="https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280 1x, https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=560 2x" alt="돌솥에 담긴 비빔밥과 달걀 프라이" loading="lazy" decoding="async" width="132" height="132"><div><h3>돌솥 비빔밥</h3><p>나물 다섯 가지와 달걀 프라이, 고추장을 따로 냅니다.</p></div><span class="mn-price">10,000원</span></li>
+    <li class="mn"><img class="mn-ph" src="https://images.unsplash.com/photo-1583032353423-04fd96ef221c?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280" srcset="https://images.unsplash.com/photo-1583032353423-04fd96ef221c?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280 1x, https://images.unsplash.com/photo-1583032353423-04fd96ef221c?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=560 2x" alt="어두운 돌솥에 담긴 밥과 고명" loading="lazy" decoding="async" width="132" height="132"><div><h3>버섯 솥밥</h3><p>표고와 느타리를 간장 버터에 볶아 올립니다.</p></div><span class="mn-price">11,000원</span></li>
+    <li class="mn"><img class="mn-ph" src="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280" srcset="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280 1x, https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=560 2x" alt="반찬 그릇이 가득 놓인 한식 상차림" loading="lazy" decoding="async" width="132" height="132"><div><h3>저녁 반찬 세트<span class="mn-tag">포장</span></h3><p>그날 만든 반찬 다섯 가지를 포장 용기에 담습니다.</p></div><span class="mn-price">15,000원</span></li>
+  </ul>
+  <p class="note shots-note" id="menu-note">메뉴 사진 자리에 무료 사진(Unsplash)을 넣었습니다. 실제 페이지에는 본사 메뉴 사진을 넣습니다.</p>
+</div></section>
+
+<section class="sec stone" id="stores">
+  <div class="wrap">
+    <div class="head">
+      <h2>매장 현황</h2>
+      <div>
+        <dl class="tally"><div><dt>운영 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 준비</dt><dd data-k="soon"></dd></div></dl>
+        <p class="note"><span data-k="storesDate"></span>. 매장을 누르면 네이버 플레이스가 새 창으로 열립니다.</p>
+      </div>
+    </div>
+  </div>
+  <!-- 매장마다 li 하나. 실제 사이트는 B.storesSrc를 넣으면 어드민 '매장'에서 넣은 목록(플레이스·카카오맵 링크, 본사 사진)으로 바뀌고, 아래 목록은 서버가 안 될 때 보이는 기본값이다.
+       운영 중은 div.store 안 .st-go에 네이버 플레이스(naver.me/…)·카카오맵 링크. 사진은 본사가 쓸 권리가 있는 사진만(플레이스 사진 퍼 오기 금지).
+       오픈 예정은 div.store.soon(링크 없음). '오픈 준비' 숫자는 soon 카드 수로 자동 계산. 실제 페이지에서는 .reel의 data-demo와 아래 시안 안내 문장을 지운다. -->
+  <div class="reel" data-demo>
+  <ul class="reel-track">
+    <li><div class="store"><span class="st-ph"><img src="https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1334px) 320px, (min-width:967px) 24vw, 232px" alt="돌솥에 담긴 비빔밥과 달걀 프라이" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>망원점</b><span class="st-meta">서울 마포구, 10평, 2023년 개점</span><span class="st-go"><a href="#stores" target="_blank" rel="noopener">플레이스 보기</a><a href="#stores" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store"><span class="st-ph"><img src="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1334px) 320px, (min-width:967px) 24vw, 232px" alt="반찬 그릇이 가득 놓인 한식 상차림" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>구미점</b><span class="st-meta">경북 구미시, 15평, 2024년 개점</span><span class="st-go"><a href="#stores" target="_blank" rel="noopener">플레이스 보기</a><a href="#stores" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store"><span class="st-ph"><img src="https://images.unsplash.com/photo-1776855144945-4396cc9e9712?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1776855144945-4396cc9e9712?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1776855144945-4396cc9e9712?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1776855144945-4396cc9e9712?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1334px) 320px, (min-width:967px) 24vw, 232px" alt="불빛을 낮춘 식당 안 테이블과 화구" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>수원 인계점</b><span class="st-meta">경기 수원시, 10평, 2024년 개점</span><span class="st-go"><a href="#stores" target="_blank" rel="noopener">플레이스 보기</a><a href="#stores" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store"><span class="st-ph"><img src="https://images.unsplash.com/photo-1766752632455-8465aab4f4be?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1766752632455-8465aab4f4be?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1766752632455-8465aab4f4be?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1766752632455-8465aab4f4be?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1334px) 320px, (min-width:967px) 24vw, 232px" alt="나무 선반 위 간장병과 도자기 양념병" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>해운대점</b><span class="st-meta">부산 해운대구, 20평, 2025년 개점</span><span class="st-go"><a href="#stores" target="_blank" rel="noopener">플레이스 보기</a><a href="#stores" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
+    <li><div class="store soon"><span class="st-ph"><span class="st-when">2027년 1월</span></span><span class="st-tag">오픈 예정</span><b>판교점</b><span class="st-meta">경기 성남시, 15평</span></div></li>
+    <li><div class="store soon"><span class="st-ph"><span class="st-when">2027년 2월</span></span><span class="st-tag">오픈 예정</span><b>대전 둔산점</b><span class="st-meta">대전 서구, 10평</span></div></li>
+  </ul>
+  </div>
+  <div class="wrap reel-foot">
+    <p class="note" id="reel-msg" role="status">시안이라 매장 사진은 무료 사진(Unsplash)이고 플레이스로 이동하지 않습니다. 실제 페이지에는 매장마다 플레이스 사진과 주소를 넣습니다.</p>
+    <button class="reel-pause" type="button" hidden>멈춤</button>
+  </div>
+</section>
 
 <section class="sec" id="why"><div class="wrap">
   <div class="head">
@@ -497,21 +541,6 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
   <p class="note shots-note">매장 사진 자리에 무료 사진(Unsplash)을 넣었습니다. 실제 페이지에는 본사 매장 사진을 넣습니다.</p>
 </div></section>
 
-<section class="sec" id="menu"><div class="wrap">
-  <div class="head">
-    <h2>대표 메뉴</h2>
-    <p class="sub">어느 매장이든 같은 메뉴판입니다. 점심에는 솥밥, 저녁에는 반찬 세트가 많이 나갑니다.</p>
-  </div>
-  <!-- 메뉴마다 li 하나. 실제 사이트는 서버(B.storesSrc) 응답의 menus(어드민 매장·메뉴 화면에서 넣은 목록)로 바뀌고, 이 목록은 서버가 안 될 때 보이는 기본값 -->
-  <ul class="menu-list">
-    <li class="mn"><img class="mn-ph" src="https://images.unsplash.com/photo-1646299501330-c46c84c0c936?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280" srcset="https://images.unsplash.com/photo-1646299501330-c46c84c0c936?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280 1x, https://images.unsplash.com/photo-1646299501330-c46c84c0c936?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=560 2x" alt="돌솥에 담긴 고기 솥밥과 국, 반찬" loading="lazy" decoding="async" width="132" height="132"><div><h3>소고기 솥밥<span class="mn-tag">대표</span></h3><p>얇게 썬 소고기와 버섯을 올려 솥째 냅니다.</p></div><span class="mn-price">12,000원</span></li>
-    <li class="mn"><img class="mn-ph" src="https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280" srcset="https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280 1x, https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=560 2x" alt="돌솥에 담긴 비빔밥과 달걀 프라이" loading="lazy" decoding="async" width="132" height="132"><div><h3>돌솥 비빔밥</h3><p>나물 다섯 가지와 달걀 프라이, 고추장을 따로 냅니다.</p></div><span class="mn-price">10,000원</span></li>
-    <li class="mn"><img class="mn-ph" src="https://images.unsplash.com/photo-1583032353423-04fd96ef221c?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280" srcset="https://images.unsplash.com/photo-1583032353423-04fd96ef221c?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280 1x, https://images.unsplash.com/photo-1583032353423-04fd96ef221c?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=560 2x" alt="어두운 돌솥에 담긴 밥과 고명" loading="lazy" decoding="async" width="132" height="132"><div><h3>버섯 솥밥</h3><p>표고와 느타리를 간장 버터에 볶아 올립니다.</p></div><span class="mn-price">11,000원</span></li>
-    <li class="mn"><img class="mn-ph" src="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280" srcset="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=280&amp;h=280 1x, https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=560&amp;h=560 2x" alt="반찬 그릇이 가득 놓인 한식 상차림" loading="lazy" decoding="async" width="132" height="132"><div><h3>저녁 반찬 세트<span class="mn-tag">포장</span></h3><p>그날 만든 반찬 다섯 가지를 포장 용기에 담습니다.</p></div><span class="mn-price">15,000원</span></li>
-  </ul>
-  <p class="note shots-note" id="menu-note">메뉴 사진 자리에 무료 사진(Unsplash)을 넣었습니다. 실제 페이지에는 본사 메뉴 사진을 넣습니다.</p>
-</div></section>
-
 <section class="sec stone" id="sales"><div class="wrap">
   <div class="head">
     <h2>매출</h2>
@@ -534,35 +563,6 @@ details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;tex
     </div>
   </div>
 </div></section>
-
-<section class="sec" id="stores">
-  <div class="wrap">
-    <div class="head">
-      <h2>매장 현황</h2>
-      <div>
-        <dl class="tally"><div><dt>운영 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 준비</dt><dd data-k="soon"></dd></div></dl>
-        <p class="note"><span data-k="storesDate"></span>. 매장을 누르면 네이버 플레이스가 새 창으로 열립니다.</p>
-      </div>
-    </div>
-  </div>
-  <!-- 매장마다 li 하나. 실제 사이트는 B.storesSrc를 넣으면 어드민 '매장'에서 넣은 목록(플레이스·카카오맵 링크, 본사 사진)으로 바뀌고, 아래 목록은 서버가 안 될 때 보이는 기본값이다.
-       운영 중은 div.store 안 .st-go에 네이버 플레이스(naver.me/…)·카카오맵 링크. 사진은 본사가 쓸 권리가 있는 사진만(플레이스 사진 퍼 오기 금지).
-       오픈 예정은 div.store.soon(링크 없음). '오픈 준비' 숫자는 soon 카드 수로 자동 계산. 실제 페이지에서는 .reel의 data-demo와 아래 시안 안내 문장을 지운다. -->
-  <div class="reel" data-demo>
-  <ul class="reel-track">
-    <li><div class="store"><span class="st-ph"><img src="https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1693429308125-3be7b105ad56?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1334px) 320px, (min-width:967px) 24vw, 232px" alt="돌솥에 담긴 비빔밥과 달걀 프라이" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>망원점</b><span class="st-meta">서울 마포구, 10평, 2023년 개점</span><span class="st-go"><a href="#stores" target="_blank" rel="noopener">플레이스 보기</a><a href="#stores" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store"><span class="st-ph"><img src="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1334px) 320px, (min-width:967px) 24vw, 232px" alt="반찬 그릇이 가득 놓인 한식 상차림" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>구미점</b><span class="st-meta">경북 구미시, 15평, 2024년 개점</span><span class="st-go"><a href="#stores" target="_blank" rel="noopener">플레이스 보기</a><a href="#stores" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store"><span class="st-ph"><img src="https://images.unsplash.com/photo-1776855144945-4396cc9e9712?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1776855144945-4396cc9e9712?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1776855144945-4396cc9e9712?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1776855144945-4396cc9e9712?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1334px) 320px, (min-width:967px) 24vw, 232px" alt="불빛을 낮춘 식당 안 테이블과 화구" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>수원 인계점</b><span class="st-meta">경기 수원시, 10평, 2024년 개점</span><span class="st-go"><a href="#stores" target="_blank" rel="noopener">플레이스 보기</a><a href="#stores" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store"><span class="st-ph"><img src="https://images.unsplash.com/photo-1766752632455-8465aab4f4be?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1766752632455-8465aab4f4be?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1766752632455-8465aab4f4be?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1766752632455-8465aab4f4be?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1334px) 320px, (min-width:967px) 24vw, 232px" alt="나무 선반 위 간장병과 도자기 양념병" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>해운대점</b><span class="st-meta">부산 해운대구, 20평, 2025년 개점</span><span class="st-go"><a href="#stores" target="_blank" rel="noopener">플레이스 보기</a><a href="#stores" target="_blank" rel="noopener">카카오맵 보기</a></span></div></li>
-    <li><div class="store soon"><span class="st-ph"><span class="st-when">2027년 1월</span></span><span class="st-tag">오픈 예정</span><b>판교점</b><span class="st-meta">경기 성남시, 15평</span></div></li>
-    <li><div class="store soon"><span class="st-ph"><span class="st-when">2027년 2월</span></span><span class="st-tag">오픈 예정</span><b>대전 둔산점</b><span class="st-meta">대전 서구, 10평</span></div></li>
-  </ul>
-  </div>
-  <div class="wrap reel-foot">
-    <p class="note" id="reel-msg" role="status">시안이라 매장 사진은 무료 사진(Unsplash)이고 플레이스로 이동하지 않습니다. 실제 페이지에는 매장마다 플레이스 사진과 주소를 넣습니다.</p>
-    <button class="reel-pause" type="button" hidden>멈춤</button>
-  </div>
-</section>
 
 <section class="sec dark" id="cost"><div class="wrap">
   <div class="head">
