@@ -813,7 +813,7 @@ const runReel = () => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !track.children.length) return;
   const n = track.children.length;
   const orig = [...track.children];
-  const addSet = () => orig.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.inert = true; c.querySelectorAll('a,img').forEach(el => { el.draggable = false; }); track.append(c); }); // 끝없이 돌게 한 벌 더(읽기 프로그램·탭 이동은 건너뜀)
+  const addSet = () => orig.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; }); /* inert는 마우스 클릭까지 막아 복사 카드 링크가 안 열림 → 키보드 순서에서만 뺀다 */ c.querySelectorAll('a,img').forEach(el => { el.draggable = false; }); track.append(c); }); // 끝없이 돌게 한 벌 더(읽기 프로그램·탭 이동은 건너뜀)
   addSet();
   track.querySelectorAll('a,img').forEach(el => { el.draggable = false; });
   reel.classList.add('auto');
