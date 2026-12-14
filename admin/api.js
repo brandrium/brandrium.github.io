@@ -166,7 +166,7 @@ const API = (() => {
   }
 
   const demo = {
-    async pull() { const db = load(); absorb(db); return { now: Date.now(), retention: db.retention, sites: db.sites, leads: db.leads, daily: db.daily, ads: db.ads, ranks: db.ranks, stores: db.stores || [], menus: db.menus || [] }; },
+    async pull() { const db = load(); absorb(db); return { now: Date.now(), retention: db.retention, sites: db.sites, leads: db.leads, daily: db.daily, ads: db.ads, ranks: db.ranks, stores: db.stores || [], menus: db.menus || [], posts: (db.posts || []).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)) }; },
     async setLead(id, patch) {
       const db = load(), l = db.leads.find(x => x.id === id);
       if (!l) throw new Error('none');
@@ -195,7 +195,9 @@ const API = (() => {
     async resetPw() { throw new Error('demo'); },
     async saveStores(site, list) { const db = load(); db.stores = (db.stores || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x }))); save(db); }, // 예시는 검사 없이 저장(검사는 서버가 한다)
     async saveMenus(site, list) { const db = load(); db.menus = (db.menus || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x }))); save(db); },
-    async uploadPhoto() { throw new Error('demo'); }
+    async uploadPhoto() { throw new Error('demo'); },
+    async savePost(site, post) { const db = load(), id = post.id || kday(Date.now()).replace(/-/g, '') + '-' + Math.random().toString(16).slice(2, 8); db.posts = (db.posts || []).filter(x => !(x.site === site && x.id === id)).concat([{ site, ...post, id }]); save(db); return id; },
+    async delPost(site, id) { const db = load(); db.posts = (db.posts || []).filter(x => !(x.site === site && x.id === id)); save(db); }
   };
 
   const live = {
@@ -208,7 +210,9 @@ const API = (() => {
     async resetPw(id) { return (await call('resetPw', { id })).temp; },
     async saveStores(site, stores) { await call('saveStores', { site, stores }); },
     async saveMenus(site, menus) { await call('saveMenus', { site, menus }); },
-    async uploadPhoto(site, data) { return (await call('uploadPhoto', { site, data })).id; }
+    async uploadPhoto(site, data) { return (await call('uploadPhoto', { site, data })).id; },
+    async savePost(site, post) { return (await call('savePost', { site, post })).id; },
+    async delPost(site, id) { await call('delPost', { site, id }); }
   };
 
   const isLive = () => !!conn().ep;
@@ -227,6 +231,7 @@ const API = (() => {
     pull: () => impl().pull(), setLead: (i, p) => impl().setLead(i, p), saveSite: s => impl().saveSite(s),
     importAds: r => impl().importAds(r), addRank: r => impl().addRank(r),
     saveStores: (s, l) => impl().saveStores(s, l), saveMenus: (s, l) => impl().saveMenus(s, l), uploadPhoto: (s, d) => impl().uploadPhoto(s, d),
+    savePost: (s, p) => impl().savePost(s, p), delPost: (s, i) => impl().delPost(s, i),
     LS, kday, _aggregate: aggregate, _seed: seed
   };
 })();

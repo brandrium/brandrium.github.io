@@ -595,6 +595,101 @@ function bindList(kind) {
   });
 }
 
+/* ---------- 소식(업체 정식 사이트 글, 12-14) ---------- */
+// 업체 사이트가 3시간마다 서버에서 읽어 '소식' 칸·글 페이지를 만든다(사이트 쪽 tools/site-blog-update.py). 글 형식 약속은 SKILL '정식 사이트 소식'
+const POST_RULES = ['빈 줄을 넣으면 문단이 나뉘어요.', "'## '로 시작하는 줄은 소제목이 돼요.", '한 줄에 [사진2]처럼만 쓰면 그 자리에 2번째 사진이 들어가요. 본문에 안 쓴 사진은 글 끝에 붙어요.'];
+const postsOf = site => (S.data.posts || []).filter(p => p.site === site);
+const postHref = (site, edit) => '#posts?' + new URLSearchParams(edit ? { site, edit } : { site });
+// 쓰는 중인 글은 S.postDraft 하나에 둔다(30초마다 새로 받아도, 창 크기를 바꿔도 지워지지 않게)
+function postDraft(site, key) {
+  const d = S.postDraft;
+  if (d && d.site === site && d.key === key) return d;
+  const p = key === 'new' ? null : postsOf(site).find(x => x.id === key);
+  if (key !== 'new' && !p) return null;
+  return (S.postDraft = { site, key, dirty: false, id: p ? p.id : '', title: p ? p.title : '', date: p ? p.date : today(), body: p ? p.body : '', photos: p ? p.photos.slice() : [], show: p ? p.show : true });
+}
+function vPosts() {
+  const site = storeSite();
+  if (!site) return '<div class="top"><div><h1>소식</h1></div></div><section class="panel muted">먼저 업체 메뉴에서 업체를 등록하세요.</section>';
+  const key = qs().get('edit'), d = key && postDraft(site, key);
+  if (d) return vPostEdit(d);
+  const list = postsOf(site), sr = p => `<span class="sr"> (${esc(p.title)})</span>`;
+  return `<div class="top"><div><h1>소식</h1><p class="hint">업체 사이트의 '소식' 칸에 나오는 글이에요. 저장한 글은 3시간 안에 사이트에 올라가요. 네이버 블로그를 연결한 사이트는 블로그 글도 함께 나와요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
+  <section class="panel"><div class="row" style="margin-bottom:12px"><a class="btn pri" href="${esc(postHref(site, 'new'))}">새 글 쓰기</a><span class="muted" role="status">${list.length ? `글 ${list.length}개` : ''}</span></div>
+  ${list.length ? `<div class="tw"><table><thead><tr><th>날짜</th><th>제목</th><th>공개</th><th><span class="sr">할 일</span></th></tr></thead><tbody>${list.map(p => `<tr><td class="nw">${esc(p.date)}</td><td>${esc(p.title)}</td><td class="nw">${p.show ? '공개' : '<span class="muted">숨김</span>'}</td>
+    <td><div class="row"><a class="btn sm" href="${esc(postHref(site, p.id))}">고치기${sr(p)}</a><button class="btn sm" type="button" data-pact="show" data-id="${esc(p.id)}">${p.show ? '숨기기' : '공개하기'}${sr(p)}</button><button class="btn sm" type="button" data-pact="del" data-id="${esc(p.id)}">지우기${sr(p)}</button></div></td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">아직 쓴 글이 없어요. '새 글 쓰기'를 눌러 첫 글을 써 보세요.</p>`}
+  <p class="err" id="posterr" role="alert"></p></section>`;
+}
+function vPostEdit(d) {
+  const n = d.photos.length;
+  return `<div class="top"><div><h1>${d.id ? '글 고치기' : '새 글 쓰기'}</h1><p class="hint">${esc(siteName(d.site))} 사이트의 '소식'에 올라가요. 저장하면 3시간 안에 사이트에 반영돼요.</p></div></div>
+  <section class="panel" id="postedit"><div class="form1">
+    <label class="f">제목<input type="text" data-p="title" value="${esc(d.title)}" maxlength="100" required></label>
+    <label class="f">날짜 (사이트에 보이는 날)<input type="date" data-p="date" value="${esc(d.date)}" required></label>
+    <label class="f">본문<textarea data-p="body" rows="14" maxlength="20000" aria-describedby="postrules">${esc(d.body)}</textarea></label>
+    <ul class="hint rules" id="postrules">${POST_RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+  </div>
+  <h2 class="sub">사진 ${n}/8</h2>
+  <div class="row pphotos">${d.photos.map((id, i) => `<figure class="pphoto"><img class="thumb" src="${esc(photoUrl(id))}" alt="사진 ${i + 1}" loading="lazy"><figcaption>[사진${i + 1}] <button class="btn sm" type="button" data-pdel="${i}" aria-label="사진 ${i + 1} 빼기">빼기</button></figcaption></figure>`).join('') || '<span class="muted">사진 없음</span>'}</div>
+  ${n < 8 ? `<label class="f" style="margin-top:10px">사진 올리기 (여러 장 고를 수 있어요)<input type="file" accept="image/*" multiple data-pup aria-describedby="postphotohelp"></label>` : ''}
+  <p class="hint" id="postphotohelp">업체가 쓸 권리가 있는 사진만 올려 주세요. 사진을 빼면 뒤 사진 번호가 하나씩 당겨져요.</p>
+  <p class="muted" data-upmsg role="status"></p>
+  <label class="row" style="margin-top:12px"><input type="checkbox" data-p="show" ${d.show ? 'checked' : ''}> 공개 (사이트에 보이기)</label>
+  <p class="err" id="posterr" role="alert"></p>
+  <div class="row"><button class="btn pri" type="button" id="postsave">저장하기</button><button class="btn" type="button" id="postcancel">목록으로</button><span class="muted" role="status" id="poststate">${d.dirty ? '저장하지 않은 변경이 있어요.' : ''}</span></div></section>`;
+}
+function bindPosts() {
+  const site = storeSite(), err = t => { const m = $('#posterr'); if (m) m.textContent = t; };
+  $$('[data-pact]').forEach(b => b.addEventListener('click', async () => {
+    const p = postsOf(site).find(x => x.id === b.dataset.id), del = b.dataset.pact === 'del';
+    if (!p || (del && !confirm(`'${p.title}' 글을 지울까요? 되돌릴 수 없고, 사이트에서도 3시간 안에 사라져요.`))) return;
+    b.disabled = true;
+    try {
+      if (del) { await API.delPost(site, p.id); S.data.posts = S.data.posts.filter(x => x !== p); toast('지웠어요', '사이트에서는 3시간 안에 사라져요.'); }
+      else { const show = !p.show; await API.savePost(site, { id: p.id, title: p.title, date: p.date, body: p.body, photos: p.photos, show }); p.show = show; toast(show ? '공개했어요' : '숨겼어요', '사이트에는 3시간 안에 반영돼요.'); }
+      render(); refresh();
+    } catch (er) { b.disabled = false; err(errMsg(er)); }
+  }));
+  const d = S.postDraft, box = $('#postedit');
+  if (!box || !d) return;
+  const mark = () => { d.dirty = true; $('#poststate').textContent = '저장하지 않은 변경이 있어요.'; };
+  const after = (msg, focus) => { render(); err(msg); const el = $(focus) || $('[data-pup]') || $('#postsave'); if (el) el.focus(); }; // 다시 그린 뒤 안내·포커스를 돌려 둔다
+  box.addEventListener('input', e => { const f = e.target.dataset.p; if (f && f !== 'show') { d[f] = e.target.value; mark(); } });
+  box.addEventListener('change', async e => {
+    const t = e.target;
+    if (t.dataset.p === 'show') { d.show = t.checked; mark(); return; }
+    if (!t.matches('[data-pup]') || !t.files.length) return;
+    const files = [...t.files].slice(0, 8 - d.photos.length), msg = $('[data-upmsg]', box);
+    let fail = '';
+    for (let i = 0; i < files.length && !fail; i++) {
+      msg.textContent = `사진을 줄여서 올리는 중… (${i + 1}/${files.length})`;
+      try { d.photos.push(await API.uploadPhoto(site, await shrink(files[i]))); d.dirty = true; }
+      catch (er) { fail = `${i + 1}번째로 고른 사진: ${errMsg(er)}`; }
+    }
+    if (!fail) toast('사진을 올렸어요', '저장하기를 눌러야 사이트에 반영돼요.');
+    after(fail, '[data-pup]');
+  });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-pdel]'); if (!b) return;
+    d.photos.splice(+b.dataset.pdel, 1); d.dirty = true; after('', '[data-pup]');
+  });
+  $('#postsave').addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    if (!d.title.trim()) { err(ERR.title); $('[data-p=title]').focus(); return; }
+    const post = { id: d.id, title: d.title.trim(), date: d.date, body: d.body, photos: d.photos, show: d.show };
+    btn.disabled = true; err('');
+    try {
+      const id = await API.savePost(d.site, post);
+      S.data.posts = (S.data.posts || []).filter(x => !(x.site === d.site && x.id === id)).concat([{ site: d.site, ...post, id }]).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+      S.postDraft = null; toast('저장했어요', '사이트에는 3시간 안에 올라가요.'); go('posts', { site: d.site }); refresh();
+    } catch (er) {
+      btn.disabled = false; err(errMsg(er));
+      const f = { title: 'title', date: 'date', body: 'body' }[er.message]; if (f) $(`[data-p=${f}]`).focus();
+    }
+  });
+  $('#postcancel').addEventListener('click', () => { if (d.dirty && !confirm('저장하지 않은 글이 있어요. 목록으로 갈까요?')) return; S.postDraft = null; go('posts', { site: d.site }); });
+}
+
 /* ---------- 월간 리포트 ---------- */
 function vReport() {
   const q = qs(), site = q.get('site') || allIds()[0], t = today();
@@ -797,12 +892,12 @@ function checkNew(first) {
 }
 
 /* ---------- 틀·이동 ---------- */
-const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', none: '찾지 못했어요. 새로고침해 보세요.' };
+const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.' };
 const errMsg = e => ERR[e && e.message] || '처리하지 못했어요 (' + esc(e && e.message) + ')';
-const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
-const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'report', 'settings']; // 업체 계정이 보는 메뉴
+const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], posts: ['소식', vPosts], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
+const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'report', 'settings']; // 업체 계정이 보는 메뉴
 const canSee = k => (k !== 'users' || API.isLive()) && (isOwner() || CLIENT_ROUTES.includes(k));
-const BIND = { leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, stores: bindStores, report: bindReport, users: bindUsers, settings: bindSettings };
+const BIND = { leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, stores: bindStores, posts: bindPosts, report: bindReport, users: bindUsers, settings: bindSettings };
 
 function render() {
   const main = $('#main'), me = API.me();
@@ -834,7 +929,8 @@ async function refresh(first) {
   try { S.data = await API.pull(); S.err = ''; checkNew(first); }
   catch (e) { S.err = e.message; if (!S.data || ['auth', 'temp'].includes(e.message)) S.data = null; }
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
-  if (first || (!typing && !['settings', 'stores'].includes(location.hash.slice(1).split('?')[0]))) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
+  const route = location.hash.slice(1).split('?')[0], hold = ['settings', 'stores'].includes(route) || (route === 'posts' && qs().get('edit'));
+  if (first || (!typing && !hold)) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴·글쓰기 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
 }
 
 let lastRoute = '';
