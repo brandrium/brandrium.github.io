@@ -455,7 +455,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
     </div>
     <div>
       <h2 id="h-scr">문의를 기다리게<br>하지 않습니다.</h2>
-      <p class="fine">옆 화면은 가상 브랜드로 만든 예시입니다.</p>
+      <p class="fine">이 화면은 가상 브랜드로 만든 예시입니다.</p>
       <ul class="feat">
         <li><b>접수 즉시 알림</b><span>새 문의는 본사 담당자 메일로 갑니다. 관리 화면을 열어 두었다면 화면에도 뜹니다.</span></li>
         <li><b>다음 날 아침 재알림</b><span>하루가 지나도 연락 기록이 없으면 한 번 더 알립니다.</span></li>
@@ -753,7 +753,7 @@ f.addEventListener('submit', async e => {
   if (m) return;
   const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '보내는 중';
   const extra = { 브랜드: brand, '가맹점 수': val('stores'), 정보공개서: val('disc'), '원하는 서비스': $$('#af input[name=svc]:checked').map(i => i.value).join(', '), ...(checkNote && !$('#chk-note').hidden ? { '페이지 점검': checkNote } : {}) };
-  const r = window.YJ ? await window.YJ.lead({ name: nm, phone: tel, hp: f.querySelector('.hp').value, ...extra }, CONSENT) : { ok: true, demo: true };
+  const r = window.YJ ? await window.YJ.lead({ name: nm, phone: tel, hp: f.querySelector('.hp').value, ...extra }, CONSENT) : { ok: false }; // t.js를 못 불렀으면(광고 차단·느린 망) '받았습니다' 대신 전화 안내
   btn.disabled = false; btn.textContent = '진단 신청하기';
   if (!r.ok) { $('#e3').textContent = `신청을 보내지 못했습니다. 잠시 후 다시 시도하시거나 ${C.phone}로 전화 주세요.`; return; }
   const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
