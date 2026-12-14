@@ -581,8 +581,9 @@ if ('IntersectionObserver' in window) {
   else { const po = new IntersectionObserver(es => { if (es[0].isIntersecting) { path.classList.add('on'); po.disconnect(); } }, { threshold: .6 }); po.observe(path); }
 } else path.classList.add('on');
 
-// 상담 신청: 브랜드리움 문의 서버(t.js의 YJ)가 붙어 있으면 보내고, 없으면 예시 처리(밖으로 나가는 요청 없음)
-const CONSENT = 'muscat-privacy-2026-12';
+// 상담 신청: 브랜드리움 문의 서버(t.js의 YJ)가 붙어 있으면 보내고, 없으면 초안은 예시 처리(밖으로 나가는 요청 없음)
+// 정식판(LIVE)은 t.js를 못 받았으면(광고 차단·느린 인터넷) 실패로 알린다 — 받았다고 띄우면 문의가 조용히 사라진다
+const CONSENT = 'muscat-privacy-2026-12', LIVE = false;
 const f = $('#af');
 const v = n => (f.elements[n].value || '').trim();
 const pick = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
@@ -602,9 +603,9 @@ f.addEventListener('submit', async e => {
   const btn = f.querySelector('.send'), st = $('#f-status');
   btn.disabled = true; st.textContent = '보내는 중입니다…';
   const data = { name, phone, '관심 과정': pick('course'), '지금 상황': pick('now'), '연락 시간': v('time'), '문의 내용': v('msg').slice(0, 500) };
-  const r = await (window.YJ ? window.YJ.lead({ ...data, hp: v('website') }, CONSENT) : Promise.resolve({ ok: true, demo: true })).catch(() => ({ ok: false }));
+  const r = await (window.YJ ? window.YJ.lead({ ...data, hp: v('website') }, CONSENT) : Promise.resolve(LIVE ? { ok: false } : { ok: true, demo: true })).catch(() => ({ ok: false }));
   if (r && r.ok) { f.hidden = true; $('#done').hidden = false; $('#done-demo').hidden = !r.demo; $('#done').focus(); }
-  else { btn.disabled = false; st.textContent = '보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.'; }
+  else { btn.disabled = false; st.textContent = "보내지 못했습니다. 잠시 뒤 다시 눌러 주세요."; }
 });
 </script>
 </body>
