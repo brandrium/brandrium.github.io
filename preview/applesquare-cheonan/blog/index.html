@@ -6,18 +6,20 @@
 <title>소식 | 애플스퀘어 천안</title>
 <meta name="description" content="애플스퀘어 천안 소식">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://applesquare-cheonan.brandrium.kr/blog/">
+<link rel="canonical" href="https://applesquare.brandrium.kr/blog/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="애플스퀘어">
 <meta property="og:title" content="소식 | 애플스퀘어 천안">
 <meta property="og:description" content="애플스퀘어 천안 소식">
-<meta property="og:url" content="https://applesquare-cheonan.brandrium.kr/blog/">
-<meta property="og:image" content="https://applesquare-cheonan.brandrium.kr/og.jpg">
+<meta property="og:url" content="https://applesquare.brandrium.kr/blog/">
+<meta property="og:image" content="https://applesquare.brandrium.kr/og.jpg">
 <meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="icon" href="../img/mark-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../img/mark-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Blog", "name": "애플스퀘어 소식", "url": "https://applesquare-cheonan.brandrium.kr/blog/", "publisher": {"@type": "LocalBusiness", "@id": "https://applesquare-cheonan.brandrium.kr/#store", "name": "애플스퀘어 천안점", "url": "https://applesquare-cheonan.brandrium.kr/"}}
+{"@context": "https://schema.org", "@type": "Blog", "name": "애플스퀘어 소식", "url": "https://applesquare.brandrium.kr/blog/", "publisher": {"@type": "LocalBusiness", "@id": "https://applesquare.brandrium.kr/#store", "name": "애플스퀘어 천안점", "url": "https://applesquare.brandrium.kr/"}}
 </script>
 <style>
 /* 색: 흰 바탕 + Cloud Dancer(팬톤 2026 올해의 색, #F0EEE9는 근사치) + 먹색 한 가지. 검은 둥근 버튼 */
@@ -40,7 +42,8 @@ mark.ask{background:#e3edff;color:#0b3d91;border:1px dashed #6b9cf0;border-radiu
 /* 머리: 얇은 반투명 띠 */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
 .bar{max-width:var(--w);margin:0 auto;padding:0 clamp(20px,4vw,40px);height:56px;display:flex;align-items:center;gap:26px}
-.logo{font-weight:700;font-size:19px;letter-spacing:-.035em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo img{width:26px;height:26px;margin-right:7px;flex:none}
+.logo{display:inline-flex;align-items:center;font-weight:700;font-size:19px;letter-spacing:-.035em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .logo span{font-weight:500;color:var(--ink2);margin-left:6px;font-size:15px;letter-spacing:-.01em}
 .top nav{display:flex;gap:26px;margin-left:auto;font-size:14px}
 .top nav a{color:var(--ink);text-decoration:none;opacity:.78}
@@ -57,6 +60,7 @@ mark.ask{background:#e3edff;color:#0b3d91;border:1px dashed #6b9cf0;border-radiu
 
 /* 첫 화면: 가운데 큰 제목 + 기기 줄(로드 때 한 번 떠오름) */
 .hero{text-align:center;padding:clamp(56px,9vw,120px) 0 0;overflow:hidden}
+.hmark{width:clamp(48px,5vw,64px);height:auto;margin:0 auto 18px}
 .eyebrow{font-size:clamp(15px,1.4vw,19px);font-weight:600;color:var(--ink2);margin:0 0 14px}
 h1{font-size:clamp(30px,9.2vw,96px);line-height:1.06;letter-spacing:-.045em;font-weight:700;margin:0}
 .lead{max-width:31em;margin:22px auto 0;font-size:clamp(17px,1.6vw,21px);color:var(--ink2);line-height:1.55}
@@ -68,7 +72,7 @@ h1{font-size:clamp(30px,9.2vw,96px);line-height:1.06;letter-spacing:-.045em;font
 .lineup svg{width:100%;height:auto}
 @media (prefers-reduced-motion:no-preference){
   .hero .in{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-  .hero .in:nth-child(2){animation-delay:.06s}.hero .in:nth-child(3){animation-delay:.12s}.hero .in:nth-child(4){animation-delay:.18s}.hero .in:nth-child(5){animation-delay:.22s}
+  .hero .in:nth-child(2){animation-delay:.06s}.hero .in:nth-child(3){animation-delay:.12s}.hero .in:nth-child(4){animation-delay:.18s}.hero .in:nth-child(5){animation-delay:.22s}.hero .in:nth-child(6){animation-delay:.26s}
   .lineup .dv{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .25s both}
   .lineup .dv:nth-child(2){animation-delay:.33s}.lineup .dv:nth-child(3){animation-delay:.41s}.lineup .dv:nth-child(4){animation-delay:.49s}
   .lineup .off{animation:on .9s ease 1.25s both}
@@ -139,6 +143,11 @@ h2{font-size:clamp(34px,5.6vw,64px);line-height:1.08;letter-spacing:-.04em;font-
 .tile svg{height:clamp(130px,14vw,200px);width:auto}
 .tile h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.035em;margin:0;line-height:1.2}
 .tile p{margin:8px 0 0;color:var(--ink2)}
+.price{margin:16px 0 0;display:grid}
+.price div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.price dt{color:var(--ink2)}
+.price dd{margin:0;font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.price small{font-size:15px;font-weight:500;color:var(--ink2);margin-left:4px;letter-spacing:-.01em}
 @media (max-width:700px){.bento{grid-template-columns:minmax(0,1fr)}}
 
 /* 보호필름: 검은 바탕, 굵고 큰 제목 */
@@ -147,6 +156,14 @@ h2{font-size:clamp(34px,5.6vw,64px);line-height:1.08;letter-spacing:-.04em;font-
 .film .eb{font-size:15px;font-weight:600;color:var(--on-dark2);margin:0 0 18px}
 .film svg{width:min(100%,340px);height:auto;margin:0 auto}
 .film .go{margin-top:32px}
+.fstat{display:flex;flex-wrap:wrap;gap:16px clamp(28px,5vw,64px);margin:36px 0 0}
+.fstat dt{font-size:15px;color:var(--on-dark2)}
+.fstat dd{margin:4px 0 0;font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.fstat small{font-size:.36em;font-weight:600;letter-spacing:-.01em;margin-left:6px;color:var(--on-dark2)}
+.hs{display:flex;align-items:center;gap:18px;background:#fff;color:var(--ink);border-radius:20px;padding:16px 22px;margin-top:32px;max-width:32em}
+.hs img{width:136px;height:auto;flex:none}
+.hs p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+@media (max-width:420px){.hs{flex-direction:column;align-items:flex-start;gap:10px}}
 @media (max-width:820px){.film{grid-template-columns:minmax(0,1fr)}.film svg{width:min(64%,280px)}}
 .fart .f-sheet{transform-box:fill-box;transform-origin:50% 50%}
 .fart .f-bub circle{opacity:0;transition:opacity .25s}
@@ -256,22 +273,22 @@ h2{font-size:clamp(34px,5.6vw,64px);line-height:1.08;letter-spacing:-.04em;font-
 <a class="skip" href="#main">본문 바로가기</a>
 <p class="draft"><b>브랜드리움이 사장님 확인용으로 만든 초안이며 애플스퀘어 공식 페이지가 아닙니다(2026-12-14).</b> 파란 '확인 필요' 표시는 사장님께 받을 내용입니다.</p>
 <header class="top"><div class="bar">
-  <a class="logo" href="../#top">애플스퀘어<span>천안</span></a>
+  <a class="logo" href="../#top"><img src="../img/mark-96.webp" width="96" height="96" alt="">애플스퀘어<span>천안</span></a>
   <nav aria-label="바로가기"><a href="../#repair">수리</a><a href="../#film">보호필름</a><a href="../#reviews">후기</a><a href="../#news">소식</a><a href="../#visit">오시는 길</a><a href="../#faq">질문</a></nav>
   <a class="pill sm" href="tel:01032729504">전화하기</a>
 </div></header>
 <main id="main">
-<section class="sec"><div class="wrap"><h1 class="h-page">소식</h1><h2 class="h-sub">네이버 블로그 최근 글</h2><ul class="news"><li><a href="https://blog.naver.com/applesquare2/224515299926" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 애플전문수리</span><strong>천안 아이패드 에어4 액정파손 교체 화면에 줄이 생겼다면! 애플스퀘어천안점</strong><span class="t">천안에서 아이패드 에어4 액정파손으로 찾아주신 분의 수리 이야기입니다. 화면에 세로줄과 가로줄이 잔뜩 생기고 한쪽은 검게 번져서 글자를 읽을 수 없는 상태였어요. 겉유리만 금이 간 게 아니라 안쪽 화면까지 충격을 받…</span><time datetime="2026-12-14">2026년 12월 14일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224514240234" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 갤럭시워치9 필름부착, 44mm 9H 강화유리 + 무광 후면필름 ㅣ 힐링쉴드 천안점</strong><span class="t">안녕하세요, 힐링쉴드 천안점입니다 오늘 작업한 기기는 갤럭시워치9 44mm예요. 앞면에는 힐링쉴드 9H 액정보호 강화유리필름, 뒷면에는 무광 후면필름을 부착했습니다. 워치는 화면이 작다 보니 “이것도 필름을 붙여야…</span><time datetime="2026-12-13">2026년 12월 13일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224513313516" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 애플전문수리</span><strong>아이패드 프로 12.9 1세대 배터리 팽창, 겉은 멀쩡한데 속은 부풀었던 이유 (천안 배터리교체)</strong><span class="t">안녕하세요, 아이폰·아이패드·맥북·애플워치 전문 수리점 애플스퀘어천안점입니다. 2012년부터 천안에서 애플 제품만 만져온 매장이고, 3만 5천 가지 필름도 함께 만나보실 수 있습니다. 오늘은 아이패드 프로 12.9…</span><time datetime="2026-12-12">2026년 12월 12일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224512201138" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 애플워치SE3 44mm 필름 부착 후기, 프라임 고광택에 심박센서 필름까지</strong><span class="t">안녕하세요, 천안에서 3만 5천 가지 이상의 기기에 필름을 부착하는 힐링쉴드 천안점입니다. 오늘은 애플워치SE3 44mm에 프라임 고광택 액정보호필름과 후면 심박센서 필름을 함께 부착해 드렸습니다. 이 제품을 고민하…</span><time datetime="2026-12-11">2026년 12월 11일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224510920460" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 애플전문수리</span><strong>아이폰 16프로 후면 백 커버 교체 유리가 떨어져 나간 상태도 수리되나요?</strong><span class="t">안녕하세요 since 2012 천안 애플전문 수리점 애플스퀘어 천안점입니다. 아이폰 · 아이패드 · 맥북 · 애플워치 전문 수리점이고 3만 5천 가지 필름도 함께 만나보실 수 있어요. 오늘 수리한 제품은 사진만 봐도…</span><time datetime="2026-12-10">2026년 12월 10일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224509602772" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 맥북 필름부착, 맥북프로14 M1 M2 무광 외부보호필름 3종</strong><span class="t">안녕하세요 힐링쉴드 천안점입니다. 오늘은 맥북프로14에 힐링쉴드 맥북프로14 M1 M2 무광 외부보호필름 3종 세트를 부착해 드렸어요. 천안에서 맥북 필름부착을 알아보시는 분들이 자주 궁금해하시는 내용을 사진과 함께…</span><time datetime="2026-12-09">2026년 12월 9일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224508328286" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 애플전문수리</span><strong>천안 아이폰16 액정교체, 모서리부터 금 간 화면 수리 후기</strong><span class="t">안녕하세요. 아이폰 아이패드 맥북 애플워치 전문 수리점 애플스퀘어천안점입니다. 3만5천가지 필름도 같이 만나보실 수 있는 곳이고요, since 2012부터 천안에서 쭉 자리를 지키고 있습니다. 오늘은 아이폰16 액정…</span><time datetime="2026-12-08">2026년 12월 8일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224506920073" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 샤오신패드 프로 13 필름 부착 ARAG 저반사 고화질 필름 후기</strong><span class="t">오늘은 레노버 샤오신패드 프로 13(TB376FC)에 필름을 부착한 작업을 소개해 드릴게요. 저희는 모바일, 태블릿, 노트북, 스마트워치, 게임기, 카메라까지 3만5천 가지 이상의 기기에 필름을 부착하고 있는데요.…</span><time datetime="2026-12-07">2026년 12월 7일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224505853378" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 애플전문수리</span><strong>아이폰13미니 후면카메라유리 교환 ㅣ렌즈 유리만 깨졌다면 유리만 가능합니다 애플스퀘어천안</strong><span class="t">안녕하세요 애플스퀘어천안점입니다. 아이폰 아이패드 맥북 애플워치 전문 수리점으로 since 2012부터 천안에서 자리를 지키고 있습니다. 3만5천가지 필름도 같이 만나보실 수 있습니다. 오늘은 아이폰13미니 후면카메…</span><time datetime="2026-12-06">2026년 12월 6일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224504890005" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 갤럭시S26 울트라 필름 부착 AR 강화유리 + 카메라 렌즈 프레임 후기</strong><span class="t">안녕하세요 천안 필름부착 전문점 힐링쉴드 천안점입니다 오늘은 갤럭시S26 울트라 고객님이 방문하셔서 액정 필름과 카메라 렌즈 보호까지 한 번에 작업해드렸어요. 그전 필름은 일반우레탄 필름과 후면카메라 보호필름이 파손…</span><time datetime="2026-12-05">2026년 12월 5일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224503695427" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 애플전문수리</span><strong>천안 아이폰13미니 배터리교체 후기 교체 시기부터 수리 과정</strong><span class="t">안녕하세요 아이폰 아이패드 맥북 애플워치 전문 수리점 애플스퀘어천안점입니다. since 2012 한 자리에서 꾸준히 수리해 온 매장이고요. 3만5천 가지 필름도 같이 만나보실 수 있습니다. 오늘은 아이폰13미니 배터…</span><time datetime="2026-12-04">2026년 12월 4일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224502332004" target="_blank" rel="noopener"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 아이패드 미니 8세대 액정보호필름 부착 슈페리어 AR 고화질 필름 후기</strong><span class="t">안녕하세요 힐링쉴드천안점입니다. 오늘은 아이패드 미니 8세대 액정보호필름을 부착한 후기를 남겨 봅니다. 새 기기를 사면 제일 먼저 하게 되는 게 필름 부착인데 고르는 것도 붙이는 것도 은근히 신경 쓰이실 거예요. 오…</span><time datetime="2026-12-03">2026년 12월 3일</time></a></li></ul><p class="more-links"><a href="https://blog.naver.com/applesquare2" target="_blank" rel="noopener">네이버 블로그 전체 보기 ›</a></p></div></section>
+<section class="sec"><div class="wrap"><h1 class="h-page">소식</h1><h2 class="h-sub">네이버 블로그 최근 글</h2><ul class="news"><li><a href="https://blog.naver.com/applesquare2/224515299926" target="_blank" rel="noopener"><img src="../blog/n/d8b3b0a90784.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 애플전문수리</span><strong>천안 아이패드 에어4 액정파손 교체 화면에 줄이 생겼다면! 애플스퀘어천안점</strong><span class="t">천안에서 아이패드 에어4 액정파손으로 찾아주신 분의 수리 이야기입니다. 화면에 세로줄과 가로줄이 잔뜩 생기고 한쪽은 검게 번져서 글자를 읽을 수 없는 상태였어요. 겉유리만 금이 간 게 아니라 안쪽 화면까지 충격을 받…</span><time datetime="2026-12-14">2026년 12월 14일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224514240234" target="_blank" rel="noopener"><img src="../blog/n/d9a760782f3f.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 갤럭시워치9 필름부착, 44mm 9H 강화유리 + 무광 후면필름 ㅣ 힐링쉴드 천안점</strong><span class="t">안녕하세요, 힐링쉴드 천안점입니다 오늘 작업한 기기는 갤럭시워치9 44mm예요. 앞면에는 힐링쉴드 9H 액정보호 강화유리필름, 뒷면에는 무광 후면필름을 부착했습니다. 워치는 화면이 작다 보니 “이것도 필름을 붙여야…</span><time datetime="2026-12-13">2026년 12월 13일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224513313516" target="_blank" rel="noopener"><img src="../blog/n/484e3288b0b5.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 애플전문수리</span><strong>아이패드 프로 12.9 1세대 배터리 팽창, 겉은 멀쩡한데 속은 부풀었던 이유 (천안 배터리교체)</strong><span class="t">안녕하세요, 아이폰·아이패드·맥북·애플워치 전문 수리점 애플스퀘어천안점입니다. 2012년부터 천안에서 애플 제품만 만져온 매장이고, 3만 5천 가지 필름도 함께 만나보실 수 있습니다. 오늘은 아이패드 프로 12.9…</span><time datetime="2026-12-12">2026년 12월 12일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224512201138" target="_blank" rel="noopener"><img src="../blog/n/290c10b017b5.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 애플워치SE3 44mm 필름 부착 후기, 프라임 고광택에 심박센서 필름까지</strong><span class="t">안녕하세요, 천안에서 3만 5천 가지 이상의 기기에 필름을 부착하는 힐링쉴드 천안점입니다. 오늘은 애플워치SE3 44mm에 프라임 고광택 액정보호필름과 후면 심박센서 필름을 함께 부착해 드렸습니다. 이 제품을 고민하…</span><time datetime="2026-12-11">2026년 12월 11일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224510920460" target="_blank" rel="noopener"><img src="../blog/n/beb339e8fbcb.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 애플전문수리</span><strong>아이폰 16프로 후면 백 커버 교체 유리가 떨어져 나간 상태도 수리되나요?</strong><span class="t">안녕하세요 since 2012 천안 애플전문 수리점 애플스퀘어 천안점입니다. 아이폰 · 아이패드 · 맥북 · 애플워치 전문 수리점이고 3만 5천 가지 필름도 함께 만나보실 수 있어요. 오늘 수리한 제품은 사진만 봐도…</span><time datetime="2026-12-10">2026년 12월 10일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224509602772" target="_blank" rel="noopener"><img src="../blog/n/c2b66812a278.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 맥북 필름부착, 맥북프로14 M1 M2 무광 외부보호필름 3종</strong><span class="t">안녕하세요 힐링쉴드 천안점입니다. 오늘은 맥북프로14에 힐링쉴드 맥북프로14 M1 M2 무광 외부보호필름 3종 세트를 부착해 드렸어요. 천안에서 맥북 필름부착을 알아보시는 분들이 자주 궁금해하시는 내용을 사진과 함께…</span><time datetime="2026-12-09">2026년 12월 9일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224508328286" target="_blank" rel="noopener"><img src="../blog/n/f4e5e25a002d.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 애플전문수리</span><strong>천안 아이폰16 액정교체, 모서리부터 금 간 화면 수리 후기</strong><span class="t">안녕하세요. 아이폰 아이패드 맥북 애플워치 전문 수리점 애플스퀘어천안점입니다. 3만5천가지 필름도 같이 만나보실 수 있는 곳이고요, since 2012부터 천안에서 쭉 자리를 지키고 있습니다. 오늘은 아이폰16 액정…</span><time datetime="2026-12-08">2026년 12월 8일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224506920073" target="_blank" rel="noopener"><img src="../blog/n/935cd3a76901.png" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 샤오신패드 프로 13 필름 부착 ARAG 저반사 고화질 필름 후기</strong><span class="t">오늘은 레노버 샤오신패드 프로 13(TB376FC)에 필름을 부착한 작업을 소개해 드릴게요. 저희는 모바일, 태블릿, 노트북, 스마트워치, 게임기, 카메라까지 3만5천 가지 이상의 기기에 필름을 부착하고 있는데요.…</span><time datetime="2026-12-07">2026년 12월 7일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224505853378" target="_blank" rel="noopener"><img src="../blog/n/1a2c45c6659a.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 애플전문수리</span><strong>아이폰13미니 후면카메라유리 교환 ㅣ렌즈 유리만 깨졌다면 유리만 가능합니다 애플스퀘어천안</strong><span class="t">안녕하세요 애플스퀘어천안점입니다. 아이폰 아이패드 맥북 애플워치 전문 수리점으로 since 2012부터 천안에서 자리를 지키고 있습니다. 3만5천가지 필름도 같이 만나보실 수 있습니다. 오늘은 아이폰13미니 후면카메…</span><time datetime="2026-12-06">2026년 12월 6일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224504890005" target="_blank" rel="noopener"><img src="../blog/n/750c5ee5179d.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 갤럭시S26 울트라 필름 부착 AR 강화유리 + 카메라 렌즈 프레임 후기</strong><span class="t">안녕하세요 천안 필름부착 전문점 힐링쉴드 천안점입니다 오늘은 갤럭시S26 울트라 고객님이 방문하셔서 액정 필름과 카메라 렌즈 보호까지 한 번에 작업해드렸어요. 그전 필름은 일반우레탄 필름과 후면카메라 보호필름이 파손…</span><time datetime="2026-12-05">2026년 12월 5일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224503695427" target="_blank" rel="noopener"><img src="../blog/n/c36b53f0bcd3.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 애플전문수리</span><strong>천안 아이폰13미니 배터리교체 후기 교체 시기부터 수리 과정</strong><span class="t">안녕하세요 아이폰 아이패드 맥북 애플워치 전문 수리점 애플스퀘어천안점입니다. since 2012 한 자리에서 꾸준히 수리해 온 매장이고요. 3만5천 가지 필름도 같이 만나보실 수 있습니다. 오늘은 아이폰13미니 배터…</span><time datetime="2026-12-04">2026년 12월 4일</time></a></li><li><a href="https://blog.naver.com/applesquare2/224502332004" target="_blank" rel="noopener"><img src="../blog/n/3ef8e20e1440.jpg" alt="" loading="lazy" decoding="async"><span class="k">네이버 블로그 · 필름전문부착</span><strong>천안 아이패드 미니 8세대 액정보호필름 부착 슈페리어 AR 고화질 필름 후기</strong><span class="t">안녕하세요 힐링쉴드천안점입니다. 오늘은 아이패드 미니 8세대 액정보호필름을 부착한 후기를 남겨 봅니다. 새 기기를 사면 제일 먼저 하게 되는 게 필름 부착인데 고르는 것도 붙이는 것도 은근히 신경 쓰이실 거예요. 오…</span><time datetime="2026-12-03">2026년 12월 3일</time></a></li></ul><p class="more-links"><a href="https://blog.naver.com/applesquare2" target="_blank" rel="noopener">네이버 블로그 전체 보기 ›</a></p></div></section>
 </main>
 <footer class="foot"><div class="wrap">
-  <a class="logo" href="../#top">애플스퀘어<span>천안</span></a>
+  <a class="logo" href="../#top"><img src="../img/mark-96.webp" width="96" height="96" alt="">애플스퀘어<span>천안</span></a>
   <dl>
     <dt>주소</dt><dd>충남 천안시 동남구 대흥로 339 천광빌딩 1층</dd>
     <dt>접수</dt><dd>매일 10:30 ~ 20:30</dd>
     <dt>문의</dt><dd>전화·카톡·문자 010-3272-9504</dd>
     <dt>더 보기</dt><dd><a href="https://blog.naver.com/applesquare2" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.instagram.com/applesquare2/" target="_blank" rel="noopener">인스타그램</a> · <a href="https://www.youtube.com/@%EC%95%A0%ED%94%8C%EC%8A%A4%ED%80%98%EC%96%B4%EC%B2%9C%EC%95%88" target="_blank" rel="noopener">유튜브</a> · <a href="https://pf.kakao.com/_rWKiM" target="_blank" rel="noopener">카카오톡 채널</a> · <a href="https://naver.me/54LpaDal" target="_blank" rel="noopener">네이버 지도</a> · <a href="https://place.map.kakao.com/17664114" target="_blank" rel="noopener">카카오맵</a></dd>
   </dl>
-  <p class="legal">Apple, iPhone, iPad, Apple Watch, MacBook은 미국과 그 밖의 나라·지역에 등록된 Apple Inc.의 상표입니다. <mark class="ask">애플 공인 서비스 업체인지(아니면 독립 수리점 문구) 확인 필요</mark></p>
+  <p class="legal">Apple, iPhone, iPad, Apple Watch, MacBook은 미국과 그 밖의 나라·지역에 등록된 Apple Inc.의 상표입니다. 애플스퀘어는 Apple 공인 서비스 제공업체나 독립 수리 업체가 아닌, 애플 기기 전문 수리점입니다.</p>
   <p class="made">제작 브랜드리움 <a href="https://brandrium.kr/" target="_blank" rel="noopener">brandrium.kr</a></p>
 </div></footer>
 <nav class="dock" aria-label="빠른 연락">
