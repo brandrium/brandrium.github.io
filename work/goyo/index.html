@@ -554,7 +554,7 @@ a.store:hover img{transform:scale(1.04)}
   </div>
   <div class="sup">
     <div><h3>점주 교육 3일</h3><p>운영 시스템, 청소와 비품 관리, 이용자 민원 대응을 배웁니다. 교육비에 포함되어 있습니다.</p></div>
-    <div><h3>본사 관제실</h3><p>밤 10시부터 아침 8시까지 출입 기록과 CCTV를 본사가 함께 봅니다.</p></div>
+    <div><h3>본사 관제실</h3><p>밤 10시부터 아침 8시까지 출입 기록과 CCTV를 본사가 함께 봅니다. 오픈 뒤 4주 동안은 주 1회 원격 점검도 합니다.</p></div>
     <div><h3>오픈 체험권</h3><p>오픈 첫 2주 동안 쓰는 1일 체험권 비용을 본사가 냅니다.<span class="cond">조건: 점포당 300장까지</span></p></div>
     <div><h3>상권 분석 보고서</h3><p>반경 1km 안의 학교, 학원, 경쟁 매장을 무료로 조사해 드립니다.<span class="cond">조건: 계약 전 1회</span></p></div>
   </div>
@@ -570,7 +570,7 @@ a.store:hover img{transform:scale(1.04)}
 </div></section>
 
 <section class="sec" id="steps"><div class="wrap">
-  <h2>오픈까지 8~10주</h2>
+  <h2>오픈까지 9~12주</h2>
   <ol class="steps">
     <li><b>상담 신청</b><span>담당자가 영업일 기준 하루 안에 전화</span></li>
     <li><b>본사 미팅과 직영점 방문</b><span>1주 안</span></li>
@@ -579,7 +579,7 @@ a.store:hover img{transform:scale(1.04)}
     <li><b>가맹 계약</b><span>계약 전에 예상매출액 산정서를 서면으로 전달</span></li>
     <li><b>인테리어와 시스템 공사</b><span>4~5주</span></li>
     <li><b>점주 교육</b><span>3일, 공사 막바지에 진행</span></li>
-    <li><b>오픈과 현장 지원</b><span>오픈 뒤 4주 집중 관리</span></li>
+    <li><b>오픈과 현장 지원</b><span>오픈 뒤 4주 동안 주 1회 원격 점검</span></li>
   </ol>
 </div></section>
 
@@ -629,9 +629,9 @@ a.store:hover img{transform:scale(1.04)}
         <input type="radio" name="shop" id="sh2" value="없음"><label for="sh2">없음</label>
         <input type="radio" name="shop" id="sh3" value="알아보는 중"><label for="sh3">알아보는 중</label></fieldset></div>
       <div class="f"><fieldset class="pick"><legend>점포비를 뺀 창업 예산</legend>
-        <input type="radio" name="budget" id="b1" value="1억원 이하"><label for="b1">1억원 이하</label>
-        <input type="radio" name="budget" id="b2" value="1억~1억 5천만원"><label for="b2">1억~1억 5천만원</label>
-        <input type="radio" name="budget" id="b3" value="1억 5천만원 이상"><label for="b3">1억 5천만원 이상</label></fieldset></div>
+        <input type="radio" name="budget" id="b1" value="1억 2천만원 이하"><label for="b1">1억 2천만원 이하</label>
+        <input type="radio" name="budget" id="b2" value="1억 2천만~1억 6천만원"><label for="b2">1억 2천만~1억 6천만원</label>
+        <input type="radio" name="budget" id="b3" value="1억 6천만원 이상"><label for="b3">1억 6천만원 이상</label></fieldset></div>
       <div class="f"><fieldset class="pick"><legend>창업 형태</legend>
         <input type="radio" name="kind" id="k1" value="신규"><label for="k1">처음 창업</label>
         <input type="radio" name="kind" id="k2" value="업종 변경"><label for="k2">하던 가게 바꾸기</label>
@@ -678,7 +678,7 @@ const B = {
   above: 11,
   plans: [ // label: 탭과 첫 화면에 쓰는 매장 크기(평·석 등 업종에 맞게)
     {label: '60석', items: [['가맹비', 800], ['교육비', 200], ['계약 이행보증금', 300, '계약 종료 시 반환'], ['인테리어', 4200, '평당 140만원, 30평 기준'], ['좌석·가구', 2100, '1인 좌석 52석, 스탠딩 8석'], ['무인 시스템', 1300, '키오스크, 출입 관리, CCTV, 원격 제어'], ['냉난방·환기', 900], ['간판', 300]]},
-    {label: '80석', items: [['가맹비', 800], ['교육비', 200], ['계약 이행보증금', 300, '계약 종료 시 반환'], ['인테리어', 5600, '평당 140만원, 40평 기준'], ['좌석·가구', 2800, '1인 좌석 64석, 스탠딩 10석, 스터디룸 1실'], ['무인 시스템', 1500], ['냉난방·환기', 1200], ['간판', 300]]},
+    {label: '80석', items: [['가맹비', 800], ['교육비', 200], ['계약 이행보증금', 300, '계약 종료 시 반환'], ['인테리어', 5600, '평당 140만원, 40평 기준'], ['좌석·가구', 2800, '1인 좌석 68석, 스탠딩 10석, 2인 스터디룸 1실'], ['무인 시스템', 1500], ['냉난방·환기', 1200], ['간판', 300]]},
     {label: '100석', items: [['가맹비', 800], ['교육비', 200], ['계약 이행보증금', 300, '계약 종료 시 반환'], ['인테리어', 7000, '평당 140만원, 50평 기준'], ['좌석·가구', 3500, '스터디룸 2실 포함'], ['무인 시스템', 1700], ['냉난방·환기', 1500], ['간판', 350]]}
   ],
   areas: ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주']
