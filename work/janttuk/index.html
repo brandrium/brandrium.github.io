@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>잔뜩커피 | 출근길 첫 잔을 8평에서 팝니다</title>
 <meta name="description" content="잔뜩커피. 좌석 없이 주문대와 픽업대만 둡니다. 전자동 머신과 키오스크로 1~2명이 운영합니다. 창업비용표와 가맹점 매출 근거, 개설 절차를 담았습니다.">
-<meta name="claude:search" content="가상 저가 커피 브랜드 '잔뜩커피'의 가맹점 모집 홈페이지 시안입니다. 에스프레소색 첫 화면에 큰 매장 사진, 매장과 운영에 가는 선으로 그린 큰 아이스 컵과 떠 있는 얼음, 한 줄 상담 띠, 업체 색으로 맞춘 매장 사진 세 장, 큰 숫자로 정리한 매장과 운영, 정보공개서 기준 매출 근거, 평수별 개설비용 영수증, 본사 지원, 점주의 말, 개설 절차, 자주 묻는 질문, 2단계 상담 신청서가 이어집니다. 솥담 시안과 같은 틀에 색·글꼴·그림만 바꾼 예시입니다.">
+<meta name="claude:search" content="가상 저가 커피 브랜드 '잔뜩커피'의 가맹점 모집 홈페이지 시안입니다. 에스프레소색 첫 화면에 큰 매장 사진, 매장과 운영에 가는 선으로 그린 큰 아이스 컵과 떠 있는 얼음, 한 줄 상담 띠, 업체 색으로 맞춘 매장 사진 세 장, 큰 숫자로 정리한 매장과 운영, 정보공개서 기준 매출 근거, 평수별 창업비용 영수증, 본사 지원, 점주의 말, 개설 절차, 자주 묻는 질문, 2단계 상담 신청서가 이어집니다. 솥담 시안과 같은 틀에 색·글꼴·그림만 바꾼 예시입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -380,7 +380,7 @@ a.store:hover img{transform:scale(1.04)}
 </style>
 </head>
 <body>
-<div class="demo">시안 예시: '잔뜩커피'는 가상 브랜드이며, 이 페이지의 숫자·이름·문구는 모두 예시입니다.</div>
+<div class="demo">예시 페이지: '잔뜩커피'는 가상 브랜드입니다. 숫자·이름·문구·사진은 모두 예시입니다.</div>
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><span data-k="name"></span></a>
@@ -388,7 +388,7 @@ a.store:hover img{transform:scale(1.04)}
     <a href="#why">운영</a><a href="#sales">매출</a><a href="#stores">매장</a><a href="#cost">창업비용</a><a href="#support">지원</a><a href="#steps">절차</a><a href="#faq">질문</a>
   </nav>
   <a class="btn" href="#apply">상담 신청</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="메뉴"><i></i></button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="바로가기 열기"><i></i></button>
 </div></header>
 
 <main id="top">
@@ -413,7 +413,7 @@ a.store:hover img{transform:scale(1.04)}
 
   <form class="quick" id="qf" novalidate data-yj-form>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="q-head"><h2>창업 상담</h2><p class="note"><span data-k="reply"></span> 안에 담당자가 전화드립니다.</p></div>
+    <div class="q-head"><h2>간편 상담</h2><p class="note"><span data-k="reply"></span> 안에 담당자가 전화드립니다.</p></div>
     <div class="f"><label for="q-name">이름 <span class="req">*</span></label><input type="text" id="q-name" name="name" autocomplete="name" aria-describedby="q-name-e"><span class="err" id="q-name-e"></span></div>
     <div class="f"><label for="q-tel">연락처 <span class="req">*</span></label><input type="tel" id="q-tel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="q-tel-e"><span class="err" id="q-tel-e"></span></div>
     <div class="f"><label for="q-area">희망 지역 <span class="req">*</span></label><select id="q-area" name="area" aria-describedby="q-area-e"></select><span class="err" id="q-area-e"></span></div>
@@ -431,7 +431,7 @@ a.store:hover img{transform:scale(1.04)}
   </div>
   <div class="why-grid">
     <!-- ③ 업체마다 바꾸는 그림: 가는 선 그림(stroke=currentColor, 포인트는 class="hi") -->
-    <figure class="scene" role="img" aria-label="가는 선으로 그린 큰 아이스 커피 컵 속에 얼음이 떠 있고, 옆에 뚜껑 덮인 따뜻한 컵이 놓인 그림">
+    <figure class="scene" aria-hidden="true">
       <svg viewBox="0 0 640 340" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle class="glow" cx="308" cy="176" r="134"/>
         <path d="M0 296h640"/>
@@ -458,9 +458,9 @@ a.store:hover img{transform:scale(1.04)}
       </svg>
     </figure>
     <div class="points">
-      <div class="pt"><b>8평</b><div><h3>표준 도면</h3><p>좌석 없이 주문대와 픽업대만 둡니다. 표준 도면이 있어 공사 기간이 짧습니다.</p></div></div>
+      <div class="pt"><b>8평</b><div><h3>표준 도면</h3><p>도면이 정해져 있어 공사 기간이 짧습니다.</p></div></div>
       <div class="pt"><b>1~2명</b><div><h3>운영 인원</h3><p>전자동 에스프레소 머신 2대와 키오스크 주문으로, 바쁜 시간에도 두 명이 운영합니다.</p></div></div>
-      <div class="pt"><b>주 2회</b><div><h3>원두 배송</h3><p>직영 로스팅실에서 볶은 원두를 보냅니다. 품목별 공급 마진은 정보공개서에 있습니다.</p></div></div>
+      <div class="pt"><b>주 2회</b><div><h3>원두 배송</h3><p>직영 로스팅실에서 볶은 원두를 보냅니다.</p></div></div>
       <div class="pt"><b>여름·겨울</b><div><h3>계절 메뉴</h3><p>여름에는 아이스 음료와 에이드, 겨울에는 라떼와 구움과자를 늘립니다.</p></div></div>
     </div>
   </div>
@@ -469,7 +469,6 @@ a.store:hover img{transform:scale(1.04)}
     <figure class="fx fade-y"><img src="https://images.unsplash.com/photo-1788404804977-517ab54bd930?auto=format&amp;fit=crop&amp;q=75&amp;w=1400" srcset="https://images.unsplash.com/photo-1788404804977-517ab54bd930?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1788404804977-517ab54bd930?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w, https://images.unsplash.com/photo-1788404804977-517ab54bd930?auto=format&amp;fit=crop&amp;q=75&amp;w=1400 1400w, https://images.unsplash.com/photo-1788404804977-517ab54bd930?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w" sizes="(min-width:1001px) 36vw, 82vw" alt="에스프레소 머신 위 선반에 쌓인 종이컵" loading="lazy" decoding="async"></figure>
     <figure class="fx fade-y"><img src="https://images.unsplash.com/photo-1562447457-579fc34967fb?auto=format&amp;fit=crop&amp;q=75&amp;w=1400" srcset="https://images.unsplash.com/photo-1562447457-579fc34967fb?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1562447457-579fc34967fb?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w, https://images.unsplash.com/photo-1562447457-579fc34967fb?auto=format&amp;fit=crop&amp;q=75&amp;w=1400 1400w, https://images.unsplash.com/photo-1562447457-579fc34967fb?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w" sizes="(min-width:1001px) 36vw, 82vw" alt="아이스 커피에 우유를 붓는 모습" loading="lazy" decoding="async"></figure>
   </div>
-  <p class="note shots-note">매장 사진 자리에 무료 사진(Unsplash)을 넣었습니다. 실제 페이지에는 본사 매장 사진을 넣습니다.</p>
 </div></section>
 
 <section class="sec stone" id="sales"><div class="wrap">
@@ -500,7 +499,7 @@ a.store:hover img{transform:scale(1.04)}
     <div class="head">
       <h2>매장 현황</h2>
       <div>
-        <dl class="tally"><div><dt>운영 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 준비</dt><dd data-k="soon"></dd></div></dl>
+        <dl class="tally"><div><dt>운영 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 예정</dt><dd data-k="soon"></dd></div></dl>
         <p class="note"><span data-k="storesDate"></span>. 매장을 누르면 네이버 플레이스가 새 창으로 열립니다.</p>
       </div>
     </div>
@@ -518,7 +517,7 @@ a.store:hover img{transform:scale(1.04)}
   </ul>
   </div>
   <div class="wrap reel-foot">
-    <p class="note" id="reel-msg" role="status">시안이라 매장 사진은 무료 사진(Unsplash)이고 플레이스로 이동하지 않습니다. 실제 페이지에는 매장마다 플레이스 사진과 주소를 넣습니다.</p>
+    <p class="note" id="reel-msg" role="status"></p>
     <button class="reel-pause" type="button" hidden>멈춤</button>
   </div>
 </section>
@@ -554,12 +553,6 @@ a.store:hover img{transform:scale(1.04)}
           <li>원두·컵·시럽은 본사 공급가로 구매. 품목별 공급 마진은 정보공개서에 공개</li>
         </ul>
       </div>
-      <div>
-        <h3>돌려받는 돈</h3>
-        <ul>
-          <li>계약 이행보증금은 계약이 끝나면 돌려드립니다.</li>
-        </ul>
-      </div>
     </div>
   </div>
 </div></section>
@@ -572,7 +565,7 @@ a.store:hover img{transform:scale(1.04)}
     <div><h3>바리스타 교육 2주</h3><p>본사 교육장 1주, 직영점 실습 1주. 교육비에 포함되어 있습니다.</p></div>
     <div><h3>담당 슈퍼바이저</h3><p>오픈 후 4주 동안 주 1회, 그 뒤에는 월 1회 매장을 찾습니다.</p></div>
     <div><h3>오픈 할인 행사 비용</h3><p>오픈 행사 때 아메리카노 할인분의 절반을 본사가 냅니다.<span class="cond">조건: 오픈일부터 14일 동안, 점포당 150만원까지</span></p></div>
-    <div><h3>머신 고장 출장 수리</h3><p>에스프레소 머신이나 제빙기가 고장 나면 협력 업체가 방문합니다.<span class="cond">조건: 접수 후 24시간 안에 방문, 부품비는 점주 부담</span></p></div>
+    <div><h3>머신 고장 출장 수리</h3><p>에스프레소 머신이나 제빙기가 고장 나면 접수 후 24시간 안에 협력 업체가 방문합니다.<span class="cond">조건: 부품비는 점주 부담</span></p></div>
   </div>
 </div></section>
 
@@ -580,22 +573,22 @@ a.store:hover img{transform:scale(1.04)}
   <h2>점주의 말</h2>
   <div class="voices">
     <blockquote><p>출근 시간에 손님이 몰려도 주문을 키오스크로 받으니 둘이서 충분해요.</p><cite>역삼점 점주, 2024년 개점</cite></blockquote>
-    <blockquote><p>겨울 매출이 걱정이었어요. 겨울 메뉴로 바꾸고 나니 빠지는 폭이 생각보다 작았습니다.</p><cite>청주점 점주, 2023년 개점</cite></blockquote>
+    <blockquote><p>겨울 매출이 걱정이었어요. 겨울 메뉴로 바꾸니 생각보다 덜 줄었어요.</p><cite>청주점 점주, 2023년 개점</cite></blockquote>
   </div>
-  <p class="note" style="margin-top:28px">예시 문구입니다. 실제 페이지에는 점주 동의를 받은 인터뷰와 사진을 넣습니다.</p>
+  <p class="note" style="margin-top:28px">예시 문구입니다.</p>
 </div></section>
 
 <section class="sec" id="steps"><div class="wrap">
   <h2>오픈까지 6~8주</h2>
   <ol class="steps">
-    <li><b>상담 신청</b><span>담당자가 1일 안에 전화</span></li>
+    <li><b>상담 신청</b><span>담당자가 영업일 기준 하루 안에 전화</span></li>
     <li><b>본사 미팅과 시음</b><span>1주 안</span></li>
-    <li><b>점포 찾기와 상권 확인</b><span>2~4주, 점포에 따라 다름</span></li>
+    <li><b>점포 찾기와 상권 확인</b><span>2~4주</span></li>
     <li class="key"><b>정보공개서 받고 14일 검토</b><span>법에 따라 14일이 지나야 계약할 수 있습니다</span></li>
-    <li><b>가맹 계약</b><span>예상매출액 산정서 함께 전달</span></li>
+    <li><b>가맹 계약</b><span>계약 전에 예상매출액 산정서를 서면으로 전달</span></li>
     <li><b>인테리어 공사</b><span>2~3주</span></li>
     <li><b>바리스타 교육</b><span>2주, 공사 기간에 진행</span></li>
-    <li><b>오픈과 현장 지원</b><span>오픈 뒤 4주 집중 관리</span></li>
+    <li><b>오픈과 현장 지원</b><span>오픈 뒤 4주 동안 주 1회 매장 방문</span></li>
   </ol>
 </div></section>
 
@@ -603,8 +596,8 @@ a.store:hover img{transform:scale(1.04)}
   <h2>자주 묻는 질문</h2>
   <div class="faq">
     <details><summary>커피를 만들어 본 적이 없어도 되나요?</summary><p>네. 2주 바리스타 교육을 마친 뒤 오픈합니다. 메뉴마다 정해진 레시피와 계량 도구가 있습니다.</p></details>
-    <details><summary>영업지역은 보호되나요?</summary><p>계약서에 적힌 영업지역(기본 반경 300m) 안에는 같은 브랜드 가맹점을 새로 내지 않습니다. 범위는 정보공개서와 계약서에 있습니다.</p></details>
-    <details><summary>근처에 다른 저가 커피 매장이 있어도 되나요?</summary><p>상권 확인 때 주변 커피 매장 수와 유동 인구를 함께 봅니다. 출점을 권하지 않는 자리라면 그렇게 말씀드립니다.</p></details>
+    <details><summary>영업지역은 보호되나요?</summary><p>네. 기본 반경 300m 안에는 같은 브랜드 가맹점을 새로 내지 않습니다. 정확한 범위는 정보공개서와 계약서에 있습니다.</p></details>
+    <details><summary>근처에 다른 저가 커피 매장이 있어도 되나요?</summary><p>자리마다 다릅니다. 상권 확인 때 주변 커피 매장 수와 유동 인구를 봅니다. 권하지 않는 자리면 계약 전에 그렇다고 말씀드립니다.</p></details>
     <details><summary>겨울에는 매출이 줄지 않나요?</summary><p>줄어듭니다. 그래서 겨울에는 따뜻한 음료와 구움과자 메뉴를 늘립니다. 상담 때 가맹점 월별 매출 자료를 보여 드립니다.</p></details>
     <details><summary>점포 임차 비용도 창업비용에 들어 있나요?</summary><p>아니요. 보증금·권리금·월세는 점포마다 달라 창업비용에서 뺐습니다.</p></details>
     <details><summary>매출이 보장되나요?</summary><p>보장하지 않습니다. 매출 자료는 근거와 함께 공개하고, 계약 전 예상매출액 산정서를 서면으로 드립니다.</p></details>
@@ -617,7 +610,7 @@ a.store:hover img{transform:scale(1.04)}
     <p class="sub" style="margin-top:16px">상담 때 다음 자료를 드립니다.</p>
     <ul class="get">
       <li>희망 지역의 가맹점 현황과 빈 상권</li>
-      <li>평수별 개설비용 견적</li>
+      <li>평수별 창업비용 견적</li>
       <li>정보공개서와 창업 안내서</li>
     </ul>
     <p class="contact">전화 상담<b data-k="phone"></b></p>
@@ -635,7 +628,7 @@ a.store:hover img{transform:scale(1.04)}
       <label class="agree"><input type="checkbox" id="f-ok" aria-describedby="f-ok-e"><span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></span></label>
       <span class="err" id="f-ok-e"></span>
       <details class="terms"><summary>동의 내용 보기</summary><div data-terms></div></details>
-      <label class="agree" style="margin-bottom:20px"><input type="checkbox" id="f-mk"><span>설명회·창업 소식 문자 받기 (선택)</span></label>
+      <label class="agree" style="margin-bottom:20px"><input type="checkbox" id="f-mk"><span>창업 소식 문자 받기 (선택)</span></label>
       <button class="btn full" type="button" id="next">다음</button>
     </div>
     <div id="s2" hidden>
@@ -689,7 +682,7 @@ a.store:hover img{transform:scale(1.04)}
 const B = {
   name: '잔뜩커피',
   stores: 52, storesDate: '2026년 11월 30일 기준', disclosure: '2025-0000000',
-  phone: '02-000-0000', kakao: '잔뜩커피창업', reply: '영업일 1일',
+  phone: '02-000-0000', kakao: '잔뜩커피창업', reply: '영업일 기준 하루',
   regions: [['서울', 12, 33600], ['경기', 16, 29800], ['광역시', 9, 27400], ['그 외', 8, 23900]], // [지역, 점포 수, 연평균 매출(만원)]
   above: 20,
   plans: [ // label: 탭과 첫 화면에 쓰는 매장 크기(평·석 등 업종에 맞게)
@@ -709,7 +702,7 @@ const okPhone = v => /^0\d{8,10}$/.test(v.replace(/\D/g, ''));
 console.assert(okPhone('010-1234-5678') && okPhone('02-123-4567') && !okPhone('1234') && !okPhone('abc'), 'okPhone');
 console.assert(sum(B.plans[0]) === 6520 && sum(B.plans[2]) === 8800 && avg === 29300 && won(29300) === '2억 9,300만원', 'cost math');
 
-const V = {name: B.name, stores: `${B.stores}곳`, soon: `${document.querySelectorAll('.reel-track .soon').length}곳`, storesDate: B.storesDate, avg: won(avg), min: won(sum(B.plans[0])), minLabel: `${B.plans[0].label} 개설비용`, disclosure: B.disclosure, phone: B.phone, kakao: B.kakao, reply: B.reply, base: `${base}곳`, above: `${B.above}곳(${Math.round(B.above / base * 100)}%)`};
+const V = {name: B.name, stores: `${B.stores}곳`, soon: `${document.querySelectorAll('.reel-track .soon').length}곳`, storesDate: B.storesDate, avg: won(avg), min: won(sum(B.plans[0])), minLabel: `${B.plans[0].label} 창업비용`, disclosure: B.disclosure, phone: B.phone, kakao: B.kakao, reply: B.reply, base: `${base}곳`, above: `${B.above}곳(${Math.round(B.above / base * 100)}%)`};
 document.querySelectorAll('[data-k]').forEach(el => { el.textContent = V[el.dataset.k]; });
 document.querySelectorAll('[data-tel]').forEach(a => { a.href = 'tel:' + B.phone.replace(/\D/g, ''); a.setAttribute('aria-label', '전화 상담 ' + B.phone); });
 
@@ -734,7 +727,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 navs.forEach(a => { const t = document.querySelector(a.hash); if (t) spy.observe(t); });
 // 매장 현황: 화면에 보이면 천천히 옆으로 흐른다. 끌면 넘어가고, 손 떼고 2.5초 뒤 다시 흐른다. 움직임 줄이기 설정이면 손으로만 넘긴다
 const reel = $('.reel'), rmsg = $('#reel-msg');
-if (reel.hasAttribute('data-demo')) reel.addEventListener('click', e => { const a = e.target.closest('a.store'); if (!a) return; e.preventDefault(); rmsg.textContent = `시안이라 이동하지 않습니다. 실제 페이지에서는 ${B.name} ${a.querySelector('b').textContent}의 네이버 플레이스가 새 창으로 열립니다.`; });
+if (reel.hasAttribute('data-demo')) reel.addEventListener('click', e => { const a = e.target.closest('a.store'); if (!a) return; e.preventDefault(); rmsg.textContent = `예시라 이동하지 않습니다. 실제 페이지에서는 ${B.name} ${a.querySelector('b').textContent}의 네이버 플레이스가 새 창으로 열립니다.`; });
 const track = reel.firstElementChild, rbtn = $('.reel-pause');
 // transform으로 옮긴다(scrollLeft는 정수 픽셀로만 움직여 떨린다). 끌어서 넘기기·관성, 마우스를 올리거나 키보드로 고르면 멈춤 — 기본 틀(솥담 시안)의 runReel과 같은 코드
 const runReel = () => {
@@ -805,7 +798,7 @@ tabs.innerHTML = B.plans.map((p, i) => `<button type="button" data-i="${i}">${p.
 const drawCost = () => {
   const p = B.plans[cur];
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === cur)));
-  $('#r-hd').textContent = `${p.label} 매장 개설비용 (단위: 원, VAT 별도)`;
+  $('#r-hd').textContent = `${p.label} 매장 창업비용 (단위: 원, VAT 별도)`;
   $('#r-rows').innerHTML = p.items.map(([n, v, s]) => `<div class="row"><span>${n}</span><span class="dots"></span><b>${fmt(v * 10000)}</b>${s ? `<small>${s}</small>` : ''}</div>`).join('') +
     `<div class="row sum"><span>합계</span><span class="dots"></span><b>${fmt(sum(p) * 10000)}</b></div>`;
 };
@@ -819,8 +812,8 @@ const check = p => [
   setErr(p + '-area', $('#' + p + '-area').value ? '' : '희망 지역을 골라 주세요.'),
   setErr(p + '-ok', $('#' + p + '-ok').checked ? '' : '상담을 받으려면 개인정보 수집·이용 동의가 필요합니다.')
 ].every(Boolean);
-const doneMsg = (name, demo) => `<div class="done" role="status"><strong>${name.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')}님, 상담 신청을 받았습니다.</strong>${B.reply} 안에 담당자가 전화드립니다.${demo ? ' (시안 예시라 실제로 보내지지는 않습니다.)' : ''}</div>`;
-const failMsg = () => `<p class="err" role="alert">신청을 보내지 못했습니다. 잠시 후 다시 시도하시거나 ${B.phone}로 전화 주세요.</p>`;
+const doneMsg = (name, demo) => `<div class="done" role="status"><strong>${name.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')}님, 상담 신청을 받았습니다.</strong>${B.reply} 안에 담당자가 전화드립니다.${demo ? ' (예시 페이지라 실제로 보내지지 않습니다.)' : ''}</div>`;
+const failMsg = () => `<p class="err" role="alert">신청을 보내지 못했습니다. 잠시 후 다시 신청하시거나 ${B.phone}번으로 전화해 주세요.</p>`;
 const CONSENT = 'privacy-2026-12'; // 동의문을 바꾸면 버전도 바꾼다
 // 추적 코드(t.js)가 없으면(시안 단독 보기) 예시로만 처리
 const send = (f, hp) => (window.YJ ? window.YJ.lead({ ...f, hp }, CONSENT) : Promise.resolve({ ok: true, demo: true }));
@@ -834,7 +827,7 @@ $('#qf').addEventListener('submit', e => {
     btn.disabled = false;
     if (!r.ok) return btn.insertAdjacentHTML('beforebegin', failMsg());
     $('#qf').classList.add('sent');
-    $('#qf').innerHTML = '<h2>창업 상담</h2><div style="margin-top:18px">' + doneMsg($('#f-name').value, r.demo) + '</div><p class="note" style="margin-top:16px"><a href="#apply">점포와 예산을 알려 주시면</a> 견적이 더 정확해집니다.</p>';
+    $('#qf').innerHTML = '<h2>간편 상담</h2><div style="margin-top:18px">' + doneMsg($('#f-name').value, r.demo) + '</div><p class="note" style="margin-top:16px"><a href="#apply">점포와 예산을 알려 주시면</a> 견적이 더 정확해집니다.</p>';
   });
 });
 const step = n => { $('#s1').hidden = n !== 1; $('#s2').hidden = n !== 2; $('#p1').classList.toggle('on', n === 1); $('#p2').classList.toggle('on', n === 2); };
