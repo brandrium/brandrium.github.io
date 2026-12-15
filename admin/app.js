@@ -385,7 +385,8 @@ function bindExposure() {
   rf.addEventListener('submit', async e => {
     e.preventDefault(); const d = new FormData(rf), rank = +d.get('rank');
     if (!d.get('kw').trim() || !(rank >= 1)) { $('#rankerr').textContent = '키워드와 순위를 적어 주세요.'; return; }
-    try { await API.addRank({ d: d.get('d'), s: d.get('s'), kw: d.get('kw').trim(), where: d.get('where'), rank }); await refresh(); toast('순위를 기록했어요', `${d.get('kw')} ${rank}위`); }
+    const r = { d: d.get('d'), s: d.get('s'), kw: d.get('kw').trim(), where: d.get('where'), rank };
+    try { await API.addRank(r); S.data.ranks.push({ d: r.d, site: r.s, kw: r.kw, where: r.where, rank }); toast('순위를 기록했어요', `${r.kw} ${rank}위`); render(); refresh(); }
     catch (err) { $('#rankerr').textContent = errMsg(err); }
   });
 }
@@ -440,7 +441,12 @@ function bindSites() {
     if (err) { $('#siteerr').textContent = err; return; }
     const site = { id: d.id, name: d.name.trim(), industry: d.industry, url: d.url, hqName: d.hqName, hqPhone: d.hqPhone, notify: d.notify, disclosureNo: d.disclosureNo, disclosureChecked: d.disclosureChecked, contractStart: d.contractStart, monthlyFee: +d.monthlyFee || 0, status: d.status, memo: d.memo, checks: {} };
     CHECKS.forEach(([k]) => { if (d['ck_' + k]) site.checks[k] = d['ck_' + k]; });
-    try { await API.saveSite(site); toast('저장했어요', site.name); go('sites', { id: site.id }); await refresh(); }
+    try {
+      await API.saveSite(site); toast('저장했어요', site.name);
+      const i = S.data.sites.findIndex(x => x.id === site.id);
+      S.data.sites[i < 0 ? S.data.sites.length : i] = Object.assign({}, S.data.sites[i], site); // 전체를 다시 받는 4~7초를 기다리지 않게 화면부터 바꾼다
+      go('sites', { id: site.id }); render(); refresh();
+    }
     catch (er) { $('#siteerr').textContent = errMsg(er); }
   });
 }
@@ -971,12 +977,17 @@ function bindUsers() {
     if (d.has('status')) user.status = approve ? 'active' : d.get('status'); // 내 계정은 칸이 잠겨 있어 보내지 않는다
     if (d.has('role')) user.role = d.get('role');
     if (user.role === 'client' && user.status === 'active' && !user.sites.length) { $('#usererr').textContent = '업체 계정은 볼 업체를 하나 이상 골라 주세요.'; return; }
-    try { await API.setUser(user); toast(approve ? '승인했어요' : '저장했어요', id); await refresh(); } catch (x) { $('#usererr').textContent = errMsg(x); }
+    try {
+      await API.setUser(user); toast(approve ? '승인했어요' : '저장했어요', id);
+      const u = S.data.users.find(x => x.id === id);
+      if (u) { Object.assign(u, user); if (u.status === 'active' && !u.approvedAt) u.approvedAt = Date.now(); }
+      render(); refresh();
+    } catch (x) { $('#usererr').textContent = errMsg(x); }
   });
   const rp = $('#resetpw');
   if (rp) rp.addEventListener('click', async () => {
     if (!confirm('임시 비밀번호를 새로 만들까요? 지금 쓰는 비밀번호는 바로 못 쓰게 돼요.')) return;
-    try { S.tempPw = { id, t: await API.resetPw(id) }; await refresh(); } catch (x) { $('#usererr').textContent = errMsg(x); }
+    try { S.tempPw = { id, t: await API.resetPw(id) }; const u = S.data.users.find(x => x.id === id); if (u) u.temp = true; render(); refresh(); } catch (x) { $('#usererr').textContent = errMsg(x); }
   });
 }
 
@@ -1044,10 +1055,12 @@ function render() {
   (BIND[route] || (() => {}))();
 }
 
+let pullNo = 0, firstWait = false;
 async function refresh(first) {
   if (API.needsLogin() || (API.me() || {}).temp) { S.data = null; render(); return; } // 로그인 전·임시 비밀번호 상태에서는 서버에 묻지 않는다
-  try { S.data = await API.pull(); S.err = ''; checkNew(first); }
-  catch (e) { S.err = e.message; if (!S.data || ['auth', 'temp'].includes(e.message)) S.data = null; }
+  const no = ++pullNo; first = firstWait = first || firstWait; // 처음 받기가 버려지면 다음 받기가 처음 몫(꼭 그리기)을 한다
+  try { const d = await API.pull(); if (no !== pullNo) return; firstWait = false; S.data = d; S.err = ''; checkNew(first); } // 저장 전에 출발해 늦게 온 답(옛 값)은 버린다
+  catch (e) { if (no !== pullNo) return; firstWait = false; S.err = e.message; if (!S.data || ['auth', 'temp'].includes(e.message)) S.data = null; }
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
   const route = location.hash.slice(1).split('?')[0], hold = ['settings', 'stores'].includes(route) || (route === 'posts' && qs().get('edit'));
   if (first || (!typing && !hold)) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴·글쓰기 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
@@ -1063,7 +1076,7 @@ window.addEventListener('hashchange', () => {
 });
 let rt;
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const a = document.activeElement; if (!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render(); }, 200); });
-setInterval(() => { if (!document.hidden && !API.needsLogin()) refresh(); }, API.isLive() ? 30000 : 8000);
+(function tick() { setTimeout(() => { if (!document.hidden && !API.needsLogin()) refresh(); tick(); }, API.isLive() ? 30000 : 8000); })(); // 간격을 매번 정한다: 예시 화면으로 열고 로그인해도 30초
 lastRoute = location.hash.slice(1).split('?')[0];
 $('#exitdemo').addEventListener('click', e => { e.preventDefault(); API.setDemo(false); refresh(true); });
 refresh(true);
