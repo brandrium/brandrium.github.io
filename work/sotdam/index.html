@@ -886,7 +886,7 @@ const runReel = () => {
 
 const opts = '<option value="">시·도 선택</option>' + B.areas.map(a => `<option>${a}</option>`).join('');
 $('#q-area').innerHTML = opts; $('#f-area').innerHTML = opts;
-const terms = '<table><tr><th>목적</th><td>가맹 창업 상담 접수와 연락</td></tr><tr><th>항목</th><td>필수: 이름, 연락처, 희망 지역 / 선택: 점포 보유, 예산, 창업 형태, 오픈 시기, 알게 된 곳, 문의 내용</td></tr><tr><th>보유 기간</th><td>상담 종료 후 1년 (가맹계약을 맺으면 관계 법령에 따른 기간)</td></tr><tr><th>거부 권리</th><td>동의하지 않을 수 있습니다. 다만 동의하지 않으면 상담 신청을 받을 수 없습니다.</td></tr></table>';
+const terms = '<table><tr><th>목적</th><td>가맹 창업 상담 접수와 연락</td></tr><tr><th>항목</th><td>필수: 이름, 연락처, 희망 지역 / 선택: 점포 보유, 예산, 창업 형태, 오픈 시기, 알게 된 곳, 문의 내용</td></tr><tr><th>보유 기간</th><td>접수 후 1년 (가맹계약을 맺으면 관계 법령에 따른 기간)</td></tr><tr><th>거부 권리</th><td>동의하지 않을 수 있습니다. 다만 동의하지 않으면 상담 신청을 받을 수 없습니다.</td></tr></table>';
 document.querySelectorAll('[data-terms]').forEach(d => { d.innerHTML = terms; });
 
 let cur = 0;
