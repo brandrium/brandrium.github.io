@@ -595,18 +595,65 @@ function bindList(kind) {
   });
 }
 
-/* ---------- 소식(업체 정식 사이트 글, 12-14) ---------- */
+/* ---------- 소식(업체 정식 사이트 글, 12-14 · 블록식 글쓰기 12-15) ---------- */
 // 업체 사이트가 3시간마다 서버에서 읽어 '소식' 칸·글 페이지를 만든다(사이트 쪽 tools/site-blog-update.py). 글 형식 약속은 SKILL '정식 사이트 소식'
-const POST_RULES = ['빈 줄을 넣으면 문단이 나뉘어요.', "'## '로 시작하는 줄은 소제목이 돼요.", '한 줄에 [사진2]처럼만 쓰면 그 자리에 2번째 사진이 들어가요. 본문에 안 쓴 사진은 글 끝에 붙어요.'];
+// 화면에서는 글·소제목·사진 칸을 위에서 아래로 쌓고(네이버 블로그처럼), 저장할 때만 약속된 본문(빈 줄 = 문단, '## ' = 소제목, 한 줄 [사진N] = 사진)으로 바꾼다
+const POST_PHOTOS = 20; // 서버 savePost_·사이트 update.py와 같은 수
 const postsOf = site => (S.data.posts || []).filter(p => p.site === site);
 const postHref = (site, edit) => '#posts?' + new URLSearchParams(edit ? { site, edit } : { site });
+const bigPhoto = id => `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w900`;
+const photoN = d => new Set(d.blocks.filter(b => b.t === 'img').map(b => b.id)).size;
+const draftKey = (site, key) => `yj_post:${(API.me() || {}).id}:${site}:${key}`;
+// 업체별 글 틀: [이름, 제목 예시, 칸들]. ['h', 소제목] · ['p', 흐린 안내 글(저장 안 됨)]. shortcut: 사이트 ID로 묶음, 틀 쓰는 업체가 늘면 업체 설정 칸으로
+const POST_TPL = {
+  'applesquare-cheonan': [
+    ['수리 후기', '예: 아이폰 15 Pro 액정 교체', [['h', '기종과 증상'], ['p', '예: 아이폰 15 Pro를 떨어뜨려 액정이 깨지고 터치가 안 됐어요.'], ['h', '수리 내용'], ['p', '예: 액정을 교체했어요. 맡기고 1시간 뒤 찾아가셨어요.'], ['h', '수리 전·후'], ['p', '아래 [+ 사진] 버튼으로 수리 전·후 사진을 넣어 주세요.']]],
+    ['필름 부착', '예: 아이패드 프로 11 저반사 필름 부착', [['h', '기종'], ['p', '예: 아이패드 프로 11'], ['h', '붙인 필름'], ['p', '예: 저반사 필름. 지문이 덜 묻고 빛 반사가 줄어요.'], ['h', '부착 사진'], ['p', '아래 [+ 사진] 버튼으로 붙이기 전·후 사진을 넣어 주세요.']]]
+  ]
+};
+// 본문 → 칸. 사이트 update.py body_html과 같은 줄 규칙이고, 본문에 안 쓴 사진은 끝에 붙는다(사이트도 같음)
+function toBlocks(body, photos) {
+  const out = [], used = new Set();
+  let para = null;
+  String(body || '').replace(/\r\n?/g, '\n').split('\n').forEach(line => {
+    const t = line.trim(), m = /^\[사진(\d+)\]$/.exec(t), n = m ? +m[1] : 0;
+    if (n > 0 && n <= photos.length) { out.push({ t: 'img', id: photos[n - 1] }); used.add(n - 1); para = null; }
+    else if (t.startsWith('## ') && t.slice(3).trim()) { out.push({ t: 'h', v: t.slice(3).trim() }); para = null; }
+    else if (para) para.v += '\n' + t;
+    else if (t) out.push(para = { t: 'p', v: t });
+  });
+  photos.forEach((id, i) => { if (!used.has(i)) out.push({ t: 'img', id }); });
+  out.forEach(b => { if (b.t === 'p') b.v = b.v.trim(); });
+  if (!out.length || out[out.length - 1].t !== 'p') out.push({ t: 'p', v: '' }); // 끝에 이어 쓸 글 칸
+  return out;
+}
+// 칸 → 본문·사진 목록(저장할 때). 빈 칸과, 아래에 아무것도 안 쓴 소제목(틀에서 비워 둔 칸)은 뺀다
+function fromBlocks(blocks) {
+  const photos = [], parts = [];
+  const full = blocks.map(b => (b.t === 'img' ? b : { t: b.t, v: b.t === 'h' ? b.v.replace(/\s+/g, ' ').trim() : b.v.replace(/\r\n?/g, '\n').trim() })).filter(b => b.t === 'img' || b.v);
+  full.forEach((b, i) => {
+    if (b.t === 'img') { const k = photos.includes(b.id) ? photos.indexOf(b.id) : photos.push(b.id) - 1; parts.push(`[사진${k + 1}]`); }
+    else if (b.t === 'p') parts.push(b.v);
+    else if (full[i + 1] && full[i + 1].t !== 'h') parts.push('## ' + b.v);
+  });
+  return { body: parts.join('\n\n'), photos };
+}
+// 이 기기에 남은 임시 글은 내 브라우저 것이라도 모양을 확인하고 쓴다
+const cleanBlocks = a => {
+  const out = (Array.isArray(a) ? a : []).filter(b => b && (b.t === 'p' || b.t === 'h' || (b.t === 'img' && /^[\w-]{10,100}$/.test(b.id))))
+    .map(b => (b.t === 'img' ? { t: 'img', id: b.id } : { t: b.t, v: String(b.v || '') }));
+  return out.length ? out : [{ t: 'p', v: '' }];
+};
 // 쓰는 중인 글은 S.postDraft 하나에 둔다(30초마다 새로 받아도, 창 크기를 바꿔도 지워지지 않게)
 function postDraft(site, key) {
   const d = S.postDraft;
   if (d && d.site === site && d.key === key) return d;
   const p = key === 'new' ? null : postsOf(site).find(x => x.id === key);
   if (key !== 'new' && !p) return null;
-  return (S.postDraft = { site, key, dirty: false, id: p ? p.id : '', title: p ? p.title : '', date: p ? p.date : today(), body: p ? p.body : '', photos: p ? p.photos.slice() : [], show: p ? p.show : true });
+  let saved = null;
+  try { saved = JSON.parse(LS.get(draftKey(site, key)) || 'null'); } catch (_) { /* 깨진 임시 글은 무시 */ }
+  return (S.postDraft = { site, key, dirty: false, id: p ? p.id : '', title: p ? p.title : '', date: p ? p.date : today(), blocks: toBlocks(p ? p.body : '', p ? p.photos : []),
+    show: p ? p.show : true, cur: null, sel: -1, tph: '', saved: saved && Array.isArray(saved.blocks) ? saved : null });
 }
 function vPosts() {
   const site = storeSite();
@@ -621,22 +668,27 @@ function vPosts() {
   <p class="err" id="posterr" role="alert"></p></section>`;
 }
 function vPostEdit(d) {
-  const n = d.photos.length;
-  return `<div class="top"><div><h1>${d.id ? '글 고치기' : '새 글 쓰기'}</h1><p class="hint">${esc(siteName(d.site))} 사이트의 '소식'에 올라가요. 저장하면 3시간 안에 사이트에 반영돼요.</p></div></div>
-  <section class="panel" id="postedit"><div class="form1">
-    <label class="f">제목<input type="text" data-p="title" value="${esc(d.title)}" maxlength="100" required></label>
-    <label class="f">날짜 (사이트에 보이는 날)<input type="date" data-p="date" value="${esc(d.date)}" required></label>
-    <label class="f">본문<textarea data-p="body" rows="14" maxlength="20000" aria-describedby="postrules">${esc(d.body)}</textarea></label>
-    <ul class="hint rules" id="postrules">${POST_RULES.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
-  </div>
-  <h2 class="sub">사진 ${n}/8</h2>
-  <div class="row pphotos">${d.photos.map((id, i) => `<figure class="pphoto"><img class="thumb" src="${esc(photoUrl(id))}" alt="사진 ${i + 1}" loading="lazy"><figcaption>[사진${i + 1}] <button class="btn sm" type="button" data-pdel="${i}" aria-label="사진 ${i + 1} 빼기">빼기</button></figcaption></figure>`).join('') || '<span class="muted">사진 없음</span>'}</div>
-  ${n < 8 ? `<label class="f" style="margin-top:10px">사진 올리기 (여러 장 고를 수 있어요)<input type="file" accept="image/*" multiple data-pup aria-describedby="postphotohelp"></label>` : ''}
-  <p class="hint" id="postphotohelp">업체가 쓸 권리가 있는 사진만 올려 주세요. 사진을 빼면 뒤 사진 번호가 하나씩 당겨져요.</p>
-  <p class="muted" data-upmsg role="status"></p>
-  <label class="row" style="margin-top:12px"><input type="checkbox" data-p="show" ${d.show ? 'checked' : ''}> 공개 (사이트에 보이기)</label>
+  const n = photoN(d), last = d.blocks.length - 1, empty = d.blocks.every(b => b.t === 'p' && !b.v.trim());
+  const tpls = !d.id && empty ? POST_TPL[d.site] || [] : [];
+  const when = d.saved && new Date(d.saved.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  let pn = 0;
+  const blk = (b, i) => {
+    const k = `${i + 1}번째 칸`, tools = `<div class="bt"><button class="btn sm" type="button" data-bact="up" data-i="${i}" aria-label="${k} 위로" ${i ? '' : 'disabled'}>↑</button><button class="btn sm" type="button" data-bact="down" data-i="${i}" aria-label="${k} 아래로" ${i < last ? '' : 'disabled'}>↓</button><button class="btn sm" type="button" data-bact="del" data-i="${i}" aria-label="${k} 빼기">빼기</button></div>`;
+    const on = `data-k="${i}" class="blk${b.t === 'img' ? ' bimg' : ''}${i === d.sel ? ' on' : ''}"`; // 누른 칸(on)에만 버튼이 보임. 버튼은 내용 뒤(읽는 차례)
+    if (b.t === 'img') return `<figure ${on} tabindex="0" aria-label="${k}: 사진 ${++pn}"><img src="${esc(bigPhoto(b.id))}" alt="사진 ${pn}" loading="lazy">${tools}</figure>`;
+    if (b.t === 'h') return `<div ${on}><input class="bh" type="text" data-b="${i}" value="${esc(b.v)}" maxlength="60" placeholder="소제목" aria-label="${k}: 소제목">${tools}</div>`;
+    return `<div ${on}><textarea data-b="${i}" rows="1" maxlength="20000" placeholder="${esc(b.ph || (i ? '이어서 적어 주세요' : '내용을 적어 주세요'))}" aria-label="${k}: 글">${esc(b.v)}</textarea>${tools}</div>`;
+  };
+  return `<div class="top"><div><h1>${d.id ? '글 고치기' : '새 글 쓰기'}</h1><p class="hint">${esc(siteName(d.site))} 사이트의 '소식'에 올라가요. 저장하면 3시간 안에 사이트에 반영돼요.</p></div><div class="row"><button class="btn" type="button" id="postcancel">목록으로</button></div></div>
+  <section class="panel" id="postedit">
+  ${d.saved ? `<div class="ok row" style="margin-bottom:14px">이 기기에 저장하지 않고 남은 글이 있어요(${esc(when)}).<button class="btn sm" type="button" data-draft="load">이어 쓰기</button><button class="btn sm" type="button" data-draft="drop">버리기</button></div>` : ''}
+  ${tpls.length ? `<div class="row" style="margin-bottom:14px"><span class="muted">틀로 시작하기</span>${tpls.map((t, j) => `<button class="btn" type="button" data-tpl="${j}">${esc(t[0])}</button>`).join('')}</div>` : ''}
+  <label class="f">제목<input class="ptitle" type="text" data-p="title" value="${esc(d.title)}" maxlength="100" placeholder="${esc(d.tph || '제목')}" required></label>
+  <div class="row pmeta"><label class="f">날짜 (사이트에 보이는 날)<input type="date" data-p="date" value="${esc(d.date)}" required></label><label class="row"><input type="checkbox" data-p="show" ${d.show ? 'checked' : ''}> 공개 (사이트에 보이기)</label></div>
+  <div class="ped" role="group" aria-label="본문">${d.blocks.map(blk).join('')}</div>
+  <p class="hint">칸을 누르면 옮기기(↑↓)·빼기 버튼이 나와요. 글 칸에서 빈 줄을 넣으면 문단이 나뉘어요. 사진·소제목은 아래 버튼으로 쓰던 자리 뒤에 들어가요. 첫 사진이 소식 카드 사진이 돼요. 사진은 한 글에 ${POST_PHOTOS}장까지, 업체가 쓸 권리가 있는 사진만 올려 주세요.</p>
   <p class="err" id="posterr" role="alert"></p>
-  <div class="row"><button class="btn pri" type="button" id="postsave">저장하기</button><button class="btn" type="button" id="postcancel">목록으로</button><span class="muted" role="status" id="poststate">${d.dirty ? '저장하지 않은 변경이 있어요.' : ''}</span></div></section>`;
+  <div class="ptb"><label class="btn">+ 사진 <small class="muted">${n}/${POST_PHOTOS}</small><input class="sr" type="file" accept="image/*" multiple data-pup ${n >= POST_PHOTOS ? 'disabled' : ''}></label><button class="btn" type="button" data-add="p">+ 글</button><button class="btn" type="button" data-add="h">+ 소제목</button><button class="btn pri" type="button" id="postsave">저장</button><span class="muted" role="status" id="poststate"></span></div></section>`;
 }
 function bindPosts() {
   const site = storeSite(), err = t => { const m = $('#posterr'); if (m) m.textContent = t; };
@@ -652,42 +704,110 @@ function bindPosts() {
   }));
   const d = S.postDraft, box = $('#postedit');
   if (!box || !d) return;
-  const mark = () => { d.dirty = true; $('#poststate').textContent = '저장하지 않은 변경이 있어요.'; };
-  const after = (msg, focus) => { render(); err(msg); const el = $(focus) || $('[data-pup]') || $('#postsave'); if (el) el.focus(); }; // 다시 그린 뒤 안내·포커스를 돌려 둔다
-  box.addEventListener('input', e => { const f = e.target.dataset.p; if (f && f !== 'show') { d[f] = e.target.value; mark(); } });
+  const key = draftKey(d.site, d.key), state = $('#poststate');
+  // 창이 닫히거나 휴대폰이 화면을 새로 읽어도 이어 쓰게 이 기기에 둔다(남은 글을 고르기 전엔 덮어쓰지 않음)
+  const keep = () => { if (!d.saved) LS.set(key, JSON.stringify({ title: d.title, date: d.date, show: d.show, blocks: d.blocks.map(({ t, v, id }) => ({ t, v, id })), at: Date.now() })); };
+  const mark = () => { d.dirty = true; keep(); }; // 쓰던 글은 이 기기에 남으니 '저장 안 함' 문구는 띄우지 않는다(버튼 줄을 한 줄로)
+  const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+  const redo = (f, msg) => { // 다시 그린 뒤 안내·포커스를 돌려 둔다
+    render(); err(msg || '');
+    const el = f == null ? null : $(`[data-b="${f}"]`);
+    if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center' }); }
+  };
+  // 넣을 자리: 마지막으로 쓰던 칸 뒤(글 칸 중간이면 그 자리에서 둘로 나눔), 쓰던 칸이 없으면 맨 끝
+  const add = items => {
+    const c = d.cur, b = c && d.blocks[c.i];
+    let i = d.blocks.length;
+    if (b) {
+      i = c.i + 1;
+      if (b.t === 'p' && c.pos > 0 && c.pos < b.v.length) { d.blocks.splice(i, 0, { t: 'p', v: b.v.slice(c.pos).replace(/^\s*\n/, '') }); b.v = b.v.slice(0, c.pos).replace(/\n\s*$/, ''); }
+    }
+    d.blocks.splice(i, 0, ...items);
+    const end = i + items.length;
+    if (items[0].t !== 'p' && (d.blocks[end] || {}).t !== 'p') d.blocks.splice(end, 0, { t: 'p', v: '' }); // 사진·소제목 뒤엔 이어 쓸 글 칸
+    const f = items[0].t === 'img' ? end : i; // 사진은 그 아래 글 칸으로, 글·소제목은 새 칸으로
+    d.cur = { i: f, pos: 0 }; d.sel = f; mark();
+    return f;
+  };
+  $$('textarea[data-b]', box).forEach(grow);
+  const at = e => { const i = e.target.dataset.b; if (i != null) d.cur = { i: +i, pos: e.target.selectionStart || 0 }; };
+  ['click', 'keyup', 'focusin'].forEach(t => box.addEventListener(t, at));
+  // 누른 칸 고르기: 다른 칸을 누를 때까지 버튼을 남겨 둔다(아이폰은 버튼을 누르는 순간 글 칸 포커스가 먼저 빠져서 포커스로 숨기면 못 누름)
+  const sel = e => { const k = e.target.closest('[data-k]'); if (!k) return; d.sel = +k.dataset.k; $$('.blk', box).forEach(x => x.classList.toggle('on', x === k)); };
+  ['focusin', 'click'].forEach(t => box.addEventListener(t, sel));
+  box.addEventListener('input', e => {
+    const t = e.target, f = t.dataset.p, i = t.dataset.b;
+    if (i != null) { d.blocks[+i].v = t.value; if (t.tagName === 'TEXTAREA') grow(t); at(e); mark(); }
+    else if (f && f !== 'show') { d[f] = t.value; mark(); }
+  });
+  box.addEventListener('keydown', e => { // 소제목에서 엔터 = 다음 칸으로(한글 조합 중엔 그대로)
+    if (e.key !== 'Enter' || e.isComposing || !e.target.matches('.bh')) return;
+    e.preventDefault(); const nx = $(`[data-b="${+e.target.dataset.b + 1}"]`); if (nx) nx.focus();
+  });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || d.busy) return;
+    if (b.dataset.add) { redo(add([{ t: b.dataset.add, v: '' }])); return; }
+    if (b.dataset.bact) {
+      const i = +b.dataset.i, x = d.blocks[i], act = b.dataset.bact, j = act === 'up' ? i - 1 : act === 'down' ? i + 1 : Math.min(i, d.blocks.length - 2);
+      if (act === 'del') { if (x.t !== 'img' && x.v.trim() && !confirm('이 칸의 글을 지울까요?')) return; d.blocks.splice(i, 1); if (!d.blocks.length) d.blocks.push({ t: 'p', v: '' }); }
+      else if (d.blocks[j]) [d.blocks[i], d.blocks[j]] = [d.blocks[j], d.blocks[i]];
+      const k = act === 'del' ? Math.min(i, d.blocks.length - 1) : d.blocks[j] ? j : i;
+      d.cur = null; d.sel = k; mark(); render();
+      const again = act !== 'del' && $(`[data-bact="${act}"][data-i="${k}"]`); // 키보드로 계속 옮길 수 있게 같은 버튼에, 지웠으면 다음 칸에 포커스
+      (again && !again.disabled ? again : $(`[data-k="${k}"] [data-b], figure[data-k="${k}"]`) || $('[data-add="p"]')).focus();
+      return;
+    }
+    if (b.dataset.tpl != null) {
+      const t = (POST_TPL[d.site] || [])[+b.dataset.tpl]; if (!t) return;
+      d.blocks = t[2].map(([k, s]) => (k === 'h' ? { t: 'h', v: s } : { t: 'p', v: '', ph: s })); d.tph = t[1]; d.cur = null; mark();
+      redo(null); $('[data-p=title]').focus();
+      return;
+    }
+    if (b.dataset.draft) {
+      const s = d.saved; d.saved = null;
+      if (b.dataset.draft === 'load') { Object.assign(d, { title: String(s.title || ''), date: /^\d{4}-\d{2}-\d{2}$/.test(String(s.date)) ? s.date : d.date, show: s.show !== false, blocks: cleanBlocks(s.blocks), cur: null }); d.dirty = true; }
+      else LS.del(key);
+      redo(null); (d.dirty ? $('[data-p=title]') : $('[data-b]')).focus();
+    }
+  });
   box.addEventListener('change', async e => {
     const t = e.target;
     if (t.dataset.p === 'show') { d.show = t.checked; mark(); return; }
     if (!t.matches('[data-pup]') || !t.files.length) return;
-    const files = [...t.files].slice(0, 8 - d.photos.length), msg = $('[data-upmsg]', box);
-    let fail = '';
-    for (let i = 0; i < files.length && !fail; i++) {
-      msg.textContent = `사진을 줄여서 올리는 중… (${i + 1}/${files.length})`;
-      try { d.photos.push(await API.uploadPhoto(site, await shrink(files[i]))); d.dirty = true; }
-      catch (er) { fail = `${i + 1}번째로 고른 사진: ${errMsg(er)}`; }
+    const room = POST_PHOTOS - photoN(d), files = [...t.files].slice(0, room), ids = [], c = d.cur;
+    let fail = t.files.length > room ? `사진은 한 글에 ${POST_PHOTOS}장까지라 ${room}장만 넣었어요.` : '';
+    d.busy = true; $$('#postsave, [data-add], [data-pup]', box).forEach(x => { x.disabled = true; }); // 올리는 동안 칸 순서가 바뀌지 않게
+    for (let i = 0; i < files.length; i++) {
+      state.textContent = `사진을 줄여서 올리는 중… (${i + 1}/${files.length})`;
+      try { ids.push(await API.uploadPhoto(d.site, await shrink(files[i]))); }
+      catch (er) { fail = `${i + 1}번째로 고른 사진: ${errMsg(er)}`; break; }
     }
-    if (!fail) toast('사진을 올렸어요', '저장하기를 눌러야 사이트에 반영돼요.');
-    after(fail, '[data-pup]');
-  });
-  box.addEventListener('click', e => {
-    const b = e.target.closest('[data-pdel]'); if (!b) return;
-    d.photos.splice(+b.dataset.pdel, 1); d.dirty = true; after('', '[data-pup]');
+    d.cur = c; d.busy = false;
+    const f = ids.length ? add(ids.map(id => ({ t: 'img', id }))) : null;
+    if (ids.length && !fail) toast('사진을 넣었어요', '저장하기를 눌러야 사이트에 반영돼요.');
+    redo(f, fail);
   });
   $('#postsave').addEventListener('click', async e => {
-    const btn = e.currentTarget;
+    const btn = e.currentTarget, { body, photos } = fromBlocks(d.blocks);
     if (!d.title.trim()) { err(ERR.title); $('[data-p=title]').focus(); return; }
-    const post = { id: d.id, title: d.title.trim(), date: d.date, body: d.body, photos: d.photos, show: d.show };
+    if (!body) { err('본문을 적거나 사진을 넣어 주세요.'); $('[data-b]').focus(); return; }
+    const post = { id: d.id, title: d.title.trim(), date: d.date, body, photos, show: d.show };
     btn.disabled = true; err('');
     try {
       const id = await API.savePost(d.site, post);
+      LS.del(key);
       S.data.posts = (S.data.posts || []).filter(x => !(x.site === d.site && x.id === id)).concat([{ site: d.site, ...post, id }]).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
       S.postDraft = null; toast('저장했어요', '사이트에는 3시간 안에 올라가요.'); go('posts', { site: d.site }); refresh();
     } catch (er) {
       btn.disabled = false; err(errMsg(er));
-      const f = { title: 'title', date: 'date', body: 'body' }[er.message]; if (f) $(`[data-p=${f}]`).focus();
+      const f = { title: 'title', date: 'date' }[er.message]; if (f) $(`[data-p=${f}]`).focus();
     }
   });
-  $('#postcancel').addEventListener('click', () => { if (d.dirty && !confirm('저장하지 않은 글이 있어요. 목록으로 갈까요?')) return; S.postDraft = null; go('posts', { site: d.site }); });
+  $('#postcancel').addEventListener('click', () => {
+    if (d.dirty && !confirm('저장하지 않은 글은 지워져요. 목록으로 갈까요?')) return;
+    if (!d.saved) LS.del(key);
+    S.postDraft = null; go('posts', { site: d.site });
+  });
 }
 
 /* ---------- 월간 리포트 ---------- */

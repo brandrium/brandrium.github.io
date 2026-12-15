@@ -167,7 +167,27 @@ fieldset.store{border:1px solid var(--line);border-radius:var(--r);margin:0 0 12
 fieldset.store legend{font-weight:750;padding:0 4px}
 .store .lnk{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
 .store .photo{margin-top:12px;align-items:flex-start}
-.nw{white-space:nowrap}.pphotos{flex-wrap:wrap;align-items:flex-start;gap:12px}.pphoto{margin:0;display:grid;gap:6px;font-size:13px}ul.rules{margin:0;padding-left:18px}h2.sub{margin-top:18px}
+.nw{white-space:nowrap}
+/* 소식 글쓰기: 글·소제목·사진 칸을 차례로 쌓는 화면(네이버 블로그처럼). 글자 16px 이상 = 아이폰이 눌러도 화면을 키우지 않음 */
+.ptitle{font-size:20px!important;font-weight:700!important;padding:10px 12px}
+.pmeta{margin:12px 0 18px;align-items:flex-end;gap:10px 22px}
+.ped{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.blk{margin:0;border:1px solid transparent;border-radius:10px;padding:4px;position:relative}
+.blk.on{border-color:var(--line)}.blk:focus-within{border-color:var(--brand)}
+.blk textarea,.blk .bh{display:block;width:100%;box-sizing:border-box;border:0;background:transparent;resize:none;font:inherit;font-size:16.5px;line-height:1.75;color:var(--ink);padding:6px 8px;overflow:hidden;min-height:0}
+.blk textarea:focus,.blk .bh:focus{outline:0}
+.blk textarea:placeholder-shown{min-height:calc(3.5em + 12px)}
+.blk .bh{font-size:19px;font-weight:750}
+.bimg img{display:block;width:100%;max-width:560px;border-radius:8px;background:var(--panel2);min-height:80px}
+.bt{display:none;gap:6px;justify-content:flex-end;margin:4px 0 0}.blk.on .bt{display:flex}
+.bt .btn{min-width:38px;min-height:34px;justify-content:center}.bt .btn:disabled{visibility:hidden}
+.bimg .bt{position:absolute;top:12px;right:12px;margin:0}.bimg .bt .btn{box-shadow:0 2px 8px rgb(0 0 0 / .25)}
+.ptb{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border-top:1px solid var(--line);margin:10px -20px -18px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:0 0 var(--r) var(--r)}
+.ptb .btn{min-height:42px;font-size:15px;padding:0 12px}.ptb small{font-size:12px;font-weight:500}
+.ptb label.btn{position:relative}
+.ptb label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.ptb #postsave{margin-left:auto}
+#poststate{flex-basis:100%;order:9;font-size:13px}#poststate:empty{display:none}
 .thumb{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;font-size:12.5px;flex:none}
 input[type=file]{max-width:100%;font-size:13.5px}
 .store input:disabled{opacity:.5}
@@ -214,6 +234,6 @@ input[type=file]{max-width:100%;font-size:13.5px}
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <!-- ?v=는 고칠 때마다 날짜로 바꾼다(옛 파일이 캐시에 남아 화면과 코드가 엇갈리지 않게) -->
 <script src="api.js?v=20261214"></script>
-<script src="app.js?v=20261214"></script>
+<script src="app.js?v=20261215"></script>
 </body>
 </html>
