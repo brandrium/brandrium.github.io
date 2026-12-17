@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://brandrium.kr/sitemap.xml
 #DaumWebMasterTool:c04bd4b3c87a9401f1faf68a68cc602f5c7c0bff949ddf6a3844370db90f8972:1A5u7eMXIdHic+ydal5Maw==
