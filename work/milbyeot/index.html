@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[예시] 밀볕당 | 하루 두 번 굽는 동네 빵집 가맹 안내">
+<meta property="og:description" content="브랜드리움 업종별 예시 페이지(가상 브랜드)입니다. 밀볕당. 반죽은 본사 공장이 매일 보내고, 매장은 하루 두 번 굽고 파는 15~20평 동네 빵집입니다. 창업비용표와 가맹점 매출 근거, 개설 절차를 담았습니다.">
+<meta property="og:url" content="https://brandrium.kr/work/milbyeot/">
+<meta property="og:image" content="https://brandrium.kr/work/milbyeot/og.jpg">
+<meta property="og:image:alt" content="밀볕당 | 하루 두 번 굽는 동네 빵집 가맹 안내 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀볕당 | 하루 두 번 굽는 동네 빵집 가맹 안내</title>
+<meta name="description" content="밀볕당. 반죽은 본사 공장이 매일 보내고, 매장은 하루 두 번 굽고 파는 15~20평 동네 빵집입니다. 창업비용표와 가맹점 매출 근거, 개설 절차를 담았습니다.">
+<meta name="claude:search" content="가상 동네 빵집 브랜드 '밀볕당'의 가맹점 모집 홈페이지 예시입니다. 잡지 표지처럼 빵 진열대 사진이 첫 화면 전체를 채우고, 브랜드 이름 세 글자를 화면 폭만큼 크게 아래에 깔았습니다. 크림색 글자와 구운 빵 껍질 같은 짙은 갈색 두 색만 쓰고, 구역 경계는 둥근 곡선입니다. 첫 화면 바로 아래 간편 상담, 얇은 세리프 큰 숫자 세 개(매장 크기·하루 굽는 횟수·교육 기간), 사진 카드와 정보 칩으로 보여 주는 매장 형태 세 가지, 글자 사이에 작은 빵 사진을 끼운 점주의 말, 매출 근거, 매장 현황, 평수별 창업비용 영수증, 본사 지원, 개설 절차, 제빵 경험과 자격을 묻는 질문, 2단계 상담 신청서가 이어집니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandiflora+One&family=Instrument+Serif&display=block" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+/* VOICE  동네 빵집처럼 따뜻하고 담백하게. 창업자의 첫 걱정(제빵을 몰라도 되나, 새벽에 나와야 하나)에 먼저 답한다
+   IDEA   잡지 표지: 빵 진열대 사진이 화면 전체, 이름 세 글자가 화면 폭만큼 크게 아래에. 나머지는 모서리의 작은 글씨
+   COLOR  사진에서 뽑은 두 색만: 크림(버터·밀가루) 글자 + 짙은 갈색(구운 껍질) 바탕. 구역 경계는 둥근 곡선
+   TYPE   이름·제목 Grandiflora One(가는 장식 세리프), 큰 숫자·영문 Instrument Serif(좁고 긴 세리프), 정보·본문 Pretendard
+   MOTION 첫 화면 이름이 한 번 떠오름, 사진 카드가 올라올수록 진해짐(.fx), 매출 막대, 매장 흐름. 움직임 줄이기면 모두 끔 */
+:root{
+  color-scheme:light;
+  --crust:#3a2417; --crust-2:#291810; --cream:#f1e2c4; --cream-2:#cfbb98; --paper:#f8efdd;
+  --ink:#2e1c11; --ink2:#694f3c; --line:#d3bd98; --field:#86705e;
+  --name:'Grandiflora One','Nanum Myeongjo',ui-serif,serif;
+  --num:'Instrument Serif','Grandiflora One',ui-serif,serif;
+  --body:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --err:#a3261b; --focus:var(--crust);
+  --pad:clamp(20px,5vw,72px); --max:1320px; --arc:clamp(26px,5vw,84px);
+  --grade:sepia(.14) saturate(.9) contrast(1.04);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16.5px/1.75 var(--body);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400}
+h2{font:400 clamp(34px,4.2vw,62px)/1.22 var(--name);letter-spacing:-.02em;text-wrap:balance}
+h3{font:650 18px/1.45 var(--body);letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:clamp(80px,9vw,140px) 0}
+/* 짙은 갈색 구역: 색 이름만 바꿔 끼워 아래 규칙(폼 포함)을 그대로 쓴다 */
+.dark{background:var(--crust);color:var(--cream);--ink:var(--cream);--ink2:var(--cream-2);--line:rgb(241 226 196 / .22);--field:rgb(241 226 196 / .5);--err:#ffb4a8;--focus:var(--cream)}
+/* 구역 경계: 들어오는 구역의 윗변이 둥글게 솟는다(앞 구역 위로 겹침) */
+.curve{position:relative;z-index:1;margin-top:calc(var(--arc) * -1);border-radius:50% 50% 0 0 / var(--arc) var(--arc) 0 0;padding-top:calc(var(--arc) + clamp(56px,6vw,96px))}
+.curve:not(.dark){background:var(--cream)}
+.sub{color:var(--ink2);max-width:34em;font-size:17px}
+.note{font-size:13.5px;color:var(--ink2)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(44px,5vw,76px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--crust);background:var(--crust);color:var(--cream);font:600 15.5px/1 var(--body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--crust-2)}
+.dark .btn,.top .btn,.dock .btn{background:var(--cream);border-color:var(--cream);color:var(--crust)}
+.dark .btn:hover,.top .btn:hover,.dock .btn:hover{background:#fff4dc}
+.btn.ghost,.dark .btn.ghost,.dock .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.full{width:100%}
+.demo{position:relative;z-index:21;background:var(--crust-2);color:var(--cream-2);font-size:12.5px;line-height:1.5;text-align:center;padding:6px 16px}
+/* 사진: 출처가 다른 무료 사진도 한 가게처럼 — 보정값을 걸고 밀 색을 옅게 덧칠 */
+.ph{position:relative;margin:0;overflow:hidden;background:var(--crust)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--grade)}
+.ph::after{content:"";position:absolute;inset:0;background:#c48d4c;mix-blend-mode:soft-light;opacity:.38;pointer-events:none}
+/* 사진 카드: 화면 아래에서 올라올수록 진해진다(--p 0→1, 스크립트가 넣음) */
+.fx{--p:1;opacity:calc(.35 + .65 * var(--p));transition:opacity .25s linear}
+.fx img{filter:var(--grade) saturate(calc(.3 + .7 * var(--p)));transition:filter .25s linear}
+
+/* 머리: 첫 화면 사진 위에 투명하게 겹치고, 내리면 갈색 띠가 된다 */
+.top{position:sticky;top:0;z-index:20;height:64px;margin-bottom:-64px;color:var(--cream);--focus:var(--cream);transition:background .3s}
+.top.scrolled,.top.open{background:color-mix(in srgb,var(--crust) 95%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:100%;max-width:none}
+.logo{font:400 27px/1 var(--name);text-decoration:none;color:var(--cream);white-space:nowrap}
+.nav{display:flex;gap:26px;margin:0 auto;font-size:13.5px}
+.nav a{position:relative;text-decoration:none;color:var(--cream-2);transition:color .2s}
+.nav a:hover,.nav a[aria-current=true]{color:var(--cream)}
+.nav a[aria-current=true]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor}
+.top .btn{min-height:38px;padding:0 18px;font-size:14px}
+.menu-btn{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:1px solid rgb(241 226 196 / .4);border-radius:999px;background:transparent;color:var(--cream);cursor:pointer}
+.menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .25s,background .25s}
+.menu-btn i{position:relative}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0}
+.menu-btn i::before{top:-5px}
+.menu-btn i::after{top:5px}
+.top.open .menu-btn i{background:transparent}
+.top.open .menu-btn i::before{transform:translateY(5px) rotate(45deg)}
+.top.open .menu-btn i::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* 첫 화면(잡지 표지): 사진 전체 + 가운데 줄에 작은 글 셋 + 바닥에 이름 */
+.hero{position:relative;container-type:inline-size;background:var(--crust);color:var(--cream);overflow:hidden;--focus:var(--cream)}
+.hero-ph{position:absolute;inset:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgb(41 24 16 / .74),rgb(41 24 16 / .42) 22%,rgb(41 24 16 / .36) 46%,rgb(41 24 16 / .6) 72%,rgb(41 24 16 / .8))}
+.cover{position:relative;z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:max(600px,calc(100svh - 30px));padding-top:88px;padding-bottom:calc(var(--arc) + 16px);max-width:none}
+.cv-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start;align-self:center;padding-bottom:24px;font-size:13.5px;line-height:1.6}
+.cv-side span{display:block;color:var(--cream-2)}
+.cv-side .roman{font:400 25px/1.1 var(--num);color:var(--cream);margin-bottom:8px}
+.lead{justify-self:center;max-width:23em;font-size:clamp(17px,1.35vw,20px);line-height:1.62;text-wrap:pretty}
+.facts{justify-self:end;display:grid;gap:10px;margin:0;text-align:right}
+.facts dt{font-size:12.5px;color:var(--cream-2)}
+.facts dd{margin:2px 0 0;font:400 24px/1.15 var(--num);white-space:nowrap}
+.facts small{display:block;margin-top:3px;font:400 12px/1.4 var(--body);color:var(--cream-2)}
+.facts a{color:var(--cream);text-underline-offset:3px}
+/* 이름 세 글자(밀볕당)의 글자 그림이 폭을 꽉 채우게: Grandiflora One으로 잰 값(그림 폭 2.7em, 높이 .94em, 글줄 위 .11em 빈칸).
+   shortcut: 이름 글자 수·글꼴이 바뀌면 2.7과 .11을 다시 잰다 */
+.mast{position:relative;top:-.11em;font:400 min(calc((100cqw - 2 * var(--pad)) / 2.7),52svh)/.94 var(--name);letter-spacing:-.03em;text-align:center;white-space:nowrap;margin-right:-.03em}
+@keyframes rise{from{opacity:0;transform:translateY(.14em)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mast{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) both}
+.cv-mid{animation:fade 1s .45s both}
+
+/* 간편 상담: 첫 화면 바로 아래 크림 띠 */
+.qband{padding-bottom:clamp(40px,5vw,72px)}
+.quick{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr)) auto;gap:0 28px;align-items:start;padding-bottom:clamp(36px,4vw,56px);border-bottom:1px solid var(--line)}
+.q-head{align-self:center}
+.q-head h2{font-size:clamp(28px,2.4vw,36px)}
+.q-head .note{margin-top:4px}
+.quick .f{margin:0}
+.q-agree{grid-column:2 / 5;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:16px}
+.q-agree details.terms{margin:0}
+.q-agree details[open]{flex-basis:100%}
+.quick>.btn{grid-column:5;grid-row:1;min-width:164px;margin-top:23px} /* 오류 글이 붙어도 입력칸 줄에 맞춘다 */
+.quick .err[role=alert]{grid-column:1 / -1}
+.quick.sent{display:block}
+
+/* 폼 공통 */
+.f{margin:0 0 16px}
+.f>label{display:block;font-weight:600;font-size:14.5px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:16.5px var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--field);border-radius:0;padding:10px 0;min-height:48px}
+::placeholder{color:var(--ink2);opacity:.8}
+select option{color:#2e1c11;background:#fff}
+textarea{min-height:96px;resize:vertical;border:1px solid var(--field);border-radius:12px;padding:10px 12px;margin-top:6px}
+input:focus-visible,select:focus-visible{outline:none;border-bottom:2px solid var(--ink);padding-bottom:9px}
+textarea:focus-visible{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+[aria-invalid=true]{border-color:var(--err)}
+.err{display:block;color:var(--err);font-size:13px;margin-top:4px}
+.req{color:var(--err)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.agree input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--crust)}
+.dark .agree input{accent-color:var(--cream)}
+details.terms{font-size:13px;color:var(--ink2);margin:6px 0 18px}
+details.terms summary{cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.terms table{border-collapse:collapse;width:100%;margin-top:8px}
+.terms th,.terms td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.terms th{width:6.5em;white-space:nowrap;font-weight:600}
+.done{border-left:2px solid var(--ink);padding:6px 0 6px 16px;font-size:15px;color:var(--ink2)}
+.done strong{display:block;font:400 23px/1.4 var(--name);color:var(--ink);margin-bottom:6px}
+.done a{color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* 매장과 운영: 얇은 세리프 큰 숫자 셋 + 가는 세로줄, 아래 매장 형태 사진 카드 */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.nums>div{padding:clamp(32px,4vw,56px) clamp(16px,2.4vw,36px)}
+.nums>div+div{border-left:1px solid var(--line)}
+.nums b{display:block;font:400 clamp(60px,7.6vw,118px)/1 var(--num);letter-spacing:-.01em;white-space:nowrap}
+.nums b small{font-size:.42em;letter-spacing:0;margin-left:.08em}
+.nums h3{margin-top:18px}
+.nums p{margin:4px auto 0;max-width:19em;color:var(--ink2);font-size:15px}
+.fmt-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin:clamp(72px,8vw,120px) 0 28px}
+.fmt-head h3{font:400 clamp(28px,2.8vw,40px)/1.2 var(--name);letter-spacing:-.02em}
+.fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px);align-items:start}
+.fmt{margin:0}
+.fmt .ph{border-radius:clamp(16px,2vw,28px);aspect-ratio:4/5}
+.fmt.wide{grid-column:1 / -1}
+.fmt.wide .ph{aspect-ratio:21/9}
+.fmt.low{margin-top:clamp(0px,10vw,150px)}
+.fmt-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 20px;margin-top:16px}
+.fmt-cap b{font:400 clamp(24px,2vw,30px)/1.2 var(--name);letter-spacing:-.02em}
+.fmt-cap p{flex-basis:100%;color:var(--ink2);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{font-size:12.5px;line-height:1;padding:7px 11px;border:1px solid var(--field);border-radius:999px;white-space:nowrap}
+
+/* 점주의 말: 큰 인용 글자 사이에 작은 빵 사진 */
+.voices{text-align:center}
+.bigq{margin:0 auto;max-width:1100px}
+.bigq p{font:400 clamp(30px,4.3vw,64px)/1.34 var(--name);letter-spacing:-.02em;text-wrap:balance}
+.inl{display:inline-block;width:1.55em;height:.8em;object-fit:cover;border-radius:999px;vertical-align:-.06em;margin:0 .06em;filter:var(--grade)}
+.voices cite{display:block;margin-top:26px;font-style:normal;font-size:14px;color:var(--ink2)}
+.smallq{margin:clamp(56px,6vw,88px) auto 0;max-width:40em;padding-top:clamp(36px,4vw,52px);border-top:1px solid var(--line)}
+.smallq p{font:400 clamp(21px,2vw,28px)/1.55 var(--name);letter-spacing:-.02em}
+.voices .note{margin-top:36px}
+
+/* 매출 근거 */
+.sales{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,6vw,104px);align-items:start}
+.big{font:400 clamp(56px,7.2vw,112px)/1 var(--num);letter-spacing:-.01em;margin-top:10px;white-space:nowrap}
+.bars{display:grid;gap:22px;margin-top:44px}
+.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr) 8em;gap:16px;align-items:center;font-size:15px}
+.bar i{display:block;height:2px;background:var(--line);position:relative}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k) * .12s)}
+.bars.in .bar i::after{transform:scaleX(1)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.bar small{display:block;font-weight:400;font-size:12.5px;color:var(--ink2)}
+.basis{border-top:1px solid var(--ink);padding-top:26px}
+.basis h3{margin-bottom:14px}
+.basis ol{margin:0;padding-left:20px;color:var(--ink2);font-size:15.5px}
+.basis li{margin-bottom:10px}
+.basis b{color:var(--ink)}
+
+/* 매장 현황: 천천히 옆으로 흐르는 매장 카드(누르면 네이버 플레이스) */
+#stores{padding-top:0}
+#stores>.wrap>.head{padding-top:clamp(64px,7vw,104px);border-top:1px solid var(--line)}
+.tally{display:flex;gap:clamp(36px,5vw,80px);margin:0}
+.tally dt{font-size:14px;color:var(--ink2)}
+.tally dd{margin:4px 0 0;font:400 clamp(48px,5vw,76px)/1 var(--num);white-space:nowrap}
+.tally + .note{margin-top:16px}
+.reel{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.reel::-webkit-scrollbar{display:none}
+/* 자동으로 흐를 때(스크립트가 .auto): 줄 전체를 transform으로 옮긴다 */
+.reel.auto{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.reel.auto.drag{cursor:grabbing}
+.reel.auto .reel-track{will-change:transform}
+.reel-track{display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;margin:0;padding:0 var(--pad);list-style:none}
+.store{display:block;width:clamp(224px,22vw,300px);color:inherit;text-decoration:none}
+.st-ph{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--crust)}
+.st-ph img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--grade);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.st-ph::after{content:"";position:absolute;inset:0;background:#c48d4c;mix-blend-mode:soft-light;opacity:.38;pointer-events:none}
+a.store:hover img{transform:scale(1.04)}
+.st-tag{display:block;margin-top:16px;font-size:12.5px;color:var(--ink2)}
+.store b{display:block;margin-top:2px;font:400 25px/1.3 var(--name);letter-spacing:-.02em}
+.st-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.st-meta span{font-size:12px;line-height:1;padding:6px 10px;border:1px solid var(--field);border-radius:999px;white-space:nowrap}
+.st-go{display:inline-block;margin-top:12px;padding-bottom:1px;border-bottom:1px solid currentColor;font-size:14px;font-weight:600}
+.soon .st-ph{display:grid;place-items:center;color:var(--cream)}
+.soon .st-ph::after{content:none}
+.st-when{font:400 clamp(30px,2.6vw,38px)/1 var(--num)}
+.reel-foot{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:28px}
+.reel-pause{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--field);border-radius:999px;background:transparent;color:var(--ink);font:600 14px var(--body);cursor:pointer}
+
+/* 창업비용 */
+.cost-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,104px);align-items:start}
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;margin-bottom:24px}
+.tabs button{min-height:42px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--cream);font:600 15px var(--body);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--cream);color:var(--crust)}
+.receipt{position:relative;background:var(--paper);color:#2e1c11;padding:34px 32px 40px;font-size:15px;box-shadow:0 30px 60px -28px rgb(0 0 0 / .7)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,var(--paper) 0) 0 0/16px 12px repeat-x,linear-gradient(45deg,transparent 8px,var(--paper) 0) 0 0/16px 12px repeat-x}
+.receipt .sign{font:400 34px/1 var(--name);text-align:center}
+.receipt .rhd{text-align:center;font-size:12.5px;color:#5f4837;border-bottom:1px dashed #a08a72;padding:12px 0 14px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:6px 0}
+.row span:first-child{flex:none}
+.row .dots{flex:1;border-bottom:1px dotted #a08a72;transform:translateY(-4px)}
+.row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row small{flex-basis:100%;color:#5f4837;font-size:12.5px}
+.row.sum{border-top:1px dashed #a08a72;margin-top:12px;padding-top:14px;font:400 21px var(--num)}
+.row.sum b{font:400 26px var(--num)}
+.extra>div{border-top:1px solid var(--line);padding:22px 0 26px}
+.extra h3{margin-bottom:8px}
+.extra ul{list-style:none;margin:0;padding:0}
+.extra li{padding:7px 0;color:var(--cream-2);font-size:15.5px}
+.tag{display:inline-block;font-size:12px;line-height:1;padding:5px 9px;border:1px solid var(--line);border-radius:999px;margin-left:6px;color:var(--cream);white-space:nowrap}
+
+/* 본사 지원 */
+.sup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
+.sup div{padding:26px 0 30px;border-top:1px solid var(--ink)}
+.sup h3{margin-bottom:8px}
+.sup p{color:var(--ink2);font-size:15.5px}
+.sup .cond{display:block;margin-top:8px;font-size:13.5px;color:var(--ink)}
+
+/* 개설 절차: 진짜 순서라 번호를 쓴다 */
+#steps{padding-top:0}
+.steps{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px clamp(20px,2.4vw,36px);counter-reset:s}
+.steps li{counter-increment:s;padding-top:16px;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);display:block;font:400 46px/1 var(--num);margin-bottom:14px}
+.steps li.key{border-top:2px solid var(--ink)}
+.steps b{display:block;font-weight:650;font-size:17px;line-height:1.45}
+.steps span{display:block;margin-top:6px;font-size:14px;color:var(--ink2)}
+
+/* 자주 묻는 질문 */
+#faq{padding-top:0}
+#faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(36px,6vw,104px);align-items:start}
+#faq h2{position:sticky;top:96px}
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 48px 22px 0;font-weight:600;font-size:17.5px;line-height:1.5;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before,.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:1.5px;background:var(--ink);transition:transform .3s}
+.faq summary::after{transform:rotate(90deg)}
+.faq details[open] summary::after{transform:rotate(0)}
+.faq details p{padding:0 0 24px;color:var(--ink2);max-width:42em}
+
+/* 상담 신청 */
+.apply-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,104px);align-items:start}
+.get{list-style:none;padding:0;margin:28px 0 36px;border-top:1px solid var(--line)}
+.get li{padding:14px 0;border-bottom:1px solid var(--line)}
+.contact{font-size:14px;color:var(--cream-2)}
+.contact b{display:block;font:400 40px/1.25 var(--num);color:var(--cream)}
+.panel{padding:clamp(26px,3vw,44px);border:1px solid var(--line);border-radius:clamp(18px,2vw,28px);background:rgb(241 226 196 / .04)}
+.panel .btn.ghost:hover{background:var(--cream);border-color:var(--cream);color:var(--crust)}
+.prog{display:flex;gap:10px;margin-bottom:26px;font-size:13.5px;color:var(--ink2)}
+.prog span{flex:1;border-top:2px solid var(--line);padding-top:8px}
+.prog span.on{border-color:var(--cream);color:var(--cream);font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.pick legend{font-weight:600;font-size:14.5px;margin-bottom:8px;padding:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--field);border-radius:999px;cursor:pointer;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.pick label:hover{border-color:var(--ink)}
+.pick input:checked+label{background:var(--cream);border-color:var(--cream);color:var(--crust)}
+.pick input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.actions{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+
+/* 바닥 */
+.foot{background:var(--crust-2);color:var(--cream-2);font-size:14px;padding:72px 0 52px;--focus:var(--cream)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
+.foot p{margin-top:14px}
+.foot .credit{font-size:12.5px}
+.foot dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:0}
+.foot dd{margin:0;color:var(--cream)}
+.foot .made{grid-column:1/-1;margin:0;padding-top:22px;border-top:1px solid rgb(241 226 196 / .16);font-size:13px}
+.foot .made a{color:var(--cream);text-underline-offset:3px}
+.dock{display:none}
+
+@media (min-width:1280px){
+  body{font-size:17.5px}
+  .sub{font-size:18.5px}
+  h3{font-size:19px}
+  .sup p,.basis ol,.extra li{font-size:16.5px}
+}
+/* 태블릿: 메뉴는 버튼으로, 첫 화면 가운데 줄은 두 칸 */
+@media (max-width:1100px){
+  .menu-btn{display:inline-flex}
+  .top .btn{margin-left:auto}
+  .top .wrap{gap:12px}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px var(--pad) 18px;background:var(--crust);border-bottom:1px solid rgb(241 226 196 / .14)}
+  .top.open .nav{display:flex}
+  .nav a{padding:14px 0;font-size:17px;border-bottom:1px solid rgb(241 226 196 / .1)}
+  .nav a[aria-current=true]::after{display:none}
+  .cv-mid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);row-gap:20px}
+  .cv-side{grid-column:1 / -1}
+  .lead{justify-self:start}
+  .quick{display:block}
+  .q-head{margin-bottom:22px}
+  .quick .f{margin:0 0 16px}
+  .q-agree{display:block;margin:0}
+  .q-agree details.terms{margin:6px 0 18px}
+  .quick>.btn{width:100%;margin-top:0}
+  .sup{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1000px){
+  .head,.sales,.cost-grid,.apply-grid,.foot .wrap,#faq .wrap{grid-template-columns:minmax(0,1fr)}
+  #faq h2{position:static}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  /* 휴대폰: 세로 사진(진열대가 가운데), 작은 글은 위·아래로 모으고 이름은 아래 고정 버튼 위에 */
+  .cover{min-height:max(540px,calc(100svh - 128px));padding-top:80px}
+  .cv-mid{grid-template-columns:minmax(0,1fr);align-self:end;gap:18px;padding-bottom:18px}
+  .cv-side{display:none}
+  .lead{font-size:17px;max-width:20em}
+  .facts{justify-self:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:left;border-top:1px solid rgb(241 226 196 / .3);padding-top:12px}
+  .facts div+div{padding-left:10px;border-left:1px solid rgb(241 226 196 / .3)}
+  .facts div:not(:last-child){padding-right:8px}
+  .facts dt{font-size:11.5px}
+  .facts dd{font-size:19px;white-space:normal}
+  .facts small{font-size:11px}
+  .nums{grid-template-columns:minmax(0,1fr);border-bottom:0}
+  .nums>div{padding:28px 0;border-bottom:1px solid var(--line)}
+  .nums>div+div{border-left:0}
+  .fmts{grid-template-columns:minmax(0,1fr)}
+  .fmt.wide .ph{aspect-ratio:4/3}
+  .fmt .ph{aspect-ratio:4/3}
+  .fmt.low{margin-top:0}
+  .sup,.two,.steps{grid-template-columns:minmax(0,1fr)}
+  .steps{gap:0;margin-top:32px}
+  .steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:16px 0 18px}
+  .steps li::before{grid-row:1 / 3;font-size:34px;margin:0}
+  .bar{grid-template-columns:3.4em minmax(0,1fr) 7em;gap:10px;font-size:14px}
+  .tabs{display:flex}
+  .tabs button{flex:1;padding:0 8px}
+  .receipt{padding:26px 18px 32px}
+  .dock{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--crust) 96%,transparent);color:var(--cream);border-top:1px solid rgb(241 226 196 / .14);--focus:var(--cream)}
+  .dock .btn{min-height:48px;padding:0 8px;font-size:15px}
+  body{padding-bottom:74px}
+  .top .btn{min-height:38px;padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .bar i::after{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<div class="demo">예시 페이지: '밀볕당'은 가상 브랜드입니다. 숫자·이름·문구·사진은 모두 예시입니다.</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><span data-k="name"></span></a>
+  <nav class="nav" id="nav" aria-label="창업 안내 바로가기">
+    <a href="#why">운영</a><a href="#sales">매출</a><a href="#stores">매장</a><a href="#cost">창업비용</a><a href="#support">지원</a><a href="#steps">절차</a><a href="#faq">질문</a>
+  </nav>
+  <a class="btn" href="#apply">상담 신청</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="바로가기 열기"><i></i></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <!-- 첫 화면 사진: 노트북은 가로 진열대 사진, 휴대폰은 세로 식빵 선반 사진(세로로 잘려도 빵이 가운데) -->
+  <picture class="ph hero-ph">
+    <source media="(max-width:640px)" width="1280" height="1920" srcset="https://images.unsplash.com/photo-1738861666945-281c33ffff87?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1738861666945-281c33ffff87?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w, https://images.unsplash.com/photo-1738861666945-281c33ffff87?auto=format&amp;fit=crop&amp;q=75&amp;w=1280 1280w" sizes="100vw">
+    <img src="https://images.unsplash.com/photo-1726981897420-0778c14deedf?auto=format&amp;fit=crop&amp;q=75&amp;w=1920" srcset="https://images.unsplash.com/photo-1726981897420-0778c14deedf?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w, https://images.unsplash.com/photo-1726981897420-0778c14deedf?auto=format&amp;fit=crop&amp;q=75&amp;w=1400 1400w, https://images.unsplash.com/photo-1726981897420-0778c14deedf?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w, https://images.unsplash.com/photo-1726981897420-0778c14deedf?auto=format&amp;fit=crop&amp;q=75&amp;w=2560 2560w" sizes="100vw" width="1920" height="1440" alt="갓 구운 빵이 쟁반째 놓인 어두운 빵집 진열대와 뒤쪽 주방" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="wrap cover">
+    <div class="cv-mid">
+      <p class="cv-side"><span class="roman">Milbyeotdang Bakery</span><span>동네 빵집 가맹 안내</span><span>15~20평 매장</span></p>
+      <p class="lead">아침 7시와 오후 3시, 하루 두 번 굽는 동네 빵집입니다. 반죽은 본사 공장이 매일 보내고, 매장은 굽고 파는 일에 집중합니다.</p>
+      <dl class="facts">
+        <div><dt>운영 중인 가맹점</dt><dd><span data-k="stores"></span><small data-k="storesDate"></small></dd></div>
+        <div><dt>가맹점 연평균 매출</dt><dd><span data-k="avg"></span><small><a href="#sales">근거 보기</a></small></dd></div>
+        <div><dt data-k="minLabel"></dt><dd><span data-k="min"></span><small>VAT·점포비 별도</small></dd></div>
+      </dl>
+    </div>
+    <h1 class="mast"><span data-k="name"></span><span class="vh"> 동네 빵집 가맹 안내</span></h1>
+  </div>
+</section>
+
+<section class="qband curve">
+<div class="wrap">
+  <form class="quick" id="qf" novalidate data-yj-form>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="q-head"><h2>간편 상담</h2><p class="note"><span data-k="reply"></span> 안에 담당자가 전화드립니다.</p></div>
+    <div class="f"><label for="q-name">이름 <span class="req">*</span></label><input type="text" id="q-name" name="name" autocomplete="name" aria-describedby="q-name-e"><span class="err" id="q-name-e"></span></div>
+    <div class="f"><label for="q-tel">연락처 <span class="req">*</span></label><input type="tel" id="q-tel" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="q-tel-e"><span class="err" id="q-tel-e"></span></div>
+    <div class="f"><label for="q-area">희망 지역 <span class="req">*</span></label><select id="q-area" name="area" aria-describedby="q-area-e"></select><span class="err" id="q-area-e"></span></div>
+    <div class="q-agree"><label class="agree"><input type="checkbox" id="q-ok" name="ok" aria-describedby="q-ok-e"><span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></span></label>
+    <span class="err" id="q-ok-e"></span>
+    <details class="terms"><summary>동의 내용 보기</summary><div data-terms></div></details></div>
+    <button class="btn" type="submit">상담 신청하기</button>
+  </form>
+</div></section>
+
+<section class="sec" id="why" style="padding-top:clamp(48px,6vw,88px)"><div class="wrap">
+  <div class="head">
+    <h2>매장과 운영</h2>
+    <p class="sub">본사 공장이 반죽을 냉동 생지로 만들어 매일 아침 보냅니다. 매장은 발효와 굽기, 진열을 맡습니다. 2019년에 첫 직영점을 열었습니다.</p>
+  </div>
+  <div class="nums">
+    <div><b>15~20<small>평</small></b><h3>매장 크기</h3><p>오븐 2~3대와 빵 진열대가 들어가는 표준 도면입니다.</p></div>
+    <div><b>2<small>번</small></b><h3>하루 굽는 횟수</h3><p>아침 7시와 오후 3시에 구워 진열합니다.</p></div>
+    <div><b>4<small>주</small></b><h3>제빵 교육</h3><p>제빵 경험이 없어도 본사 교육장에서 굽기부터 배웁니다.</p></div>
+  </div>
+
+  <div class="fmt-head"><h3>매장 형태 세 가지</h3><p class="note">창업비용은 아래 '창업비용'에서 평수별로 볼 수 있습니다.</p></div>
+  <div class="fmts">
+    <figure class="fmt wide">
+      <div class="ph fx"><img src="https://images.unsplash.com/photo-1711672284661-bd70e38f31b2?auto=format&amp;fit=crop&amp;q=75&amp;w=1400" srcset="https://images.unsplash.com/photo-1711672284661-bd70e38f31b2?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1711672284661-bd70e38f31b2?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w, https://images.unsplash.com/photo-1711672284661-bd70e38f31b2?auto=format&amp;fit=crop&amp;q=75&amp;w=1400 1400w, https://images.unsplash.com/photo-1711672284661-bd70e38f31b2?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w" sizes="(min-width:641px) 92vw, 100vw" width="1920" height="1280" alt="빵 선반과 계산대, 유리 진열대가 있는 밝은 빵집" loading="lazy" decoding="async"></div>
+      <figcaption class="fmt-cap"><b>표준형</b><ul class="chips"><li>18평</li><li>좌석 6석</li><li>오븐 3대</li><li>3명 운영</li></ul><p>가장 많이 여는 형태입니다. 빵 진열대 두 면과 작은 창가 자리를 둡니다.</p></figcaption>
+    </figure>
+    <figure class="fmt">
+      <div class="ph fx"><img src="https://images.unsplash.com/photo-1771498637378-c5ff74b70b52?auto=format&amp;fit=crop&amp;q=75&amp;w=960" srcset="https://images.unsplash.com/photo-1771498637378-c5ff74b70b52?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1771498637378-c5ff74b70b52?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w, https://images.unsplash.com/photo-1771498637378-c5ff74b70b52?auto=format&amp;fit=crop&amp;q=75&amp;w=1400 1400w" sizes="(min-width:641px) 46vw, 100vw" width="1400" height="933" alt="나무 틀 유리 진열장에 빵이 놓인 작은 빵집" loading="lazy" decoding="async"></div>
+      <figcaption class="fmt-cap"><b>테이크아웃형</b><ul class="chips"><li>15평</li><li>좌석 없음</li><li>오븐 2대</li><li>3명 운영</li></ul><p>역 앞이나 주택가 골목처럼 사 가는 손님이 많은 자리에 맞습니다.</p></figcaption>
+    </figure>
+    <figure class="fmt low">
+      <div class="ph fx"><img src="https://images.unsplash.com/photo-1777709350429-d152848a698e?auto=format&amp;fit=crop&amp;q=75&amp;w=960" srcset="https://images.unsplash.com/photo-1777709350429-d152848a698e?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1777709350429-d152848a698e?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w, https://images.unsplash.com/photo-1777709350429-d152848a698e?auto=format&amp;fit=crop&amp;q=75&amp;w=1400 1400w" sizes="(min-width:641px) 46vw, 100vw" width="1400" height="1050" alt="유리 덮개를 씌운 빵 진열대 옆 나무 의자" loading="lazy" decoding="async"></div>
+      <figcaption class="fmt-cap"><b>카페형</b><ul class="chips"><li>20평</li><li>좌석 12석</li><li>오븐 3대</li><li>4명 운영</li></ul><p>커피와 함께 앉아 먹는 손님을 받습니다. 아파트 단지 상가에 많이 엽니다.</p></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec dark curve voices" aria-labelledby="v-h"><div class="wrap">
+  <h2 class="vh" id="v-h">점주의 말</h2>
+  <blockquote class="bigq"><p>“제빵은 처음이었어요. <img class="inl" src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&amp;fit=crop&amp;q=70&amp;w=240&amp;h=124" width="240" height="124" alt="" loading="lazy" decoding="async">4주 교육을 받고, 지금은 아침 7시 첫 빵을 <img class="inl" src="https://images.unsplash.com/photo-1793803961485-42ff9babcda5?auto=format&amp;fit=crop&amp;q=70&amp;w=240&amp;h=124" width="240" height="124" alt="" loading="lazy" decoding="async">제 손으로 굽습니다.”</p><cite>망원점 점주, 2024년 개점</cite></blockquote>
+  <blockquote class="smallq"><p>“반죽이 매일 공장에서 오니 새벽에 나올 일이 없어요. <img class="inl" src="https://images.unsplash.com/photo-1782395599354-450fc458da34?auto=format&amp;fit=crop&amp;q=70&amp;w=240&amp;h=124" width="240" height="124" alt="" loading="lazy" decoding="async">손님은 오후 3시 두 번째 굽기 때 가장 많습니다.”</p><cite>광교점 점주, 카페에서 전환, 2023년 개점</cite></blockquote>
+  <p class="note">예시 문구입니다.</p>
+</div></section>
+
+<section class="sec curve" id="sales"><div class="wrap">
+  <div class="head">
+    <h2>매출</h2>
+    <p class="sub">2025년 정보공개서와 같은 자료입니다.</p>
+  </div>
+  <div class="sales">
+    <div>
+      <p class="note">가맹점 연평균 매출 (2025년 1~12월)</p>
+      <div class="big" data-k="avg"></div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="basis">
+      <h3>근거</h3>
+      <ol>
+        <li>1년 이상 영업한 가맹점 <b data-k="base"></b>의 2025년 1~12월 POS 매출을 평균했습니다.</li>
+        <li>연평균 이상을 낸 가맹점은 <b data-k="above"></b>입니다.</li>
+        <li>점포 매출은 입지·면적·매장 형태에 따라 다르며, 이보다 낮을 수 있습니다. 매출을 보장하지 않습니다.</li>
+        <li>계약 전에 예상매출액 산정서를 서면으로 드립니다. 산출 근거 자료는 본사에서 열람할 수 있습니다.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="stores">
+  <div class="wrap">
+    <div class="head">
+      <h2>매장 현황</h2>
+      <div>
+        <dl class="tally"><div><dt>운영 중</dt><dd data-k="stores"></dd></div><div><dt>오픈 예정</dt><dd data-k="soon"></dd></div></dl>
+        <p class="note"><span data-k="storesDate"></span>. 매장을 누르면 네이버 플레이스가 새 창으로 열립니다.</p>
+      </div>
+    </div>
+  </div>
+  <!-- 매장마다 li 하나. 운영 중은 a.store의 href에 그 매장 네이버 플레이스 공유 주소(naver.me/…)를 넣고, 사진은 본사가 쓸 권리가 있는 매장 사진을 쓴다.
+       오픈 예정은 div.store.soon(링크 없음). '오픈 예정' 숫자는 soon 카드 수로 자동 계산. 실제 페이지에서는 .reel의 data-demo를 지운다. -->
+  <div class="reel" data-demo>
+  <ul class="reel-track">
+    <li><a class="store" href="#stores" target="_blank" rel="noopener"><span class="st-ph"><img src="https://images.unsplash.com/photo-1738866299755-6ef45d3fc01e?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1738866299755-6ef45d3fc01e?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1738866299755-6ef45d3fc01e?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1738866299755-6ef45d3fc01e?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1364px) 300px, (min-width:1019px) 22vw, 224px" width="640" height="960" alt="조명 아래 빵이 줄지어 놓인 빵집 진열대" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>망원점</b><span class="st-meta"><span>서울 마포구</span><span>15평</span><span>2024년 개점</span></span><span class="st-go">플레이스 보기</span></a></li>
+    <li><a class="store" href="#stores" target="_blank" rel="noopener"><span class="st-ph"><img src="https://images.unsplash.com/photo-1620830958756-46335282c574?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1620830958756-46335282c574?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1620830958756-46335282c574?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1620830958756-46335282c574?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1364px) 300px, (min-width:1019px) 22vw, 224px" width="960" height="640" alt="초록 창틀 너머 바구니에 담긴 크루아상" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>광교점</b><span class="st-meta"><span>경기 수원시</span><span>18평</span><span>2023년 개점</span></span><span class="st-go">플레이스 보기</span></a></li>
+    <li><a class="store" href="#stores" target="_blank" rel="noopener"><span class="st-ph"><img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1364px) 300px, (min-width:1019px) 22vw, 224px" width="960" height="640" alt="유리 진열장 선반마다 놓인 페이스트리" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>해운대점</b><span class="st-meta"><span>부산 해운대구</span><span>20평</span><span>2025년 개점</span></span><span class="st-go">플레이스 보기</span></a></li>
+    <li><a class="store" href="#stores" target="_blank" rel="noopener"><span class="st-ph"><img src="https://images.unsplash.com/photo-1732565729552-994c6af761e3?auto=format&amp;fit=crop&amp;q=75&amp;w=640" srcset="https://images.unsplash.com/photo-1732565729552-994c6af761e3?auto=format&amp;fit=crop&amp;q=75&amp;w=400 400w, https://images.unsplash.com/photo-1732565729552-994c6af761e3?auto=format&amp;fit=crop&amp;q=75&amp;w=640 640w, https://images.unsplash.com/photo-1732565729552-994c6af761e3?auto=format&amp;fit=crop&amp;q=75&amp;w=960 960w" sizes="(min-width:1364px) 300px, (min-width:1019px) 22vw, 224px" width="640" height="960" alt="철제 선반에 놓인 큰 빵 덩어리" loading="lazy" decoding="async"></span><span class="st-tag">운영 중</span><b>둔산점</b><span class="st-meta"><span>대전 서구</span><span>18평</span><span>2024년 개점</span></span><span class="st-go">플레이스 보기</span></a></li>
+    <li><div class="store soon"><span class="st-ph"><span class="st-when">2027년 1월</span></span><span class="st-tag">오픈 예정</span><b>평택 고덕점</b><span class="st-meta"><span>경기 평택시</span><span>15평</span></span></div></li>
+    <li><div class="store soon"><span class="st-ph"><span class="st-when">2027년 2월</span></span><span class="st-tag">오픈 예정</span><b>전주 효자점</b><span class="st-meta"><span>전북 전주시</span><span>18평</span></span></div></li>
+  </ul>
+  </div>
+  <div class="wrap reel-foot">
+    <p class="note" id="reel-msg" role="status"></p>
+    <button class="reel-pause" type="button" hidden>멈춤</button>
+  </div>
+</section>
+
+<section class="sec dark curve" id="cost"><div class="wrap">
+  <div class="head">
+    <h2>창업비용</h2>
+    <p class="sub">정보공개서에 등록한 금액입니다. 평수를 고르면 금액이 바뀝니다.</p>
+  </div>
+  <div class="cost-grid">
+    <div>
+      <div class="tabs" id="tabs" role="group" aria-label="매장 크기 고르기"></div>
+      <div class="receipt" aria-live="polite">
+        <div class="sign" data-k="name"></div>
+        <div class="rhd" id="r-hd"></div>
+        <div id="r-rows"></div>
+      </div>
+    </div>
+    <div class="extra">
+      <div>
+        <h3>점포마다 다른 비용</h3>
+        <ul>
+          <li>점포 임차 보증금·권리금·월세</li>
+          <li>철거, 오븐용 전기 증설, 급배수·배기 공사 <span class="tag">현장 실측 후 견적</span></li>
+          <li>냉난방기 <span class="tag">기존 설비 쓰면 없음</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>매달 드는 비용</h3>
+        <ul>
+          <li>로열티 월 30만원 (정액)</li>
+          <li>광고분담금 없음</li>
+          <li>생지와 재료는 본사 공급가로 구매. 품목별 공급 마진은 정보공개서에 공개</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec curve" id="support"><div class="wrap">
+  <div class="head">
+    <h2>본사 지원</h2>
+  </div>
+  <div class="sup">
+    <div><h3>4주 제빵 교육</h3><p>본사 교육장에서 발효, 굽기, 진열을 배웁니다. 점주와 직원 한 명까지 무료입니다.</p></div>
+    <div><h3>매일 생지 배송</h3><p>본사 공장에서 만든 냉동 생지를 매일 아침 냉동차로 보냅니다.</p></div>
+    <div><h3>오픈 첫 주 함께 굽기</h3><p>본사 제빵 담당이 오픈 첫 7일 동안 매장에서 같이 굽습니다. 그 뒤에는 월 1회 찾아갑니다.</p></div>
+    <div><h3>오픈 첫 달 광고</h3><p>네이버 플레이스 광고비의 절반을 본사가 냅니다.<span class="cond">조건: 오픈일부터 30일, 점포당 100만원까지</span></p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="steps"><div class="wrap">
+  <h2>오픈까지 9~12주</h2>
+  <ol class="steps">
+    <li><b>상담 신청</b><span>담당자가 영업일 기준 하루 안에 전화</span></li>
+    <li><b>본사 미팅과 직영점 방문</b><span>1주 안</span></li>
+    <li><b>점포 찾기와 상권 확인</b><span>2~4주</span></li>
+    <li class="key"><b>정보공개서 받고 14일 검토</b><span>법에 따라 14일이 지나야 계약할 수 있습니다</span></li>
+    <li><b>가맹 계약</b><span>계약 전에 예상매출액 산정서를 서면으로 전달</span></li>
+    <li><b>인테리어와 오븐 설치</b><span>3~4주</span></li>
+    <li><b>4주 제빵 교육</b><span>공사 기간에 함께 진행</span></li>
+    <li><b>오픈과 현장 지원</b><span>오픈 첫 7일 본사 제빵 담당이 함께 굽기</span></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>제빵 경험이 없어도 할 수 있나요?</summary><p>네. 반죽은 본사 공장에서 만들어 보내고, 매장은 발효와 굽기, 마무리를 합니다. 4주 교육에서 오븐 다루는 법부터 배웁니다.</p></details>
+    <details><summary>제빵 자격증이 있어야 하나요?</summary><p>점주에게 자격증을 요구하지 않습니다. 다만 영업 신고 전에 식품위생교육을 받아야 합니다. 상담 때 신고 순서를 함께 안내합니다.</p></details>
+    <details><summary>몇 명이 일해야 하나요?</summary><p>15평과 18평은 굽는 사람 1명, 판매 2명을 권합니다. 20평 카페형은 4명입니다. 시간대별 인원표를 상담 때 드립니다.</p></details>
+    <details><summary>새벽에 나와야 하나요?</summary><p>첫 굽기가 아침 7시라 6시쯤 나와 오븐을 예열합니다. 반죽은 공장에서 오기 때문에 새벽에 반죽할 일은 없습니다.</p></details>
+    <details><summary>남은 빵은 어떻게 하나요?</summary><p>오후에 굽는 양은 오전 판매량을 보고 정합니다. 마감 할인과 폐기 수량을 POS에 남기면 본사가 다음 주문량을 함께 맞춥니다.</p></details>
+    <details><summary>영업지역은 보호되나요?</summary><p>네. 기본 반경 500m 안에는 같은 브랜드 가맹점을 새로 내지 않습니다. 정확한 범위는 정보공개서와 계약서에 있습니다.</p></details>
+    <details><summary>점포 임차 비용도 창업비용에 들어 있나요?</summary><p>아니요. 보증금·권리금·월세는 점포마다 달라 창업비용에서 뺐습니다.</p></details>
+    <details><summary>매출이 보장되나요?</summary><p>보장하지 않습니다. 매출 자료는 근거와 함께 공개하고, 계약 전 예상매출액 산정서를 서면으로 드립니다.</p></details>
+  </div>
+</div></section>
+
+<section class="sec dark curve" id="apply"><div class="wrap apply-grid">
+  <div>
+    <h2>창업 상담</h2>
+    <p class="sub" style="margin-top:16px">상담 때 다음 자료를 드립니다.</p>
+    <ul class="get">
+      <li>희망 지역의 가맹점 현황과 빈 상권</li>
+      <li>평수별 창업비용 견적</li>
+      <li>정보공개서와 창업 안내서</li>
+    </ul>
+    <p class="contact">전화 상담<b data-k="phone"></b></p>
+    <p class="note" style="margin-top:8px">평일 9시~18시. 카카오톡 채널 '<span data-k="kakao"></span>'에서도 상담합니다.</p>
+  </div>
+  <form class="panel" id="ff" novalidate data-yj-form>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="prog" aria-hidden="true"><span class="on" id="p1">1. 연락처</span><span id="p2">2. 창업 조건 (선택)</span></div>
+    <div id="s1">
+      <div class="f"><label for="f-name">이름 <span class="req">*</span></label><input type="text" id="f-name" autocomplete="name" aria-describedby="f-name-e"><span class="err" id="f-name-e"></span></div>
+      <div class="two">
+        <div class="f"><label for="f-tel">연락처 <span class="req">*</span></label><input type="tel" id="f-tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="f-tel-e"><span class="err" id="f-tel-e"></span></div>
+        <div class="f"><label for="f-area">희망 지역 <span class="req">*</span></label><select id="f-area" aria-describedby="f-area-e"></select><span class="err" id="f-area-e"></span></div>
+      </div>
+      <label class="agree"><input type="checkbox" id="f-ok" aria-describedby="f-ok-e"><span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></span></label>
+      <span class="err" id="f-ok-e"></span>
+      <details class="terms"><summary>동의 내용 보기</summary><div data-terms></div></details>
+      <label class="agree" style="margin-bottom:20px"><input type="checkbox" id="f-mk"><span>창업 소식 문자 받기 (선택)</span></label>
+      <button class="btn full" type="button" id="next">다음</button>
+    </div>
+    <div id="s2" hidden>
+      <p class="note" style="margin-bottom:18px">모두 선택 항목입니다. 비워 두고 신청해도 됩니다.</p>
+      <div class="f"><fieldset class="pick"><legend>점포가 있나요?</legend>
+        <input type="radio" name="shop" id="sh1" value="있음"><label for="sh1">있음</label>
+        <input type="radio" name="shop" id="sh2" value="없음"><label for="sh2">없음</label>
+        <input type="radio" name="shop" id="sh3" value="알아보는 중"><label for="sh3">알아보는 중</label></fieldset></div>
+      <div class="f"><fieldset class="pick"><legend>점포비를 뺀 창업 예산</legend>
+        <input type="radio" name="budget" id="b1" value="1억 1천만원 이하"><label for="b1">1억 1천만원 이하</label>
+        <input type="radio" name="budget" id="b2" value="1억 1천~1억 3천만원"><label for="b2">1억 1천~1억 3천만원</label>
+        <input type="radio" name="budget" id="b3" value="1억 3천만원 이상"><label for="b3">1억 3천만원 이상</label></fieldset></div>
+      <div class="f"><fieldset class="pick"><legend>창업 형태</legend>
+        <input type="radio" name="kind" id="k1" value="신규"><label for="k1">처음 창업</label>
+        <input type="radio" name="kind" id="k2" value="업종 변경"><label for="k2">하던 가게 바꾸기</label>
+        <input type="radio" name="kind" id="k3" value="양수"><label for="k3">기존 가맹점 인수</label></fieldset></div>
+      <div class="two">
+        <div class="f"><label for="f-when">희망 오픈 시기</label><select id="f-when"><option value="">선택 안 함</option><option>3개월 안</option><option>6개월 안</option><option>아직 모름</option></select></div>
+        <div class="f"><label for="f-from">처음 알게 된 곳</label><select id="f-from"><option value="">선택 안 함</option><option>매장 방문</option><option>인터넷 검색</option><option>SNS 광고</option><option>창업박람회</option><option>지인 소개</option></select></div>
+      </div>
+      <div class="f"><label for="f-msg">궁금한 점</label><textarea id="f-msg" maxlength="500"></textarea></div>
+      <div class="actions"><button class="btn ghost" type="button" id="back">이전</button><button class="btn" type="submit">상담 신청하기</button></div>
+    </div>
+    <div id="s3" hidden></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><a class="logo" href="#top"><span data-k="name"></span></a><p>가맹 상담 <span data-k="phone"></span><br>평일 9시~18시</p><p class="credit">사진: Unsplash 무료 사진 (첫 화면 <a href="https://unsplash.com/photos/EjNlELxM98k">노트북</a>, <a href="https://unsplash.com/photos/586PLCuMXeo">휴대폰</a>, 매장 형태 <a href="https://unsplash.com/photos/IYjXGUpJH74">1</a>, <a href="https://unsplash.com/photos/neS6oUdjpC4">2</a>, <a href="https://unsplash.com/photos/GAineoqNbbI">3</a>, 점주의 말 <a href="https://unsplash.com/photos/tOYiQxF9-Ys">1</a>, <a href="https://unsplash.com/photos/subJ_TIJFt8">2</a>, <a href="https://unsplash.com/photos/f6cMflwnGQM">3</a>, 매장 현황 <a href="https://unsplash.com/photos/oCC36PMyh2g">1</a>, <a href="https://unsplash.com/photos/ZIjdTtJ4YOs">2</a>, <a href="https://unsplash.com/photos/go3DT3PpIw4">3</a>, <a href="https://unsplash.com/photos/UVNguozJOPE">4</a>)</p></div>
+  <dl>
+    <dt>가맹본부</dt><dd>(주)밀볕푸드 (가상 회사)</dd>
+    <dt>대표</dt><dd>이예시</dd>
+    <dt>사업자등록번호</dt><dd>000-00-00000</dd>
+    <dt>정보공개서</dt><dd>등록번호 <span data-k="disclosure"></span>, 공정거래위원회 가맹사업거래 사이트에서 열람</dd>
+    <dt>주소</dt><dd>서울특별시 예시구 예시로 31</dd>
+    <dt>개인정보</dt><dd><a href="#apply">개인정보처리방침</a></dd>
+  </dl>
+  <p class="made">제작 브랜드리움 <a href="https://brandrium.kr/" target="_blank" rel="noopener">brandrium.kr</a></p>
+</div></footer>
+
+<nav class="dock" aria-label="빠른 상담">
+  <a class="btn ghost" data-tel href="#">전화</a>
+  <a class="btn ghost" href="#apply">카톡</a>
+  <a class="btn" href="#apply">상담 신청</a>
+</nav>
+
+<script>
+{
+// ② 업체마다 바꾸는 내용: 이름·숫자는 여기 한 곳에서만 바꾼다 (페이지 안 숫자 불일치 방지)
+const B = {
+  name: '밀볕당',
+  stores: 38, storesDate: '2026년 11월 30일 기준', disclosure: '2025-0000000',
+  phone: '02-000-0000', kakao: '밀볕당창업', reply: '영업일 기준 하루',
+  regions: [['서울', 12, 46800], ['경기', 14, 41500], ['광역시', 8, 37200], ['그 외', 4, 32600]], // [지역, 점포 수, 연평균 매출(만원)]
+  above: 16,
+  plans: [ // label: 탭과 첫 화면에 쓰는 매장 크기(평·석 등 업종에 맞게)
+    {label: '15평', items: [['가맹비', 800], ['교육비', 400, '4주, 점주와 직원 1명'], ['계약 이행보증금', 300, '계약 종료 시 반환'], ['인테리어', 3300, '평당 220만원'], ['제빵 설비', 4200, '데크 오븐 1대, 컨벡션 오븐 1대, 발효기, 냉동고'], ['진열대·집기', 900, '빵 진열대, 냉장 쇼케이스'], ['간판', 400], ['첫 생지·포장재', 500], ['POS·주문 시스템', 200]]},
+    {label: '18평', items: [['가맹비', 800], ['교육비', 400, '4주, 점주와 직원 1명'], ['계약 이행보증금', 300, '계약 종료 시 반환'], ['인테리어', 3960, '평당 220만원'], ['제빵 설비', 4800, '데크 오븐 2대, 컨벡션 오븐 1대, 발효기, 냉동고'], ['진열대·집기', 1100, '빵 진열대 2면, 냉장 쇼케이스, 좌석 6석'], ['간판', 450], ['첫 생지·포장재', 600], ['POS·주문 시스템', 200]]},
+    {label: '20평', items: [['가맹비', 800], ['교육비', 400, '4주, 점주와 직원 1명'], ['계약 이행보증금', 300, '계약 종료 시 반환'], ['인테리어', 4400, '평당 220만원'], ['제빵 설비', 4800, '데크 오븐 2대, 컨벡션 오븐 1대, 발효기, 냉동고'], ['진열대·집기', 1500, '빵 진열대 2면, 냉장 쇼케이스, 좌석 12석, 커피 머신'], ['간판', 500], ['첫 생지·포장재', 650], ['POS·주문 시스템', 200]]}
+  ],
+  areas: ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주']
+};
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('ko-KR');
+const won = m => { const e = Math.floor(m / 10000), r = m % 10000; return e ? `${e}억${r ? ' ' + fmt(r) + '만' : ''}원` : `${fmt(r)}만원`; };
+const sum = p => p.items.reduce((a, i) => a + i[1], 0);
+const base = B.regions.reduce((a, r) => a + r[1], 0);
+const avg = Math.round(B.regions.reduce((a, r) => a + r[1] * r[2], 0) / base / 100) * 100;
+const okPhone = v => /^0\d{8,10}$/.test(v.replace(/\D/g, ''));
+console.assert(okPhone('010-1234-5678') && okPhone('02-123-4567') && !okPhone('1234') && !okPhone('abc'), 'okPhone');
+console.assert(sum(B.plans[0]) === 11000 && sum(B.plans[2]) === 13550 && avg === 41300 && won(41300) === '4억 1,300만원', 'cost math');
+
+const V = {name: B.name, stores: `${B.stores}곳`, soon: `${document.querySelectorAll('.reel-track .soon').length}곳`, storesDate: B.storesDate, avg: won(avg), min: won(sum(B.plans[0])), minLabel: `${B.plans[0].label} 창업비용`, disclosure: B.disclosure, phone: B.phone, kakao: B.kakao, reply: B.reply, base: `${base}곳`, above: `${B.above}곳(${Math.round(B.above / base * 100)}%)`};
+document.querySelectorAll('[data-k]').forEach(el => { el.textContent = V[el.dataset.k]; });
+document.querySelectorAll('[data-tel]').forEach(a => { a.href = 'tel:' + B.phone.replace(/\D/g, ''); a.setAttribute('aria-label', '전화 상담 ' + B.phone); });
+
+const max = Math.max(...B.regions.map(r => r[2]));
+$('#bars').innerHTML = B.regions.map(([n, c, v], i) => `<div class="bar" style="--k:${i};--w:${(v / max * 100).toFixed(1)}%"><span>${n}</span><i></i><em>${won(v)}<small>${c}곳 평균</small></em></div>`).join('');
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: 0.4 });
+seen.observe($('#bars'));
+
+// 머리: 메뉴 열기(태블릿·휴대폰), 스크롤하면 얇게, 지금 보는 구역에 밑줄
+const hd = $('.top'), mb = $('.menu-btn');
+const menu = o => { hd.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); };
+mb.addEventListener('click', () => menu(!hd.classList.contains('open')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && hd.classList.contains('open')) { menu(false); mb.focus(); } });
+const navs = [...document.querySelectorAll('.nav a')];
+navs.forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('scroll', () => hd.classList.toggle('scrolled', scrollY > 40), { passive: true });
+// 사진: 화면 아래에서 올라올수록 진해진다(움직임 줄이기 설정이면 처음부터 진하게)
+const fx = [...document.querySelectorAll('.fx')];
+const tone = () => { const h = innerHeight; fx.forEach(el => el.style.setProperty('--p', Math.min(1, Math.max(0, (h - el.getBoundingClientRect().top) / (h * .65))).toFixed(3))); };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone); tone(); }
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), { rootMargin: '-45% 0px -50% 0px' });
+navs.forEach(a => { const t = document.querySelector(a.hash); if (t) spy.observe(t); });
+// 매장 현황: 화면에 보이면 천천히 옆으로 흐른다. 끌면 넘어가고, 손 떼고 2.5초 뒤 다시 흐른다. 움직임 줄이기 설정이면 손으로만 넘긴다
+const reel = $('.reel'), rmsg = $('#reel-msg');
+if (reel.hasAttribute('data-demo')) reel.addEventListener('click', e => { const a = e.target.closest('a.store'); if (!a) return; e.preventDefault(); rmsg.textContent = `예시라 이동하지 않습니다. 실제 페이지에서는 ${B.name} ${a.querySelector('b').textContent}의 네이버 플레이스가 새 창으로 열립니다.`; });
+const track = reel.firstElementChild, rbtn = $('.reel-pause');
+// transform으로 옮긴다(scrollLeft는 정수 픽셀로만 움직여 떨린다). 끌어서 넘기기·관성, 마우스를 올리거나 키보드로 고르면 멈춤 — 기본 틀(솥담 시안)의 runReel과 같은 코드
+const runReel = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !track.children.length) return;
+  const n = track.children.length;
+  [...track.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; }); /* inert는 마우스 클릭까지 막아 복사 카드 링크가 안 열림 → 키보드 순서에서만 뺀다 */ track.append(c); }); // 끝없이 돌게 한 벌 더(읽기 프로그램·탭 이동은 건너뜀)
+  track.querySelectorAll('a,img').forEach(el => { el.draggable = false; });
+  reel.classList.add('auto');
+  let x = 0, v = 0, L = 1, run = true, hover = false, focus = false, vis = false, hold = 0, last = 0, drag = null, moved = 0;
+  const SPEED = .03; // 1초에 30px
+  const measure = () => { L = track.children[n].offsetLeft - track.children[0].offsetLeft || 1; };
+  const paint = () => { x = ((x % L) + L) % L; track.style.transform = `translate3d(${-x}px,0,0)`; };
+  measure(); new ResizeObserver(measure).observe(track);
+  reel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  reel.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; hold = Math.max(hold, performance.now() + 600); } });
+  reel.addEventListener('pointerdown', e => { if (e.button) return; drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: e.timeStamp, on: false }; v = 0; moved = 0; });
+  reel.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.sx;
+    if (!drag.on) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(e.clientY - drag.sy) > Math.abs(dx)) { drag = null; return; } // 세로로 밀면 페이지 스크롤
+      drag.on = true; reel.setPointerCapture(e.pointerId); reel.classList.add('drag');
+    }
+    const dt = Math.max(1, e.timeStamp - drag.lt);
+    v = -(e.clientX - drag.lx) / dt; drag.lx = e.clientX; drag.lt = e.timeStamp;
+    x = drag.x0 - dx; moved = Math.abs(dx); paint();
+  });
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.on) { reel.classList.remove('drag'); if (e.timeStamp - drag.lt > 80) v = 0; hold = performance.now() + 2500; } else v = 0;
+    drag = null;
+  };
+  reel.addEventListener('pointerup', end); reel.addEventListener('pointercancel', end);
+  reel.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true); // 끌다가 놓은 건 누른 게 아니다
+  reel.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); v = 0; x += e.deltaX; paint(); hold = performance.now() + 2500; }, { passive: false });
+  reel.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return; // 마우스로 누른 링크의 포커스는 빼고 키보드로 고를 때만
+    focus = true;
+    const c = e.target.closest('.store'); if (!c) return;
+    const r = c.getBoundingClientRect(), R = reel.getBoundingClientRect();
+    if (r.left < R.left + 24 || r.right > R.right - 24) { x += r.left - R.left - 48; paint(); } // 키보드로 고른 매장이 화면 안에 오게
+  });
+  reel.addEventListener('focusout', () => { focus = false; hold = performance.now() + 2500; });
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(reel);
+  rbtn.hidden = false;
+  rbtn.addEventListener('click', () => { run = !run; rbtn.textContent = run ? '멈춤' : '다시 움직이기'; });
+  const step = t => {
+    const dt = Math.min(t - last, 64); last = t;
+    if (vis && !document.hidden && !(drag && drag.on)) {
+      if (Math.abs(v) > .02) { x += v * dt; v *= Math.pow(.94, dt / 16); paint(); } // 손 뗀 뒤 관성
+      else if (run && !hover && !focus && t > hold) { v = 0; x += dt * SPEED; paint(); }
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+runReel();
+
+const opts = '<option value="">시·도 선택</option>' + B.areas.map(a => `<option>${a}</option>`).join('');
+$('#q-area').innerHTML = opts; $('#f-area').innerHTML = opts;
+const terms = '<table><tr><th>목적</th><td>가맹 창업 상담 접수와 연락</td></tr><tr><th>항목</th><td>필수: 이름, 연락처, 희망 지역 / 선택: 점포 보유, 예산, 창업 형태, 오픈 시기, 알게 된 곳, 문의 내용</td></tr><tr><th>보유 기간</th><td>상담 종료 후 1년 (가맹계약을 맺으면 관계 법령에 따른 기간)</td></tr><tr><th>거부 권리</th><td>동의하지 않을 수 있습니다. 다만 동의하지 않으면 상담 신청을 받을 수 없습니다.</td></tr></table>';
+document.querySelectorAll('[data-terms]').forEach(d => { d.innerHTML = terms; });
+
+let cur = 0;
+const tabs = $('#tabs');
+tabs.innerHTML = B.plans.map((p, i) => `<button type="button" data-i="${i}">${p.label}</button>`).join('');
+const drawCost = () => {
+  const p = B.plans[cur];
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === cur)));
+  $('#r-hd').textContent = `${p.label} 매장 창업비용 (단위: 원, VAT 별도)`;
+  $('#r-rows').innerHTML = p.items.map(([n, v, s]) => `<div class="row"><span>${n}</span><span class="dots"></span><b>${fmt(v * 10000)}</b>${s ? `<small>${s}</small>` : ''}</div>`).join('') +
+    `<div class="row sum"><span>합계</span><span class="dots"></span><b>${fmt(sum(p) * 10000)}</b></div>`;
+};
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; drawCost(); } });
+drawCost();
+
+const setErr = (id, msg) => { const el = $('#' + id); el.setAttribute('aria-invalid', msg ? 'true' : 'false'); $('#' + id + '-e').textContent = msg; return !msg; };
+const check = p => [
+  setErr(p + '-name', $('#' + p + '-name').value.trim() ? '' : '이름을 적어 주세요.'),
+  setErr(p + '-tel', okPhone($('#' + p + '-tel').value) ? '' : '연락처를 숫자로 적어 주세요. 예: 010-1234-5678'),
+  setErr(p + '-area', $('#' + p + '-area').value ? '' : '희망 지역을 골라 주세요.'),
+  setErr(p + '-ok', $('#' + p + '-ok').checked ? '' : '상담을 받으려면 개인정보 수집·이용 동의가 필요합니다.')
+].every(Boolean);
+const doneMsg = (name, demo) => `<div class="done" role="status"><strong>${name.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')}님, 상담 신청을 받았습니다.</strong>${B.reply} 안에 담당자가 전화드립니다.${demo ? ' (예시 페이지라 실제로 보내지지 않습니다.)' : ''}</div>`;
+const failMsg = () => `<p class="err" role="alert">신청을 보내지 못했습니다. 잠시 후 다시 신청하시거나 ${B.phone}번으로 전화해 주세요.</p>`;
+const CONSENT = 'privacy-2026-12'; // 동의문을 바꾸면 버전도 바꾼다
+// 추적 코드(t.js)가 없으면(시안 단독 보기) 예시로만 처리
+const send = (f, hp) => (window.YJ ? window.YJ.lead({ ...f, hp }, CONSENT) : Promise.resolve({ ok: true, demo: true }));
+
+$('#qf').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!check('q')) return $('#qf [aria-invalid=true]').focus();
+  ['name', 'tel', 'area'].forEach(k => { $('#f-' + k).value = $('#q-' + k).value; });
+  const btn = $('#qf button[type=submit]'); btn.disabled = true;
+  send({ name: $('#q-name').value.trim(), phone: $('#q-tel').value, region: $('#q-area').value }, $('#qf .hp').value).then(r => {
+    btn.disabled = false;
+    if (!r.ok) return btn.insertAdjacentHTML('beforebegin', failMsg());
+    $('#qf').classList.add('sent');
+    $('#qf').innerHTML = '<h2>간편 상담</h2><div style="margin-top:18px">' + doneMsg($('#f-name').value, r.demo) + '</div><p class="note" style="margin-top:16px"><a href="#apply">점포와 예산을 알려 주시면</a> 견적이 더 정확해집니다.</p>';
+  });
+});
+const step = n => { $('#s1').hidden = n !== 1; $('#s2').hidden = n !== 2; $('#p1').classList.toggle('on', n === 1); $('#p2').classList.toggle('on', n === 2); };
+$('#next').addEventListener('click', () => { if (check('f')) { step(2); $('#sh1').focus(); } else $('#ff [aria-invalid=true]').focus(); });
+$('#back').addEventListener('click', () => { step(1); $('#next').focus(); });
+$('#ff').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!check('f')) { step(1); return $('#ff [aria-invalid=true]').focus(); } // 1단계에서 엔터로 바로 제출돼도 필수칸·동의 확인
+  const pick = n => (document.querySelector(`#ff input[name=${n}]:checked`) || {}).value || '';
+  const extra = { 점포: pick('shop'), 예산: pick('budget'), '창업 형태': pick('kind'), '오픈 시기': $('#f-when').value, '알게 된 곳': $('#f-from').value, '궁금한 점': $('#f-msg').value.trim(), '소식 문자': $('#f-mk').checked ? '받음' : '' };
+  Object.keys(extra).forEach(k => { if (!extra[k]) delete extra[k]; });
+  const btn = $('#ff button[type=submit]'); btn.disabled = true;
+  send({ name: $('#f-name').value.trim(), phone: $('#f-tel').value, region: $('#f-area').value, ...extra }, $('#ff .hp').value).then(r => {
+    btn.disabled = false;
+    if (!r.ok) return $('#s2 .actions').insertAdjacentHTML('beforebegin', failMsg());
+    $('#s1').hidden = $('#s2').hidden = true; $('.prog').hidden = true;
+    $('#s3').hidden = false; $('#s3').innerHTML = doneMsg($('#f-name').value.trim(), r.demo);
+  });
+});
+}
+</script>
+</body>
+</html>
