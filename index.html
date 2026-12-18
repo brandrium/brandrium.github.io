@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>브랜드리움 | 가맹모집 페이지 제작·키워드 세팅·바이럴 마케팅</title>
+<title>프랜차이즈 가맹모집 홈페이지 제작·키워드 세팅 | 브랜드리움</title>
 <meta name="claude:search" content="가맹점 1~20곳 프랜차이즈 본사를 위한 가맹모집 페이지 제작 회사의 소개 사이트입니다. 가는 선으로 그린 가게 거리에 불이 하나씩 켜지는 첫 화면, 키워드 세팅·검색엔진 등록·AI 검색 대응·공유 미리보기·노출 유지 바이럴을 설명하는 검색 노출 칸, 업종마다 디자인이 다른 가맹모집 페이지 예시 아홉 개, 매달 보고하는 여섯 가지 숫자, 광고에 쓰지 않는 말, 예·아니오로 답하는 10문항 가맹 페이지 점검표, 비용 구조, 자주 묻는 질문, 3단계 무료 진단 신청서가 있습니다.">
-<meta name="description" content="가맹점 1~20곳 프랜차이즈 본사를 위한 가맹모집 마케팅. 창업비용을 먼저 보여 주는 가맹모집 페이지 제작, 창업 검색어에 맞춘 키워드 세팅과 검색엔진 등록, 네이버 검색광고, 노출을 이어 가는 블로그 체험단 바이럴, 문의 알림과 기록.">
+<meta name="description" content="가맹점 1~20곳 프랜차이즈 본사의 가맹모집 페이지를 10만 원부터(부가세 별도) 만들고, 키워드 세팅·검색엔진 등록·문의 알림까지 함께합니다. 광고 계약 본사는 제작비 0원.">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0f3a40">
@@ -82,6 +82,9 @@ h3{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.02em;font-w
 .hgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
 .hero h1{font-size:clamp(40px,6.3vw,88px);line-height:1.12;letter-spacing:-.04em}
 .hside .lead{font-size:17.5px}
+.hprice{margin:22px 0 0;font-weight:600;color:var(--ink)}
+.hprice span{white-space:nowrap}
+.hprice .tlink{margin-left:6px;font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:28px}
 .street{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(10px,2.2vw,36px);margin-top:clamp(48px,6vw,84px);align-items:end;border-bottom:1px solid var(--ink)}
 .fac svg{width:100%;height:auto;overflow:visible}
@@ -181,7 +184,7 @@ h3{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.02em;font-w
 .law{background:var(--wall)}
 .law .lead{margin-top:22px}
 .banned{list-style:none;margin:clamp(48px,5vw,72px) 0;padding:0;display:flex;flex-wrap:wrap;gap:14px 44px}
-.banned li{position:relative;font:500 clamp(24px,3.1vw,42px)/1.3 var(--serif);letter-spacing:-.035em;color:#7f8a8b}
+.banned li{position:relative;font:500 clamp(24px,3.1vw,42px)/1.3 var(--serif);letter-spacing:-.035em;color:#6f7a7b}
 .banned li::after{content:"";position:absolute;left:-4px;right:-4px;top:55%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--k) * .2s)}
 .banned.in li::after{transform:scaleX(1)}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);border-top:1px solid var(--ink);padding-top:30px}
@@ -352,6 +355,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
       <h1 id="h-hero">가맹 문의가<br>오는 페이지를<br>만듭니다.</h1>
       <div class="hside">
         <p class="lead">예비 창업자가 검색하는 말로 키워드를 세팅하고, 궁금해하는 순서대로 창업비용과 개설 절차를 보여 줍니다. 들어온 문의는 어느 광고에서 왔는지 적어 본사에 전합니다.</p>
+        <p class="hprice"><span>제작 10만 원부터(부가세 별도)</span> · <span>광고 계약 본사는 0원</span> <a class="tlink" href="franchise-page-price.html">비용 안내</a></p>
         <div class="ctas"><a class="btn" href="#apply">무료 진단 신청</a><a class="tlink" href="#work">하는 일 보기</a></div>
       </div>
     </div>
@@ -374,6 +378,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
 <section class="sec work" id="work" aria-labelledby="h-work">
   <div class="wrap">
     <h2 id="h-work">페이지에서 첫 손님까지</h2>
+    <p class="lead">브랜드리움은 가맹점 1~20곳 프랜차이즈 본사의 가맹모집 홈페이지를 만들고, 예비 창업자가 검색하는 말에 그 페이지가 나오도록 키워드 세팅·검색엔진 등록·바이럴을 하는 회사입니다. 운영은 아키라인입니다.</p>
     <p class="lead">광고부터 문의·상담·계약까지 한 기록으로 이어집니다. <a class="tlink" href="franchise-inquiry-steps.html">단계별 안내 보기</a></p>
     <ol class="steps">
       <li><h3>가맹모집 페이지</h3><p>창업비용표와 매출 근거, 개설 절차와 상담 신청을 한 페이지에 담습니다. 휴대폰에서 먼저 읽히도록 만듭니다.</p></li>
@@ -631,10 +636,10 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         <div class="nav"><button class="btn line" type="button" data-next="1">이전</button><button class="btn" type="button" data-next="3">다음</button></div>
       </div>
       <div class="step" data-step="3" hidden>
-        <div class="fld"><label for="brand">브랜드 이름 <span class="req">*</span></label><input id="brand" maxlength="40" autocomplete="organization"></div>
-        <div class="fld"><label for="nm">담당자 이름 <span class="req">*</span></label><input id="nm" maxlength="30" autocomplete="name"></div>
-        <div class="fld"><label for="tel">연락처 <span class="req">*</span></label><input id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
-        <label class="agree"><input type="checkbox" id="ok"><span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></span></label>
+        <div class="fld"><label for="brand">브랜드 이름 <span class="req">*</span></label><input id="brand" aria-required="true" maxlength="40" autocomplete="organization"></div>
+        <div class="fld"><label for="nm">담당자 이름 <span class="req">*</span></label><input id="nm" aria-required="true" maxlength="30" autocomplete="name"></div>
+        <div class="fld"><label for="tel">연락처 <span class="req">*</span></label><input id="tel" aria-required="true" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
+        <label class="agree"><input type="checkbox" id="ok" aria-required="true"><span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></span></label>
         <details class="terms"><summary>동의 내용 보기</summary><table><tr><th>목적</th><td>무료 진단 상담 접수, 연락, 진단 결과 안내</td></tr><tr><th>항목</th><td>필수: 브랜드 이름, 담당자 이름, 연락처 / 선택: 가맹점 수, 정보공개서 등록 여부, 필요한 서비스, 페이지 점검 결과</td></tr><tr><th>보유 기간</th><td>접수 후 1년 (계약을 맺으면 관계 법령에 따른 기간)</td></tr><tr><th>거부 권리</th><td>동의하지 않을 수 있습니다. 다만 동의하지 않으면 진단 신청을 받을 수 없습니다.</td></tr></table></details>
         <p class="err" id="e3" role="alert"></p>
         <div class="nav"><button class="btn line" type="button" data-next="2">이전</button><button class="btn" type="submit">진단 신청하기</button></div>
