@@ -9,6 +9,7 @@
   const ENDPOINT = (me && me.dataset.endpoint) || EP;
   const INBOX = 'yj_demo_inbox';
   if (!/^[a-z0-9_-]{2,24}$/.test(SITE)) return console.warn('[t.js] data-site 가 없습니다');
+  if (location.protocol === 'file:') return; // 내 컴퓨터에서 파일로 연 시안은 기록하지 않는다
 
   const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (_) { return null; } };
   const rnd = () => Math.random().toString(36).slice(2, 12);
