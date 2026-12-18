@@ -675,7 +675,8 @@ a.store:hover img{transform:scale(1.04)}
       <li>정보공개서와 창업 안내서</li>
     </ul>
     <p class="contact">전화 상담<b data-k="phone"></b></p>
-    <p class="note" style="margin-top:8px">평일 9시~18시. 카카오톡 채널 '<span data-k="kakao"></span>'에서도 상담합니다.</p>
+    <p class="note" style="margin-top:8px">평일 9시~18시. 카카오톡으로도 바로 상담합니다.</p>
+    <p style="margin-top:20px"><a class="btn ghost" href="https://open.kakao.com/o/svKphH0i" target="_blank" rel="noopener">카톡 가맹문의</a></p>
   </div>
   <form class="panel corners" id="ff" novalidate data-yj-form>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -733,7 +734,7 @@ a.store:hover img{transform:scale(1.04)}
 
 <nav class="dock" aria-label="빠른 상담">
   <a class="btn ghost" data-tel href="#">전화</a>
-  <a class="btn ghost" href="#apply">카톡</a>
+  <a class="btn ghost" href="https://open.kakao.com/o/svKphH0i" target="_blank" rel="noopener">카톡</a>
   <a class="btn" href="#apply">상담 신청</a>
 </nav>
 
@@ -743,7 +744,7 @@ a.store:hover img{transform:scale(1.04)}
 const B = {
   name: '등잔',
   stores: 23, storesDate: '2026년 11월 30일 기준', disclosure: '2025-0000000',
-  phone: '02-000-0000', kakao: '등잔창업', reply: '영업일 기준 하루',
+  phone: '0503-7153-4492', reply: '영업일 기준 하루',
   regions: [['서울', 8, 38400], ['경기', 7, 33600], ['광역시', 4, 30200], ['그 외', 2, 26800]], // [지역, 점포 수, 연평균 매출(만원)]
   above: 9,
   plans: [ // label: 탭과 첫 화면에 쓰는 매장 크기(평·석 등 업종에 맞게)
@@ -763,7 +764,7 @@ const okPhone = v => /^0\d{8,10}$/.test(v.replace(/\D/g, ''));
 console.assert(okPhone('010-1234-5678') && okPhone('02-123-4567') && !okPhone('1234') && !okPhone('abc'), 'okPhone');
 console.assert(sum(B.plans[0]) === 6600 && sum(B.plans[2]) === 9350 && avg === 34100 && won(34100) === '3억 4,100만원', 'cost math');
 
-const V = {name: B.name, stores: `${B.stores}곳`, soon: `${document.querySelectorAll('.reel-track .soon').length}곳`, storesDate: B.storesDate, avg: won(avg), min: won(sum(B.plans[0])), minLabel: `${B.plans[0].label} 창업비용`, disclosure: B.disclosure, phone: B.phone, kakao: B.kakao, reply: B.reply, base: `${base}곳`, above: `${B.above}곳(${Math.round(B.above / base * 100)}%)`};
+const V = {name: B.name, stores: `${B.stores}곳`, soon: `${document.querySelectorAll('.reel-track .soon').length}곳`, storesDate: B.storesDate, avg: won(avg), min: won(sum(B.plans[0])), minLabel: `${B.plans[0].label} 창업비용`, disclosure: B.disclosure, phone: B.phone, reply: B.reply, base: `${base}곳`, above: `${B.above}곳(${Math.round(B.above / base * 100)}%)`};
 document.querySelectorAll('[data-k]').forEach(el => { el.textContent = V[el.dataset.k]; });
 document.querySelectorAll('[data-tel]').forEach(a => { a.href = 'tel:' + B.phone.replace(/\D/g, ''); a.setAttribute('aria-label', '전화 상담 ' + B.phone); });
 
