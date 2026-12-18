@@ -23,9 +23,7 @@ const SITE_ST = { pilot: '파일럿', active: '운영', paused: '중지' };
 const CHECKS = [['disclosure', '정보공개서 등록 확인 (franchise.ftc.go.kr)'], ['direct1y', '직영점 1년 이상 운영 확인'], ['consign', '개인정보 처리위탁 계약 체결'], ['privacy', '본사 처리방침에 우리 회사를 수탁자로 기재'], ['copyOk', '광고·페이지 문구 본사 서면 승인']];
 const WEEK = '일월화수목금토';
 
-const maskName = n => { n = String(n || ''); if (n === '(파기)' || n.includes('*')) return n; return n.length <= 1 ? n : n.length === 2 ? n[0] + '*' : n[0] + '*'.repeat(n.length - 2) + n.slice(-1); };
 const telFmt = p => String(p || '').replace(/\D/g, '').replace(/^(02|0\d{2})(\d{3,4})(\d{4})$/, '$1-$2-$3');
-const maskTel = p => telFmt(p).replace(/^(\d+)-\d+-(\d{4})$/, '$1-****-$2') || '-';
 const md = d => `${+d.slice(5, 7)}.${+d.slice(8, 10)}`;
 const longDay = d => { const [y, m, dd] = d.split('-').map(Number); return `${m}월 ${dd}일 (${WEEK[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]})`; };
 const when = ts => { const s = (Date.now() - ts) / 1000; if (s < 60) return '방금'; if (s < 3600) return Math.floor(s / 60) + '분 전'; if (s < 86400) return Math.floor(s / 3600) + '시간 전'; if (s < 86400 * 7) return Math.floor(s / 86400) + '일 전'; return md(kday(ts)); };
@@ -46,7 +44,7 @@ const prevOf = r => mk(addDays(r.from, -r.days.length), addDays(r.from, -1), '')
 console.assert(range('7').days.length === 7 && addDays('2026-12-31', 1) === '2027-01-01' && range('2026-02').days.length >= 28, 'range');
 
 /* ---------- 상태 ---------- */
-const S = { data: null, err: '', reveal: {}, sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {}, openAt: {}, memoDraft: {}, more: null, checksOpen: false };
+const S = { data: null, err: '', sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {}, openAt: {}, memoDraft: {}, more: null, checksOpen: false };
 const isOwner = () => (API.me() || {}).role === 'owner';
 const pwValid = (pw, uid) => pw.length >= 8 && pw.length <= 64 && /[a-zA-Z]/.test(pw) && /\d/.test(pw) && pw !== uid; // 서버 pwOk_ 와 같은 규칙
 const sites = () => (S.data ? S.data.sites : []);
@@ -220,7 +218,7 @@ function vHome() {
   </div>
   ${terms(['순방문', '문의 전환율', '문의 1건당 광고비'])}
   <div class="grid2">
-    <section class="panel"><h2>최근 가맹 문의</h2><div class="tw"><table><tbody>${recent.map(l => `<tr class="click" data-href="#leads?id=${esc(l.id)}" tabindex="0"><td>${pill(l.status)}</td><td><b>${esc(maskName(l.name))}</b> <span class="muted">${esc(siteName(l.site))}</span><br><span class="muted">${SRC[l.src] || ''}${l.kw ? ` '${esc(l.kw)}'` : ''}</span></td><td class="n muted">${when(l.ts)}</td></tr>`).join('') || '<tr><td class="muted">아직 문의가 없어요.</td></tr>'}</tbody></table></div><p><a href="#leads">문의함 전체 보기</a></p></section>
+    <section class="panel"><h2>최근 가맹 문의</h2><div class="tw"><table><tbody>${recent.map(l => `<tr class="click" data-href="#leads?id=${esc(l.id)}" tabindex="0"><td>${pill(l.status)}</td><td><b>${esc(l.name)}</b> <span class="muted">${esc(siteName(l.site))}</span><br><span class="muted">${SRC[l.src] || ''}${l.kw ? ` '${esc(l.kw)}'` : ''}</span></td><td class="n muted">${when(l.ts)}</td></tr>`).join('') || '<tr><td class="muted">아직 문의가 없어요.</td></tr>'}</tbody></table></div><p><a href="#leads">문의함 전체 보기</a></p></section>
     <section class="panel funnel"><h2>문의가 계약까지 간 단계</h2><p class="hint" style="margin:-6px 0 14px">${r.label}에 들어온 문의 ${st.leads}건 기준</p>${hbars([{ label: '문의', v: st.leads }, { label: '상담 이상', v: st.talk, note: pct(st.talk, st.leads) }, { label: '미팅 이상', v: st.meet, note: pct(st.meet, st.leads) }, { label: '계약', v: st.contract, note: pct(st.contract, st.leads) }, { label: '오픈', v: st.open }], st.leads)}</section>
   </div>
   ${sites().length < 2 ? '' : `<section class="panel" style="margin-top:16px"><h2>업체별</h2><div class="tw"><table><thead><tr><th>브랜드</th><th>순방문</th><th class="n">문의</th><th class="n">전환율</th><th class="n">광고비</th><th class="n">문의당 광고비</th><th class="n">미연락</th><th class="n">계약</th></tr></thead><tbody>
@@ -258,15 +256,15 @@ function vLeads(agency) {
   const late = l => (isLate(l) ? '<span class="tag">미연락</span>' : '');
   // 휴대폰: 표 대신 한 건씩 카드(표는 좁은 화면에서 글자가 한 자씩 끊겼다)
   const rows = narrow()
-    ? `<ul class="lcards">${shown.map(l => `<li class="lc click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><div class="l1"><b>${esc(maskName(l.name))}</b>${l.dup ? '<span class="tag">중복</span>' : ''}<span class="muted">${ag ? X(l, '브랜드') : esc(siteName(l.site))}</span><time class="muted" datetime="${new Date(l.ts).toISOString()}">${when(l.ts)}</time></div>
+    ? `<ul class="lcards">${shown.map(l => `<li class="lc click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><div class="l1"><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}<span class="muted">${ag ? X(l, '브랜드') : esc(siteName(l.site))}</span><time class="muted" datetime="${new Date(l.ts).toISOString()}">${when(l.ts)}</time></div>
         <div class="l2">${pill(l.status, ag)}${late(l)}<span class="muted">${ag ? `가맹점 ${X(l, '가맹점 수')} · 월 ${X(l, '월 광고 예산')}` : `${SRC[l.src] || ''}${l.region ? ' · ' + esc(l.region) : ''}`}</span></div></li>`).join('') || `<li class="muted lc">${none}</li>`}</ul>`
     : `<div class="tw"><table><thead><tr><th>접수</th>${ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>월 예산</th>' : '<th>브랜드</th><th>이름</th><th>연락처</th><th>지역</th><th>유입</th>'}<th>단계</th></tr></thead><tbody>
     ${shown.map(l => `<tr class="click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><td class="muted" title="${esc(fullTime(l.ts))}">${when(l.ts)}</td>
-      ${ag ? `<td><b>${X(l, '브랜드')}</b></td><td>${esc(maskName(l.name))}</td><td>${X(l, '가맹점 수')}</td><td>${X(l, '정보공개서')}</td><td>${X(l, '월 광고 예산')}</td>`
-        : `<td>${esc(siteName(l.site))}</td><td><b>${esc(maskName(l.name))}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td>${esc(maskTel(l.phone))}</td><td>${esc(l.region || '-')}</td><td>${SRC[l.src] || ''}${l.kw ? `<br><span class="muted">${esc(l.kw)}</span>` : ''}</td>`}
+      ${ag ? `<td><b>${X(l, '브랜드')}</b></td><td>${esc(l.name)}</td><td>${X(l, '가맹점 수')}</td><td>${X(l, '정보공개서')}</td><td>${X(l, '월 광고 예산')}</td>`
+        : `<td>${esc(siteName(l.site))}</td><td><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td>${esc(telFmt(l.phone) || '-')}</td><td>${esc(l.region || '-')}</td><td>${SRC[l.src] || ''}${l.kw ? `<br><span class="muted">${esc(l.kw)}</span>` : ''}</td>`}
       <td>${pill(l.status, ag)}${late(l)}</td></tr>`).join('') || `<tr><td colspan="7" class="muted">${none}</td></tr>`}
   </tbody></table></div>`;
-  return `<div class="top"><div><h1>${ag ? '광고 수주 문의' : '문의함'}</h1><p class="hint">${ag ? '회사 사이트로 들어온 본사들의 광고 문의예요.' : '가맹 사이트에서 들어온 창업 문의예요. 연락처는 가려 보이고, 필요할 때만 엽니다.'}</p></div>
+  return `<div class="top"><div><h1>${ag ? '광고 수주 문의' : '문의함'}</h1><p class="hint">${ag ? '회사 사이트로 들어온 본사들의 광고 문의예요.' : '가맹 사이트에서 들어온 창업 문의예요.'}</p></div>
     <div class="row no-print"><button class="btn" type="button" id="csv">엑셀로 내보내기 (${list.length}건)</button></div></div>
   <nav class="seg no-print" aria-label="처리 단계">${tabs}</nav>
   <form class="row lf no-print" id="lf" role="search">
@@ -280,14 +278,14 @@ function vLeads(agency) {
   ${sel ? detail(sel, ag) : `<section class="panel detail ph muted" style="position:static">왼쪽에서 문의를 누르면 자세한 내용과 처리 단계가 여기 보여요.</section>`}</div>`;
 }
 function detail(l, ag) {
-  const shown = S.reveal[l.id], digits = String(l.phone).replace(/\D/g, ''), names = ag ? ST_AG : ST, nx = NEXT[l.status];
+  const digits = String(l.phone).replace(/\D/g, ''), names = ag ? ST_AG : ST, nx = NEXT[l.status];
   const ex = Object.entries(l.extra || {}), memo = S.memoDraft[l.id] ?? l.memo;
-  return `<section class="panel detail" aria-label="문의 상세"><div class="row" style="justify-content:space-between"><h2>${esc(maskName(l.name))} <span class="muted" style="font-weight:500">${esc(siteName(l.site))}</span></h2><button class="btn sm close" type="button" data-close>닫기</button></div>
+  return `<section class="panel detail" aria-label="문의 상세"><div class="row" style="justify-content:space-between"><h2>${esc(l.name)} <span class="muted" style="font-weight:500">${esc(siteName(l.site))}</span></h2><button class="btn sm close" type="button" data-close>닫기</button></div>
     <div class="dact">${nx ? `<button class="btn pri" type="button" data-st="${nx}">${esc(ro(names[nx]))} 넘기기</button>` : ''}${digits.length >= 9 && l.name !== '(파기)' ? '<button class="btn" type="button" data-call>전화 걸기</button>' : ''}</div>
     <p class="row" style="margin:0 0 12px;gap:6px"><span class="muted">지금 단계</span>${pill(l.status, ag)}${isLate(l) ? '<span class="tag">하루 넘게 연락 기록 없음</span>' : ''}</p>
     <dl><dt>접수</dt><dd>${esc(fullTime(l.ts))}</dd>
-    <dt>연락처</dt><dd>${shown ? `<a href="tel:${digits}">${esc(telFmt(l.phone))}</a>` : `${esc(maskTel(l.phone))} <button class="btn sm" type="button" data-reveal="${esc(l.id)}">번호 보기</button>`}</dd>
-    ${ag ? '' : `<dt>이름</dt><dd>${shown ? esc(l.name) : esc(maskName(l.name))}</dd><dt>지역</dt><dd>${esc(l.region || '-')}</dd>`}
+    <dt>연락처</dt><dd>${digits.length >= 9 ? `<a href="tel:${digits}">${esc(telFmt(l.phone))}</a>` : esc(telFmt(l.phone) || '-')}</dd>
+    ${ag ? '' : `<dt>이름</dt><dd>${esc(l.name)}</dd><dt>지역</dt><dd>${esc(l.region || '-')}</dd>`}
     ${ex.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
     <dt>유입</dt><dd>${SRC[l.src] || '-'}${l.kw ? ` · 키워드 '${esc(l.kw)}'` : ''} · ${l.dev === 'm' ? '모바일' : 'PC'}</dd>
     <dt>동의</dt><dd>${esc(l.consent || '-')}</dd>
@@ -337,8 +335,7 @@ function bindLeads(agency) {
   };
   memo.addEventListener('input', () => { S.memoDraft[l.id] = memo.value; ms.textContent = ''; clearTimeout(tm); tm = setTimeout(saveMemo, 1500); });
   memo.addEventListener('blur', saveMemo);
-  const rv = $('[data-reveal]'); if (rv) rv.addEventListener('click', () => { S.reveal[l.id] = 1; render(); });
-  const call = $('[data-call]'); if (call) call.addEventListener('click', () => { S.reveal[l.id] = 1; render(); location.href = 'tel:' + String(l.phone).replace(/\D/g, ''); });
+  const call = $('[data-call]'); if (call) call.addEventListener('click', () => { location.href = 'tel:' + String(l.phone).replace(/\D/g, ''); });
   const cl = $('[data-close]'); if (cl) cl.addEventListener('click', () => setQ({ id: '' }));
 }
 function exportCsv(agency) {
@@ -950,7 +947,7 @@ function vSettings() {
   <section class="panel"><h2>새 문의 알림</h2><p class="hint" style="margin:-6px 0 12px">이 화면을 열어 두면 ${API.isLive() ? '30초' : '8초'}마다 새 문의를 확인해 화면 오른쪽 아래에 알려요. 화면을 닫아도 메일 알림은 서버가 보냅니다.</p>
     <div class="row"><button class="btn" type="button" id="perm" ${perm !== 'default' ? 'disabled' : ''}>${perm === 'granted' ? '브라우저 알림 켜짐' : perm === 'denied' ? '브라우저 알림이 막혀 있어요 (브라우저 설정에서 허용)' : perm === 'unsupported' ? '이 브라우저는 알림을 지원하지 않아요' : '브라우저 알림 켜기'}</button>
     <label class="row"><input type="checkbox" id="sound" ${LS.get('yj_sound') === '1' ? 'checked' : ''}> 알림 소리</label><button class="btn" type="button" id="testnoti">알림 시험</button></div></section>
-  <section class="panel"><h2>개인정보</h2><p>문의 보관 기간: <b>${S.data ? S.data.retention : 365}일</b>. 지나면 서버가 매일 아침 이름·연락처·메모를 지웁니다(계약·오픈 건은 자문 후 정한 기간까지 보관). 연락처는 목록에서 가려 보이고 '번호 보기'를 눌러야 열립니다.</p></section>
+  <section class="panel"><h2>개인정보</h2><p>문의 보관 기간: <b>${S.data ? S.data.retention : 365}일</b>. 지나면 서버가 매일 아침 이름·연락처·메모를 지웁니다(계약·오픈 건은 자문 후 정한 기간까지 보관).</p></section>
   ${API.isLive() ? '' : `<section class="panel"><h2>예시 데이터</h2><p class="hint" style="margin:-6px 0 12px">가상 업체 7곳(솥담·잔뜩커피·고요서재·단정헤어·윤슬디테일링·등잔·바삭연구소)의 기록입니다. 시안 페이지에서 남긴 문의도 여기에 들어와요.</p><button class="btn" type="button" id="reseed">예시 데이터 처음부터 다시 만들기</button></section>`}`;
 }
 function bindSettings() {
@@ -1039,7 +1036,7 @@ function vUsers() {
   const list = U.slice().sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || b.created - a.created);
   return `<div class="top"><div><h1>계정</h1><p class="hint">업체 대표님이 어드민 첫 화면에서 가입 신청을 하면 '승인 대기'로 들어와요. 승인하면서 볼 업체를 골라 주세요.</p></div></div>
   <section class="panel"><div class="tw"><table><thead><tr><th>상태</th><th>아이디</th><th>이름</th><th>브랜드</th><th>연락처</th><th>볼 업체</th><th>가입일</th><th>최근 로그인</th></tr></thead><tbody>
-  ${list.map(x => `<tr class="click ${x.id === id ? 'sel' : ''}" data-href="#users?id=${esc(x.id)}" tabindex="0"><td><span class="pill ${x.status === 'pending' ? 'new' : ''}">${USER_ST[x.status] || esc(x.status)}</span></td><td><b>${esc(x.id)}</b>${x.role === 'owner' ? ' <span class="pill">최고 관리자</span>' : ''}</td><td>${esc(x.name)}</td><td>${esc(x.brand || '-')}</td><td>${esc(maskTel(x.phone))}</td><td>${x.role === 'owner' ? '전체' : esc(x.sites.map(siteName).join(', ') || '-')}</td><td class="muted">${x.created ? md(kday(x.created)) : '-'}</td><td class="muted">${x.lastLogin ? when(x.lastLogin) : '-'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">아직 계정이 없어요.</td></tr>'}
+  ${list.map(x => `<tr class="click ${x.id === id ? 'sel' : ''}" data-href="#users?id=${esc(x.id)}" tabindex="0"><td><span class="pill ${x.status === 'pending' ? 'new' : ''}">${USER_ST[x.status] || esc(x.status)}</span></td><td><b>${esc(x.id)}</b>${x.role === 'owner' ? ' <span class="pill">최고 관리자</span>' : ''}</td><td>${esc(x.name)}</td><td>${esc(x.brand || '-')}</td><td>${esc(telFmt(x.phone) || '-')}</td><td>${x.role === 'owner' ? '전체' : esc(x.sites.map(siteName).join(', ') || '-')}</td><td class="muted">${x.created ? md(kday(x.created)) : '-'}</td><td class="muted">${x.lastLogin ? when(x.lastLogin) : '-'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">아직 계정이 없어요.</td></tr>'}
   </tbody></table></div></section>
   ${u ? userForm(u) : ''}`;
 }
@@ -1095,7 +1092,7 @@ function beep() {
 }
 function notify(l) {
   const title = `새 ${l.site === '_agency' ? '광고 수주' : '가맹'} 문의 · ${siteName(l.site)}`;
-  const body = `${maskName(l.name)} · ${SRC[l.src] || ''}${l.kw ? ` '${l.kw}'` : ''}`;
+  const body = `${l.name} · ${SRC[l.src] || ''}${l.kw ? ` '${l.kw}'` : ''}`;
   toast(title, body, l.site === '_agency' ? `#agency?id=${l.id}` : `#leads?id=${l.id}`);
   beep();
   if ('Notification' in window && Notification.permission === 'granted' && document.hidden) { try { new Notification(title, { body, tag: l.id }); } catch (_) { /* 모바일 일부는 막힘 */ } }
