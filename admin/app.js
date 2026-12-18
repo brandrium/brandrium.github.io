@@ -360,7 +360,7 @@ function vTraffic() {
   const srcItems = Object.keys(SRC).filter(k => src[k]).sort((a, b) => src[b] - src[a]).map(k => { const nl = st.list.filter(l => l.src === k).length; return { label: SRC[k], v: src[k], note: `문의 ${nl}건, ${pct(nl, src[k])}` }; });
   const uv = perDay(st, r, 'uv'), ld = leadsPerDay(st, r);
   return `<div class="top"><div><h1>유입</h1><p class="hint">사이트에 붙인 추적 코드가 센 방문이에요. 순방문은 같은 사람이 하루에 여러 번 와도 1명으로 셉니다.</p></div>
-    <div class="row">${siteSelect('site', site)}${periodBtns(p, ['7', '30', '90'])}</div></div>
+    <div class="row">${siteSelect('site', site).replace('</select>', isOwner() ? `<option value="_agency" ${site === '_agency' ? 'selected' : ''}>회사 사이트(brandrium.kr)</option></select>` : '</select>')}${periodBtns(p, ['7', '30', '90'])}</div></div>
   <div class="kpis">
     ${kpi('순방문', fmt(st.uv), delta(st.uv, ps.uv))}${kpi('페이지 조회', fmt(st.view))}${kpi('문의', fmt(st.leads) + '건', delta(st.leads, ps.leads))}
     ${kpi('문의 전환율', pct(st.leads, st.uv))}${kpi('전화 버튼', fmt(st.call) + '번')}${kpi('카톡 버튼', fmt(st.kakao) + '번')}${kpi('모바일 비율', pct(st.mobile, st.view))}
