@@ -46,7 +46,7 @@ const prevOf = r => mk(addDays(r.from, -r.days.length), addDays(r.from, -1), '')
 console.assert(range('7').days.length === 7 && addDays('2026-12-31', 1) === '2027-01-01' && range('2026-02').days.length >= 28, 'range');
 
 /* ---------- 상태 ---------- */
-const S = { data: null, err: '', reveal: {}, sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {} };
+const S = { data: null, err: '', reveal: {}, sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {}, openAt: {}, memoDraft: {}, more: null, checksOpen: false };
 const isOwner = () => (API.me() || {}).role === 'owner';
 const pwValid = (pw, uid) => pw.length >= 8 && pw.length <= 64 && /[a-zA-Z]/.test(pw) && /\d/.test(pw) && pw !== uid; // 서버 pwOk_ 와 같은 규칙
 const sites = () => (S.data ? S.data.sites : []);
@@ -107,8 +107,6 @@ function alerts() {
 }
 const ICON = { bad: '!', warn: '!', info: 'i' };
 const alertItem = ([lv, msg, href, act]) => `<li class="alert ${lv}"><span class="ic" aria-hidden="true">${ICON[lv]}</span><p><span class="sr">${lv === 'bad' ? '긴급' : lv === 'warn' ? '주의' : '안내'}: </span>${esc(msg)}<a href="${esc(href)}">${esc(act)}</a></p></li>`;
-// 급한 것 4개만 펼치고 나머지는 접는다
-const alertList = list => (list.length ? `<ul class="alerts">${list.slice(0, 4).map(alertItem).join('')}</ul>${list.length > 4 ? `<details class="more"><summary class="btn sm">알림 ${list.length - 4}개 더 보기</summary><ul class="alerts" style="margin-top:8px">${list.slice(4).map(alertItem).join('')}</ul></details>` : ''}` : '');
 
 /* ---------- 그래프 (한 색, 마우스를 올리면 값) ---------- */
 const niceMax = v => { if (v <= 4) return 4; const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= v); };
@@ -172,19 +170,46 @@ function delta(cur, prev, lowerBetter) {
   const good = lowerBetter ? c < 0 : c > 0;
   return `<small class="${good ? 'up' : 'down'}">지난 기간보다 ${c > 0 ? '+' : ''}${c.toFixed(0)}%</small>`;
 }
-const kpi = (label, val, d) => `<div class="kpi"><span>${esc(label)}</span><b>${val}</b>${d || ''}</div>`;
+// 숫자 이름 풀이: 타일 이름에 마우스를 올리면 보이고, '숫자 뜻 보기'를 누르면 휴대폰에서도 보인다
+const TERMS = {
+  '순방문': '같은 사람이 하루에 여러 번 와도 1명으로 센 방문자 수',
+  '페이지 조회': '사이트 페이지가 열린 횟수(같은 사람이 여러 번 보면 모두 셈)',
+  '문의 전환율': '순방문 중 문의를 남긴 사람의 비율',
+  '모바일 비율': '페이지 조회 중 휴대폰으로 본 비율',
+  '광고 노출': '네이버 광고가 검색 결과에 보인 횟수',
+  '클릭률': '광고가 보인 횟수 중 눌린 비율',
+  '평균 노출 순위': '광고가 검색 결과에서 보인 평균 자리(1위가 맨 위)',
+  '문의 1건당 광고비': '광고비를 광고로 들어온 문의 수로 나눈 값'
+};
+const kpi = (label, val, d) => `<div class="kpi"><span${TERMS[label] ? ` class="term" title="${esc(TERMS[label])}"` : ''}>${esc(label)}</span><b>${val}</b>${d || ''}</div>`;
+const terms = labels => `<details class="more terms no-print"><summary class="btn sm">숫자 뜻 보기</summary><dl>${labels.map(k => `<dt>${esc(k)}</dt><dd>${esc(TERMS[k])}</dd>`).join('')}</dl></details>`;
 const pill = (st, ag) => `<span class="pill ${st}">${(ag ? ST_AG : ST)[st] || st}</span>`;
 const qs = () => new URLSearchParams(location.hash.split('?')[1] || '');
 const go = (route, params) => { const p = new URLSearchParams(params); location.hash = route + (p.toString() ? '?' + p : ''); };
-const setQ = patch => { const p = qs(); Object.entries(patch).forEach(([k, v]) => (v === '' || v == null ? p.delete(k) : p.set(k, v))); go(location.hash.slice(1).split('?')[0] || 'home', p); };
+const hrefQ = patch => { const p = qs(); Object.entries(patch).forEach(([k, v]) => (v === '' || v == null ? p.delete(k) : p.set(k, v))); const r = location.hash.slice(1).split('?')[0] || 'home'; return '#' + r + (p.toString() ? '?' + p : ''); };
+const setQ = patch => { location.hash = hrefQ(patch); };
+const narrow = () => matchMedia('(max-width:860px)').matches; // 휴대폰 화면(아래 탭 막대가 보이는 너비)
+// 받침에 맞춰 '로/으로'(ㄹ 받침은 '로')
+const ro = w => { const s = String(w), c = s.charCodeAt(s.length - 1) - 0xAC00, j = c >= 0 && c < 11172 ? c % 28 : 0; return s + (j === 0 || j === 8 ? '로' : '으로'); };
+console.assert(ro('본사 전달') === '본사 전달로' && ro('미팅') === '미팅으로' && ro('제안서') === '제안서로' && ro('계약') === '계약으로', 'ro');
+// 저장 버튼 표시를 한 가지로: 누르는 동안 '저장 중…', 끝나면 원래 글로
+async function saving(btn, job) { const t = btn.textContent; btn.disabled = true; btn.textContent = '저장 중…'; try { return await job(); } finally { btn.disabled = false; btn.textContent = t; } }
 
 /* ---------- 현황 ---------- */
 function vHome() {
   const p = qs().get('p') || '30', r = range(p), pr = prevOf(r), ids = allIds();
   const st = stats(ids, r), ps = stats(ids, pr);
-  const recent = S.data.leads.filter(l => l.site !== '_agency').slice(0, 7);
+  const L = S.data.leads.filter(l => l.site !== '_agency'), recent = L.slice(0, 7);
+  const nNew = L.filter(l => l.status === 'new').length, nLate = L.filter(isLate).length;
+  const checks = alerts().filter(a => !/status=(late|new)$/.test(a[2])); // 새 문의·미연락은 위 칸이 대신 보여 준다
+  const tile = (n, label, href, cls) => (n ? `<a class="ti ${cls}" href="${href}"><span>${label}</span><b>${n}건</b><small>보기</small></a>` : `<div class="ti none"><span>${label}</span><b>없음</b></div>`);
   return `<div class="top"><div><h1>현황</h1><p class="hint">관리 중인 가맹 사이트 ${sites().length}곳, ${r.label} (${md(r.from)}~${md(r.to)})</p></div>${periodBtns(p)}</div>
-  ${alertList(alerts())}
+  <section class="todo" aria-label="오늘 할 일">
+    ${tile(nNew, '새 문의', '#leads?status=new', 'new')}
+    ${tile(nLate, '하루 넘게 연락 기록 없음', '#leads?status=late', 'bad')}
+    ${checks.length ? `<button class="ti" type="button" id="checks" aria-expanded="${S.checksOpen}" aria-controls="checklist"><span>확인할 것</span><b>${checks.length}개</b><small>${S.checksOpen ? '접기' : '펼쳐 보기'}</small></button>` : '<div class="ti none"><span>확인할 것</span><b>없음</b></div>'}
+  </section>
+  ${checks.length ? `<ul class="alerts" id="checklist" ${S.checksOpen ? '' : 'hidden'}>${checks.map(alertItem).join('')}</ul>` : ''}
   <div class="kpis">
     ${kpi('순방문', fmt(st.uv), delta(st.uv, ps.uv))}
     ${kpi('가맹 문의', fmt(st.leads) + '건', delta(st.leads, ps.leads))}
@@ -193,50 +218,73 @@ function vHome() {
     ${kpi('문의 1건당 광고비', st.adLeads ? wonS(st.cost / st.adLeads) : '-', st.adLeads && ps.adLeads ? delta(st.cost / st.adLeads, ps.cost / ps.adLeads, true) : '<small>광고로 온 문의 기준</small>')}
     ${kpi('계약', fmt(st.contract) + '건', `<small>이 기간 문의 중 · 오픈 ${st.open}건</small>`)}
   </div>
-  <section class="panel"><h2>업체별</h2><div class="tw"><table><thead><tr><th>브랜드</th><th>순방문</th><th class="n">문의</th><th class="n">전환율</th><th class="n">광고비</th><th class="n">문의당 광고비</th><th class="n">미연락</th><th class="n">계약</th></tr></thead><tbody>
+  ${terms(['순방문', '문의 전환율', '문의 1건당 광고비'])}
+  <div class="grid2">
+    <section class="panel"><h2>최근 가맹 문의</h2><div class="tw"><table><tbody>${recent.map(l => `<tr class="click" data-href="#leads?id=${esc(l.id)}" tabindex="0"><td>${pill(l.status)}</td><td><b>${esc(maskName(l.name))}</b> <span class="muted">${esc(siteName(l.site))}</span><br><span class="muted">${SRC[l.src] || ''}${l.kw ? ` '${esc(l.kw)}'` : ''}</span></td><td class="n muted">${when(l.ts)}</td></tr>`).join('') || '<tr><td class="muted">아직 문의가 없어요.</td></tr>'}</tbody></table></div><p><a href="#leads">문의함 전체 보기</a></p></section>
+    <section class="panel funnel"><h2>문의가 계약까지 간 단계</h2><p class="hint" style="margin:-6px 0 14px">${r.label}에 들어온 문의 ${st.leads}건 기준</p>${hbars([{ label: '문의', v: st.leads }, { label: '상담 이상', v: st.talk, note: pct(st.talk, st.leads) }, { label: '미팅 이상', v: st.meet, note: pct(st.meet, st.leads) }, { label: '계약', v: st.contract, note: pct(st.contract, st.leads) }, { label: '오픈', v: st.open }], st.leads)}</section>
+  </div>
+  ${sites().length < 2 ? '' : `<section class="panel" style="margin-top:16px"><h2>업체별</h2><div class="tw"><table><thead><tr><th>브랜드</th><th>순방문</th><th class="n">문의</th><th class="n">전환율</th><th class="n">광고비</th><th class="n">문의당 광고비</th><th class="n">미연락</th><th class="n">계약</th></tr></thead><tbody>
   ${sites().map(s => { const x = stats([s.id], r), late = S.data.leads.filter(l => l.site === s.id && isLate(l)).length;
     return `<tr class="click" data-href="#traffic?site=${esc(s.id)}&p=${p === 'month' || p === 'prev' ? '30' : p}" tabindex="0"><td><b>${esc(s.name)}</b> <span class="pill">${SITE_ST[s.status] || ''}</span><br><span class="muted">${esc(s.industry)}</span></td>
     <td><div class="row">${spark(perDay(x, r, 'uv'))}<span>${fmt(x.uv)}</span></div></td><td class="n">${fmt(x.leads)}</td><td class="n">${pct(x.leads, x.uv)}</td><td class="n">${won(x.cost)}</td>
     <td class="n">${x.adLeads ? won(x.cost / x.adLeads) : '-'}</td><td class="n">${late ? `<span class="tag">${late}건</span>` : '0'}</td><td class="n">${x.contract}</td></tr>`; }).join('')}
-  </tbody></table></div></section>
-  <div class="grid2">
-    <section class="panel"><h2>최근 가맹 문의</h2><div class="tw"><table><tbody>${recent.map(l => `<tr class="click" data-href="#leads?id=${esc(l.id)}" tabindex="0"><td>${pill(l.status)}</td><td><b>${esc(maskName(l.name))}</b> <span class="muted">${esc(siteName(l.site))}</span><br><span class="muted">${SRC[l.src] || ''}${l.kw ? ` '${esc(l.kw)}'` : ''}</span></td><td class="n muted">${when(l.ts)}</td></tr>`).join('') || '<tr><td class="muted">아직 문의가 없어요.</td></tr>'}</tbody></table></div><p><a href="#leads">문의함 전체 보기</a></p></section>
-    <section class="panel funnel"><h2>문의가 계약까지 간 단계</h2><p class="hint" style="margin:-6px 0 14px">${r.label}에 들어온 문의 ${st.leads}건 기준</p>${hbars([{ label: '문의', v: st.leads }, { label: '상담 이상', v: st.talk, note: pct(st.talk, st.leads) }, { label: '미팅 이상', v: st.meet, note: pct(st.meet, st.leads) }, { label: '계약', v: st.contract, note: pct(st.contract, st.leads) }, { label: '오픈', v: st.open }], st.leads)}</section>
-  </div>`;
+  </tbody></table></div></section>`}`;
+}
+function bindHome() {
+  const b = $('#checks');
+  if (b) b.addEventListener('click', () => { S.checksOpen = !S.checksOpen; render(); $('#checks').focus(); });
 }
 
 /* ---------- 문의함 (가맹 문의, 광고 수주 문의 함께 사용) ---------- */
+// 문의함 위 탭: [값, 이름]. 예전 링크의 status=new·late·all·단계 이름도 그대로 열린다
+const LEAD_TABS = [['new', '새 문의'], ['active', '처리 중'], ['late', '미연락'], ['won', '계약·오픈'], ['all', '전체']];
+const leadIn = st => l => (st === 'all' ? true : st === 'active' ? ['new', 'sent', 'contacted', 'meeting'].includes(l.status) : st === 'late' ? isLate(l) : st === 'won' ? ['contract', 'open'].includes(l.status) : l.status === st);
+const NEXT = { new: 'sent', sent: 'contacted', contacted: 'meeting', meeting: 'contract', contract: 'open' };
+const MORE = 50; // 한 번에 그리는 문의 수(401건을 한꺼번에 그리면 PC 17,306px·휴대폰 35,520px였다)
 function vLeads(agency) {
   const q = qs(), ag = !!agency;
   const fSite = ag ? '_agency' : q.get('site') || 'all', fSt = q.get('status') || 'active', fQ = (q.get('q') || '').trim(), fP = q.get('p') || 'all';
   const from = fP === 'all' ? '' : range(fP).from;
-  const list = S.data.leads.filter(l => (ag ? l.site === '_agency' : l.site !== '_agency' && (fSite === 'all' || l.site === fSite)))
-    .filter(l => fSt === 'all' ? true : fSt === 'active' ? ['new', 'sent', 'contacted', 'meeting'].includes(l.status) : fSt === 'late' ? isLate(l) : l.status === fSt)
+  const base = S.data.leads.filter(l => (ag ? l.site === '_agency' : l.site !== '_agency' && (fSite === 'all' || l.site === fSite)))
     .filter(l => !from || kday(l.ts) >= from)
     .filter(l => !fQ || String(l.name).includes(fQ) || String(l.phone).endsWith(fQ.replace(/\D/g, '') || '@'));
+  const list = base.filter(leadIn(fSt)), fk = [ag, fSite, fSt, fQ, fP].join('|');
+  if (!S.more || S.more.k !== fk) S.more = { k: fk, n: MORE }; // 조건을 바꾸면 처음 50건부터
+  const shown = list.slice(0, S.more.n), rest = list.length - shown.length;
   const sel = S.data.leads.find(l => l.id === q.get('id'));
   const X = ag ? (l, k) => esc((l.extra || {})[k] || '-') : null;
+  const tabs = LEAD_TABS.filter(([k]) => !(ag && k === 'late')).map(([k, t]) => `<a href="${esc(hrefQ({ status: k, id: '' }))}" ${k === fSt ? 'aria-current="true"' : ''}>${k === 'won' && ag ? '계약·운영 시작' : t} <b>${base.filter(leadIn(k)).length}</b></a>`).join('');
+  const none = '조건에 맞는 문의가 없어요. 위에서 단계나 기간을 바꿔 보세요.';
+  const late = l => (isLate(l) ? '<span class="tag">미연락</span>' : '');
+  // 휴대폰: 표 대신 한 건씩 카드(표는 좁은 화면에서 글자가 한 자씩 끊겼다)
+  const rows = narrow()
+    ? `<ul class="lcards">${shown.map(l => `<li class="lc click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><div class="l1"><b>${esc(maskName(l.name))}</b>${l.dup ? '<span class="tag">중복</span>' : ''}<span class="muted">${ag ? X(l, '브랜드') : esc(siteName(l.site))}</span><time class="muted" datetime="${new Date(l.ts).toISOString()}">${when(l.ts)}</time></div>
+        <div class="l2">${pill(l.status, ag)}${late(l)}<span class="muted">${ag ? `가맹점 ${X(l, '가맹점 수')} · 월 ${X(l, '월 광고 예산')}` : `${SRC[l.src] || ''}${l.region ? ' · ' + esc(l.region) : ''}`}</span></div></li>`).join('') || `<li class="muted lc">${none}</li>`}</ul>`
+    : `<div class="tw"><table><thead><tr><th>접수</th>${ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>월 예산</th>' : '<th>브랜드</th><th>이름</th><th>연락처</th><th>지역</th><th>유입</th>'}<th>단계</th></tr></thead><tbody>
+    ${shown.map(l => `<tr class="click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><td class="muted" title="${esc(fullTime(l.ts))}">${when(l.ts)}</td>
+      ${ag ? `<td><b>${X(l, '브랜드')}</b></td><td>${esc(maskName(l.name))}</td><td>${X(l, '가맹점 수')}</td><td>${X(l, '정보공개서')}</td><td>${X(l, '월 광고 예산')}</td>`
+        : `<td>${esc(siteName(l.site))}</td><td><b>${esc(maskName(l.name))}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td>${esc(maskTel(l.phone))}</td><td>${esc(l.region || '-')}</td><td>${SRC[l.src] || ''}${l.kw ? `<br><span class="muted">${esc(l.kw)}</span>` : ''}</td>`}
+      <td>${pill(l.status, ag)}${late(l)}</td></tr>`).join('') || `<tr><td colspan="7" class="muted">${none}</td></tr>`}
+  </tbody></table></div>`;
   return `<div class="top"><div><h1>${ag ? '광고 수주 문의' : '문의함'}</h1><p class="hint">${ag ? '회사 사이트로 들어온 본사들의 광고 문의예요.' : '가맹 사이트에서 들어온 창업 문의예요. 연락처는 가려 보이고, 필요할 때만 엽니다.'}</p></div>
     <div class="row no-print"><button class="btn" type="button" id="csv">엑셀로 내보내기 (${list.length}건)</button></div></div>
-  <form class="panel row no-print" id="lf" role="search">
+  <nav class="seg no-print" aria-label="처리 단계">${tabs}</nav>
+  <form class="row lf no-print" id="lf" role="search">
     ${ag ? '' : siteSelect('site', fSite)}
-    <select name="status" aria-label="처리 단계"><option value="active">처리 중 (새 문의~미팅)</option><option value="late">하루 넘게 미연락</option><option value="all">전체</option>${FLOW.map(s => `<option value="${s}">${(ag ? ST_AG : ST)[s]}</option>`).join('')}</select>
     <select name="p" aria-label="기간"><option value="all">전체 기간</option><option value="7">최근 7일</option><option value="30">최근 30일</option><option value="90">최근 90일</option></select>
     <input type="text" name="q" value="${esc(fQ)}" placeholder="이름 또는 번호 끝 4자리" aria-label="검색">
     <button class="btn" type="submit">찾기</button>
   </form>
-  <div class="split"><section class="panel"><div class="tw"><table><thead><tr><th>접수</th>${ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>월 예산</th>' : '<th>브랜드</th><th>이름</th><th>연락처</th><th>지역</th><th>유입</th>'}<th>단계</th></tr></thead><tbody>
-    ${list.slice(0, 300).map(l => `<tr class="click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><td class="muted" title="${esc(fullTime(l.ts))}">${when(l.ts)}</td>
-      ${ag ? `<td><b>${X(l, '브랜드')}</b></td><td>${esc(maskName(l.name))}</td><td>${X(l, '가맹점 수')}</td><td>${X(l, '정보공개서')}</td><td>${X(l, '월 광고 예산')}</td>`
-        : `<td>${esc(siteName(l.site))}</td><td><b>${esc(maskName(l.name))}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td>${esc(maskTel(l.phone))}</td><td>${esc(l.region || '-')}</td><td>${SRC[l.src] || ''}${l.kw ? `<br><span class="muted">${esc(l.kw)}</span>` : ''}</td>`}
-      <td>${pill(l.status, ag)}${isLate(l) ? '<span class="tag">미연락</span>' : ''}</td></tr>`).join('') || `<tr><td colspan="7" class="muted">조건에 맞는 문의가 없어요. 위에서 단계나 기간을 바꿔 보세요.</td></tr>`}
-  </tbody></table></div>${list.length > 300 ? '<p class="hint">최근 300건만 보여요. 기간을 좁혀 보세요.</p>' : ''}</section>
-  ${sel ? detail(sel, ag) : `<section class="panel detail muted" style="position:static">왼쪽에서 문의를 누르면 자세한 내용과 처리 단계가 여기 보여요.</section>`}</div>`;
+  <div class="split"><section class="panel">${rows}
+    ${rest > 0 ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" type="button" id="leadmore">${Math.min(MORE, rest)}건 더 보기 <span class="muted">(남은 ${rest}건)</span></button></div>` : ''}</section>
+  ${sel ? detail(sel, ag) : `<section class="panel detail ph muted" style="position:static">왼쪽에서 문의를 누르면 자세한 내용과 처리 단계가 여기 보여요.</section>`}</div>`;
 }
 function detail(l, ag) {
-  const shown = S.reveal[l.id], digits = String(l.phone).replace(/\D/g, '');
-  const ex = Object.entries(l.extra || {});
+  const shown = S.reveal[l.id], digits = String(l.phone).replace(/\D/g, ''), names = ag ? ST_AG : ST, nx = NEXT[l.status];
+  const ex = Object.entries(l.extra || {}), memo = S.memoDraft[l.id] ?? l.memo;
   return `<section class="panel detail" aria-label="문의 상세"><div class="row" style="justify-content:space-between"><h2>${esc(maskName(l.name))} <span class="muted" style="font-weight:500">${esc(siteName(l.site))}</span></h2><button class="btn sm close" type="button" data-close>닫기</button></div>
+    <div class="dact">${nx ? `<button class="btn pri" type="button" data-st="${nx}">${esc(ro(names[nx]))} 넘기기</button>` : ''}${digits.length >= 9 && l.name !== '(파기)' ? '<button class="btn" type="button" data-call>전화 걸기</button>' : ''}</div>
+    <p class="row" style="margin:0 0 12px;gap:6px"><span class="muted">지금 단계</span>${pill(l.status, ag)}${isLate(l) ? '<span class="tag">하루 넘게 연락 기록 없음</span>' : ''}</p>
     <dl><dt>접수</dt><dd>${esc(fullTime(l.ts))}</dd>
     <dt>연락처</dt><dd>${shown ? `<a href="tel:${digits}">${esc(telFmt(l.phone))}</a>` : `${esc(maskTel(l.phone))} <button class="btn sm" type="button" data-reveal="${esc(l.id)}">번호 보기</button>`}</dd>
     ${ag ? '' : `<dt>이름</dt><dd>${shown ? esc(l.name) : esc(maskName(l.name))}</dd><dt>지역</dt><dd>${esc(l.region || '-')}</dd>`}
@@ -244,33 +292,53 @@ function detail(l, ag) {
     <dt>유입</dt><dd>${SRC[l.src] || '-'}${l.kw ? ` · 키워드 '${esc(l.kw)}'` : ''} · ${l.dev === 'm' ? '모바일' : 'PC'}</dd>
     <dt>동의</dt><dd>${esc(l.consent || '-')}</dd>
     ${l.dup ? '<dt>중복</dt><dd><span class="tag">최근 30일 안 같은 번호 문의 있음</span></dd>' : ''}</dl>
-    <h2 style="font-size:14px">처리 단계</h2>
-    <div class="steps" role="group" aria-label="처리 단계 바꾸기">${FLOW.map(s => `<button class="btn sm" type="button" data-st="${s}" aria-pressed="${l.status === s}">${(ag ? ST_AG : ST)[s]}</button>`).join('')}</div>
+    <details class="more other" ${nx ? '' : 'open'}><summary class="btn sm">다른 단계로 바꾸기</summary>
+    <div class="steps" role="group" aria-label="처리 단계 바꾸기">${FLOW.map(s => `<button class="btn sm" type="button" data-st="${s}" aria-pressed="${l.status === s}">${names[s]}</button>`).join('')}</div></details>
     ${ag ? '' : `<label class="row" style="margin-bottom:12px"><input type="checkbox" data-contacted ${l.contactedAt ? 'checked' : ''}> 본사가 연락함 ${l.contactedAt ? `<span class="muted">(${esc(fullTime(l.contactedAt))}, 접수 후 ${((l.contactedAt - l.ts) / 36e5).toFixed(1)}시간)</span>` : ''}</label>`}
-    <label class="f">메모<textarea data-memo maxlength="1000" placeholder="통화 내용, 본사 전달 내용 등">${esc(l.memo)}</textarea></label>
-    <div class="row" style="margin-top:8px"><button class="btn pri" type="button" data-savememo>메모 저장</button><span class="muted" id="saved" role="status"></span></div>
+    <label class="f">메모 <span class="muted" style="font-weight:500">쓰다 멈추면 저장돼요</span><textarea data-memo maxlength="1000" placeholder="통화 내용, 본사 전달 내용 등">${esc(memo)}</textarea></label>
+    <p class="muted" id="saved" role="status" style="margin:6px 0 0;min-height:1.5em;font-size:13px"></p>
   </section>`;
 }
 function bindLeads(agency) {
   const f = $('#lf');
   if (f) {
     const q = qs();
-    ['status', 'p'].forEach(k => { if (q.get(k)) f.elements[k].value = q.get(k); });
-    f.addEventListener('submit', e => { e.preventDefault(); const d = new FormData(f); setQ({ site: d.get('site'), status: d.get('status'), p: d.get('p'), q: d.get('q'), id: '' }); });
+    if (q.get('p')) f.elements.p.value = q.get('p');
+    f.addEventListener('submit', e => { e.preventDefault(); const d = new FormData(f); setQ({ site: d.get('site'), p: d.get('p'), q: d.get('q'), id: '' }); });
     $$('select', f).forEach(s => s.addEventListener('change', () => f.requestSubmit()));
   }
-  $$('tr[data-id]').forEach(tr => { const open = () => setQ({ id: tr.dataset.id }); tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
+  $$('.click[data-id]').forEach(tr => { const open = () => setQ({ id: tr.dataset.id }); tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
+  const mb = $('#leadmore');
+  if (mb) mb.addEventListener('click', () => { const n = S.more.n; S.more.n += MORE; render(); ($('#leadmore') || $$('.click[data-id]')[n] || $('#main')).focus(); });
   const id = qs().get('id'), l = S.data.leads.find(x => x.id === id);
   $('#csv') && $('#csv').addEventListener('click', () => exportCsv(agency));
   if (!l) return;
   const save = async (patch, msg) => {
-    try { await API.setLead(l.id, patch); Object.assign(l, patch.status ? { status: patch.status, statusAt: Date.now() } : {}, patch.memo !== undefined ? { memo: patch.memo } : {}, patch.contacted !== undefined ? { contactedAt: patch.contacted ? Date.now() : '' } : {}); render(); const s = $('#saved'); if (s) s.textContent = msg; }
-    catch (e) { toast('저장하지 못했어요', errMsg(e)); }
+    try {
+      await API.setLead(l.id, patch); pullNo++; // 저장 전에 출발한 받기(옛 값)는 버린다
+      Object.assign(l, patch.status ? { status: patch.status, statusAt: Date.now() } : {}, patch.contacted !== undefined ? { contactedAt: patch.contacted ? Date.now() : '' } : {});
+      render(); const s = $('#saved'); if (s) s.textContent = msg;
+    } catch (e) { toast('저장하지 못했어요', errMsg(e)); }
   };
-  $$('[data-st]').forEach(b => b.addEventListener('click', () => save({ status: b.dataset.st }, '단계를 바꿨어요.')));
+  $$('[data-st]').forEach(b => b.addEventListener('click', () => save({ status: b.dataset.st }, `${(agency ? ST_AG : ST)[b.dataset.st]} 단계로 바꿨어요.`)));
   const c = $('[data-contacted]'); if (c) c.addEventListener('change', () => save({ contacted: c.checked }, '저장했어요.'));
-  $('[data-savememo]').addEventListener('click', () => save({ memo: $('[data-memo]').value }, '메모를 저장했어요.'));
+  // 메모: 쓰다 1.5초 멈추거나 칸을 벗어나면 저장. 저장 전 글은 S.memoDraft 에 두어 화면을 다시 그려도 남는다
+  const memo = $('[data-memo]'), ms = $('#saved');
+  let tm, last = l.memo;
+  const saveMemo = async () => {
+    clearTimeout(tm);
+    const v = memo.value; if (v === last) return;
+    last = v; if (ms.isConnected) ms.textContent = '메모 저장 중…';
+    try {
+      await API.setLead(l.id, { memo: v }); pullNo++; l.memo = v;
+      if (S.memoDraft[l.id] === v) delete S.memoDraft[l.id];
+      const m = $('#saved'); if (m && qs().get('id') === l.id) m.textContent = '메모를 저장했어요.';
+    } catch (e) { last = null; toast('메모를 저장하지 못했어요', errMsg(e)); }
+  };
+  memo.addEventListener('input', () => { S.memoDraft[l.id] = memo.value; ms.textContent = ''; clearTimeout(tm); tm = setTimeout(saveMemo, 1500); });
+  memo.addEventListener('blur', saveMemo);
   const rv = $('[data-reveal]'); if (rv) rv.addEventListener('click', () => { S.reveal[l.id] = 1; render(); });
+  const call = $('[data-call]'); if (call) call.addEventListener('click', () => { S.reveal[l.id] = 1; render(); location.href = 'tel:' + String(l.phone).replace(/\D/g, ''); });
   const cl = $('[data-close]'); if (cl) cl.addEventListener('click', () => setQ({ id: '' }));
 }
 function exportCsv(agency) {
@@ -300,6 +368,7 @@ function vTraffic() {
     ${kpi('순방문', fmt(st.uv), delta(st.uv, ps.uv))}${kpi('페이지 조회', fmt(st.view))}${kpi('문의', fmt(st.leads) + '건', delta(st.leads, ps.leads))}
     ${kpi('문의 전환율', pct(st.leads, st.uv))}${kpi('전화 버튼', fmt(st.call) + '번')}${kpi('카톡 버튼', fmt(st.kakao) + '번')}${kpi('모바일 비율', pct(st.mobile, st.view))}
   </div>
+  ${terms(['순방문', '페이지 조회', '문의 전환율', '모바일 비율'])}
   <section class="panel"><h2>하루 순방문</h2>${chart('line', r.days, uv, '순방문', '명')}</section>
   <section class="panel"><h2>하루 문의</h2>${chart('bar', r.days, ld, '문의', '건')}${dayTable(r, [['순방문', uv], ['문의', ld]])}</section>
   <div class="grid2">
@@ -328,6 +397,7 @@ function vExposure() {
     ${kpi('광고비', wonS(st.cost), delta(st.cost, ps.cost, true))}${kpi('평균 노출 순위', st.imp ? (st.rankW / st.imp).toFixed(1) + '위' : '-')}
     ${kpi('광고로 온 문의', fmt(st.adLeads) + '건')}${kpi('문의 1건당 광고비', st.adLeads ? wonS(st.cost / st.adLeads) : '-')}
   </div>
+  ${terms(['광고 노출', '클릭률', '평균 노출 순위', '문의 1건당 광고비'])}
   <section class="panel"><h2>키워드별 성과</h2><div class="tw"><table><thead><tr><th><button class="btn sm" type="button" data-sort="kw" aria-pressed="${key === 'kw'}">키워드</button></th>${th('imp', '노출')}${th('clk', '클릭')}<th class="n">클릭률</th>${th('cost', '광고비')}<th class="n">평균 순위</th>${th('leads', '문의')}${th('cpl', '문의당 광고비')}</tr></thead><tbody>
     ${rows.map(o => `<tr><td><b>${esc(o.kw)}</b>${o.cost >= 50000 && !o.leads ? '<span class="tag">문의 없음</span>' : ''}</td><td class="n">${fmt(o.imp)}</td><td class="n">${fmt(o.clk)}</td><td class="n">${pct(o.clk, o.imp)}</td><td class="n">${won(o.cost)}</td><td class="n">${o.imp ? (o.rw / o.imp).toFixed(1) : '-'}</td><td class="n">${o.leads}</td><td class="n">${o.leads ? won(o.cost / o.leads) : '-'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">이 기간 광고 기록이 없어요. 아래에서 네이버 광고 보고서를 붙여 넣으세요.</td></tr>'}
   </tbody></table></div><p class="hint">문의 수는 사이트 추적 코드가 받은 키워드로 셉니다. 네이버 광고에서 '자동 추적 URL'을 켜 두어야 키워드가 잡혀요(설정 이름은 광고 관리 화면에서 확인 필요).</p></section>
@@ -423,15 +493,17 @@ function siteForm(s, isNew) {
   <fieldset style="border:0;padding:0;margin:18px 0 0"><legend><h2 style="margin:0 0 4px">법규 점검표</h2><span class="hint">한 날짜를 적으면 완료로 봅니다. 정보공개서는 공정위 가맹사업거래 사이트에서 직접 조회하세요.</span></legend>
     <div class="form" style="margin-top:10px">${CHECKS.map(([k, t]) => `<label class="f">${esc(t)}<input type="date" name="ck_${k}" value="${esc((s.checks || {})[k] || '')}"></label>`).join('')}</div></fieldset>
   <label class="f" style="margin-top:14px">메모<textarea name="memo" maxlength="1000">${v('memo')}</textarea></label>
-  <p class="err" id="siteerr" role="alert"></p>
-  <div class="row"><button class="btn pri" type="submit">저장</button>${isNew ? '' : `<a class="btn" href="#traffic?site=${v('id')}">유입 보기</a><a class="btn" href="#report?site=${v('id')}">리포트</a>`}</div>
   <h2 style="margin-top:22px">가맹 사이트에 붙일 코드</h2>
   <p class="hint" style="margin:-6px 0 8px">사이트의 &lt;/body&gt; 바로 앞에 붙이면 방문·전화·카톡 클릭이 기록됩니다. 문의 폼에는 data-yj-form 을 달고, 보낼 때 YJ.lead(…) 를 부릅니다.</p>
   <pre style="white-space:pre-wrap;word-break:break-all;background:var(--panel2);padding:12px;border-radius:8px;font-size:13px">${esc(snippet)}</pre>
-  <button class="btn sm" type="button" data-copy="${esc(snippet)}">코드 복사</button></form>`;
+  <button class="btn sm" type="button" data-copy="${esc(snippet)}">코드 복사</button>
+  <p class="err" id="siteerr" role="alert"></p>
+  <div class="ptb">${isNew ? '' : `<a class="btn" href="#traffic?site=${v('id')}">유입 보기</a><a class="btn" href="#report?site=${v('id')}">리포트</a>`}<button class="btn pri" type="submit" data-save>저장하기</button></div></form>`;
 }
 function bindSites() {
-  const f = $('#sitef'); if (!f) return;
+  const f = $('#sitef'), sid = qs().get('id') || '';
+  if (sid !== S.siteShown) { S.siteShown = sid; if (f) setTimeout(() => f.scrollIntoView({ block: 'start' })); } // 표에서 업체를 누르면 아래 정보 칸이 보이게(메뉴를 옮길 때 맨 위로 올리는 것보다 뒤에)
+  if (!f) return;
   $$('[data-copy]').forEach(b => b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => toast('복사했어요', '가맹 사이트에 붙여 넣으세요.'), () => toast('복사하지 못했어요', '코드를 직접 선택해 복사하세요.'))));
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -442,7 +514,7 @@ function bindSites() {
     const site = { id: d.id, name: d.name.trim(), industry: d.industry, url: d.url, hqName: d.hqName, hqPhone: d.hqPhone, notify: d.notify, disclosureNo: d.disclosureNo, disclosureChecked: d.disclosureChecked, contractStart: d.contractStart, monthlyFee: +d.monthlyFee || 0, status: d.status, memo: d.memo, checks: {} };
     CHECKS.forEach(([k]) => { if (d['ck_' + k]) site.checks[k] = d['ck_' + k]; });
     try {
-      await API.saveSite(site); toast('저장했어요', site.name);
+      await saving($('[data-save]', f), () => API.saveSite(site)); toast('저장했어요', site.name);
       const i = S.data.sites.findIndex(x => x.id === site.id);
       S.data.sites[i < 0 ? S.data.sites.length : i] = Object.assign({}, S.data.sites[i], site); // 전체를 다시 받는 4~7초를 기다리지 않게 화면부터 바꾼다
       go('sites', { id: site.id }); render(); refresh();
@@ -467,17 +539,19 @@ const LISTS = {
   stores: { unit: '매장', count: '곳', max: 60, none: '아직 매장이 없어요.', blank: blankStore, fields: storeFields,
     err: { name: ['지점명을 적어 주세요.', 'name'], place: ['네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', 'place'], kakao: ['카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', 'kakao'], photo: PHOTO_ERR },
     pick: ({ name, area, state, when, tag, place, kakao, photo, show }) => ({ name: name.trim(), area, state, when, tag, place: place.trim(), kakao: kakao.trim(), photo, show }),
+    sum: x => [x.area, x.state === 'soon' ? ('오픈 예정 ' + (x.when || '')).trim() : '', x.tag].filter(Boolean).join(' · '),
     save: (s, l) => API.saveStores(s, l) },
   menus: { unit: '메뉴', count: '개', max: 30, none: '아직 대표 메뉴가 없어요.', blank: blankMenu, fields: menuFields,
     err: { name: ['메뉴 이름을 적어 주세요.', 'name'], photo: PHOTO_ERR },
     pick: ({ name, desc, price, tag, photo, show }) => ({ name: name.trim(), desc, price, tag, photo, show }),
+    sum: x => [x.price, x.tag].filter(Boolean).join(' · '),
     save: (s, l) => API.saveMenus(s, l) }
 };
 // 고치는 중인 목록은 목록·사이트마다 S.drafts 에 둔다. 저장 전(dirty)이면 서버에서 새로 받아도 덮지 않는다
 function draftOf(kind, site) {
-  const key = kind + ':' + site, d = S.drafts[key];
-  if (d && d.dirty) return d;
-  return (S.drafts[key] = { dirty: false, list: (S.data[kind] || []).filter(x => x.site === site).map(x => ({ ...LISTS[kind].blank(), ...x, show: !!x.show })) });
+  const key = kind + ':' + site, d = S.drafts[key], src = S.data[kind];
+  if (d && (d.dirty || d.src === src)) return d; // 서버 목록이 그대로면 같은 초안을 쓴다(줄 열기·접기만 해도 새로 만들지 않게)
+  return (S.drafts[key] = { dirty: false, src, list: (src || []).filter(x => x.site === site).map(x => ({ ...LISTS[kind].blank(), ...x, show: !!x.show })) });
 }
 // 사진은 브라우저에서 긴 변 1280px, JPEG 82%로 줄여서 보낸다
 async function shrink(file) {
@@ -504,51 +578,63 @@ function menuFields(x) {
     <label class="f">가격 표시<input type="text" data-f="price" value="${esc(x.price)}" maxlength="20" placeholder="예: 13,900원" aria-describedby="pricehelp"></label>
     <label class="f">표시 글 (작은 꼬리표)<input type="text" data-f="tag" value="${esc(x.tag)}" maxlength="12" placeholder="예: 대표"></label>`;
 }
-// 줄 하나: 목록마다 다른 칸 + 같은 사진·공개·순서·삭제 부품
-function rowBox(kind, x, i, n) {
-  const lab = `${i + 1}번째 ${LISTS[kind].unit}`, al = t => `aria-label="${lab} ${t}"`;
-  return `<fieldset class="store" data-k="${x.k}"><legend>${lab}${x.name ? ' · ' + esc(x.name) : ''}</legend>
-  <div class="form">${LISTS[kind].fields(x)}</div>
-  <div class="row photo">${x.photo ? `<img class="thumb" src="${esc(photoUrl(x.photo))}" alt="${lab} 사진" loading="lazy">` : '<span class="thumb muted">사진 없음</span>'}
+// 줄 하나: 접힌 카드(이름·요약·순서) 또는 펼친 칸(목록마다 다른 칸 + 같은 사진·공개·순서·삭제 부품). 펼치는 줄은 목록마다 하나
+function rowBox(kind, x, i, n, open) {
+  const L = LISTS[kind], lab = `${i + 1}번째 ${L.unit}`, al = t => `aria-label="${lab} ${t}"`;
+  const move = `<button class="btn sm" type="button" data-act="up" ${i ? '' : 'disabled'} ${al('위로')}>위로</button><button class="btn sm" type="button" data-act="down" ${i < n - 1 ? '' : 'disabled'} ${al('아래로')}>아래로</button>`;
+  const thumb = x.photo ? `<img class="thumb" src="${esc(photoUrl(x.photo))}" alt="${open ? lab + ' 사진' : ''}" loading="lazy">` : '<span class="thumb muted">사진 없음</span>';
+  if (!open) return `<div class="fold" data-k="${x.k}" data-i="${i}">${thumb}<div class="fs"><b>${i + 1}. ${x.name.trim() ? esc(x.name) : '<span class="muted">이름 없음</span>'}</b><span class="muted">${esc(L.sum(x)) || '&nbsp;'}</span></div>${x.show ? '' : '<span class="pill">숨김</span>'}
+  <div class="row">${move}<button class="btn sm" type="button" data-act="open" ${al('고치기')}>고치기</button></div></div>`;
+  return `<fieldset class="store" data-k="${x.k}" data-i="${i}"><legend>${lab}${x.name ? ' · ' + esc(x.name) : ''}</legend>
+  <div class="form">${L.fields(x)}</div>
+  <div class="row photo">${thumb}
     <div class="form1"><label class="f">사진 올리기<input type="file" accept="image/*" data-up aria-describedby="photohelp"></label>
     <div class="row">${x.photo ? `<button class="btn sm" type="button" data-act="nophoto" ${al('사진 빼기')}>사진 빼기</button>` : ''}<span class="muted" data-upmsg role="status"></span></div></div></div>
   <div class="row" style="margin-top:12px"><label class="row"><input type="checkbox" data-f="show" ${x.show ? 'checked' : ''}> 공개 (사이트에 보이기)</label><span style="flex:1"></span>
-    <button class="btn sm" type="button" data-act="up" ${i ? '' : 'disabled'} ${al('위로')}>위로</button><button class="btn sm" type="button" data-act="down" ${i < n - 1 ? '' : 'disabled'} ${al('아래로')}>아래로</button><button class="btn sm" type="button" data-act="del" ${al('삭제')}>삭제</button></div>
+    ${move}<button class="btn sm" type="button" data-act="del" ${al('삭제')}>삭제</button><button class="btn sm" type="button" data-act="fold" ${al('접기')}>접기</button></div>
 </fieldset>`;
 }
 function listBody(kind, site) {
-  const L = LISTS[kind], d = draftOf(kind, site), n = d.list.length;
-  return `${d.list.map((x, i) => rowBox(kind, x, i, n)).join('') || `<p class="muted">${L.none} 아래 '${L.unit} 추가'를 눌러 넣으세요.</p>`}
+  const L = LISTS[kind], d = draftOf(kind, site), n = d.list.length, o = S.openAt[kind + ':' + site] ?? -1;
+  return `${d.list.map((x, i) => rowBox(kind, x, i, n, i === o)).join('') || `<p class="muted">${L.none} 아래 '${L.unit} 추가'를 눌러 넣으세요.</p>`}
+    ${n >= L.max ? `<p class="hint">${ERR[kind]}</p>` : ''}
     <p class="err" data-err role="alert"></p>
-    <div class="row"><button class="btn" type="button" data-act="add" ${n >= L.max ? 'disabled' : ''}>${L.unit} 추가</button><button class="btn pri" type="button" data-save>${L.unit} 저장하기</button><span class="muted" data-state role="status">${d.dirty ? '저장하지 않은 변경이 있어요.' : n ? `${L.unit} ${n}${L.count}` : ''}</span></div>
-    ${n >= L.max ? `<p class="hint">${ERR[kind]}</p>` : ''}`;
+    <div class="ptb"><button class="btn" type="button" data-act="add" ${n >= L.max ? 'disabled' : ''}>+ ${L.unit} 추가</button><span data-state role="status" class="${d.dirty ? 'dirty' : 'muted'}">${d.dirty ? '저장하지 않은 변경이 있어요' : n ? `${L.unit} ${n}${L.count}` : ''}</span><button class="btn pri" type="button" data-save>저장하기</button></div>`;
 }
 function vStores() {
   const site = storeSite();
   if (!site) return '<div class="top"><div><h1>매장·메뉴</h1></div></div><section class="panel muted">먼저 업체 메뉴에서 업체를 등록하세요.</section>';
+  const tab = qs().get('tab') === 'menus' ? 'menus' : 'stores';
   const others = allIds().filter(x => x !== site && Object.keys(LISTS).some(k => (S.drafts[k + ':' + x] || {}).dirty)).map(siteName);
-  return `<div class="top"><div><h1>매장·메뉴</h1><p class="hint">가맹 사이트에 나오는 지점 목록과 대표 메뉴예요. 고친 뒤 목록마다 아래 '저장하기'를 눌러야 사이트에 반영돼요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
+  const tabs = [['stores', '매장'], ['menus', '대표 메뉴']].map(([k, t]) => { const d = draftOf(k, site); return `<a href="${esc(hrefQ({ tab: k === 'stores' ? '' : k }))}" ${k === tab ? 'aria-current="true"' : ''}>${t} <b>${d.list.length}</b>${d.dirty ? '<span class="tag">저장 안 함</span>' : ''}</a>`; }).join('');
+  return `<div class="top"><div><h1>매장·메뉴</h1><p class="hint">가맹 사이트에 나오는 지점 목록과 대표 메뉴예요. 줄의 '고치기'를 눌러 고친 뒤, 아래 '저장하기'를 눌러야 사이트에 반영돼요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
   ${others.length ? `<div class="alert warn" role="status"><span class="ic" aria-hidden="true">!</span><p>${esc(others.join(', '))} 매장·메뉴에 저장하지 않은 변경이 있어요. 위에서 다시 고르면 이어서 고칠 수 있어요.</p></div>` : ''}
-  <section class="panel" id="stores"><h2>매장</h2>
+  <nav class="seg" aria-label="매장 또는 대표 메뉴">${tabs}</nav>
+  ${tab === 'stores' ? `<section class="panel" id="stores"><h2 class="sr">매장</h2>
+    <details class="more how"><summary class="btn sm">링크·사진 넣는 법</summary>
     <p class="hint" id="naverhelp">네이버 플레이스 링크: 네이버 지도에서 매장을 열고 '공유' → '링크 복사'로 받은 주소(naver.me/…)를 붙여 넣으세요.</p>
     <p class="hint" id="kakaohelp">카카오맵 링크: 카카오맵에서 매장을 열고 '공유' → '링크 복사'로 받은 주소(place.map.kakao.com/… 또는 kko.to/…)를 붙여 넣으세요.</p>
-    <p class="hint" id="photohelp" style="margin-bottom:14px">사진: 본사가 쓸 권리가 있는 사진만 올려 주세요(플레이스에 손님이 올린 사진은 쓰면 안 돼요).</p>
+    <p class="hint" id="photohelp">사진: 본사가 쓸 권리가 있는 사진만 올려 주세요(플레이스에 손님이 올린 사진은 쓰면 안 돼요).</p></details>
     ${listBody('stores', site)}
-  </section>
-  <section class="panel" id="menus"><h2>대표 메뉴</h2>
-    <p class="hint" id="pricehelp" style="margin-bottom:14px">가격은 매장마다 다르면 비워 두세요.</p>
+  </section>` : `<section class="panel" id="menus"><h2 class="sr">대표 메뉴</h2>
+    <p class="hint" id="pricehelp" style="margin:0 0 12px">가격은 매장마다 다르면 비워 두세요. 사진은 본사가 쓸 권리가 있는 것만 올려 주세요.</p><span id="photohelp" hidden>사진은 본사가 쓸 권리가 있는 것만 올려 주세요.</span>
     ${listBody('menus', site)}
-  </section>`;
+  </section>`}`;
 }
 function bindStores() { Object.keys(LISTS).forEach(bindList); }
 function bindList(kind) {
   const sec = $('#' + kind); if (!sec) return;
-  const L = LISTS[kind], site = storeSite(), d = S.drafts[kind + ':' + site];
+  const L = LISTS[kind], site = storeSite(), d = S.drafts[kind + ':' + site], ok = kind + ':' + site;
   const q = s => $(`#${kind} ${s}`); // 다시 그린 뒤에도 새 화면에서 찾도록 매번 찾는다
-  const fsOf = k => q(`fieldset[data-k="${k}"]`);
+  const fsOf = k => q(`[data-k="${k}"]`);
   const rowOf = el => { const f = el.closest('[data-k]'); return f ? d.list.find(x => x.k === f.dataset.k) : null; };
-  const mark = () => { d.dirty = true; q('[data-state]').textContent = '저장하지 않은 변경이 있어요.'; };
-  const focusField = (i, f) => { const fs = d.list[i] && fsOf(d.list[i].k), el = fs && $(`[data-f="${f}"],[data-${f}]`, fs); if (el) el.focus(); };
+  const mark = () => { d.dirty = true; const s = q('[data-state]'); s.textContent = '저장하지 않은 변경이 있어요'; s.className = 'dirty'; };
+  // 칸 고르기: 그 줄을 펼친 뒤 찾는다(줄 번호로 찾아서, 다시 그려 초안이 새로 만들어져도 맞는 줄)
+  const focusField = (i, f) => {
+    if (S.openAt[ok] !== i) { S.openAt[ok] = i; render(); }
+    const r = q(`[data-i="${i}"]`), el = r && $(`[data-f="${f}"],[data-${f}]`, r); if (el) el.focus();
+  };
+  const fail = (msg, i, f) => { if (i != null) focusField(i, f); const m = q('[data-err]'); if (m) m.textContent = msg; };
   sec.addEventListener('input', e => {
     const t = e.target, f = t.dataset.f, x = rowOf(t);
     if (!x || !f || t.type === 'checkbox' || t.tagName === 'SELECT') return;
@@ -564,16 +650,21 @@ function bindList(kind) {
   });
   sec.addEventListener('click', e => {
     const b = e.target.closest('button[data-act]'); if (!b) return;
-    const act = b.dataset.act, x = rowOf(b), i = d.list.indexOf(x);
-    if (act === 'add') d.list.push(L.blank());
-    else if (act === 'up' || act === 'down') { const j = act === 'up' ? i - 1 : i + 1; [d.list[i], d.list[j]] = [d.list[j], d.list[i]]; }
-    else if (act === 'del') d.list.splice(i, 1);
+    const act = b.dataset.act, x = rowOf(b), i = d.list.indexOf(x), o = S.openAt[ok] ?? -1;
+    if (act === 'open' || act === 'fold') { // 펼치기·접기는 고친 것이 아니다
+      S.openAt[ok] = act === 'open' ? i : -1; render();
+      const r = q(`[data-i="${i}"]`), el = r && $(act === 'open' ? 'input' : '[data-act=open]', r); if (el) el.focus();
+      return;
+    }
+    if (act === 'add') { d.list.push(L.blank()); S.openAt[ok] = d.list.length - 1; }
+    else if (act === 'up' || act === 'down') { const j = act === 'up' ? i - 1 : i + 1; [d.list[i], d.list[j]] = [d.list[j], d.list[i]]; S.openAt[ok] = o === i ? j : o === j ? i : o; }
+    else if (act === 'del') { d.list.splice(i, 1); S.openAt[ok] = o === i ? -1 : o > i ? o - 1 : o; }
     else if (act === 'nophoto') x.photo = '';
     d.dirty = true; render();
     // 다시 그린 뒤에도 키보드로 쓰던 자리를 잃지 않게 포커스를 돌려 둔다
     const k = act === 'add' ? d.list[d.list.length - 1].k : act === 'del' ? (d.list[i] || d.list[i - 1] || {}).k : x.k;
     const fs = k && fsOf(k), want = fs && $(act === 'up' || act === 'down' ? `[data-act="${act}"]` : act === 'nophoto' ? '[data-up]' : 'input', fs);
-    (want && !want.disabled ? want : fs ? $('input', fs) : q('[data-act=add]')).focus();
+    (want && !want.disabled ? want : (fs && $('input,button:not([disabled])', fs)) || q('[data-act=add]')).focus();
   });
   async function upload(x, input) {
     const msg = $('[data-upmsg]', input.closest('[data-k]'));
@@ -582,21 +673,20 @@ function bindList(kind) {
       x.photo = await API.uploadPhoto(site, await shrink(input.files[0]));
       render(); toast('사진을 올렸어요', '저장하기를 눌러야 사이트에 반영돼요.');
       const fs = fsOf(x.k); if (fs) $('[data-up]', fs).focus();
-    } catch (er) { msg.textContent = ''; const m = q('[data-err]'); if (m) m.textContent = `${d.list.indexOf(x) + 1}번째 ${L.unit} 사진: ${errMsg(er)}`; }
+    } catch (er) { msg.textContent = ''; fail(`${d.list.indexOf(x) + 1}번째 ${L.unit} 사진: ${errMsg(er)}`); }
   }
   q('[data-save]').addEventListener('click', async e => {
-    const btn = e.currentTarget, err = q('[data-err]'), blank = d.list.findIndex(x => !x.name.trim());
-    if (blank >= 0) { err.textContent = `${blank + 1}번째 ${L.unit}의 ${L.err.name[0]}`; focusField(blank, 'name'); return; }
+    const blank = d.list.findIndex(x => !x.name.trim());
+    if (blank >= 0) { fail(`${blank + 1}번째 ${L.unit}의 ${L.err.name[0]}`, blank, 'name'); return; }
     const list = d.list.map(L.pick);
-    btn.disabled = true; err.textContent = '';
+    q('[data-err]').textContent = '';
     try {
-      await L.save(site, list);
+      await saving(e.currentTarget, () => L.save(site, list));
       S.data[kind] = (S.data[kind] || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x })));
-      d.dirty = false; toast('저장했어요', `${siteName(site)} ${L.unit} ${list.length}${L.count}`); render(); refresh();
+      d.dirty = false; S.openAt[ok] = -1; toast('저장했어요', `${siteName(site)} ${L.unit} ${list.length}${L.count}`); render(); refresh();
     } catch (er) {
       const r = L.err[er.message], row = r && er.i != null;
-      err.textContent = row ? `${er.i + 1}번째 ${L.unit}의 ${r[0]}` : errMsg(er); btn.disabled = false;
-      if (row) focusField(er.i, r[1]);
+      fail(row ? `${er.i + 1}번째 ${L.unit}의 ${r[0]}` : errMsg(er), row ? er.i : null, row ? r[1] : null);
     }
   });
 }
@@ -669,8 +759,8 @@ function vPosts() {
   const list = postsOf(site), sr = p => `<span class="sr"> (${esc(p.title)})</span>`;
   return `<div class="top"><div><h1>소식</h1><p class="hint">업체 사이트의 '소식' 칸에 나오는 글이에요. 저장한 글은 3시간 안에 사이트에 올라가요. 네이버 블로그를 연결한 사이트는 블로그 글도 함께 나와요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
   <section class="panel"><div class="row" style="margin-bottom:12px"><a class="btn pri" href="${esc(postHref(site, 'new'))}">새 글 쓰기</a><span class="muted" role="status">${list.length ? `글 ${list.length}개` : ''}</span></div>
-  ${list.length ? `<div class="tw"><table><thead><tr><th>날짜</th><th>제목</th><th>공개</th><th><span class="sr">할 일</span></th></tr></thead><tbody>${list.map(p => `<tr><td class="nw">${esc(p.date)}</td><td>${esc(p.title)}</td><td class="nw">${p.show ? '공개' : '<span class="muted">숨김</span>'}</td>
-    <td><div class="row"><a class="btn sm" href="${esc(postHref(site, p.id))}">고치기${sr(p)}</a><button class="btn sm" type="button" data-pact="show" data-id="${esc(p.id)}">${p.show ? '숨기기' : '공개하기'}${sr(p)}</button><button class="btn sm" type="button" data-pact="del" data-id="${esc(p.id)}">지우기${sr(p)}</button></div></td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">아직 쓴 글이 없어요. '새 글 쓰기'를 눌러 첫 글을 써 보세요.</p>`}
+  ${list.length ? `<ul class="plist">${list.map(p => `<li><span class="muted nw">${esc(p.date)}</span><span class="pt">${esc(p.title)}</span>${p.show ? '' : '<span class="pill">숨김</span>'}
+    <span class="row"><a class="btn sm" href="${esc(postHref(site, p.id))}">고치기${sr(p)}</a><button class="btn sm" type="button" data-pact="show" data-id="${esc(p.id)}">${p.show ? '숨기기' : '공개하기'}${sr(p)}</button><button class="btn sm" type="button" data-pact="del" data-id="${esc(p.id)}">지우기${sr(p)}</button></span></li>`).join('')}</ul>` : `<p class="muted">아직 쓴 글이 없어요. '새 글 쓰기'를 눌러 첫 글을 써 보세요.</p>`}
   <p class="err" id="posterr" role="alert"></p></section>`;
 }
 function vPostEdit(d) {
@@ -798,14 +888,14 @@ function bindPosts() {
     if (!d.title.trim()) { err(ERR.title); $('[data-p=title]').focus(); return; }
     if (!body) { err('본문을 적거나 사진을 넣어 주세요.'); $('[data-b]').focus(); return; }
     const post = { id: d.id, title: d.title.trim(), date: d.date, body, photos, show: d.show };
-    btn.disabled = true; err('');
+    err('');
     try {
-      const id = await API.savePost(d.site, post);
+      const id = await saving(btn, () => API.savePost(d.site, post));
       LS.del(key);
       S.data.posts = (S.data.posts || []).filter(x => !(x.site === d.site && x.id === id)).concat([{ site: d.site, ...post, id }]).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
       S.postDraft = null; toast('저장했어요', '사이트에는 3시간 안에 올라가요.'); go('posts', { site: d.site }); refresh();
     } catch (er) {
-      btn.disabled = false; err(errMsg(er));
+      err(errMsg(er));
       const f = { title: 'title', date: 'date' }[er.message]; if (f) $(`[data-p=${f}]`).focus();
     }
   });
@@ -1028,7 +1118,13 @@ const errMsg = e => ERR[e && e.message] || '처리하지 못했어요 (' + esc(e
 const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], posts: ['소식', vPosts], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
 const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'report', 'settings']; // 업체 계정이 보는 메뉴
 const canSee = k => (k !== 'users' || API.isLive()) && (isOwner() || CLIENT_ROUTES.includes(k));
-const BIND = { leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, stores: bindStores, posts: bindPosts, report: bindReport, users: bindUsers, settings: bindSettings };
+// 왼쪽 메뉴 묶음(모든 ROUTES가 한 번씩 들어 있어야 한다). 이름 없는 묶음은 줄만 띄운다
+const GROUPS = [['매일', ['home', 'leads', 'agency']], ['사이트 관리', ['stores', 'posts', 'sites']], ['성과', ['traffic', 'exposure', 'report']], ['', ['users', 'settings']]];
+console.assert(GROUPS.flatMap(g => g[1]).sort().join() === Object.keys(ROUTES).sort().join(), 'GROUPS');
+// 휴대폰 아래 탭 막대: 자주 쓰는 3개 + 전체 메뉴
+const ic = d => `<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const TABS = [['home', '현황', 'M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z'], ['leads', '문의함', 'M3 11h4l1 2h4l1-2h4M4.5 4.5h11L17 11v5H3v-5z'], ['posts', '소식', 'M5 3h10v14H5zM8 7h4M8 10h4M8 13h2']];
+const BIND = { home: bindHome, leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, stores: bindStores, posts: bindPosts, report: bindReport, users: bindUsers, settings: bindSettings };
 
 function render() {
   const main = $('#main'), me = API.me();
@@ -1037,6 +1133,7 @@ function render() {
     : API.isLive() ? `<b>${esc(me ? me.name : '')}</b>${me && me.role === 'owner' ? '최고 관리자' : '업체 계정'} · <button class="linkbtn" type="button" id="logout">로그아웃</button>`
     : '<b>예시 데이터</b>가상 업체 7곳 기록이에요';
   const lo = $('#logout'); if (lo) lo.addEventListener('click', logout);
+  $('#tabbar').innerHTML = '';
   if (API.needsLogin()) { $('#nav').innerHTML = ''; main.innerHTML = vGate(S.err ? errMsg({ message: S.err }) : ''); bindGate(); return; }
   if (me && me.temp) { $('#nav').innerHTML = ''; main.innerHTML = vTemp(); bindTemp(); return; }
   if (!S.data) { $('#nav').innerHTML = ''; main.innerHTML = `<div class="gate"><section class="panel"><h1>불러오지 못했어요</h1><p class="err" role="alert">${errMsg({ message: S.err })}</p><button class="btn pri" type="button" id="retry">다시 시도</button></section></div>`; $('#retry').addEventListener('click', () => refresh(true)); return; }
@@ -1044,7 +1141,12 @@ function render() {
   if (!ROUTES[route] || !canSee(route)) route = 'home';
   const [title, view] = ROUTES[route];
   const cnt = { leads: S.data.leads.filter(l => l.site !== '_agency' && l.status === 'new').length, agency: S.data.leads.filter(l => l.site === '_agency' && l.status === 'new').length, users: (S.data.users || []).filter(u => u.status === 'pending').length };
-  $('#nav').innerHTML = Object.entries(ROUTES).filter(([k]) => canSee(k)).map(([k, [t]]) => `<a href="#${k}" ${k === route ? 'aria-current="page"' : ''}>${t}${cnt[k] ? `<span class="cnt" aria-label="${k === 'users' ? '승인 대기' : '새 문의'} ${cnt[k]}건">${cnt[k]}</span>` : ''}</a>`).join('');
+  const badge = k => (cnt[k] ? `<span class="cnt" aria-label="${k === 'users' ? '승인 대기' : '새 문의'} ${cnt[k]}건">${cnt[k]}</span>` : '');
+  $('#nav').innerHTML = GROUPS.map(([g, ks]) => { const vis = ks.filter(canSee); return vis.length ? `<p class="ng${g ? '' : ' gap'}">${g}</p>` + vis.map(k => `<a href="#${k}" ${k === route ? 'aria-current="page"' : ''}>${ROUTES[k][0]}${badge(k)}</a>`).join('') : ''; }).join('');
+  const tabs = TABS.filter(([k]) => canSee(k)), open = document.body.classList.contains('navopen');
+  $('#tabbar').innerHTML = tabs.map(([k, t, d]) => `<a href="#${k}" ${k === route ? 'aria-current="page"' : ''}>${ic(d)}${t}${badge(k)}</a>`).join('')
+    + `<button type="button" id="navbtn" aria-expanded="${open}" aria-controls="nav" class="${tabs.some(([k]) => k === route) ? '' : 'on'}">${ic('M4 6h12M4 10h12M4 14h12')}전체 메뉴</button>`;
+  $('#navbtn').addEventListener('click', () => { const o = document.body.classList.toggle('navopen'); $('#navbtn').setAttribute('aria-expanded', o); if (o) { const a = $('#nav a[aria-current]') || $('#nav a'); if (a) a.focus(); } });
   pending.length = 0;
   main.innerHTML = view();
   pending.forEach(f => f());
@@ -1071,9 +1173,11 @@ window.addEventListener('hashchange', () => {
   const r = location.hash.slice(1).split('?')[0];
   if (r !== lastRoute) S.tempPw = null; // 임시 비밀번호는 메뉴를 떠나면 지운다
   if (r === 'boot' && API.needsLogin()) S.gate = 'boot';
+  document.body.classList.remove('navopen'); // 휴대폰 전체 메뉴는 메뉴를 고르면 닫는다
   render();
   if (r !== lastRoute) { lastRoute = r; $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('navopen')) { document.body.classList.remove('navopen'); const b = $('#navbtn'); if (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); } } });
 let rt;
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const a = document.activeElement; if (!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render(); }, 200); });
 (function tick() { setTimeout(() => { if (!document.hidden && !API.needsLogin()) refresh(); tick(); }, API.isLive() ? 30000 : 8000); })(); // 간격을 매번 정한다: 예시 화면으로 열고 로그인해도 30초
