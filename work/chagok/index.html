@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[예시] 차곡학원 | 예시동 초·중등 영어·수학 학원">
+<meta property="og:description" content="브랜드리움 업종별 예시 페이지(가상 브랜드)입니다. 예시동 차곡학원은 초등 3학년부터 중학교 3학년까지 영어·수학을 반당 8명 이하로 가르칩니다. 반 편성, 주간 시간표, 교습비, 레벨 테스트 예약 방법을 안내합니다.">
+<meta property="og:url" content="https://brandrium.kr/work/chagok/">
+<meta property="og:image" content="https://brandrium.kr/work/chagok/og-3.jpg">
+<meta property="og:image:alt" content="차곡학원 | 예시동 초·중등 영어·수학 학원 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차곡학원 | 예시동 초·중등 영어·수학 학원</title>
+<meta name="description" content="예시동 차곡학원은 초등 3학년부터 중학교 3학년까지 영어·수학을 반당 8명 이하로 가르칩니다. 반 편성, 주간 시간표, 교습비, 레벨 테스트 예약 방법을 안내합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&display=swap">
+<style>
+:root{
+  --ink:#17213a;--ink2:#4a5468;--line:#dde2ea;--bg2:#f3f5f8;
+  --acc:#0b6b55;--acc-d:#084f3f;
+  --en:#0b6b55;--en-bg:#e3f1eb;--ma:#22478a;--ma-bg:#e6ecf7;
+  --head:'Gothic A1',Pretendard,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section[id]{scroll-margin-top:72px}
+
+.demo{background:var(--bg2);color:var(--ink);font-size:13px;font-weight:500;line-height:1.5;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:21px}
+.logo svg{flex:none}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink2)}
+.nav a:hover{color:var(--ink)}
+.top .tel{margin-left:8px}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 16px/1 Pretendard,sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc-d)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+
+/* 첫 화면 */
+.hero{background:linear-gradient(#e9edf2 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#e9edf2 1px,transparent 1px) 0 0/28px 28px #fafbfc;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 460px;gap:56px;align-items:center;padding-top:72px;padding-bottom:80px}
+.where{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:18px}
+.hero h1{font-size:clamp(26px,8.2vw,54px);font-weight:800;line-height:1.28}
+.hero h1 span{color:var(--acc)}
+.lead{margin-top:22px;font-size:18px;color:var(--ink2);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.note{margin-top:14px;font-size:14px;color:var(--ink2)}
+.hero-text>*{animation:up .6s ease-out both}
+.hero-text>*:nth-child(2){animation-delay:.06s}
+.hero-text>*:nth-child(3){animation-delay:.12s}
+.hero-text>*:nth-child(n+4){animation-delay:.18s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.side{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 12px 32px -18px rgba(23,33,58,.35)}
+.side img{width:100%;aspect-ratio:10/7;object-fit:cover}
+.facts{margin:0;padding:8px 24px 14px}
+.facts div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.facts div:first-child{border-top:0}
+.facts dt{font-weight:700;color:var(--ink2)}
+.facts dd{margin:0;font-weight:500}
+
+/* 구역 공통 */
+.sec{padding:96px 0}
+.sec.alt{background:var(--bg2)}
+.head{display:grid;grid-template-columns:4fr 8fr;gap:24px 40px;padding-top:22px;border-top:2px solid var(--ink);margin-bottom:44px}
+.head h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.head p{color:var(--ink2);font-size:17px;max-width:640px;padding-top:4px}
+h3{font-size:19px;font-weight:700}
+
+/* 반 편성 */
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.subj-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--c)}
+.subj-h h3{font-size:24px;font-weight:800;color:var(--c)}
+.subj-h span{font-size:14px;color:var(--ink2)}
+.en{--c:var(--en);--cb:var(--en-bg)}
+.ma{--c:var(--ma);--cb:var(--ma-bg)}
+.cls ul{list-style:none;margin:0;padding:0}
+.cls li{display:grid;grid-template-columns:108px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.grade{align-self:start;justify-self:start;font-size:14px;font-weight:700;color:var(--c);background:var(--cb);border-radius:6px;padding:3px 9px;white-space:nowrap}
+.cls h4{margin:0 0 4px;font-size:17px;font-weight:700}
+.cls li p{font-size:15px;color:var(--ink2)}
+
+/* 시간표 */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%}
+.tt{min-width:760px;font-size:15px}
+.tt th,.tt td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+.tt tr>*:first-child{border-left:0}
+.tt tr>*:last-child{border-right:0}
+.tt thead th{border-top:0;background:var(--ink);color:#fff;font-family:var(--head);font-weight:700;text-align:center;padding:12px 10px}
+.tt tbody tr:last-child>*{border-bottom:0}
+.tt tbody th{background:var(--bg2);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;width:128px;position:sticky;left:0;z-index:1}
+.tt thead th:first-child{position:sticky;left:0;z-index:2}
+.cl{display:block;background:var(--cb);border-left:3px solid var(--c);border-radius:4px;padding:6px 10px;line-height:1.45}
+.cl+.cl{margin-top:6px}
+.cl b{display:block;font-size:12.5px;font-weight:700;color:var(--c)}
+.clinic{background:repeating-linear-gradient(-45deg,#fff 0 8px,var(--bg2) 8px 16px);vertical-align:middle!important;text-align:center!important;font-weight:600}
+.clinic small{display:block;font-weight:500;color:var(--ink2);font-size:13px}
+.tt-note{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:15px;color:var(--ink2)}
+.swipe{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 수업 방식 */
+.method{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.method>*{min-width:0}
+.method img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.mt{font-size:15px;margin-top:14px}
+.mt caption{text-align:left;font-family:var(--head);font-weight:700;font-size:19px;padding-bottom:12px}
+.mt th,.mt td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}
+.mt thead th{font-size:14px;color:var(--ink2);font-weight:600;border-bottom:2px solid var(--ink)}
+.mt tbody th{font-weight:600}
+.mt td{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{display:inline-block;vertical-align:middle;height:8px;width:calc(var(--m)*2px);background:var(--acc);border-radius:2px;margin-right:8px}
+.par{margin-top:40px}
+.par ul{list-style:none;margin:14px 0 0;padding:0}
+.par li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.par li b{color:var(--acc)}
+
+/* 교습비 */
+.fee{font-size:16px}
+.fee th,.fee td{padding:16px 20px;border-bottom:1px solid var(--line);text-align:left}
+.fee thead th{font-size:14px;color:var(--ink2);font-weight:600;background:var(--bg2)}
+.fee tbody tr:last-child>*{border-bottom:0}
+.fee .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fee tbody th{font-weight:700}
+.fee tbody th small{display:block;font-weight:500;font-size:14px;color:var(--ink2)}
+.fee td.n:last-child{font-weight:700}
+.fee-note{margin:20px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
+.fee-note li+li{margin-top:4px}
+
+/* 예약 순서 */
+.book{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:52px 1fr;gap:18px;padding-bottom:30px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);background:#fff;font-family:var(--head);font-weight:800;font-size:19px;position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:46px;bottom:2px;width:2px;background:var(--line)}
+.steps h3{padding-top:8px}
+.steps p{color:var(--ink2);font-size:15px;margin-top:4px}
+.contact{background:var(--ink);color:#fff;border-radius:12px;padding:32px}
+.contact p{color:#c9d0dc;font-size:15px}
+.contact .big{display:block;font-family:var(--head);font-weight:800;font-size:34px;text-decoration:none;color:#fff;margin:6px 0 18px;font-variant-numeric:tabular-nums}
+.contact .btns{display:grid;gap:10px;margin-top:22px}
+.contact .btn{background:transparent;color:#fff;border-color:#8792a8;width:100%}
+.contact .btn.pri{background:#fff;color:var(--ink);border-color:#fff}
+.contact :focus-visible{outline-color:#fff}
+
+/* 소식 */
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.news time{font-variant-numeric:tabular-nums;color:var(--ink2);font-weight:600;padding-top:2px}
+.news p{color:var(--ink2);font-size:15px;margin-top:4px}
+
+/* 질문 */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--head);font-size:22px;line-height:1;color:var(--acc);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px;color:var(--ink2);max-width:760px}
+
+/* 오시는 길 */
+.loc{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.map{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#eef1f5}
+.map svg{display:block;width:100%;height:auto}
+.info{margin:0}
+.info div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info div:first-child{border-top:2px solid var(--ink)}
+.info dt{font-weight:700}
+.info dd{margin:0;color:var(--ink2)}
+.loc .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+
+/* 바닥 */
+.foot{background:var(--ink);color:#c9d0dc;font-size:14px;padding:48px 0 56px}
+.foot .logo{color:#fff;margin-bottom:16px}
+.foot p{line-height:1.9}
+.foot .made{margin-top:14px;color:#9aa4b6}
+
+/* 예시 안내·휴대폰 막대 */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.bar-m{display:none}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .top .tel{margin-left:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .side{max-width:620px}
+}
+@media (max-width:860px){
+  .sec{padding:64px 0}
+  .head{grid-template-columns:1fr;margin-bottom:32px}
+  .cls,.method,.book,.loc{grid-template-columns:1fr;gap:40px}
+  .method img{aspect-ratio:16/9}
+}
+@media (max-width:767px){
+  .wrap{padding:0 20px}
+  .top .wrap{height:58px}
+  .top .tel{display:none}
+  .hero .wrap{padding-top:36px;padding-bottom:48px}
+  .lead{font-size:16.5px}
+  .cta .btn{flex:1 1 100%}
+  .facts{padding:4px 18px 10px}
+  .cls li{grid-template-columns:1fr;gap:8px;padding:16px 0}
+  .tt{min-width:680px;font-size:14px}
+  .tt tbody th{width:76px}
+  .tt tbody th span{display:block}
+  .swipe{display:block;font-size:14px;color:var(--ink2);margin-bottom:10px}
+  .fee th,.fee td{padding:14px 10px}
+  .fee{font-size:15px}
+  .news li{grid-template-columns:1fr;gap:4px}
+  .par li{grid-template-columns:1fr;gap:2px}
+  .contact{padding:26px 22px}
+  body{padding-bottom:64px}
+  .bar-m{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);height:64px;padding-bottom:env(safe-area-inset-bottom)}
+  .bar-m a,.bar-m button{display:flex;align-items:center;justify-content:center;font:600 15px/1 Pretendard,sans-serif;color:var(--ink);background:none;border:0;text-decoration:none;cursor:pointer}
+  .bar-m>*+*{border-left:1px solid var(--line)}
+  .bar-m .pri{background:var(--acc);color:#fff}
+  .toast{bottom:80px}
+}
+@media (max-width:420px){
+  .bar{width:calc(var(--m)*1.1px);margin-right:6px}
+  .mt th,.mt td{padding:11px 4px}
+}
+@media (max-width:360px){
+  .fee th,.fee td{padding:12px 6px}
+  .fee tbody th small{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-text>*{animation:none}
+  .btn,.toast{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">예시 페이지: '차곡학원'은 브랜드리움이 만든 가상 학원입니다. 이름·주소·시간표·교습비·사진은 모두 예시입니다.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><rect x="0" y="16" width="24" height="5" rx="1.5" fill="#0b6b55"/><rect x="3" y="9" width="18" height="5" rx="1.5" fill="#0b6b55"/><rect x="6" y="2" width="12" height="5" rx="1.5" fill="#22478a"/></svg>
+      차곡학원
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#classes">반 편성</a><a href="#timetable">시간표</a><a href="#method">수업 방식</a><a href="#fee">교습비</a><a href="#booking">상담 예약</a><a href="#location">오시는 길</a>
+    </nav>
+    <a class="btn sm tel" href="tel:02-000-0000">전화 02-000-0000</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-t">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="where">예시구 예시동 · 예시역 2번 출구 앞</p>
+      <h1 id="hero-t">소수 정원으로 가르치는<br>초·중등 영어·수학,<br><span>차곡학원</span></h1>
+      <p class="lead">초등학교 3학년부터 중학교 3학년까지 다닙니다. 레벨 테스트 결과로 반과 교재 단계를 정하고, 매월 학습 리포트로 진도를 함께 확인합니다.</p>
+      <div class="cta">
+        <button type="button" class="btn pri" data-demo>레벨 테스트 예약</button>
+        <a class="btn" href="tel:02-000-0000">전화 상담 02-000-0000</a>
+      </div>
+      <p class="note">레벨 테스트와 상담은 비용이 없습니다.</p>
+    </div>
+    <div class="side">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=75&w=900&h=630"
+        srcset="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=75&w=600&h=420 600w, https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=75&w=900&h=630 900w, https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=75&w=1240&h=868 1240w"
+        sizes="(min-width:1081px) 460px, (min-width:768px) 620px, 100vw" width="900" height="630" alt="책상과 의자가 정돈된 밝은 강의실" fetchpriority="high">
+      <dl class="facts">
+        <div><dt>대상</dt><dd>초등 3학년 ~ 중학교 3학년</dd></div>
+        <div><dt>과목</dt><dd>영어, 수학 (과목별 등록)</dd></div>
+        <div><dt>정원</dt><dd>반당 8명 이하</dd></div>
+        <div><dt>수업</dt><dd>주 2회 · 초등 80분, 중등 110분</dd></div>
+        <div><dt>운영</dt><dd>평일 14:00–22:00 · 토 10:00–13:00</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="classes" aria-labelledby="classes-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="classes-t">학년별 반 편성</h2>
+      <p>영어와 수학은 따로 등록합니다. 같은 반 안에서도 레벨 테스트 결과에 따라 교재 단계를 나누고, 중등반은 학년별로 편성합니다.</p>
+    </div>
+    <div class="cls">
+      <div class="en">
+        <div class="subj-h"><h3>영어</h3><span>월·수 또는 화·목, 주 2회</span></div>
+        <ul>
+          <li><span class="grade">초3·4</span><div><h4>초등 영어 기초반</h4><p>파닉스 복습과 짧은 글 읽기. 수업마다 단어 확인 테스트를 봅니다.</p></div></li>
+          <li><span class="grade">초5·6</span><div><h4>초등 영어 독해·문법반</h4><p>리딩 교재와 기초 문법을 함께 배우고, 배운 문법으로 두세 문장씩 영작합니다.</p></div></li>
+          <li><span class="grade">중1·중2·중3</span><div><h4>중등 영어 내신반</h4><p>교과서 본문과 문법, 서술형 답안 쓰기. 시험 4주 전부터 학교별 기출을 정리합니다.</p></div></li>
+        </ul>
+      </div>
+      <div class="ma">
+        <div class="subj-h"><h3>수학</h3><span>월·수 또는 화·목, 주 2회</span></div>
+        <ul>
+          <li><span class="grade">초3·4</span><div><h4>초등 수학 연산·사고력반</h4><p>연산 정확도를 다지고 문장제를 식으로 세우는 연습을 합니다.</p></div></li>
+          <li><span class="grade">초5·6</span><div><h4>초등 수학 교과 심화반</h4><p>학기 교과 진도와 심화 문제를 다룹니다. 6학년 2학기에는 중1 과정을 시작합니다.</p></div></li>
+          <li><span class="grade">중1·중2·중3</span><div><h4>중등 수학 내신반</h4><p>학기 진도와 유형별 문제 풀이. 시험 4주 전부터 학교 교과서와 기출 위주로 바꿉니다.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="timetable" aria-labelledby="tt-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="tt-t">주간 시간표</h2>
+      <p>학기 중 시간표입니다. 영어와 수학을 함께 다니면 같은 시간대에 주 4일 수업을 듣습니다. 방학 특강 시간표는 학원 소식에서 따로 안내합니다.</p>
+    </div>
+    <p class="swipe">표를 옆으로 밀면 금요일까지 볼 수 있습니다.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="tt-t">
+      <table class="tt">
+        <caption class="sr">요일·시간대별 반 시간표</caption>
+        <thead><tr><th scope="col">시간</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">15:00<span>–16:20</span></th>
+            <td><span class="cl en"><b>영어</b>초3·4 기초반</span></td>
+            <td><span class="cl ma"><b>수학</b>초3·4 연산·사고력반</span></td>
+            <td><span class="cl en"><b>영어</b>초3·4 기초반</span></td>
+            <td><span class="cl ma"><b>수학</b>초3·4 연산·사고력반</span></td>
+            <td rowspan="2" class="clinic">초등 보강·질문 클리닉<small>15:00–17:50</small></td></tr>
+          <tr><th scope="row">16:30<span>–17:50</span></th>
+            <td><span class="cl en"><b>영어</b>초5·6 독해·문법반</span></td>
+            <td><span class="cl ma"><b>수학</b>초5·6 교과 심화반</span></td>
+            <td><span class="cl en"><b>영어</b>초5·6 독해·문법반</span></td>
+            <td><span class="cl ma"><b>수학</b>초5·6 교과 심화반</span></td></tr>
+          <tr><th scope="row">18:00<span>–19:50</span></th>
+            <td><span class="cl en"><b>영어</b>중1 내신반</span></td>
+            <td><span class="cl ma"><b>수학</b>중1 내신반</span></td>
+            <td><span class="cl en"><b>영어</b>중1 내신반</span></td>
+            <td><span class="cl ma"><b>수학</b>중1 내신반</span></td>
+            <td rowspan="2" class="clinic">중등 보강·질문 클리닉<small>18:00–21:00</small></td></tr>
+          <tr><th scope="row">20:00<span>–21:50</span></th>
+            <td><span class="cl en"><b>영어</b>중2 내신반</span><span class="cl ma"><b>수학</b>중3 내신반</span></td>
+            <td><span class="cl ma"><b>수학</b>중2 내신반</span><span class="cl en"><b>영어</b>중3 내신반</span></td>
+            <td><span class="cl en"><b>영어</b>중2 내신반</span><span class="cl ma"><b>수학</b>중3 내신반</span></td>
+            <td><span class="cl ma"><b>수학</b>중2 내신반</span><span class="cl en"><b>영어</b>중3 내신반</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tt-note">
+      <span>토요일 10:00–13:00 레벨 테스트·학부모 상담 (예약제)</span>
+      <span>일요일·공휴일 휴원</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="method" aria-labelledby="method-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="method-t">수업 진행 방식</h2>
+      <p>수업은 확인 테스트로 시작해 과제 안내로 끝납니다. 문제 풀이 시간에는 강사가 자리마다 돌며 풀이 과정을 봅니다.</p>
+    </div>
+    <div class="method">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=75&w=800&h=600"
+        srcset="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=75&w=560&h=420 560w, https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=75&w=800&h=600 800w, https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=75&w=1120&h=840 1120w"
+        sizes="(min-width:861px) 440px, 100vw" width="800" height="600" alt="연필로 노트에 풀이를 적는 손" loading="lazy">
+      <div>
+        <table class="mt">
+          <caption>한 번의 수업 시간 구성</caption>
+          <thead><tr><th scope="col">구간</th><th scope="col">초등 80분</th><th scope="col">중등 110분</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">확인 테스트</th><td><span class="bar" style="--m:10"></span>10분</td><td><span class="bar" style="--m:15"></span>15분</td></tr>
+            <tr><th scope="row">개념 설명</th><td><span class="bar" style="--m:25"></span>25분</td><td><span class="bar" style="--m:35"></span>35분</td></tr>
+            <tr><th scope="row">문제 풀이·첨삭</th><td><span class="bar" style="--m:35"></span>35분</td><td><span class="bar" style="--m:45"></span>45분</td></tr>
+            <tr><th scope="row">오답 정리·과제</th><td><span class="bar" style="--m:10"></span>10분</td><td><span class="bar" style="--m:15"></span>15분</td></tr>
+          </tbody>
+        </table>
+        <div class="par">
+          <h3>학부모님께 드리는 안내</h3>
+          <ul>
+            <li><b>수업마다</b><span>등원·하원 알림과 과제 수행 여부를 문자로 보냅니다.</span></li>
+            <li><b>매월 말</b><span>확인 테스트 점수와 진도를 정리한 학습 리포트를 드립니다.</span></li>
+            <li><b>학기마다</b><span>전화 또는 방문 상담을 한 번 잡고, 필요하면 수시로 상담합니다.</span></li>
+            <li><b>결석했을 때</b><span>금요일 클리닉 시간에 빠진 진도를 보강합니다.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="fee" aria-labelledby="fee-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="fee-t">교습비 안내</h2>
+      <p>과목별·월 단위로 받습니다. 영어와 수학을 함께 등록하면 두 과정의 교습비를 더한 금액입니다.</p>
+    </div>
+    <div class="scroll">
+      <table class="fee">
+        <caption class="sr">과정별 월 교습시간과 교습비</caption>
+        <thead><tr><th scope="col">과정</th><th scope="col" class="n">월 교습시간</th><th scope="col" class="n">월 교습비</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">초등 영어 기초반<small>초3·4 · 주 2회 80분</small></th><td class="n">640분</td><td class="n">220,000원</td></tr>
+          <tr><th scope="row">초등 영어 독해·문법반<small>초5·6 · 주 2회 80분</small></th><td class="n">640분</td><td class="n">240,000원</td></tr>
+          <tr><th scope="row">초등 수학 연산·사고력반<small>초3·4 · 주 2회 80분</small></th><td class="n">640분</td><td class="n">220,000원</td></tr>
+          <tr><th scope="row">초등 수학 교과 심화반<small>초5·6 · 주 2회 80분</small></th><td class="n">640분</td><td class="n">240,000원</td></tr>
+          <tr><th scope="row">중등 영어 내신반<small>중1~3 · 주 2회 110분</small></th><td class="n">880분</td><td class="n">300,000원</td></tr>
+          <tr><th scope="row">중등 수학 내신반<small>중1~3 · 주 2회 110분</small></th><td class="n">880분</td><td class="n">300,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="fee-note">
+      <li>월 교습시간은 4주(8회) 기준입니다.</li>
+      <li>교재비는 실비로 따로 받습니다(과정별 1~2권).</li>
+      <li>교습비 등 게시표는 학원 안에 붙어 있습니다.</li>
+      <li>교습비 반환은 「학원의 설립·운영 및 과외교습에 관한 법률」의 반환 기준을 따릅니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="booking" aria-labelledby="book-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="book-t">레벨 테스트·상담 예약</h2>
+      <p>처음 오는 학생은 레벨 테스트를 본 뒤 반을 정합니다. 등록은 결과 상담을 듣고 결정하시면 됩니다.</p>
+    </div>
+    <div class="book">
+      <ol class="steps">
+        <li><div><h3>예약</h3><p>전화, 네이버 예약, 카카오톡 채널 중 편한 방법으로 날짜를 정합니다. 평일 14:00–21:00, 토요일 10:00–13:00 중 고를 수 있습니다.</p></div></li>
+        <li><div><h3>레벨 테스트</h3><p>학원에서 과목당 40분 동안 봅니다. 필기도구만 챙겨 오면 됩니다.</p></div></li>
+        <li><div><h3>결과 상담</h3><p>채점이 끝나면 학부모님과 20분 정도 상담합니다. 맞는 반과 교재 단계, 첫 수업일을 안내해 드립니다.</p></div></li>
+        <li><div><h3>첫 수업</h3><p>다음 수업일부터 참여합니다. 첫 주 수업이 끝나면 적응 상황을 전화로 알려 드립니다.</p></div></li>
+      </ol>
+      <div class="contact">
+        <p>전화 상담</p>
+        <a class="big" href="tel:02-000-0000">02-000-0000</a>
+        <p>평일 14:00–22:00, 토요일 10:00–13:00에 받습니다. 수업 중이라 받지 못하면 문자로 먼저 답을 드립니다.</p>
+        <div class="btns">
+          <button type="button" class="btn pri" data-demo>네이버 예약</button>
+          <button type="button" class="btn" data-demo>카카오톡 채널 문의</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="news" aria-labelledby="news-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="news-t">학원 소식</h2>
+      <p>휴원·특강·레벨 테스트 일정을 알려 드립니다. 같은 내용을 재원생 학부모님께 문자로도 보냅니다.</p>
+    </div>
+    <ul class="news">
+      <li><time datetime="2026-12-18">2026. 12. 18.</time><div><h3>겨울방학 특강 시간표 안내</h3><p>1월 4일(월)부터 2월 26일(금)까지 평일 오전 반을 엽니다. 학년별 시간표는 학원 게시판과 문자로 안내합니다.</p></div></li>
+      <li><time datetime="2026-12-10">2026. 12. 10.</time><div><h3>12월 25일(금) 성탄절 휴원</h3><p>이날 금요일 클리닉은 12월 26일(토) 10:00–13:00으로 옮겨 운영합니다.</p></div></li>
+      <li><time datetime="2026-12-03">2026. 12. 03.</time><div><h3>1월 반 편성 레벨 테스트 예약</h3><p>1월부터 새로 다닐 학생의 레벨 테스트를 12월 한 달 동안 평일 오후와 토요일 오전에 받습니다.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="faq-t">자주 묻는 질문</h2>
+      <p>상담 전화에서 많이 듣는 질문을 모았습니다. 다른 궁금한 점은 전화나 카카오톡 채널로 물어봐 주세요.</p>
+    </div>
+    <div class="faq">
+      <details><summary>레벨 테스트 비용이 있나요?</summary><p>없습니다. 테스트와 결과 상담 모두 비용을 받지 않습니다.</p></details>
+      <details><summary>영어나 수학 한 과목만 다닐 수 있나요?</summary><p>네. 과목별로 등록하고 교습비도 과목별로 받습니다. 두 과목을 함께 다니면 같은 시간대에 영어 이틀, 수학 이틀 수업이 잡힙니다.</p></details>
+      <details><summary>결석하면 보강이 되나요?</summary><p>금요일 클리닉 시간(초등 15:00–17:50, 중등 18:00–21:00)에 빠진 진도를 보강합니다. 미리 알려 주시면 보강 자료를 준비해 둡니다.</p></details>
+      <details><summary>학원 차량을 운행하나요?</summary><p>운행하지 않습니다. 예시역 2번 출구에서 걸어서 4분, 예시초등학교 정문 건너편 건물 3층입니다.</p></details>
+      <details><summary>다니는 중에 반을 옮길 수 있나요?</summary><p>매월 말 확인 테스트 결과를 보고 학부모 상담을 거쳐 반이나 교재 단계를 조정합니다.</p></details>
+      <details><summary>숙제는 얼마나 나오나요?</summary><p>수업 1회당 초등은 20~30분, 중등은 40분 안팎 분량입니다. 다음 수업의 확인 테스트에서 점검합니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="location" aria-labelledby="loc-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="loc-t">오시는 길</h2>
+      <p>예시역 2번 출구에서 예시로를 따라 동쪽으로 걷다가 예시로8길을 건너면 오른쪽 건물 3층입니다.</p>
+    </div>
+    <div class="loc">
+      <div class="map">
+        <svg viewBox="0 0 600 400" role="img" aria-label="약도: 예시역 2번 출구에서 예시로를 따라 동쪽으로 걸어 예시로8길을 건너면 차곡학원 건물이 있고, 길 건너편에 예시초등학교가 있습니다." font-family="Pretendard, sans-serif">
+          <rect width="600" height="400" fill="#eef1f5"/>
+          <rect x="24" y="24" width="250" height="160" rx="6" fill="#dbeadf"/>
+          <text x="149" y="110" text-anchor="middle" font-size="20" fill="#3f6b52" font-weight="600">예시공원</text>
+          <rect x="372" y="24" width="96" height="160" rx="4" fill="#e1e6ed"/>
+          <rect x="480" y="24" width="96" height="160" rx="4" fill="#e1e6ed"/>
+          <rect x="24" y="264" width="290" height="112" rx="4" fill="#e1e6ed"/>
+          <rect x="372" y="264" width="204" height="112" rx="6" fill="#e6ecf7"/>
+          <text x="474" y="326" text-anchor="middle" font-size="20" fill="#22478a" font-weight="600">예시초등학교</text>
+          <rect x="452" y="262" width="44" height="6" fill="#22478a"/>
+          <text x="474" y="292" text-anchor="middle" font-size="15" fill="#22478a">정문</text>
+          <rect x="0" y="196" width="600" height="56" fill="#fff"/>
+          <line x1="0" y1="224" x2="600" y2="224" stroke="#d3d9e2" stroke-width="2" stroke-dasharray="14 10"/>
+          <text x="200" y="246" font-size="18" fill="#4a5468" font-weight="600">예시로</text>
+          <rect x="326" y="0" width="34" height="400" fill="#fff"/>
+          <text x="343" y="100" text-anchor="middle" font-size="17" fill="#4a5468" font-weight="600" transform="rotate(90 343 100)">예시로8길</text>
+          <rect x="50" y="206" width="112" height="36" rx="18" fill="#17213a"/>
+          <text x="108" y="230" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">예시역</text>
+          <circle cx="150" cy="188" r="13" fill="#17213a"/>
+          <text x="150" y="194" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">2</text>
+          <polyline points="162,190 420,190" fill="none" stroke="#0b6b55" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <text x="240" y="178" text-anchor="middle" font-size="17" fill="#0b6b55" font-weight="700">도보 4분</text>
+          <rect x="372" y="104" width="96" height="80" rx="4" fill="#0b6b55"/>
+          <text x="420" y="142" text-anchor="middle" font-size="20" fill="#fff" font-weight="700">차곡학원</text>
+          <text x="420" y="166" text-anchor="middle" font-size="16" fill="#e3f1eb">3층</text>
+          <g transform="translate(560 40)"><circle r="16" fill="#fff" stroke="#c5ccd8"/><path d="M0-10 5 4 0 1-5 4z" fill="#17213a"/><text y="-21" text-anchor="middle" font-size="13" fill="#4a5468">북</text></g>
+        </svg>
+      </div>
+      <div>
+        <dl class="info">
+          <div><dt>주소</dt><dd>서울특별시 예시구 예시로 214, 3층</dd></div>
+          <div><dt>대중교통</dt><dd>예시역 2번 출구 도보 4분</dd></div>
+          <div><dt>운영 시간</dt><dd>평일 14:00–22:00<br>토요일 10:00–13:00 (예약 상담)<br>일요일·공휴일 휴원</dd></div>
+          <div><dt>주차</dt><dd>건물 뒤 주차장 2면, 상담 방문 때 이용할 수 있습니다.</dd></div>
+          <div><dt>차량 운행</dt><dd>운행하지 않습니다.</dd></div>
+        </dl>
+        <div class="btns">
+          <button type="button" class="btn sm" data-demo>네이버 지도</button>
+          <button type="button" class="btn sm" data-demo>카카오맵</button>
+          <button type="button" class="btn sm" data-demo>네이버 플레이스 리뷰 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><rect x="0" y="16" width="24" height="5" rx="1.5" fill="#4fb394"/><rect x="3" y="9" width="18" height="5" rx="1.5" fill="#4fb394"/><rect x="6" y="2" width="12" height="5" rx="1.5" fill="#8fa9dc"/></svg>
+      차곡학원
+    </a>
+    <p>상호 차곡학원 · 대표 이예시 · 사업자등록번호 000-00-00000 · 학원 등록번호 제0000-000호<br>
+    교습과목 보통교과(영어, 수학) · 주소 서울특별시 예시구 예시로 214, 3층 · 전화 <a href="tel:02-000-0000">02-000-0000</a></p>
+    <p class="made">홈페이지 제작: 브랜드리움(예시 페이지)</p>
+  </div>
+</footer>
+
+<nav class="bar-m" aria-label="빠른 연결">
+  <a href="tel:02-000-0000">전화</a>
+  <button type="button" class="pri" data-demo>상담 예약</button>
+  <a href="#location">오시는 길</a>
+</nav>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var t = document.querySelector('.toast'), h;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-demo]');
+    if (!b) return;
+    e.preventDefault();
+    t.textContent = '';
+    requestAnimationFrame(function () { t.textContent = '예시 페이지라 실제로 연결되지 않습니다'; t.classList.add('on'); });
+    clearTimeout(h);
+    h = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  });
+})();
+</script>
+</body>
+</html>

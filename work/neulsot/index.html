@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[예시] 늘솥 | 예시동 사골국밥·백반집">
+<meta property="og:description" content="브랜드리움 업종별 예시 페이지(가상 브랜드)입니다. 가마솥 사골국밥과 점심 백반, 수육을 차리는 예시동 국밥집 늘솥(가상 예시 매장). 메뉴와 가격, 포장 주문, 영업시간, 오시는 길을 안내합니다.">
+<meta property="og:url" content="https://brandrium.kr/work/neulsot/">
+<meta property="og:image" content="https://brandrium.kr/work/neulsot/og-3.jpg">
+<meta property="og:image:alt" content="늘솥 | 예시동 사골국밥·백반집 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>늘솥 | 예시동 사골국밥·백반집</title>
+<meta name="description" content="가마솥 사골국밥과 점심 백반, 수육을 차리는 예시동 국밥집 늘솥(가상 예시 매장). 메뉴와 가격, 포장 주문, 영업시간, 오시는 길을 안내합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --paper:#f1f0eb; --ink:#17191c; --muted:#4f535a; --line:#d4d1c8;
+  --navy:#1b2b45; --red:#b42318; --wood:#5b3f2c; --gold:#f0c75e; --white:#fff;
+  --serif:'Gowun Batang',serif; --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:1.25}
+p{margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+
+.demo{background:var(--ink);color:#fff;font-size:13px;line-height:1.5;text-align:center;padding:8px 16px}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:20px;height:60px;padding:0 20px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font-family:var(--serif);font-size:28px;line-height:1}
+.logo span{font-size:13px;color:var(--muted)}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.top nav a{text-decoration:none;padding:6px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top .call{margin-left:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:3px;white-space:nowrap}
+
+/* 첫 화면: 사진 모자이크 */
+.hero{display:grid;gap:6px;padding:6px;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-rows:repeat(6,minmax(0,1fr));
+  height:clamp(640px,calc(100svh - 100px),880px);
+  grid-template-areas:
+   "a a a a a b b b b c c c"
+   "a a a a a b b b b c c c"
+   "a a a a a b b b b m m m"
+   "v v d d d k k h h m m m"
+   "v v d d d k k h h s s s"
+   "v v d d d i i i i s s s"}
+.t{position:relative;overflow:hidden;min-width:0;min-height:0;container-type:inline-size}
+.ta{grid-area:a}.tb{grid-area:b}.tc{grid-area:c}.tm{grid-area:m}.tv{grid-area:v}.td{grid-area:d}.tk{grid-area:k}.th{grid-area:h}.ti{grid-area:i}.ts{grid-area:s}
+.t img{width:100%;height:100%;object-fit:cover}
+figure.t{margin:0;background:#2a2a2a}
+
+.tb{background:var(--navy);color:#fff;padding:clamp(22px,7cqi,36px);display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:15px;color:#d7dce6;margin-bottom:12px}
+.tb h1{font-weight:700}
+.h1a{display:block;font-size:clamp(21px,6.2cqi,30px);line-height:1.35}
+.h1b{display:block;font-size:clamp(58px,19cqi,92px);line-height:1.05;letter-spacing:.02em;margin-top:2px}
+.lead{margin-top:14px;font-size:15.5px;line-height:1.6;color:#e6e9ef;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:3px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:transform .12s ease,background-color .15s ease}
+.btn:active{transform:scale(.97)}
+.b-white{background:#fff;color:var(--navy)}
+.b-white:hover{background:#e9ecf2}
+.b-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.b-line:hover{background:rgba(255,255,255,.1)}
+.b-navy{background:var(--navy);color:#fff}
+.b-navy:hover{background:#25395b}
+.b-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.b-ghost:hover{background:rgba(0,0,0,.05)}
+
+/* 가격 칸(벽 메뉴판) */
+.price{display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,7cqi,26px)}
+.tm{background:#fff;border:1px solid var(--line)}
+.tk{background:var(--red);color:#fff}
+.p-name{font-family:var(--serif);font-weight:700;font-size:clamp(14px,8.5cqi,26px);line-height:1.2}
+.p-won{font-family:var(--serif);font-weight:700;line-height:1;margin-top:6px;white-space:nowrap}
+.p-won .num{font-size:clamp(24px,19cqi,66px);letter-spacing:-.01em}
+.p-won .unit{font-size:clamp(12px,7cqi,24px);margin-left:3px}
+.tm .p-won{color:var(--red)}
+.p-note{margin-top:8px;font-size:clamp(11.5px,4.6cqi,14px);line-height:1.45}
+.tm .p-note{color:var(--muted)}
+.tk .p-note{color:#fde9e7}
+
+/* 나무 패 메뉴 */
+.tv{background:var(--wood);padding:clamp(8px,6cqi,16px)}
+.plaques{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,3cqi,10px);height:100%}
+.plaques li{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 2px 10px;box-shadow:0 2px 0 rgba(0,0,0,.25);position:relative}
+.plaques li::before{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#b9b3a6}
+.pl-name{writing-mode:vertical-rl;text-orientation:upright;font-family:var(--serif);font-weight:700;font-size:clamp(15px,10cqi,26px);letter-spacing:.06em;line-height:1;margin-top:6px}
+.pl-price{font-family:var(--serif);font-weight:700;color:var(--red);font-size:clamp(11px,6.6cqi,17px);white-space:nowrap;letter-spacing:-.02em}
+
+/* 사진 위 가격표 */
+.tag figcaption{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--ink);padding:7px 12px 8px;display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:700;font-size:clamp(14px,6cqi,20px);line-height:1.1;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.tag figcaption b{color:var(--red);font-size:1.25em}
+
+/* 등장 한 번 */
+@media (prefers-reduced-motion:no-preference){
+  .hero>.t{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 55ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* 공통 구역 */
+.sec{padding:88px 0;scroll-margin-top:60px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(30px,4vw,44px)}
+.sec-head p{color:var(--muted);max-width:34em}
+
+/* 메뉴 */
+#menu{background:#e7e5dd}
+.wall{background:var(--wood);padding:22px 22px 18px}
+.wall .plaques{grid-template-columns:repeat(4,1fr);gap:16px;height:auto}
+.wall .plaques li{padding:22px 8px 18px;min-height:360px}
+.wall .plaques li::before{top:8px;width:7px;height:7px;margin-left:-3.5px}
+.wall .pl-name{font-size:clamp(24px,3vw,38px);margin-top:10px}
+.wall .pl-price{font-size:clamp(22px,2.8vw,38px);margin-top:16px}
+.wall .pl-price small{font-size:.5em;margin-left:2px}
+.wall .plaques li>span:last-child{display:flex;flex-direction:column;align-items:center}
+.wall .pl-note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.4}
+.wall-note{color:#f3ece4;font-size:14.5px;margin-top:14px}
+.board{background:var(--navy);color:#fff;margin-top:18px;padding:34px 36px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 44px;outline:1px solid rgba(255,255,255,.28);outline-offset:-10px}
+.board h3{font-size:24px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.3);margin-bottom:6px}
+.board h3 small{display:block;font:500 13.5px/1.5 var(--sans);color:#cfd5e0;margin-top:4px}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.board li span{font-family:var(--serif);font-weight:700;font-size:20px}
+.board li i{flex:1;border-bottom:2px dotted rgba(255,255,255,.35);transform:translateY(-5px);min-width:12px}
+.board li b{font-family:var(--serif);font-size:clamp(28px,3vw,40px);color:var(--gold);line-height:1;white-space:nowrap}
+.board li b small{font-size:.48em;margin-left:2px;color:#f6e3b2}
+.board .b-note{font-size:14px;color:#cfd5e0;margin-top:8px}
+.shots{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:6px;margin-top:18px}
+.shots figure{margin:0;position:relative;overflow:hidden;background:#2a2a2a}
+.shots figure:first-child{grid-row:span 2}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots figcaption{position:absolute;left:0;bottom:0;background:rgba(23,25,28,.82);color:#fff;font-size:13.5px;padding:5px 10px}
+
+/* 포장 */
+.take{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:4px 18px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);grid-row:span 2;font-family:var(--serif);font-weight:700;font-size:44px;line-height:1;color:var(--red)}
+.steps h3{font-size:22px}
+.steps p{color:var(--muted)}
+.take-notes{margin:22px 0 0;padding:0 0 0 18px;color:var(--ink)}
+.take-notes li{margin:4px 0}
+.take .cta{margin-top:24px}
+.take figure{margin:0}
+.take figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.take figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+/* 영업시간 */
+#hours{background:#fff}
+.hours{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-family:var(--serif);font-weight:700;font-size:22px;padding-bottom:10px}
+th,td{text-align:left;padding:16px 4px;border-top:1px solid var(--line);vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:1px solid var(--line)}
+th{width:34%;font-weight:600}
+td b{font-family:var(--serif);font-size:24px;line-height:1.2}
+td small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{padding:16px 0;border-top:1px solid var(--line)}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+.facts h3{font-size:20px;margin-bottom:2px}
+.facts p{color:var(--muted)}
+
+/* 오시는 길 */
+.way{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.map{background:#e4e1d8;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+.addr{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.4}
+.way dl{margin:20px 0 0}
+.way dt{font-weight:600;margin-top:14px}
+.way dd{margin:2px 0 0;color:var(--muted)}
+.way .cta{margin-top:24px}
+
+/* 예약·문의 */
+#reserve{background:var(--navy);color:#fff}
+#reserve .sec-head p{color:#d3d8e2}
+.ways{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.3)}
+.ways>div{padding:26px 24px 28px 0;display:flex;flex-direction:column;gap:8px}
+.ways>div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,.2)}
+.ways h3{font-size:22px}
+.ways p{color:#d3d8e2;font-size:15px;flex:1}
+.ways .btn{align-self:flex-start;margin-top:10px}
+.ways .tel{font-family:var(--serif);font-weight:700;font-size:28px;text-decoration:none;color:var(--gold)}
+
+/* 소식 */
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:150px 1fr;gap:6px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.news li:last-child{border-bottom:1px solid var(--line)}
+.news time{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--red)}
+.news h3{font-size:22px}
+.news p{color:var(--muted);grid-column:2}
+
+/* 자주 묻는 질문 */
+#faq{background:#e7e5dd}
+.faq{max-width:860px}
+.faq details{border-top:1px solid #c9c5ba}
+.faq details:last-child{border-bottom:1px solid #c9c5ba}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 2px;font-family:var(--serif);font-weight:700;font-size:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:26px;line-height:1;color:var(--red)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 2px 22px;color:var(--muted);max-width:44em}
+
+/* 바닥글 */
+footer{background:var(--ink);color:#c8cbd0;padding:48px 0 56px;font-size:14px}
+footer .f-logo{font-family:var(--serif);font-weight:700;font-size:30px;color:#fff;margin-bottom:14px}
+footer .f-info{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0}
+footer .f-info div{display:flex;gap:6px}
+footer dt{color:#9095a0}
+footer dd{margin:0}
+footer .f-small{margin-top:14px;color:#9095a0}
+
+/* 안내 문구 */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;font-size:14.5px;padding:12px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 휴대폰 아래 막대 */
+.mbar{display:none}
+
+@media (max-width:1099px){
+  .hero{height:auto;grid-template-columns:repeat(6,minmax(0,1fr));
+    grid-template-rows:150px 150px auto 150px 150px 160px 150px;
+    grid-template-areas:
+     "a a a a c c"
+     "a a a a m m"
+     "b b b b b b"
+     "v v d d d d"
+     "v v d d d d"
+     "k k h h s s"
+     "i i i i i i"}
+  .tb{padding:30px 28px}
+  .h1b{font-size:clamp(56px,11cqi,84px)}
+  .top nav{gap:16px;font-size:14px}
+  .board{grid-template-columns:1fr 1fr}
+  .ways{grid-template-columns:1fr 1fr}
+  .ways>div:nth-child(3){padding-left:0;border-left:0}
+  .ways>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.2)}
+}
+@media (max-width:900px){
+  .top nav{display:none}
+  .top .call{margin-left:auto}
+  .take,.hours,.way{grid-template-columns:1fr;gap:32px}
+  .take figure img{aspect-ratio:16/10}
+  .shots{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}
+  .shots figure:first-child{grid-row:auto;grid-column:span 2}
+}
+@media (max-width:640px){
+  body{padding-bottom:64px;font-size:15.5px}
+  .demo{font-size:12px;padding:7px 12px}
+  .top .in{height:56px;padding:0 14px;gap:12px}
+  .logo b{font-size:25px}
+  .top .call{margin-left:auto;padding:8px 12px;font-size:14px}
+  .hero{gap:5px;padding:5px;grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:112px 112px auto 140px 140px 150px 120px;
+    grid-template-areas:
+     "a a c"
+     "a a m"
+     "b b b"
+     "v v d"
+     "v v k"
+     "h s s"
+     "i i i"}
+  .tb{padding:26px 20px 24px}
+  .kicker{font-size:13.5px;margin-bottom:8px}
+  .h1a{font-size:clamp(19px,6cqi,23px)}
+  .h1b{font-size:clamp(50px,17cqi,64px)}
+  .lead{font-size:15px}
+  .cta .btn{flex:1}
+  .tm,.tk{padding:10px}
+  .tm .p-note{display:none}
+  .tk .p-note{font-size:11.5px;margin-top:6px}
+  .p-won .num{font-size:clamp(21px,22cqi,30px)}
+  .p-won .unit{font-size:12px;margin-left:1px}
+  .tag figcaption{left:6px;bottom:6px;padding:5px 9px 6px;font-size:14px}
+  .sec{padding:60px 0}
+  .sec-head{margin-bottom:24px}
+  .wall{padding:14px 12px 14px}
+  .wall .plaques{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .wall .plaques li{min-height:270px;padding:18px 2px 12px}
+  .wall .pl-name{font-size:clamp(19px,6vw,24px)}
+  .wall .pl-price{font-size:clamp(14px,4.6vw,18px)}
+  .wall .pl-note{font-size:11.5px;min-height:2.9em}
+  .board{grid-template-columns:1fr;padding:26px 22px;gap:24px}
+  .board li span{font-size:18px}
+  .ways{grid-template-columns:1fr}
+  .ways>div,.ways>div+div,.ways>div:nth-child(3){padding:22px 0;border-left:0}
+  .ways>div+div{border-top:1px solid rgba(255,255,255,.2)}
+  .news li{grid-template-columns:1fr}
+  .news p{grid-column:auto}
+  .toast{bottom:80px}
+  .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid rgba(255,255,255,.2);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;height:60px;color:#fff;background:none;border:0;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer}
+  .mbar>*+*{border-left:1px solid rgba(255,255,255,.2)}
+  .mbar a{background:var(--red)}
+}
+@media (max-width:360px){
+  .h1a{font-size:18px}
+  .tb .cta{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="demo">예시 페이지: '늘솥'은 브랜드리움이 만든 가상 매장입니다. 이름·주소·메뉴·가격·사진은 모두 예시입니다.</div>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="늘솥 맨 위로"><b>늘솥</b><span>사골국밥·백반</span></a>
+    <nav aria-label="페이지 메뉴">
+      <a href="#menu">메뉴</a><a href="#takeout">포장</a><a href="#hours">영업시간</a><a href="#way">오시는 길</a><a href="#reserve">예약</a><a href="#news">소식</a><a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="call" href="tel:02-000-0000">전화 02-000-0000</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="늘솥 소개">
+  <div class="t tb" style="--i:0">
+    <p class="kicker">예시동 국밥·백반집</p>
+    <h1><span class="h1a">가마솥에 끓인 사골국밥,</span> <span class="h1b">늘솥</span></h1>
+    <p class="lead">사골은 매일 새벽 5시부터 열두 시간 우립니다. 점심엔 백반, 저녁엔 수육을 함께 차리고 모든 메뉴를 포장해 드립니다.</p>
+    <div class="cta">
+      <a class="btn b-white" href="tel:02-000-0000">전화 주문</a>
+      <button type="button" class="btn b-line" data-demo>길찾기</button>
+    </div>
+  </div>
+
+  <figure class="t ta" style="--i:1">
+    <img src="https://images.unsplash.com/photo-1785735364482-0979a960c625?auto=format&fit=crop&q=75&w=960&h=640"
+      srcset="https://images.unsplash.com/photo-1785735364482-0979a960c625?auto=format&fit=crop&q=75&w=640&h=427 640w, https://images.unsplash.com/photo-1785735364482-0979a960c625?auto=format&fit=crop&q=75&w=960&h=640 960w, https://images.unsplash.com/photo-1785735364482-0979a960c625?auto=format&fit=crop&q=75&w=1400&h=933 1400w"
+      sizes="(min-width:1100px) 42vw, 66vw" width="960" height="640" fetchpriority="high" alt="검은 뚝배기에 담긴 사골국밥과 송송 썬 파">
+  </figure>
+
+  <figure class="t tc" style="--i:2">
+    <img src="https://images.unsplash.com/photo-1789568682937-5df65668d8d3?auto=format&fit=crop&q=75&w=800&h=600"
+      srcset="https://images.unsplash.com/photo-1789568682937-5df65668d8d3?auto=format&fit=crop&q=75&w=480&h=360 480w, https://images.unsplash.com/photo-1789568682937-5df65668d8d3?auto=format&fit=crop&q=75&w=800&h=600 800w"
+      sizes="(min-width:1100px) 25vw, 34vw" width="800" height="600" alt="주방 화구 위에 올린 스테인리스 육수 솥">
+  </figure>
+
+  <div class="t tm price" style="--i:3">
+    <p class="p-name">사골국밥</p>
+    <p class="p-won"><span class="num">10,000</span><span class="unit">원</span></p>
+    <p class="p-note">깍두기·배추김치 함께</p>
+  </div>
+
+  <div class="t tv" style="--i:4">
+    <ul class="plaques" aria-label="국밥 메뉴판">
+      <li><span class="pl-name">순대국밥</span><span class="pl-price">10,000<span class="sr">원</span></span></li>
+      <li><span class="pl-name">얼큰국밥</span><span class="pl-price">10,500<span class="sr">원</span></span></li>
+      <li><span class="pl-name">소머리국밥</span><span class="pl-price">13,000<span class="sr">원</span></span></li>
+    </ul>
+  </div>
+
+  <figure class="t td" style="--i:5">
+    <img src="https://images.unsplash.com/photo-1795943638825-5f415a01dd2b?auto=format&fit=crop&q=75&w=800&h=800"
+      srcset="https://images.unsplash.com/photo-1795943638825-5f415a01dd2b?auto=format&fit=crop&q=75&w=480&h=480 480w, https://images.unsplash.com/photo-1795943638825-5f415a01dd2b?auto=format&fit=crop&q=75&w=800&h=800 800w"
+      sizes="(min-width:1100px) 25vw, 34vw" width="800" height="800" loading="lazy" alt="나무 식탁 위 흰 그릇에 담긴 맑은 소머리국밥과 반찬">
+  </figure>
+
+  <div class="t tk price" style="--i:6">
+    <p class="p-name">점심 백반</p>
+    <p class="p-won"><span class="num">9,000</span><span class="unit">원</span></p>
+    <p class="p-note">평일 11:00–14:30<br>반찬 여섯 가지와 찌개</p>
+  </div>
+
+  <figure class="t th" style="--i:7">
+    <img src="https://images.unsplash.com/photo-1708388064278-707e85eaddc0?auto=format&fit=crop&q=75&w=600&h=600"
+      srcset="https://images.unsplash.com/photo-1708388064278-707e85eaddc0?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1708388064278-707e85eaddc0?auto=format&fit=crop&q=75&w=600&h=600 600w"
+      sizes="(min-width:1100px) 17vw, 34vw" width="600" height="600" loading="lazy" alt="스테인리스 그릇에 담은 배추김치">
+  </figure>
+
+  <figure class="t ti" style="--i:8">
+    <img src="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&q=75&w=1000&h=400"
+      srcset="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&q=75&w=640&h=256 640w, https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&q=75&w=1000&h=400 1000w"
+      sizes="(min-width:1100px) 33vw, 100vw" width="1000" height="400" loading="lazy" alt="반찬 그릇이 가득 놓인 백반 상차림">
+  </figure>
+
+  <figure class="t ts tag" style="--i:9">
+    <img src="https://images.unsplash.com/photo-1625477811233-044633d10dd1?auto=format&fit=crop&q=75&w=800&h=600"
+      srcset="https://images.unsplash.com/photo-1625477811233-044633d10dd1?auto=format&fit=crop&q=75&w=480&h=360 480w, https://images.unsplash.com/photo-1625477811233-044633d10dd1?auto=format&fit=crop&q=75&w=800&h=600 800w"
+      sizes="(min-width:1100px) 25vw, 66vw" width="800" height="600" loading="lazy" alt="먹기 좋게 썬 돼지고기 수육">
+    <figcaption><span>수육 소</span><b>24,000원</b></figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="menu-h">메뉴와 가격</h2>
+      <p>매장과 포장 가격이 같습니다. 국밥에는 공깃밥 한 공기가 들어갑니다.</p>
+    </div>
+
+    <div class="wall">
+      <ul class="plaques" aria-label="국밥, 영업시간 내내 주문 가능">
+        <li><span class="pl-name">사골국밥</span><span><span class="pl-price">10,000<small>원</small></span><span class="pl-note">맑은 사골 육수</span></span></li>
+        <li><span class="pl-name">순대국밥</span><span><span class="pl-price">10,000<small>원</small></span><span class="pl-note">피순대·머릿고기</span></span></li>
+        <li><span class="pl-name">얼큰국밥</span><span><span class="pl-price">10,500<small>원</small></span><span class="pl-note">다대기·청양고추</span></span></li>
+        <li><span class="pl-name">소머리국밥</span><span><span class="pl-price">13,000<small>원</small></span><span class="pl-note">소머리 수육</span></span></li>
+      </ul>
+      <p class="wall-note">특으로 바꾸면 고기가 두 배로 들어가고 3,000원이 더해집니다. 국밥은 영업시간 내내 주문할 수 있습니다.</p>
+    </div>
+
+    <div class="board">
+      <div>
+        <h3>점심 백반<small>평일 11:00–14:30</small></h3>
+        <ul>
+          <li><span>오늘의 백반</span><i></i><b>9,000<small>원</small></b></li>
+          <li><span>제육백반</span><i></i><b>11,000<small>원</small></b></li>
+        </ul>
+        <p class="b-note">반찬 여섯 가지와 찌개는 매일 바뀝니다.</p>
+      </div>
+      <div>
+        <h3>수육·계절 메뉴<small>수육 대는 조리에 30분이 걸립니다</small></h3>
+        <ul>
+          <li><span>수육 소</span><i></i><b>24,000<small>원</small></b></li>
+          <li><span>수육 대</span><i></i><b>34,000<small>원</small></b></li>
+          <li><span>모둠순대</span><i></i><b>15,000<small>원</small></b></li>
+          <li><span>굴국밥</span><i></i><b>11,000<small>원</small></b></li>
+        </ul>
+        <p class="b-note">굴국밥은 2027년 1월 31일까지 판매합니다.</p>
+      </div>
+      <div>
+        <h3>추가·음료</h3>
+        <ul>
+          <li><span>공깃밥</span><i></i><b>1,000<small>원</small></b></li>
+          <li><span>고기 추가</span><i></i><b>4,000<small>원</small></b></li>
+          <li><span>순대 추가</span><i></i><b>3,000<small>원</small></b></li>
+          <li><span>소주·맥주</span><i></i><b>5,000<small>원</small></b></li>
+          <li><span>음료</span><i></i><b>2,000<small>원</small></b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shots">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1746718547557-1a0e05bed94b?auto=format&fit=crop&q=75&w=900&h=700"
+          srcset="https://images.unsplash.com/photo-1746718547557-1a0e05bed94b?auto=format&fit=crop&q=75&w=600&h=467 600w, https://images.unsplash.com/photo-1746718547557-1a0e05bed94b?auto=format&fit=crop&q=75&w=900&h=700 900w"
+          sizes="(min-width:900px) 50vw, 100vw" width="900" height="700" loading="lazy" alt="뚝배기째 끓어오르는 순대국밥">
+        <figcaption>순대국밥</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1645530656505-1b8a4057889b?auto=format&fit=crop&q=75&w=600&h=450"
+          srcset="https://images.unsplash.com/photo-1645530656505-1b8a4057889b?auto=format&fit=crop&q=75&w=400&h=300 400w, https://images.unsplash.com/photo-1645530656505-1b8a4057889b?auto=format&fit=crop&q=75&w=600&h=450 600w"
+          sizes="(min-width:900px) 25vw, 50vw" width="600" height="450" loading="lazy" alt="고기를 얹은 국밥과 깍두기, 반찬 그릇">
+        <figcaption>사골국밥 한 상</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1645530655296-6eb45b85e3da?auto=format&fit=crop&q=75&w=600&h=450"
+          srcset="https://images.unsplash.com/photo-1645530655296-6eb45b85e3da?auto=format&fit=crop&q=75&w=400&h=300 400w, https://images.unsplash.com/photo-1645530655296-6eb45b85e3da?auto=format&fit=crop&q=75&w=600&h=450 600w"
+          sizes="(min-width:900px) 25vw, 50vw" width="600" height="450" loading="lazy" alt="밥을 만 국밥 한 숟가락과 깍두기">
+        <figcaption>깍두기는 매장에서 담급니다</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&q=75&w=600&h=450"
+          srcset="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&q=75&w=400&h=300 400w, https://images.unsplash.com/photo-1761303506087-9788d0a98e87?auto=format&fit=crop&q=75&w=600&h=450 600w"
+          sizes="(min-width:900px) 25vw, 50vw" width="600" height="450" loading="lazy" alt="여러 반찬과 찌개를 차린 점심 백반">
+        <figcaption>점심 백반</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1625477811233-044633d10dd1?auto=format&fit=crop&q=75&w=600&h=450"
+          srcset="https://images.unsplash.com/photo-1625477811233-044633d10dd1?auto=format&fit=crop&q=75&w=400&h=300 400w, https://images.unsplash.com/photo-1625477811233-044633d10dd1?auto=format&fit=crop&q=75&w=600&h=450 600w"
+          sizes="(min-width:900px) 25vw, 50vw" width="600" height="450" loading="lazy" alt="한입 크기로 썬 수육">
+        <figcaption>수육</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="takeout" aria-labelledby="take-h">
+  <div class="wrap take">
+    <div>
+      <div class="sec-head" style="margin-bottom:20px">
+        <h2 id="take-h">포장 주문</h2>
+        <p>모든 메뉴를 포장할 수 있고 용기값은 받지 않습니다.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>전화로 주문</h3><p>02-000-0000으로 메뉴와 찾으러 올 시간을 알려 주세요.</p></li>
+        <li><h3>15분 뒤 매장에서 받기</h3><p>카운터에서 주문하신 이름으로 찾고, 결제는 받으실 때 합니다.</p></li>
+        <li><h3>냄비에 데워 드시기</h3><p>국물을 먼저 끓인 뒤 건더기를 넣고 한 번 더 끓이면 됩니다. 밥은 따로 담아 드립니다.</p></li>
+      </ol>
+      <ul class="take-notes">
+        <li>4인분 이상과 수육 대는 30분 전에 주문해 주세요.</li>
+        <li>다회용기를 가져오시면 한 그릇에 500원을 빼 드립니다.</li>
+      </ul>
+      <div class="cta">
+        <a class="btn b-navy" href="tel:02-000-0000">포장 전화 02-000-0000</a>
+      </div>
+    </div>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1645530655296-6eb45b85e3da?auto=format&fit=crop&q=75&w=800&h=1000"
+        srcset="https://images.unsplash.com/photo-1645530655296-6eb45b85e3da?auto=format&fit=crop&q=75&w=500&h=625 500w, https://images.unsplash.com/photo-1645530655296-6eb45b85e3da?auto=format&fit=crop&q=75&w=800&h=1000 800w"
+        sizes="(min-width:900px) 40vw, 100vw" width="800" height="1000" loading="lazy" alt="스테인리스 그릇의 국밥을 숟가락으로 뜬 모습과 깍두기">
+      <figcaption>국물·건더기·밥을 따로 담아 드립니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="hours" aria-labelledby="hours-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="hours-h">영업시간·주차</h2><p>둘째·넷째 일요일은 쉽니다. 12월은 27일(일)이 휴무입니다.</p></div>
+    <div class="hours">
+      <table>
+        <caption class="sr">늘솥 영업시간</caption>
+        <tbody>
+          <tr><th scope="row">월–토</th><td><b>07:30–21:30</b><small>주문 마감 21:00</small></td></tr>
+          <tr><th scope="row">일요일</th><td><b>09:00–20:00</b><small>주문 마감 19:30</small></td></tr>
+          <tr><th scope="row">점심 백반</th><td><b>11:00–14:30</b><small>평일만, 준비한 양이 떨어지면 마감</small></td></tr>
+          <tr><th scope="row">정기 휴무</th><td><b>둘째·넷째 일요일</b></td></tr>
+        </tbody>
+      </table>
+      <ul class="facts">
+        <li><h3>주차</h3><p>건물 뒤 전용 주차 3대. 예시공영주차장에 세우시면 1시간 주차권을 드립니다.</p></li>
+        <li><h3>좌석</h3><p>40석. 혼자 드시는 1인석 6석, 칸막이 단체석은 16명까지 앉습니다.</p></li>
+        <li><h3>결제</h3><p>카드, 현금, 제로페이를 받습니다.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="way" aria-labelledby="way-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="way-h">오시는 길</h2><p>예시역 2번 출구에서 걸어서 3분, 예시시장 입구 맞은편 1층입니다.</p></div>
+    <div class="way">
+      <div class="map">
+        <svg viewBox="0 0 640 410" role="img" aria-label="약도: 예시역 2번 출구로 나와 예시로를 따라 동쪽으로 180미터 걸으면 예시시장 입구 맞은편에 늘솥이 있습니다. 예시공영주차장은 늘솥 바로 뒤쪽입니다.">
+          <rect width="640" height="410" fill="#e4e1d8"/>
+          <rect x="0" y="190" width="640" height="54" fill="#fff"/>
+          <rect x="392" y="0" width="40" height="410" fill="#fff"/>
+          <rect x="24" y="84" width="170" height="82" fill="#c9c5ba"/>
+          <rect x="226" y="84" width="150" height="82" fill="#d4d1c8"/>
+          <rect x="450" y="20" width="176" height="62" fill="#d4d1c8"/>
+          <rect x="450" y="96" width="150" height="70" fill="#1b2b45"/>
+          <rect x="24" y="266" width="170" height="120" fill="#d4d1c8"/>
+          <rect x="226" y="266" width="150" height="120" fill="#d4d1c8"/>
+          <rect x="450" y="266" width="176" height="120" fill="#c9c5ba"/>
+          <path d="M176 192 L176 208 L525 208 L525 178" fill="none" stroke="#b42318" stroke-width="4" stroke-dasharray="9 7"/>
+          <circle cx="525" cy="176" r="8" fill="#b42318"/>
+          <g font-family="Pretendard, sans-serif" font-weight="600">
+            <text x="100" y="133" text-anchor="middle" font-size="24" fill="#17191c">예시역</text>
+            <circle cx="176" cy="178" r="14" fill="#17191c"/>
+            <text x="176" y="184" text-anchor="middle" font-size="17" fill="#fff">2</text>
+            <text x="154" y="232" text-anchor="end" font-size="17" fill="#4f535a">2번 출구</text>
+            <text x="300" y="236" text-anchor="middle" font-size="18" fill="#4f535a">예시로</text>
+            <text x="301" y="131" text-anchor="middle" font-size="19" fill="#4f535a">예시약국</text>
+            <text x="300" y="185" text-anchor="middle" font-size="17" fill="#b42318">도보 3분 · 180m</text>
+            <text x="418" y="330" text-anchor="middle" font-size="17" fill="#4f535a" transform="rotate(-90 418 330)">예시시장길</text>
+            <circle cx="470" cy="51" r="12" fill="#1b2b45"/>
+            <text x="470" y="57" text-anchor="middle" font-size="15" fill="#fff">P</text>
+            <text x="490" y="57" font-size="17" fill="#17191c">예시공영주차장</text>
+            <text x="525" y="141" text-anchor="middle" font-size="30" fill="#fff" font-family="Gowun Batang, serif" font-weight="700">늘솥</text>
+            <text x="538" y="333" text-anchor="middle" font-size="20" fill="#17191c">예시시장 입구</text>
+            <text x="40" y="38" text-anchor="middle" font-size="16" fill="#4f535a">북</text>
+            <path d="M40 46 L47 64 L40 59 L33 64 Z" fill="#4f535a"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p class="addr">서울특별시 예시구 예시로 48, 1층</p>
+        <dl>
+          <dt>지하철</dt><dd>예시역 2번 출구에서 예시로를 따라 180m</dd>
+          <dt>버스</dt><dd>예시시장 정류장 하차, 길 건너 바로</dd>
+          <dt>주차</dt><dd>건물 뒤 3대, 예시공영주차장 1시간 지원</dd>
+        </dl>
+        <div class="cta">
+          <button type="button" class="btn b-navy" data-demo>네이버 지도</button>
+          <button type="button" class="btn b-ghost" data-demo>카카오맵</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reserve" aria-labelledby="res-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="res-h">예약·문의</h2><p>국밥과 백반은 예약 없이 오셔도 됩니다. 8명 이상 단체와 수육은 미리 알려 주시면 좌석과 음식을 준비해 둡니다.</p></div>
+    <div class="ways">
+      <div><h3>전화</h3><p>포장·단체 예약·영업 문의</p><a class="tel" href="tel:02-000-0000">02-000-0000</a></div>
+      <div><h3>네이버 예약</h3><p>8명 이상 단체석, 수육 미리 주문. 하루 전까지 받습니다.</p><button type="button" class="btn b-white" data-demo>네이버 예약</button></div>
+      <div><h3>카카오톡 문의</h3><p>포장 메뉴, 단체 메뉴 구성 문의</p><button type="button" class="btn b-line" data-demo>카카오톡 채널</button></div>
+      <div><h3>방문 후기</h3><p>다녀가신 분들의 후기는 네이버 플레이스에서 보실 수 있습니다.</p><button type="button" class="btn b-line" data-demo>네이버 플레이스 리뷰 보기</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="news" aria-labelledby="news-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="news-h">소식</h2></div>
+    <ul class="news">
+      <li><time datetime="2026-12-18">2026. 12. 18</time><h3>겨울 메뉴 굴국밥 판매</h3><p>생굴을 매일 받아 끓이는 굴국밥(11,000원)을 2027년 1월 31일까지 판매합니다.</p></li>
+      <li><time datetime="2026-12-10">2026. 12. 10</time><h3>연말 단체 예약 안내</h3><p>12월 31일까지 8명 이상 단체 예약을 받습니다. 수육 대와 인원수만큼의 국밥을 미리 준비해 둡니다.</p></li>
+      <li><time datetime="2026-12-03">2026. 12. 3</time><h3>12월 31일 단축 영업, 1월 1일 휴무</h3><p>12월 31일(목)은 20:00에 마감하고, 2027년 1월 1일(금)은 하루 쉽니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="faq-h">자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details><summary>혼자 가도 되나요?</summary><p>1인석이 6석 있습니다. 국밥과 백반 모두 한 그릇씩 주문하실 수 있습니다.</p></details>
+      <details><summary>다대기를 빼고 먹을 수 있나요?</summary><p>사골·순대·소머리국밥은 다대기를 따로 드립니다. 얼큰국밥만 끓일 때 넣으니, 덜 맵게 드시려면 주문할 때 말씀해 주세요.</p></details>
+      <details><summary>아이와 함께 먹을 메뉴가 있나요?</summary><p>사골국밥은 맵지 않아 아이도 드실 수 있습니다. 앞접시와 아이 수저, 유아 의자 2개를 준비해 두었습니다.</p></details>
+      <details><summary>포장하면 몇 인분까지 되나요?</summary><p>인원 제한은 없습니다. 4인분 이상과 수육 대는 30분 전에 전화로 주문해 주세요.</p></details>
+      <details><summary>단체 예약은 몇 명까지 되나요?</summary><p>칸막이 단체석에 16명까지 앉으실 수 있습니다. 8명 이상은 전화나 네이버 예약으로 하루 전까지 알려 주세요.</p></details>
+      <details><summary>주차는 어디에 하나요?</summary><p>건물 뒤 전용 주차 3대가 있고, 만차면 예시공영주차장에 세우신 뒤 계산할 때 말씀해 주세요. 1시간 주차권을 드립니다.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="f-logo">늘솥</p>
+    <dl class="f-info">
+      <div><dt>상호</dt><dd>늘솥</dd></div>
+      <div><dt>대표</dt><dd>이예시</dd></div>
+      <div><dt>사업자등록번호</dt><dd>000-00-00000</dd></div>
+      <div><dt>주소</dt><dd>서울특별시 예시구 예시로 48, 1층</dd></div>
+      <div><dt>전화</dt><dd>02-000-0000</dd></div>
+    </dl>
+    <p class="f-small">사진: Unsplash 무료 사진 · 홈페이지 제작: 브랜드리움(예시 페이지)</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="빠른 연결">
+  <a href="tel:02-000-0000">전화</a>
+  <button type="button" data-demo>예약</button>
+  <button type="button" data-demo>길찾기</button>
+</nav>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),timer;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-demo]');
+    if(!b)return;
+    e.preventDefault();
+    toast.textContent='예시 페이지라 실제로 연결되지 않습니다';
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('on')},2600);
+  });
+})();
+</script>
+</body>
+</html>

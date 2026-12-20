@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[예시] 곱단 | 예시동 디저트 카페 · 조각 케이크와 홀케이크 예약">
+<meta property="og:description" content="브랜드리움 업종별 예시 페이지(가상 브랜드)입니다. 매일 아침 굽는 치즈케이크와 조각 케이크, 구움과자, 커피를 판매하는 예시동 디저트 카페 곱단입니다. 홀케이크는 픽업 3일 전까지 예약을 받습니다.">
+<meta property="og:url" content="https://brandrium.kr/work/gopdan/">
+<meta property="og:image" content="https://brandrium.kr/work/gopdan/og-3.jpg">
+<meta property="og:image:alt" content="곱단 | 예시동 디저트 카페 · 조각 케이크와 홀케이크 예약 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>곱단 | 예시동 디저트 카페 · 조각 케이크와 홀케이크 예약</title>
+<meta name="description" content="매일 아침 굽는 치즈케이크와 조각 케이크, 구움과자, 커피를 판매하는 예시동 디저트 카페 곱단입니다. 홀케이크는 픽업 3일 전까지 예약을 받습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+  --ink:#1d1b1f; --ink2:#242126; --cream:#f2ede6; --mut-d:#b9b1aa;
+  --paper:#f6f4f1; --case:#ece8e3; --ledge:#d8d0c7; --line:#ddd7d0;
+  --text:#28252a; --mut:#665f59; --rasp:#a3304a; --rasp-d:#87263d; --rasp-l:#eb98a7;
+  --serif:'Diphylleia', serif;
+  --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--text);background:var(--paper);word-break:keep-all;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.25;margin:0}
+h3{font-size:19px;font-weight:700;margin:0;line-height:1.4}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
+.top :focus-visible,.stage :focus-visible,.anatomy :focus-visible,.mbar :focus-visible,.foot :focus-visible{outline-color:var(--rasp-l)}
+[id]{scroll-margin-top:64px}
+.wrap{max-width:1200px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+
+.demo{background:#000;color:#ececec;font-size:13px;line-height:1.5;text-align:center;padding:8px 16px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:8px 14px}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,4vw,48px);background:var(--ink);color:var(--cream);border-bottom:1px solid #353139}
+.logo{font-family:var(--serif);font-size:28px;line-height:1;text-decoration:none;color:var(--cream)}
+.top nav{margin-left:auto}
+.top ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.top ul a{font-size:15px;text-decoration:none}
+.top ul a:hover{color:var(--rasp-l)}
+.top .tel{margin-left:6px;padding:7px 14px;border:1px solid #5a535e;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+@media (max-width:999px){.top nav{display:none}.top .tel{margin-left:auto}}
+
+/* 버튼 */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid transparent;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s ease,background-color .15s ease,border-color .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--rasp);color:#fff}
+.btn-p:hover{background:var(--rasp-d)}
+.btn-o{background:transparent;color:var(--cream);border-color:#6b6470}
+.btn-o:hover{border-color:var(--cream)}
+.btn-l{background:#fff;color:var(--text);border-color:#bfb7af}
+.btn-l:hover{border-color:var(--text)}
+
+/* 첫 화면: 무대 */
+.stage{background:radial-gradient(58% 50% at 50% 46%,#2c282e 0%,var(--ink) 72%);color:var(--cream);text-align:center;padding:30px clamp(16px,4vw,48px) 44px;overflow:hidden}
+.stage h1{position:relative;z-index:2;animation:rise .9s .15s ease-out both}
+.stage h1 .a{display:block;font-size:clamp(19px,2.1vw,26px);color:var(--mut-d)}
+.stage h1 .b{display:block;font-size:clamp(76px,9.6vw,138px);line-height:1;margin-top:6px}
+.spot{position:relative;width:min(860px,92vw,78vh);aspect-ratio:1400/933;margin:-34px auto 0}
+.spot img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 46% 44% at 54% 56%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 46% 44% at 54% 56%,#000 58%,transparent 100%);animation:lightOn 1.4s ease-out both}
+.plate{display:inline-flex;align-items:baseline;gap:12px;margin:4px 0 0;padding:8px 18px;border-top:1px solid #4b4551;border-bottom:1px solid #4b4551;font-size:15px}
+.plate b{font-weight:600}
+.plate span{color:var(--mut-d)}
+.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:860px;margin:22px auto 0;text-align:left}
+.hero-foot p{margin:0;max-width:440px;color:var(--mut-d);font-size:15.5px}
+@keyframes lightOn{from{opacity:0;filter:brightness(.35)}to{opacity:1;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* 대표 메뉴 구성(지시선) */
+.anatomy{background:var(--ink2);color:var(--cream);padding:clamp(64px,9vw,112px) clamp(16px,4vw,48px)}
+.anatomy .head{text-align:center;max-width:640px;margin:0 auto 44px}
+.anatomy h2,.sec h2{font-size:clamp(30px,3.5vw,44px)}
+.anatomy .head p{margin:12px 0 0;color:var(--mut-d)}
+.anat{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,720px) minmax(200px,1fr);grid-template-rows:1fr 1fr;grid-template-areas:"a pic b" "c pic d"}
+.anat .pic{grid-area:pic;position:relative;aspect-ratio:1400/933}
+.anat .pic img,.anat .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.lb{position:relative;align-self:center;margin:0;padding:0 24px;font-size:15px;line-height:1.6;color:var(--mut-d)}
+.lb b{display:block;margin-bottom:4px;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.3;color:var(--cream)}
+.lb.a{grid-area:a;text-align:right}.lb.c{grid-area:c;text-align:right}.lb.b{grid-area:b}.lb.d{grid-area:d}
+.lb::after{content:"";position:absolute;top:50%;width:20px;height:2px;background:var(--rasp-l)}
+.lb.a::after,.lb.c::after{right:0}.lb.b::after,.lb.d::after{left:0}
+.ln path{fill:none;stroke:var(--rasp-l);stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-in-out}
+.ln.mob{display:none}
+.dots circle{fill:var(--rasp-l);stroke:var(--ink2);stroke-width:5}
+.js .anat:not(.on) .ln path{stroke-dashoffset:1}
+.js .anat .lb,.js .anat .dots{transition:opacity .6s ease .8s}
+.js .anat:not(.on) .lb,.js .anat:not(.on) .dots{opacity:0}
+.anat-price{max-width:720px;margin:36px auto 0;padding-top:18px;border-top:1px solid #423c46;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;font-size:15px;color:var(--mut-d)}
+.anat-price b{color:var(--cream);font-weight:600;margin-left:6px}
+@media (max-width:999px){
+  .anat{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-template-areas:"a b" "pic pic" "c d"}
+  .lb{text-align:center !important;padding:0 8px 22px;align-self:end;font-size:14px}
+  .lb.c,.lb.d{align-self:start;padding:22px 8px 0}
+  .lb b{font-size:19px}
+  .lb::after{left:50% !important;right:auto !important;top:auto;bottom:0;width:2px;height:22px}
+  .lb.c::after,.lb.d::after{top:0;bottom:auto}
+  .ln.dsk{display:none}.ln.mob{display:inline}
+  .ln path{stroke-width:4.5}
+  .dots circle{r:17;stroke-width:7}
+}
+
+/* 공통 구역 */
+.sec{padding:clamp(64px,8vw,104px) clamp(16px,4vw,48px)}
+.sec .lead{margin:12px 0 0;max-width:620px;color:var(--mut)}
+.white{background:#fff}
+
+/* 진열장 */
+.case{list-style:none;margin:28px 0 0;padding:0 0 4px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--case);border:1px solid var(--line);border-radius:4px}
+.case li{padding:24px 20px 22px;min-width:0}
+.shelf{margin:0 -20px;padding:0 20px;border-bottom:7px solid var(--ledge);box-shadow:0 1px 0 #fff}
+.shelf img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;box-shadow:0 16px 16px -14px rgba(40,28,30,.5)}
+.nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font-weight:600;line-height:1.45}
+.nm span{color:var(--rasp);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ds{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--mut)}
+.ds em{font-style:normal;color:var(--rasp);font-weight:600;white-space:nowrap}
+.menu h3{margin-top:56px}
+.menu h3:first-of-type{margin-top:40px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.case.c2{grid-template-columns:1fr 1fr}
+.price{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
+.price caption{text-align:left;font-size:14px;color:var(--mut);padding-bottom:6px}
+.price th,.price td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}
+.price td{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.price th small{display:block;font-size:13px;color:var(--mut)}
+.cup{margin-top:28px;border-radius:4px;aspect-ratio:16/9;width:100%;object-fit:cover}
+
+/* 홀케이크 예약 */
+.order .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;margin-top:40px}
+.when{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.when li{position:relative;padding:20px 14px 0 0;border-top:3px solid var(--line)}
+.when li::before{content:"";position:absolute;left:0;top:-9px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--ledge)}
+.when li:last-child{border-top-color:var(--rasp)}
+.when li:last-child::before{border-color:var(--rasp);background:var(--rasp)}
+.when span{display:block;font-size:14px;color:var(--mut)}
+.when b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,24px);line-height:1.3;margin-top:2px}
+.when small{display:block;margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.order .price{margin-top:44px}
+.order .price thead th{font-size:13.5px;color:var(--mut);font-weight:600}
+.order .price thead th:not(:first-child){text-align:right}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:4px 12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps li:first-child{padding-top:0}
+.steps li::before{content:counter(s);grid-row:span 2;font-family:var(--serif);font-size:30px;line-height:1.05;color:var(--rasp)}
+.steps p{margin:0;color:var(--mut);font-size:15px}
+.steps h4{margin:0;font-size:17px}
+.order .sh{margin-bottom:18px}
+.hours td small{display:block;color:var(--mut);font-size:13.5px;font-weight:400}
+.order .btns{margin-top:28px}
+
+/* 영업시간·약도 */
+.visit .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;margin-top:36px;align-items:start}
+.hours th{width:30%;font-weight:600}
+.hours td{text-align:left;font-weight:400;white-space:normal;padding-left:16px}
+.map{max-width:520px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px}
+.map svg{display:block;width:100%;height:auto}
+.addr{margin:16px 0 0;font-size:15.5px}
+.addr span{display:block;color:var(--mut);font-size:14.5px}
+.visit .btns{margin-top:16px}
+
+/* 소식·질문 */
+.nf{display:grid;grid-template-columns:1fr 1.2fr;gap:64px}
+.news{list-style:none;margin:24px 0 0;padding:0}
+.news li{padding:18px 0;border-bottom:1px solid var(--line)}
+.news li:first-child{border-top:1px solid var(--line)}
+.news time{font-size:13.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.news .tag{margin-left:8px;font-size:13px;font-weight:600;color:var(--rasp)}
+.news h3{font-size:16.5px;margin-top:4px}
+.news p{margin:4px 0 0;font-size:14.5px;color:var(--mut)}
+.nf .btns{margin-top:20px}
+.faq{margin-top:24px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;padding:17px 0;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--rasp);font-weight:400;font-size:20px;line-height:1.2}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{margin:0 0 18px;color:var(--mut);font-size:15px}
+
+/* 바닥글 */
+.foot{background:var(--ink);color:var(--mut-d);padding:48px clamp(16px,4vw,48px) 56px;font-size:14px;line-height:1.8}
+.foot .logo{display:inline-block;margin-bottom:14px;font-size:32px}
+.foot p{margin:0}
+.foot .made{margin-top:14px;color:#a39b94}
+
+/* 휴대폰 아래 막대·안내 */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:repeat(3,1fr);background:var(--ink);border-top:1px solid #3a3540;padding-bottom:env(safe-area-inset-bottom)}
+.mbar a{padding:15px 0;text-align:center;font-weight:600;font-size:15px;color:var(--cream);text-decoration:none}
+.mbar a:nth-child(2){background:var(--rasp);color:#fff}
+.toast{position:fixed;left:50%;bottom:28px;z-index:40;max-width:calc(100% - 32px);padding:12px 18px;border-radius:10px;background:#111;color:#fff;font-size:14px;line-height:1.5;text-align:center;opacity:0;transform:translate(-50%,16px);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:999px){
+  .order .grid,.visit .grid,.nf,.duo{grid-template-columns:1fr;gap:48px}
+}
+@media (max-width:760px){
+  .spot{width:calc(100% + 32px);aspect-ratio:1/1;margin:-22px -16px 0}
+  .spot img{object-position:57% 62%;-webkit-mask-image:radial-gradient(ellipse 45% 44% at 55% 56%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 45% 44% at 55% 56%,#000 62%,transparent 100%)}
+  .hero-foot{flex-direction:column;align-items:stretch;gap:18px}
+  .hero-foot .btns{display:none}
+  .case{grid-template-columns:1fr 1fr}
+  .case li{padding:16px 12px 18px}
+  .shelf{margin:0 -12px;padding:0 12px;border-bottom-width:6px}
+  .nm{flex-direction:column;gap:0;font-size:15px}
+  .ds{font-size:13.5px}
+  .when li{padding-right:8px}
+  .when b{font-size:18px}
+  .mbar{display:grid}
+  .map{padding:5px}
+  body{padding-bottom:58px}
+  .toast{bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="demo">예시 페이지: '곱단'은 브랜드리움이 만든 가상 매장입니다. 이름·주소·메뉴·가격·사진은 모두 예시입니다.</div>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="top">
+  <a class="logo" href="#main" aria-label="곱단 처음으로">곱단</a>
+  <nav aria-label="주 메뉴">
+    <ul>
+      <li><a href="#menu">메뉴</a></li>
+      <li><a href="#order">홀케이크 예약</a></li>
+      <li><a href="#info">영업시간</a></li>
+      <li><a href="#map">오시는 길</a></li>
+      <li><a href="#news">소식</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+    </ul>
+  </nav>
+  <a class="tel" href="tel:02-000-0000">02-000-0000</a>
+</header>
+
+<main id="main">
+<section class="stage" aria-labelledby="h-top">
+  <h1 id="h-top"><span class="a">매일 아침 굽는 치즈케이크,</span><span class="b">곱단</span></h1>
+  <div class="spot">
+    <img src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=960"
+      srcset="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=640 640w, https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=960 960w, https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=1400 1400w"
+      sizes="(max-width:760px) 150vw, 860px" width="1400" height="933" fetchpriority="high"
+      alt="검은 접시 위의 치즈케이크 한 조각, 윗면에 라즈베리와 블루베리가 한 알씩 올라가 있다">
+  </div>
+  <p class="plate"><b>곱단 치즈케이크</b><span class="num">조각 7,800원</span></p>
+  <div class="hero-foot">
+    <p>조각 케이크와 구움과자, 커피를 판매하는 예시동 디저트 카페입니다. 홀케이크는 픽업 3일 전까지 예약을 받습니다.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="tel:02-000-0000">전화하기</a>
+      <a class="btn btn-o" href="#order">홀케이크 예약</a>
+      <a class="btn btn-o" href="#map">길찾기</a>
+    </div>
+  </div>
+</section>
+
+<section class="anatomy" id="signature" aria-labelledby="h-sig">
+  <div class="head">
+    <h2 id="h-sig">곱단 치즈케이크 구성</h2>
+    <p>뉴욕식 크림치즈 케이크입니다. 하루 두 판, 24조각 한정으로 판매합니다.</p>
+  </div>
+  <figure class="anat" aria-label="곱단 치즈케이크 단면과 재료 설명">
+    <div class="pic">
+      <img src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=960"
+        srcset="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=640 640w, https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=960 960w, https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=1400 1400w"
+        sizes="(max-width:999px) 100vw, 720px" width="1400" height="933" loading="lazy"
+        alt="곱단 치즈케이크 한 조각을 옆에서 본 모습">
+      <svg viewBox="0 0 1400 933" aria-hidden="true" focusable="false">
+        <g class="ln dsk">
+          <path pathLength="1" d="M658 505 L170 233 L0 233"/>
+          <path pathLength="1" d="M735 372 L1230 233 L1400 233"/>
+          <path pathLength="1" d="M700 716 L170 700 L0 700"/>
+          <path pathLength="1" d="M800 615 L1230 700 L1400 700"/>
+        </g>
+        <g class="ln mob">
+          <path pathLength="1" d="M658 505 L350 110 L350 0"/>
+          <path pathLength="1" d="M735 372 L1050 110 L1050 0"/>
+          <path pathLength="1" d="M700 716 L350 830 L350 933"/>
+          <path pathLength="1" d="M800 615 L1050 830 L1050 933"/>
+        </g>
+        <g class="dots">
+          <circle cx="658" cy="505" r="11"/>
+          <circle cx="735" cy="372" r="11"/>
+          <circle cx="700" cy="716" r="11"/>
+          <circle cx="800" cy="615" r="11"/>
+        </g>
+      </svg>
+    </div>
+    <p class="lb a"><b>사워크림 윗면</b>다 구운 케이크에 사워크림을 얇게 펴 바르고 5분 더 굽습니다.</p>
+    <p class="lb b"><b>라즈베리·블루베리</b>그날 들어온 생과일을 한 알씩 올립니다.</p>
+    <p class="lb c"><b>버터 크럼 바닥</b>통밀 비스킷에 발효 버터를 섞어 5mm 두께로 깝니다.</p>
+    <p class="lb d"><b>크림치즈 속</b>160℃에서 70분 구운 뒤 하루 냉장 숙성해 진열합니다.</p>
+  </figure>
+  <p class="anat-price num"><span>조각<b>7,800원</b></span><span>홀 1호 15cm<b>42,000원</b></span><span>홀 2호 18cm<b>52,000원</b></span></p>
+</section>
+
+<section class="sec menu" id="menu" aria-labelledby="h-menu">
+  <div class="wrap">
+    <h2 id="h-menu">진열장 메뉴</h2>
+    <p class="lead">조각 케이크는 오전 11시에 진열하고, 모두 소진되면 그날 판매를 마감합니다. 남은 수량은 네이버 플레이스 소식에 올립니다.</p>
+
+    <h3>조각 케이크</h3>
+    <ul class="case">
+      <li>
+        <div class="shelf"><img src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=600&h=600" srcset="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&q=75&w=600&h=600 600w" sizes="(max-width:760px) 45vw, 340px" width="600" height="600" loading="lazy" alt="라즈베리와 블루베리를 올린 치즈케이크 조각"></div>
+        <p class="nm">곱단 치즈케이크<span>7,800원</span></p>
+        <p class="ds">크림치즈·사워크림 · <em>하루 24조각</em></p>
+      </li>
+      <li>
+        <div class="shelf"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=75&w=600&h=600" srcset="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=75&w=600&h=600 600w" sizes="(max-width:760px) 45vw, 340px" width="600" height="600" loading="lazy" alt="생크림 사이에 딸기를 넣은 케이크 조각"></div>
+        <p class="nm">생딸기 생크림 케이크<span>8,500원</span></p>
+        <p class="ds">국산 딸기·우유 생크림 · 12월–4월</p>
+      </li>
+      <li>
+        <div class="shelf"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&q=75&w=600&h=600" srcset="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&q=75&w=600&h=600 600w" sizes="(max-width:760px) 45vw, 340px" width="600" height="600" loading="lazy" alt="블루베리 콩포트를 덮은 치즈 타르트 조각"></div>
+        <p class="nm">블루베리 치즈 타르트<span>7,500원</span></p>
+        <p class="ds">블루베리 콩포트·크림치즈 필링</p>
+      </li>
+      <li>
+        <div class="shelf"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=75&w=600&h=600" srcset="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=75&w=600&h=600 600w" sizes="(max-width:760px) 45vw, 340px" width="600" height="600" loading="lazy" alt="코코아 가루를 뿌린 티라미수 조각"></div>
+        <p class="nm">티라미수<span>7,800원</span></p>
+        <p class="ds">마스카포네·에스프레소 시럽</p>
+      </li>
+      <li>
+        <div class="shelf"><img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&q=75&w=600&h=600" srcset="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&q=75&w=600&h=600 600w" sizes="(max-width:760px) 45vw, 340px" width="600" height="600" loading="lazy" alt="머랭을 높게 올린 레몬 타르트"></div>
+        <p class="nm">레몬 머랭 타르트<span>7,200원</span></p>
+        <p class="ds">레몬 커드·이탈리안 머랭</p>
+      </li>
+      <li>
+        <div class="shelf"><img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&q=75&w=600&h=600" srcset="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&q=75&w=600&h=600 600w" sizes="(max-width:760px) 45vw, 340px" width="600" height="600" loading="lazy" alt="체리를 올린 초콜릿 층 케이크"></div>
+        <p class="nm">블랙포레스트<span>8,200원</span></p>
+        <p class="ds">초콜릿 시트·체리·생크림</p>
+      </li>
+    </ul>
+
+    <div class="duo">
+      <div>
+        <h3>구움과자</h3>
+        <ul class="case c2">
+          <li>
+            <div class="shelf"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=75&w=600&h=600" srcset="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=75&w=600&h=600 600w" sizes="(max-width:760px) 45vw, 260px" width="600" height="600" loading="lazy" alt="초콜릿 조각이 박힌 쿠키 여러 개"></div>
+            <p class="nm">초콜릿 청크 쿠키<span>3,800원</span></p>
+          </li>
+          <li>
+            <div class="shelf"><img src="https://images.unsplash.com/photo-1612201142855-7873bc1661b4?auto=format&fit=crop&q=75&w=600&h=600" srcset="https://images.unsplash.com/photo-1612201142855-7873bc1661b4?auto=format&fit=crop&q=75&w=400&h=400 400w, https://images.unsplash.com/photo-1612201142855-7873bc1661b4?auto=format&fit=crop&q=75&w=600&h=600 600w" sizes="(max-width:760px) 45vw, 260px" width="600" height="600" loading="lazy" alt="연한 분홍빛 마카롱 여러 개"></div>
+            <p class="nm">바닐라 마카롱<span>2,800원</span></p>
+          </li>
+        </ul>
+        <table class="price">
+          <caption>그 밖의 구움과자</caption>
+          <tbody>
+            <tr><th scope="row">휘낭시에<small>플레인·얼그레이</small></th><td>2,900원</td></tr>
+            <tr><th scope="row">레몬 마들렌</th><td>2,600원</td></tr>
+            <tr><th scope="row">까눌레</th><td>3,500원</td></tr>
+            <tr><th scope="row">구움과자 선물 상자<small>6개입 · 하루 전 예약</small></th><td>19,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>커피·차</h3>
+        <img class="cup" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=75&w=800&h=450" srcset="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=75&w=560&h=315 560w, https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=75&w=800&h=450 800w" sizes="(max-width:999px) 92vw, 560px" width="800" height="450" loading="lazy" alt="나무 탁자 위 라테 세 잔">
+        <table class="price">
+          <caption>원두는 2주마다 바꿉니다. 디카페인 변경 500원</caption>
+          <tbody>
+            <tr><th scope="row">아메리카노</th><td>4,500원</td></tr>
+            <tr><th scope="row">카페라테</th><td>5,000원</td></tr>
+            <tr><th scope="row">바닐라빈 라테</th><td>5,500원</td></tr>
+            <tr><th scope="row">오늘의 핸드드립</th><td>6,000원</td></tr>
+            <tr><th scope="row">얼그레이 밀크티</th><td>5,800원</td></tr>
+            <tr><th scope="row">유자차</th><td>5,500원</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white order" id="order" aria-labelledby="h-order">
+  <div class="wrap">
+    <h2 id="h-order">홀케이크 예약 주문</h2>
+    <p class="lead">홀케이크는 예약 주문으로만 만듭니다. 픽업 3일 전 18시까지 전화나 네이버 예약으로 주문해 주세요.</p>
+    <div class="grid">
+      <div>
+        <ol class="when" aria-label="예약 일정">
+          <li><span>픽업 3일 전</span><b class="num">18시 예약 마감</b><small>이후에는 남은 수량만 전화로 안내합니다.</small></li>
+          <li><span>픽업 2일 전</span><b>취소·변경 마감</b><small>이때까지 취소하면 예약금을 전액 돌려드립니다.</small></li>
+          <li><span>픽업 당일</span><b class="num">12:00–20:00</b><small>30분 단위로 정한 시간에 매장에서 받아 가세요.</small></li>
+        </ol>
+        <table class="price">
+          <caption>홀케이크 크기와 가격</caption>
+          <thead><tr><th scope="col">케이크</th><th scope="col">1호 15cm<br>2–3인</th><th scope="col">2호 18cm<br>4–6인</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">곱단 치즈케이크</th><td>42,000원</td><td>52,000원</td></tr>
+            <tr><th scope="row">생딸기 생크림 케이크</th><td>45,000원</td><td>56,000원</td></tr>
+            <tr><th scope="row">블랙포레스트</th><td>46,000원</td><td>57,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="sh">주문 순서</h3>
+        <ol class="steps">
+          <li><h4>케이크·크기·픽업 시간 정하기</h4><p>전화나 네이버 예약으로 케이크 종류, 크기, 픽업 날짜와 시간을 알려 주세요.</p></li>
+          <li><h4>예약금 입금</h4><p>예약 확인 문자에 적힌 계좌로 금액의 50%를 입금하면 예약이 확정됩니다.</p></li>
+          <li><h4>레터링·초 개수 전달</h4><p>초콜릿 판에 쓸 문구(12자 이내)와 초 개수를 알려 주세요. 추가 비용은 없습니다.</p></li>
+          <li><h4>매장 픽업</h4><p>픽업할 때 잔금을 결제합니다. 보냉팩은 1시간 분량으로 넣어 드립니다.</p></li>
+        </ol>
+        <div class="btns">
+          <a class="btn btn-p" href="tel:02-000-0000">전화로 예약</a>
+          <button class="btn btn-l" type="button" data-demo>네이버 예약</button>
+          <button class="btn btn-l" type="button" data-demo>카카오톡 문의</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec visit" id="info" aria-labelledby="h-info">
+  <div class="wrap">
+    <h2 id="h-info">영업시간과 오시는 길</h2>
+    <div class="grid">
+      <div>
+        <table class="price hours">
+          <caption>영업시간·휴무·주차</caption>
+          <tbody>
+            <tr><th scope="row">화–금</th><td class="num">11:00 – 21:00<small>주문 마감 20:30</small></td></tr>
+            <tr><th scope="row">토·일</th><td class="num">11:00 – 20:00<small>주문 마감 19:30</small></td></tr>
+            <tr><th scope="row">월요일</th><td>정기 휴무<small>월요일이 공휴일이면 다음 날 쉽니다</small></td></tr>
+            <tr><th scope="row">홀케이크 픽업</th><td class="num">12:00 – 20:00</td></tr>
+            <tr><th scope="row">주차</th><td>전용 주차장 없음<small>맞은편 예시공영주차장 30분 지원 (1만 원 이상 구매)</small></td></tr>
+            <tr><th scope="row">좌석</th><td>매장 18석 · 포장 가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="map">
+        <div class="map">
+          <svg viewBox="0 0 440 340" role="img" aria-label="약도: 예시역 2번 출구에서 예시로를 따라 230m 걸으면 예시로3길 모퉁이 1층에 곱단이 있습니다. 맞은편에 예시공영주차장이 있습니다." font-family="Pretendard, sans-serif">
+            <rect width="440" height="340" fill="#ece8e3"/>
+            <rect x="14" y="14" width="224" height="114" rx="6" fill="#e0dad3"/>
+            <rect x="298" y="14" width="128" height="114" rx="6" fill="#fff" stroke="#cfc7be"/>
+            <text x="362" y="62" text-anchor="middle" font-size="26" font-weight="700" fill="#3d6b8f">P</text>
+            <text x="362" y="96" text-anchor="middle" font-size="15" fill="#4f4842">예시공영주차장</text>
+            <rect x="14" y="212" width="104" height="114" rx="6" fill="#e0dad3"/>
+            <rect x="134" y="212" width="104" height="114" rx="6" fill="#e0dad3"/>
+            <rect x="298" y="212" width="128" height="114" rx="6" fill="#d3dbcb"/>
+            <text x="362" y="275" text-anchor="middle" font-size="17" fill="#4d5a45">예시공원</text>
+            <rect x="0" y="144" width="440" height="52" fill="#fff"/>
+            <rect x="254" y="0" width="28" height="340" fill="#fff"/>
+            <text x="362" y="176" text-anchor="middle" font-size="16" fill="#7d746b">예시로</text>
+            <text x="268" y="292" text-anchor="middle" font-size="13" fill="#7d746b" transform="rotate(-90 268 292)">예시로3길</text>
+            <rect x="14" y="152" width="84" height="36" rx="18" fill="#3d6b8f"/>
+            <text x="56" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">예시역</text>
+            <circle cx="110" cy="204" r="10" fill="#fff" stroke="#3d6b8f" stroke-width="2"/>
+            <text x="110" y="208.5" text-anchor="middle" font-size="12" font-weight="700" fill="#3d6b8f">2</text>
+            <text x="22" y="240" font-size="16" fill="#4f4842">2번 출구</text>
+            <path d="M122 204 H226" stroke="#a3304a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+            <text x="172" y="175" text-anchor="middle" font-size="16" font-weight="700" fill="#a3304a">도보 3분 · 230m</text>
+            <path d="M232 210 c-13 -15 -13 -34 0 -34 c13 0 13 19 0 34z" fill="#a3304a"/>
+            <circle cx="232" cy="188" r="5" fill="#fff"/>
+            <rect x="146" y="236" width="80" height="38" rx="4" fill="#1d1b1f"/>
+            <text x="186" y="263" text-anchor="middle" font-size="22" fill="#f2ede6" font-family="Diphylleia, serif">곱단</text>
+          </svg>
+        </div>
+        <p class="addr">서울특별시 예시구 예시로 27, 1층<span>예시역 2번 출구에서 예시로를 따라 230m, 예시로3길 모퉁이</span></p>
+        <div class="btns">
+          <button class="btn btn-l" type="button" data-demo>네이버 지도</button>
+          <button class="btn btn-l" type="button" data-demo>카카오맵</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" aria-label="소식과 자주 묻는 질문">
+  <div class="wrap nf">
+    <div id="news">
+      <h2>소식</h2>
+      <ul class="news">
+        <li><time datetime="2026-12-15">2026.12.15</time><span class="tag">휴무</span>
+          <h3>1월 1일(금)·2일(토) 신정 휴무</h3>
+          <p>1월 3일(일) 11시에 다시 문을 엽니다.</p></li>
+        <li><time datetime="2026-12-08">2026.12.08</time><span class="tag">예약</span>
+          <h3>크리스마스 홀케이크 예약은 12월 19일(토)까지</h3>
+          <p>12월 23일–25일 픽업분이며, 이 기간에는 조각 케이크 진열 수량이 줄어듭니다.</p></li>
+        <li><time datetime="2026-12-01">2026.12.01</time><span class="tag">새 메뉴</span>
+          <h3>생딸기 생크림 케이크 판매 재개</h3>
+          <p>딸기 수급에 따라 4월까지 판매합니다.</p></li>
+      </ul>
+      <div class="btns"><button class="btn btn-l" type="button" data-demo>네이버 플레이스 리뷰 보기</button></div>
+    </div>
+    <div id="faq">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details><summary>조각 케이크도 미리 맡아 둘 수 있나요?</summary><p>조각 케이크는 예약을 받지 않습니다. 오전 11시 진열 뒤 순서대로 판매하고, 남은 수량은 네이버 플레이스 소식에 올립니다.</p></details>
+        <details><summary>포장하면 얼마나 들고 다녀도 되나요?</summary><p>보냉팩을 넣어 1시간 기준으로 포장합니다. 이동이 2시간 이상이면 말씀해 주세요. 드라이아이스를 500원에 더 넣어 드립니다.</p></details>
+        <details><summary>레터링은 어떻게 신청하나요?</summary><p>홀케이크 예약 때 12자 이내 문구를 알려 주시면 초콜릿 판에 써 드립니다. 추가 비용은 없습니다.</p></details>
+        <details><summary>견과류 알레르기가 있어요.</summary><p>휘낭시에와 블랙포레스트에 아몬드가 들어갑니다. 같은 주방에서 견과류를 다루므로 알레르기가 심하면 주문 전에 전화로 문의해 주세요.</p></details>
+        <details><summary>주차할 수 있나요?</summary><p>전용 주차장은 없습니다. 맞은편 예시공영주차장을 이용하시면 1만 원 이상 구매 시 30분 주차권을 드립니다.</p></details>
+        <details><summary>반려견과 함께 들어갈 수 있나요?</summary><p>이동장에 넣거나 품에 안은 소형견은 함께 들어오실 수 있습니다.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="logo">곱단</span>
+    <p>상호 곱단 · 대표 이예시 · 사업자등록번호 000-00-00000</p>
+    <p>서울특별시 예시구 예시로 27, 1층 · 전화 <a href="tel:02-000-0000">02-000-0000</a></p>
+    <p class="made">홈페이지 제작: 브랜드리움(예시 페이지)</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="빠른 연결">
+  <a href="tel:02-000-0000">전화</a>
+  <a href="#order">예약</a>
+  <a href="#map">길찾기</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var toast = document.getElementById('toast'), timer;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-demo]');
+    if (!b) return;
+    e.preventDefault();
+    toast.textContent = '';
+    requestAnimationFrame(function () {
+      toast.textContent = '예시 페이지라 실제로 연결되지 않습니다';
+      toast.classList.add('show');
+    });
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+  });
+
+  // 대표 메뉴 지시선: 화면에 들어오면 한 번 그린다
+  var fig = document.querySelector('.anat');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { fig.classList.add('on'); return; }
+  var io = new IntersectionObserver(function (es) {
+    if (es.some(function (en) { return en.isIntersecting; })) { fig.classList.add('on'); io.disconnect(); }
+  }, { threshold: 0.3 });
+  io.observe(fig);
+})();
+</script>
+</body>
+</html>
