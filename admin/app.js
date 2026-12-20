@@ -251,16 +251,18 @@ function vLeads(agency) {
   const shown = list.slice(0, S.more.n), rest = list.length - shown.length;
   const sel = S.data.leads.find(l => l.id === q.get('id'));
   const X = ag ? (l, k) => esc((l.extra || {})[k] || '-') : null;
+  // '1~5곳'처럼 숫자일 때만 앞에 '가맹점'(직영점만·가맹 사업 안 함은 그대로 읽힘)
+  const stores = l => { const v = (l.extra || {})['가맹점 수'] || ''; return esc(/곳/.test(v) ? '가맹점 ' + v : v || '-'); };
   const tabs = LEAD_TABS.filter(([k]) => !(ag && k === 'late')).map(([k, t]) => `<a href="${esc(hrefQ({ status: k, id: '' }))}" ${k === fSt ? 'aria-current="true"' : ''}>${k === 'won' && ag ? '계약·운영 시작' : t} <b>${base.filter(leadIn(k)).length}</b></a>`).join('');
   const none = '조건에 맞는 문의가 없어요. 위에서 단계나 기간을 바꿔 보세요.';
   const late = l => (isLate(l) ? '<span class="tag">미연락</span>' : '');
   // 휴대폰: 표 대신 한 건씩 카드(표는 좁은 화면에서 글자가 한 자씩 끊겼다)
   const rows = narrow()
     ? `<ul class="lcards">${shown.map(l => `<li class="lc click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><div class="l1"><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}<span class="muted">${ag ? X(l, '브랜드') : esc(siteName(l.site))}</span><time class="muted" datetime="${new Date(l.ts).toISOString()}">${when(l.ts)}</time></div>
-        <div class="l2">${pill(l.status, ag)}${late(l)}<span class="muted">${ag ? `가맹점 ${X(l, '가맹점 수')} · 월 ${X(l, '월 광고 예산')}` : `${SRC[l.src] || ''}${l.region ? ' · ' + esc(l.region) : ''}`}</span></div></li>`).join('') || `<li class="muted lc">${none}</li>`}</ul>`
-    : `<div class="tw"><table><thead><tr><th>접수</th>${ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>월 예산</th>' : '<th>브랜드</th><th>이름</th><th>연락처</th><th>지역</th><th>유입</th>'}<th>단계</th></tr></thead><tbody>
-    ${shown.map(l => `<tr class="click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><td class="muted" title="${esc(fullTime(l.ts))}">${when(l.ts)}</td>
-      ${ag ? `<td><b>${X(l, '브랜드')}</b></td><td>${esc(l.name)}</td><td>${X(l, '가맹점 수')}</td><td>${X(l, '정보공개서')}</td><td>${X(l, '월 광고 예산')}</td>`
+        <div class="l2">${pill(l.status, ag)}${late(l)}<span class="muted">${ag ? `${stores(l)} · ${X(l, '원하는 서비스')}` : `${SRC[l.src] || ''}${l.region ? ' · ' + esc(l.region) : ''}`}</span></div></li>`).join('') || `<li class="muted lc">${none}</li>`}</ul>`
+    : `<div class="tw"><table><thead><tr><th>접수</th>${ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>원하는 서비스</th>' : '<th>브랜드</th><th>이름</th><th>연락처</th><th>지역</th><th>유입</th>'}<th>단계</th></tr></thead><tbody>
+    ${shown.map(l => `<tr class="click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><td class="muted nw" title="${esc(fullTime(l.ts))}">${when(l.ts)}</td>
+      ${ag ? `<td class="nw"><b>${X(l, '브랜드')}</b></td><td class="nw">${esc(l.name)}</td><td class="nw">${X(l, '가맹점 수')}</td><td class="nw">${X(l, '정보공개서')}</td><td>${X(l, '원하는 서비스')}</td>`
         : `<td>${esc(siteName(l.site))}</td><td><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td>${esc(telFmt(l.phone) || '-')}</td><td>${esc(l.region || '-')}</td><td>${SRC[l.src] || ''}${l.kw ? `<br><span class="muted">${esc(l.kw)}</span>` : ''}</td>`}
       <td>${pill(l.status, ag)}${late(l)}</td></tr>`).join('') || `<tr><td colspan="7" class="muted">${none}</td></tr>`}
   </tbody></table></div>`;

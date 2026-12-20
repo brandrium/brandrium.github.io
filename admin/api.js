@@ -14,7 +14,7 @@ const API = (() => {
     get: k => { try { return sessionStorage.getItem(k); } catch (_) { return mem['s:' + k] ?? null; } },
     set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) { mem['s:' + k] = v; } }
   };
-  const DB = 'yj_demo_db_v5', INBOX = 'yj_demo_inbox';
+  const DB = 'yj_demo_db_v6', INBOX = 'yj_demo_inbox';
   const EV_TYPES = ['view', 'start', 'call', 'kakao'];
   const SRCS = ['ad', 'blog', 'search', 'sns', 'direct', 'etc'];
 
@@ -121,12 +121,12 @@ const API = (() => {
       }
     });
     // 회사 사이트로 들어온 광고 수주 문의
-    [[0.2, '정현우', '한그릇국수', '1~5곳', '등록됨', '월 100만~300만원', '모집 페이지, 네이버 광고', 'new'],
-     [1.4, '문서희', '오늘도떡볶이', '6~20곳', '등록됨', '월 300만원 이상', '모집 페이지, 네이버 광고, 오픈 마케팅', 'contacted'],
-     [6, '배영철', '골목포차', '0곳(직영만)', '준비 중', '아직 모름', '모집 페이지', 'hold'],
-     [12, '유지아', '달빛베이글', '1~5곳', '등록됨', '월 100만원 이하', '네이버 광고', 'meeting']]
-      .forEach(([ago, name, brand, stores, disc, budget, svc, st], i) => leads.push({ id: kday(now - ago * D).slice(2).replace(/-/g, '') + '-a' + i, ts: now - ago * D, site: '_agency', name, phone: '0100000' + (2100 + i * 37),
-        region: '', extra: { 브랜드: brand, '가맹점 수': stores, 정보공개서: disc, '월 광고 예산': budget, '원하는 서비스': svc }, src: i % 2 ? 'search' : 'ad', kw: i % 2 ? '' : '가맹 모집 마케팅', camp: '', dev: 'd',
+    [[0.2, '정현우', '한그릇국수', '1~5곳', '등록됨', '가맹모집 페이지, 체험단 광고', 'new'],
+     [1.4, '문서희', '오늘도떡볶이', '6~20곳', '등록됨', '가맹모집 페이지, 네이버 검색광고 세팅, 신규 가맹점 광고', 'contacted'],
+     [6, '배영철', '골목포차', '직영점만', '준비 중', '가맹모집 페이지', 'hold'],
+     [12, '유지아', '달빛베이글', '가맹 사업 안 함', '', '자사 홈페이지', 'meeting']]
+      .forEach(([ago, name, brand, stores, disc, svc, st], i) => leads.push({ id: kday(now - ago * D).slice(2).replace(/-/g, '') + '-a' + i, ts: now - ago * D, site: '_agency', name, phone: '0100000' + (2100 + i * 37),
+        region: '', extra: { 브랜드: brand, '가맹점 수': stores, 정보공개서: disc, '원하는 서비스': svc }, src: i % 2 ? 'search' : 'ad', kw: i % 2 ? '' : '가맹 모집 마케팅', camp: '', dev: 'd',
         consent: 'agency-2026-12', status: st, statusAt: now - ago * D, contactedAt: st === 'new' ? '' : now - ago * D + 3 * 36e5, memo: '', dup: false }));
     sites.forEach(s => { delete s.start; delete s.base; delete s.kws; });
     leads.sort((a, b) => b.ts - a.ts);
