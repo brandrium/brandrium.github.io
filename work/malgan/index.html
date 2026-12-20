@@ -283,8 +283,8 @@ body{padding-bottom:72px}
 
     <figure class="ba-box">
       <div class="ba">
-        <img class="after" src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&q=75&w=960" srcset="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&q=75&w=640 640w, https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&q=75&w=960 960w, https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&q=75&w=1400 1400w" sizes="(min-width:960px) 56vw, 100vw" width="1400" height="1050" alt="작업 후 예시: 청소를 마친 나무 바닥의 빈 거실" fetchpriority="high">
-        <img class="before" src="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&q=75&w=960" srcset="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&q=75&w=640 640w, https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&q=75&w=960 960w, https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&q=75&w=1400 1400w" sizes="(min-width:960px) 56vw, 100vw" width="1400" height="1050" alt="작업 전 예시: 벽과 바닥을 뜯어낸 공사 중인 방">
+        <img class="after" src="img/ba-room-after.jpg" width="1200" height="900" alt="작업 후 예시: 같은 벽 아래 나무 바닥이 깔리고 깨끗해진 방" fetchpriority="high">
+        <img class="before" src="img/ba-room-before.jpg" width="1200" height="900" alt="작업 전 예시: 시멘트 바닥에 자재 포대와 먼지가 남은 방">
         <span class="tag b" aria-hidden="true">작업 전</span>
         <span class="tag a" aria-hidden="true">작업 후</span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="작업 전후 비교: 왼쪽이 작업 전, 오른쪽이 작업 후" aria-valuetext="작업 전 50%, 작업 후 50%">
@@ -293,11 +293,10 @@ body{padding-bottom:72px}
       </div>
       <figcaption>
         <div class="cases" role="group" aria-label="사례 고르기">
-          <button type="button" aria-pressed="true" data-b="1517581177682-a085bb7ffb15" data-a="1581858726788-75bc0f6a952d" data-balt="작업 전 예시: 벽과 바닥을 뜯어낸 공사 중인 방" data-aalt="작업 후 예시: 청소를 마친 나무 바닥의 빈 거실" data-cap="거실 · 인테리어 공사 뒤 입주청소(30평대) · 예시 사진">거실</button>
-          <button type="button" aria-pressed="false" data-b="1505798577917-a65157d3320a" data-a="1565183928294-7063f23ce0f8" data-balt="작업 전 예시: 자재를 자르는 공사 중인 주방" data-aalt="작업 후 예시: 상판과 바닥을 닦아 낸 흰 주방" data-cap="주방 · 인테리어 후 청소와 상판 실리콘 재시공 · 예시 사진">주방</button>
-          <button type="button" aria-pressed="false" data-b="1595814432314-90095f342694" data-a="1513694203232-719a280e022f" data-balt="작업 전 예시: 바닥에 비닐을 깔고 벽을 칠하는 방" data-aalt="작업 후 예시: 정리를 마친 흰 벽의 방" data-cap="작은방 · 도장 공사 뒤 청소 · 예시 사진">작은방</button>
+          <button type="button" aria-pressed="true" data-b="img/ba-room-before.jpg" data-a="img/ba-room-after.jpg" data-balt="작업 전 예시: 시멘트 바닥에 자재 포대와 먼지가 남은 방" data-aalt="작업 후 예시: 같은 벽 아래 나무 바닥이 깔리고 깨끗해진 방" data-cap="방 · 공사 자재 정리와 입주청소 · 예시 사진">방</button>
+          <button type="button" aria-pressed="false" data-b="img/ba-wall-before.jpg" data-a="img/ba-wall-after.jpg" data-balt="작업 전 예시: 벽지가 뜯기고 시멘트가 드러난 거실 벽" data-aalt="작업 후 예시: 같은 벽을 매끈하게 메우고 칠한 거실" data-cap="거실 · 뜯긴 벽면 보수 · 예시 사진">거실</button>
         </div>
-        <p class="cap" id="cap">거실 · 인테리어 공사 뒤 입주청소(30평대) · 예시 사진</p>
+        <p class="cap" id="cap">방 · 공사 자재 정리와 입주청소 · 예시 사진</p>
       </figcaption>
     </figure>
   </div>
@@ -356,6 +355,7 @@ body{padding-bottom:72px}
             <tr><th scope="row">수전 교체<small>1개, 제품 값 별도</small></th><td class="num">5만 원</td></tr>
             <tr><th scope="row">도어락 교체<small>1개, 제품 값 별도</small></th><td class="num">6만 원</td></tr>
             <tr><th scope="row">문손잡이·경첩·전등 교체<small>1개, 제품 값 별도</small></th><td class="num">3만 원</td></tr>
+            <tr><th scope="row">벽면 부분 보수<small>뜯김·구멍 메움과 칠, 벽 한 면</small></th><td class="num">15만 원</td></tr>
           </tbody>
         </table>
         <p class="note">청소와 같은 날 하는 수리는 출장비가 없습니다. 수리만 맡기실 때는 출장비 2만 원이 더해집니다.</p>
@@ -598,14 +598,12 @@ body{padding-bottom:72px}
   range.addEventListener('pointerdown', stop);
   range.addEventListener('keydown', stop);
 
-  const url = (id, w) => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&q=75&w=' + w;
-  const srcset = id => [640, 960, 1400].map(w => url(id, w) + ' ' + w + 'w').join(', ');
   const tabs = document.querySelectorAll('.cases button');
   tabs.forEach(b => b.addEventListener('click', () => {
     tabs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     const d = b.dataset;
-    before.srcset = srcset(d.b); before.src = url(d.b, 960); before.alt = d.balt;
-    after.srcset = srcset(d.a); after.src = url(d.a, 960); after.alt = d.aalt;
+    before.src = d.b; before.alt = d.balt;
+    after.src = d.a; after.alt = d.aalt;
     cap.textContent = d.cap;
     stop(); range.value = 50; set(50);
   }));
