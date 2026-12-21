@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko" data-gyeol="solid">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[시안] 애플스퀘어 수원점 | 힐링쉴드 보호필름 부착, 아이폰·아이패드 수리">
+<meta property="og:description" content="브랜드리움이 대표님 확인용으로 만든 시안이며 공식 페이지가 아닙니다. 수원역 지하상가 13번 출구 앞 애플스퀘어 수원점. 힐링쉴드 보호필름 부착, 아이폰·아이패드 수리, 중고폰 매입·판매. 월~금 13:00~19:30, 토 12:00~17:30.">
+<meta property="og:url" content="https://brandrium.kr/preview/applesquare-suwon-b2/">
+<meta property="og:image" content="https://brandrium.kr/preview/applesquare-suwon-b2/og-3.jpg">
+<meta property="og:image:alt" content="애플스퀘어 수원점 | 힐링쉴드 보호필름 부착, 아이폰·아이패드 수리 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>애플스퀘어 수원점 | 힐링쉴드 보호필름 부착, 아이폰·아이패드 수리</title>
+<meta name="claude:search" content="애플스퀘어 수원점 고급형 홈페이지 시안 B2(수리·필름 클리닉). 큰 사진 첫 화면, 보호필름·아이폰 수리·중고폰·단체 출장 부착, 리뷰 수, 블로그 소식, 오시는 길 지도, 자주 묻는 질문을 담은 휴대폰 매장 홈페이지 초안입니다.">
+<meta name="description" content="수원역 지하상가 13번 출구 앞 애플스퀘어 수원점. 힐링쉴드 보호필름 부착, 아이폰·아이패드 수리, 중고폰 매입·판매. 월~금 13:00~19:30, 토 12:00~17:30.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://applesquare-suwon.brandrium.kr/">
+<meta name="msvalidate.01" content="5CABB5A87C28A259FF5A05285A8DB1B0">
+<meta name="theme-color" content="#16191B">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 브랜드리움 고급형 틀 — 기본 CSS (2026-12-21)
+   생성기가 이 파일을 <style> 안에 그대로 넣는다(premium.py의 head()). 외부 라이브러리 없음.
+   <html data-gyeol="quiet|solid|warm"> 로 결을 고르고, 업체 색은 이 CSS 뒤에 :root{--paper;--ink;--accent}만 덮어쓴다.
+   첫 화면 배치는 <header class="hero" data-hero="full|split|stack">. 규칙: .claude/skills/franchise-site/premium.md */
+
+/* ── 공통 값 ── */
+:root {
+  --text: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.05, .7, .1, 1);       /* 들어올 때(감속) */
+  --ease-out: cubic-bezier(.3, 0, .8, .15);   /* 나갈 때 */
+  --pad: clamp(20px, 5vw, 72px);           /* 화면 가장자리 여백 */
+  --gap: clamp(40px, 7vw, 120px);          /* 두 칸 사이 */
+  --sec: clamp(96px, 12vw, 160px);         /* 구역 위아래 여백(조사: 휴대폰 96·PC 160 안팎) */
+  --radius: 0px;
+  /* 글씨 크기 6단: 휴대폰(360px) 비율 1.2 → PC(1440px) 1.25로 한 단씩(조사 1장 3번). 이 밖의 크기는 쓰지 않는다 */
+  --t-small: clamp(13.3px, 0.828rem + 0.025vw, 13.6px);   /* -1단 */
+  --t-body: clamp(16px, 0.979rem + 0.093vw, 17px);        /* 0단 */
+  --t-lead: clamp(19.2px, 1.157rem + 0.190vw, 21.2px);    /* 1단 */
+  --t-h3: clamp(23px, 1.367rem + 0.326vw, 26.6px);        /* 2단 */
+  --t-h2: clamp(27.6px, 1.439rem + 1.283vw, 41.5px);      /* 휴대폰 3단 → PC 4단(휴대폰에서 큰 문장이 4줄 넘지 않게) */
+  --t-hero: clamp(39.8px, 1.629rem + 3.819vw, 81.1px);    /* 첫 화면 제목만 단을 건너뜀: 휴대폰 5단 → PC 7단 */
+}
+/* ── 결: 글꼴 짝·색 3개·제목 굵기 ── */
+[data-gyeol="quiet"] {   /* 고요한 명조형: 뷰티·에스테틱·학원 / 첫 화면 full */
+  --paper: #ECE8E3; --ink: #2A2421; --accent: #6E5442;
+  --display: 'Noto Serif KR', serif; --display-w: 300; --display-w2: 400;
+  --hero-lh: 1.22; --hero-ls: -0.03em;
+}
+[data-gyeol="solid"] {   /* 단단한 고딕형: 수리·시공·휴대폰 / 첫 화면 split */
+  --paper: #EDEEEC; --ink: #16191B; --accent: #3E6A86;
+  --display: var(--text); --display-w: 600; --display-w2: 600;
+  --hero-lh: 1.16; --hero-ls: -0.03em;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+[data-gyeol="warm"] {    /* 따뜻한 식당형: 음식점·카페 / 첫 화면 stack */
+  --paper: #F4EEE4; --ink: #2A211C; --accent: #A2472A;
+  --display: 'Gowun Batang', serif; --display-w: 400; --display-w2: 700;
+  --hero-lh: 1.3; --hero-ls: -0.02em; --radius: 999px;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+/* 세 색에서 만드는 보조색(바탕 위 대비 5:1 이상) */
+:root { --soft: color-mix(in srgb, var(--ink) 72%, var(--paper)); --line: color-mix(in srgb, var(--ink) 16%, transparent); --on-photo: #F6F1EA; }
+
+/* ── 바탕 ── */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.75 var(--text); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+.draft { height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--ink); color: var(--paper); font-size: var(--t-small); line-height: 30px; text-align: center; padding: 0 12px; }
+body:has(> .draft) { --draft-h: 30px; }   /* 안내 띠가 있으면 첫 화면을 그만큼 줄인다 */
+.need { background: #CFE0F5; color: #1E3550; padding: 1px 6px; font-size: var(--t-small); }   /* 업체 확인 필요(파란 메모) */
+
+/* ── 단추: 첫 화면 2개, 하단 막대 2개까지 ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; font: 500 var(--t-body)/1.2 var(--text); letter-spacing: -0.01em; padding: 16px 30px; border-radius: var(--radius); background: var(--ink); color: var(--paper); }   /* 누르는 곳 44px 이상(조사 7장) */
+.btn:hover { opacity: .86; }
+.btn.light { background: var(--paper); color: var(--ink); }
+.btn.line { background: none; color: inherit; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); padding: 8px 18px; font-size: var(--t-small); }
+
+/* ── 첫 화면 ── */
+.hero { position: relative; min-height: calc(100svh - var(--draft-h, 0px)); min-height: max(calc(100svh - var(--draft-h, 0px)), 520px); overflow: hidden; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px; }
+.logo { display: block; text-decoration: none; font: var(--display-w2) var(--t-lead)/1 var(--display); letter-spacing: -0.02em; }
+.logo img { height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: var(--t-small); }
+.top nav a:not(.btn) { text-decoration: none; opacity: .86; }
+.top nav a:hover { opacity: 1; }
+.hero-pic { display: block; position: relative; overflow: hidden; }
+.hero-pic img { position: absolute; left: 0; top: -12%; width: 100%; height: 112%; object-fit: cover; }   /* 위 12%는 따라오기 여유 */
+.hero h1 { font: var(--display-w) var(--t-hero)/var(--hero-lh) var(--display); letter-spacing: var(--hero-ls); }
+.line { display: block; overflow: hidden; padding-bottom: .06em; }
+.line > span { display: block; text-wrap: balance; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+.hero-foot p { max-width: 30em; opacity: .9; }
+
+/* full: 사진 한 장이 화면 가득, 글은 왼쪽 아래 (quiet) */
+.hero[data-hero="full"] { display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-photo); }
+.hero[data-hero="full"] .hero-pic { position: absolute; inset: 0; }
+.hero[data-hero="full"] .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 40%, transparent) 0%, transparent 22%, transparent 38%, color-mix(in srgb, var(--ink) 40%, transparent) 62%, color-mix(in srgb, var(--ink) 80%, transparent) 100%); }
+.hero[data-hero="full"] .hero-text { position: relative; z-index: 5; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+
+/* split: 왼쪽 먹색 판에 글, 오른쪽 사진이 위아래 끝까지 (solid) */
+.hero[data-hero="split"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
+.hero[data-hero="split"] .top { color: var(--on-photo); }
+.hero[data-hero="split"] .hero-pic { grid-area: 1 / 2; }
+.hero[data-hero="split"] .hero-pic::after { content: ''; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent), transparent); }
+.hero[data-hero="split"] .hero-text { grid-area: 1 / 1; align-self: end; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+.hero[data-hero="split"] .hero-foot { display: block; }
+.hero[data-hero="split"] .hero-foot .btn { margin-top: 32px; }
+
+/* stack: 종이 위 가운데 제목, 아래로 사진이 가로 끝까지 (warm) */
+.hero[data-hero="stack"] { display: flex; flex-direction: column; color: var(--ink); }
+.hero[data-hero="stack"] .top { position: relative; }
+.hero[data-hero="stack"] .hero-text { padding: clamp(8px, 3vh, 40px) var(--pad) clamp(32px, 6vh, 64px); text-align: center; }
+.hero[data-hero="stack"] .hero-foot { flex-direction: column; align-items: center; gap: 24px; margin-top: 22px; }
+.hero[data-hero="stack"] .hero-pic { flex: 1; min-height: 42svh; }
+
+/* ── 구역 ── */
+section { padding: var(--sec) max(var(--pad), calc((100% - 1320px) / 2)); }
+h2 { font: var(--display-w) var(--t-h2)/1.3 var(--display); letter-spacing: -0.03em; }
+h2 small { display: block; margin-top: 16px; font: 400 var(--t-body)/1.7 var(--text); letter-spacing: -0.01em; color: var(--soft); }
+.say { font: var(--display-w) var(--t-h2)/1.5 var(--display); letter-spacing: -0.025em; max-width: 14em; }
+h2, .say { text-wrap: balance; }
+.muted { color: var(--soft); }
+.lead { font-size: var(--t-lead); max-width: 30em; }
+.rule { border-top: 1px solid var(--line); }
+/* 두 칸: 글 + 사진(.cols), 고정 제목 + 목록(.side) */
+.cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: end; }
+.side { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); }
+.side > :first-child { position: sticky; top: 80px; align-self: start; }
+/* 짧은 사실 3칸 */
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 48px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--t-small); color: var(--soft); }
+.facts dd { font: var(--display-w2) var(--t-h3)/1.4 var(--display); letter-spacing: -0.02em; }
+/* 이름·값·설명 목록(프로그램·메뉴·시공 종류) */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; }
+.list b { font: var(--display-w2) var(--t-h3)/1.35 var(--display); letter-spacing: -0.02em; }
+.list em { font-style: normal; color: var(--accent); align-self: center; white-space: nowrap; }
+.list span { grid-column: 1 / -1; color: var(--soft); }
+/* 사진: 세로 4:5 한 장(.photo), 크기가 다른 두 장(.pair) */
+.photo { overflow: hidden; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo figcaption { margin-top: 14px; font-size: var(--t-small); color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.pair > :nth-child(2) { margin-top: clamp(80px, 14vw, 200px); }
+/* 어두운 구역(예약·오시는 길) */
+.dark { background: var(--ink); color: var(--paper); --soft: color-mix(in srgb, var(--paper) 64%, var(--ink)); --line: color-mix(in srgb, var(--paper) 20%, transparent); }
+.dark .btn { background: var(--paper); color: var(--ink); }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; }
+.info dt { color: var(--soft); }
+.ends { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: end; justify-content: space-between; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+footer { padding: 40px var(--pad) 120px; font-size: var(--t-small); color: var(--soft); }
+
+/* ── 휴대폰 ── */
+.bar { display: none; }
+@media (max-width: 860px) {
+  .top nav a:not(.btn) { display: none; }
+  .logo img { height: 24px; }
+  .hero-foot .btn { display: none; }   /* 휴대폰 첫 화면 단추는 머리의 하나만, 지나면 하단 막대 */
+  .hero[data-hero="split"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56svh auto; }
+  .hero[data-hero="split"] .hero-pic { grid-area: 1 / 1; }
+  .hero[data-hero="split"] .hero-text { grid-area: 2 / 1; align-self: start; padding: 36px var(--pad) 48px; }
+  .cols, .side, .pair { grid-template-columns: minmax(0, 1fr); }
+  .side > :first-child { position: static; }
+  .pair > :nth-child(2) { margin-top: 0; width: 72%; margin-left: auto; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; }
+  .facts dd { font-size: var(--t-body); }   /* 세 칸 폭에서 '매일 10–22시'가 갈라지지 않게 */
+  .bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; position: fixed; z-index: 40; inset: auto 0 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); }
+  .bar.show { transform: none; }
+  .bar a { text-align: center; text-decoration: none; padding: 14px 0; font-weight: 500; border: 1px solid var(--ink); border-radius: var(--radius); }
+  .bar a:last-child { background: var(--ink); color: var(--paper); }
+}
+
+/* ── 움직임 3가지만, 움직임 줄이기를 켜지 않은 사람에게만 (조사 6·7장) ──
+   ① 첫 화면 등장 1번 ② 구역 제목이 아래에서 열림(data-reveal) ③ 사진이 아래에서 열림(data-wipe).
+   본문 문단·목록·숫자에는 붙이지 않는다. 시간: 큰 연출 0.7~1초, 화면 요소 0.2~0.4초. 곡선: 들어올 때 --ease, 나갈 때 --ease-out */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* 첫 화면 사진만 1.8초로 천천히 제자리(조사 6장 '아주 천천히 확대'는 관찰뿐, 수치는 우리 시작값) */
+  .js .hero-pic img { transform: scale(1.08); transition: transform 1.8s var(--ease); will-change: transform; }
+  .js .line > span { transform: translateY(105%); transition: transform 1s var(--ease) calc(.2s + var(--i, 0) * .12s); }
+  .js .hero-foot, .js .hero .top { opacity: 0; transition: opacity .8s var(--ease) .7s; }
+  .ready .hero-pic img, .ready .line > span { transform: none; }
+  .ready .hero-foot, .ready .hero .top { opacity: 1; }
+  .js [data-reveal] { clip-path: inset(100% 0 0 0); transform: translateY(.3em); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
+  .js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) calc(var(--i, 0) * .1s); }
+  .js [data-wipe] img { transform: scale(1.08); transition: transform 1s var(--ease); }
+  .js [data-reveal].in { clip-path: inset(-.5em); transform: none; }   /* 글자 아랫부분이 잘리지 않게 바깥으로 여유 */
+  .js [data-wipe].in { clip-path: inset(0); }
+  .js [data-wipe].in img { transform: none; }
+  .btn { transition: opacity .2s var(--ease); }
+  .bar { transition: transform .25s var(--ease-out); }
+  .bar.show { transition: transform .4s var(--ease); }
+}
+
+/* ── 애플스퀘어 수원점(고급형 틀 위에 덧붙임) ── */
+.skip{position:absolute;left:12px;top:12px;z-index:60;background:var(--ink);color:var(--paper);padding:12px 18px;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark :focus-visible,.hero :focus-visible{outline-color:currentColor}
+.logo span{margin-left:.3em;font-weight:400;opacity:.7}
+.note{margin-top:28px;color:var(--soft);max-width:40em}
+.hs{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:40px;color:var(--soft)}
+.hs img{height:30px;width:auto;mix-blend-mode:multiply}
+.list b{font-weight:var(--display-w2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:56px}
+.two h3{font:var(--display-w2) var(--t-h3)/1.35 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+.two p{color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:40px}
+.acts a:not(.btn){font-size:var(--t-small);color:var(--soft)}
+.wide img{width:100%;height:auto}
+.wide figcaption,.map-note{margin-top:12px;font-size:var(--t-small);color:var(--soft)}
+.visit-pics{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,2.4vw,32px);align-items:start;margin-top:64px}
+.visit-pics.one{grid-template-columns:1fr;max-width:900px}
+.info dd a{text-underline-offset:4px}
+.osm{position:absolute;z-index:3;right:12px;bottom:10px;font-size:var(--t-small);color:var(--ink);opacity:.72}
+#now{font-weight:600}
+#about .photo img{object-position:70% 50%}
+.photo img{height:auto}  /* 틀의 img 규칙에 height:auto가 없어 width·height 적힌 그림이 원래 높이로 늘어남 */
+@media (max-width:860px){.hero[data-hero="full"] .hero-pic img{object-position:70% 50%!important}}
+#now.on::before{content:'';display:inline-block;width:8px;height:8px;margin:0 8px 2px 0;border-radius:50%;background:var(--accent)}
+/* 자주 묻는 질문 */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font:var(--display-w2) var(--t-lead)/1.45 var(--display);letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--accent);font-weight:400}
+.faq details[open] summary::after{content:'\2212'}
+.faq details:first-child summary{padding-top:0}
+.faq details p{padding:0 0 28px;color:var(--soft);max-width:40em}
+/* 소식(첫 화면 칸·소식 페이지): 카드 상자 대신 줄 목록 */
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.news li a{display:grid;grid-template-columns:9em 1fr auto;gap:6px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.news img,.news .t{display:none}
+.news .k{font-size:var(--t-small);color:var(--accent)}
+.news strong{font-weight:500}
+.news time{font-size:var(--t-small);color:var(--soft);white-space:nowrap}
+.news li a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.more-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-size:var(--t-small)}
+.more-links a{color:var(--soft)}
+body:not(:has(.hero))>.top{position:relative;background:var(--ink);color:var(--paper)}
+body:not(:has(.hero)) .bar{transform:none}
+.sec .wrap{max-width:900px}
+.h-page{font:var(--display-w) var(--t-h2)/1.3 var(--display);letter-spacing:-.03em}
+.sub{margin-top:16px;color:var(--soft);max-width:40em}
+.h-sub{font:var(--display-w2) var(--t-h3)/1.35 var(--display);letter-spacing:-.02em;margin:64px 0 20px}
+.sec .news li a{grid-template-columns:96px 1fr;align-items:start}
+.sec .news img{display:block;grid-row:span 4;width:96px;height:96px;object-fit:cover}
+.sec .news li a>:not(img){grid-column:2}
+.sec .news .t{display:block;color:var(--soft);font-size:var(--t-small)}
+.post h1{font:var(--display-w) var(--t-h2)/1.3 var(--display);letter-spacing:-.03em;margin:8px 0 12px}
+.post .body{margin-top:40px}.post .body p{margin:0 0 1.2em}.post figure{margin:32px 0}
+.post .k a,.post time{font-size:var(--t-small);color:var(--soft)}
+.back{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;background:var(--ink);color:var(--paper);text-decoration:none}
+.pill.line{background:none;color:var(--ink);border:1px solid var(--ink)}
+.toast{position:fixed;z-index:50;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);background:var(--ink);color:var(--paper);padding:14px 20px;font-size:var(--t-small);line-height:1.6}
+footer.foot{border-top:1px solid var(--line);padding-top:56px}
+footer .logo{margin-bottom:24px}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:0 0 24px}
+footer p{margin-top:8px}
+@media (max-width:860px){
+  .draft{height:auto;white-space:normal;line-height:1.5;padding:7px 14px}
+  body:has(> .draft){--draft-h:52px}
+  .two,.visit-pics{grid-template-columns:minmax(0,1fr)}
+  .news li a{grid-template-columns:minmax(0,1fr);gap:4px}
+  .toast{bottom:84px}
+}
+:root{--paper:#EDEEEC;--ink:#16191B;--accent:#B0431B;--display:var(--text);--display-w:600;--display-w2:600;--hero-lh:1.16;--hero-ls:-0.03em}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "MobilePhoneStore",
+   "@id": "https://applesquare-suwon.brandrium.kr/#store",
+   "name": "애플스퀘어 수원점",
+   "alternateName": [
+    "힐링쉴드 애플스퀘어 수원점",
+    "애플스퀘어 수원"
+   ],
+   "url": "https://applesquare-suwon.brandrium.kr/",
+   "image": [
+    "https://applesquare-suwon.brandrium.kr/og.jpg",
+    "https://applesquare-suwon.brandrium.kr/img/store-1920.webp"
+   ],
+   "description": "수원역 지하상가 13번 출구 앞 애플스퀘어 수원점. 힐링쉴드 보호필름 부착, 아이폰·아이패드 수리, 중고폰 매입·판매. 월~금 13:00~19:30, 토 12:00~17:30.",
+   "telephone": "010-3201-5482",
+   "foundingDate": "2015",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.2677752,
+    "longitude": 127.0005168
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "덕영대로 905 아이메카빌딩 1층 108호",
+    "addressLocality": "수원시 팔달구",
+    "addressRegion": "경기도",
+    "addressCountry": "KR"
+   },
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+     ],
+     "opens": "13:00",
+     "closes": "19:30"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Saturday"
+     ],
+     "opens": "12:00",
+     "closes": "17:30"
+    }
+   ],
+   "hasMap": "https://m.place.naver.com/place/36830396/home",
+   "sameAs": [
+    "https://m.place.naver.com/place/36830396/home",
+    "https://blog.naver.com/applesuwon"
+   ],
+   "keywords": "힐링쉴드, 액정보호필름, 아이패드, 갤럭시탭, 힐링쉴드부착점",
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "힐링쉴드 액정보호필름 부착"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "전신보호필름 부착"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "강화유리 부착"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "아이폰 수리"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "아이패드 수리"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "중고폰 매입"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "중고폰 판매"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "단체 액정보호필름 출장 부착"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://applesquare-suwon.brandrium.kr/#website",
+   "name": "애플스퀘어 수원점",
+   "alternateName": [
+    "힐링쉴드 애플스퀘어 수원점"
+   ],
+   "url": "https://applesquare-suwon.brandrium.kr/",
+   "inLanguage": "ko-KR",
+   "publisher": {
+    "@id": "https://applesquare-suwon.brandrium.kr/#store"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "애플스퀘어 수원점은 어떤 매장인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2015년부터 수원 팔달구에서 힐링쉴드 액정보호필름 부착, 아이폰·아이패드 수리, 중고폰 매입·판매를 해 온 매장입니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "어디에 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "경기 수원시 팔달구 덕영대로 905 아이메카빌딩 1층 108호(지번 매산로1가 11-12)입니다. 수원역 지하상가 13번 출구로 나오면 아이메카빌딩 1층 엘리베이터 앞에 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "영업시간은 어떻게 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "월요일부터 금요일까지 13:00~19:30, 토요일 12:00~17:30에 영업하며 일요일은 정기휴무입니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "어떤 기기에 보호필름을 붙이나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "노트북, 태블릿PC(아이패드·갤럭시탭), 스마트폰에 액정보호필름과 전신보호필름을 붙이고, 돔글라스 같은 강화유리도 부착합니다. 게임기·차량 화면·모니터 필름도 부착합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "힐링쉴드 필름을 붙일 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "힐링쉴드 부착점이라 기종에 맞는 힐링쉴드 필름을 부착합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "어떤 수리를 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "애플 아이폰·아이패드 전 기종의 액정 파손, 침수, 배터리 교체, 메인보드 고장을 수리합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "중고폰도 사고파나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "모든 중고폰을 매입하고 판매합니다. 기종·용량·상태를 전화나 카카오톡으로 알려 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "학교·회사 단체 부착도 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "초·중·고 교육기관, 관공서, 기업의 스마트 단말기 액정보호필름을 대량으로 출장 부착합니다. 수량과 일정을 전화로 알려 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "문의는 어떻게 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "휴대폰 010-3201-5482로 전화·문자를 주시거나 카카오톡 ID apple7368, 네이버 톡톡으로 문의하실 수 있습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<p class="draft">시안 B2(수리·필름 클리닉) · 브랜드리움이 대표님 확인용으로 만든 초안이며 애플스퀘어 수원점 공식 페이지가 아닙니다(2026-12-21). 파란 표시는 대표님 확인이 필요한 곳입니다.</p>
+<div class="hero" data-hero="full" id="top">
+  <picture class="hero-pic">
+    <img src="img/fix-1600.webp" fetchpriority="high" alt="파란 장갑을 낀 손이 스마트폰 화면을 분리하는 수리 장면(참고 사진)" style="object-position:58% 45%">
+  </picture>
+  <header class="top">
+    <a class="logo" href="#top">애플스퀘어<span>수원점</span></a>
+    <nav aria-label="주요 메뉴"><a href="#film">보호필름</a><a href="#repair">수리</a><a href="#used">중고폰</a><a href="#visit">오시는 길</a><a class="btn line" href="tel:01032015482">전화하기</a></nav>
+  </header>
+  <div class="hero-text">
+    <h1><span class="line"><span>아이폰 수리와</span></span><span class="line"><span>보호필름,</span></span><span class="line"><span>애플스퀘어 수원점</span></span></h1>
+    <div class="hero-foot">
+      <p>액정 파손·침수·배터리·메인보드를 수리하고, 기기마다 힐링쉴드 보호필름을 부착합니다.</p>
+      <a class="btn light" href="tel:01032015482">전화 문의 010-3201-5482</a>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section class="side rule" id="repair">
+  <h2 data-reveal>아이폰·아이패드 수리<small>애플 전 기종을 수리합니다. 기종과 증상을 알려 주시면 비용을 안내해 드립니다.</small></h2>
+  <div>
+    <ul class="list"><li><b>액정 파손</b><span>깨진 유리와 터치 불량, 화면 번짐</span></li><li><b>침수</b><span>물에 젖은 뒤 켜지지 않거나 충전이 안 될 때</span></li><li><b>배터리 교체</b><span>빨리 닳거나 갑자기 꺼지는 배터리</span></li><li><b>메인보드 고장</b><span>전원이 켜지지 않거나 재부팅을 반복할 때</span></li></ul>
+    <p class="note"><span class="need">수리 비용 확인 필요</span></p>
+    <p class="acts"><a class="btn" href="tel:01032015482">수리 문의 010-3201-5482</a><a href="#visit" data-copy="apple7368">카톡 ID apple7368 복사</a></p>
+  </div>
+</section>
+<section class="side rule" id="film">
+  <h2 data-reveal>기기별 보호필름<small>힐링쉴드 부착점입니다. 기종에 맞는 필름을 골라 붙입니다.</small></h2>
+  <div>
+    <ul class="list"><li><b>스마트폰</b><span>아이폰·갤럭시 액정보호필름과 전신보호필름</span></li><li><b>태블릿PC</b><span>아이패드·갤럭시탭 액정보호필름</span></li><li><b>노트북</b><span>LG 그램 같은 노트북 화면 보호필름과 외부 보호필름</span></li><li><b>강화유리</b><span>돔글라스 같은 강화유리 부착</span></li><li><b>그 밖의 기기</b><span>게임기, 차량 화면, 사무실 모니터</span></li></ul>
+    <p class="note">부착 비용은 기기와 필름 종류에 따라 다릅니다. <span class="need">필름 가격 확인 필요</span></p>
+    <p class="hs"><img src="img/healingshield-480.webp" alt="Healing Shield 힐링쉴드" width="480" height="225" loading="lazy"><a href="https://www.pontree.co.kr/" target="_blank" rel="noopener">힐링쉴드 홈페이지</a></p>
+  </div>
+</section>
+<section class="rule" id="used">
+  <h2 data-reveal>중고폰 매입·판매</h2>
+  <div class="two">
+    <div><h3>매입</h3><p>모든 중고폰을 매입합니다. 기종·용량·상태를 전화나 카카오톡으로 알려 주시면 매입가를 안내해 드립니다.</p></div>
+    <div><h3>판매</h3><p>중고폰을 판매합니다. 찾으시는 기종이 있으면 재고를 먼저 문의해 주세요.</p></div>
+  </div>
+</section>
+<section class="rule" id="biz">
+  <p class="say" data-reveal>학교·관공서·기업 단말기, 출장 가서 한 번에 붙입니다.</p>
+  <p class="lead muted" style="margin-top:32px">초·중·고 교육기관과 관공서, 기업의 스마트 단말기 액정보호필름을 대량으로 출장 부착합니다. 사무실 모니터 보안 필름도 출장 부착합니다.</p>
+  <p class="note"><span class="need">출장 지역·최소 수량 확인 필요</span></p>
+  <p class="acts"><a class="btn" href="tel:01032015482">단체 부착 문의</a></p>
+</section>
+<section class="cols" id="about">
+  <div>
+    <p class="say" data-reveal>2015년부터 수원역 지하상가 13번 출구 앞에서 보호필름을 붙이고 아이폰을 고칩니다.</p>
+    <p class="lead muted" style="margin-top:36px">노트북·태블릿PC·스마트폰 액정보호필름과 전신보호필름, 돔글라스 같은 강화유리를 부착하고, 아이폰·아이패드의 액정·침수·배터리·메인보드를 수리합니다. 중고폰도 매입하고 판매합니다.</p>
+    <dl class="facts">
+      <div><dt>개업</dt><dd>2015년</dd></div>
+      <div><dt>방문자 리뷰</dt><dd>183건</dd></div>
+      <div><dt>블로그 리뷰</dt><dd>719건</dd></div>
+    </dl>
+    <p class="note">리뷰 수는 네이버 플레이스 2026년 12월 21일 기준입니다. <a href="https://m.place.naver.com/place/36830396/home" target="_blank" rel="noopener">리뷰 보기</a></p>
+  </div>
+  <figure class="photo" data-wipe><img src="img/store-640.webp" srcset="img/store-640.webp 640w, img/store-1280.webp 1280w, img/store-1920.webp 1920w" sizes="(max-width: 860px) 92vw, 560px" width="1920" height="1439" alt="매장 안. 위에 APPLE SQUARE·REPAIR 간판, 가운데 Healing Shield 안내대, 오른쪽 벽에 스마트폰 액세서리 진열" loading="lazy" decoding="async"><figcaption>매장 안 · 2019년 사진</figcaption></figure>
+</section>
+<section class="rule" id="news">
+  <h2 data-reveal>소식<small>기기별 필름 부착 작업 사진을 네이버 블로그에 올립니다.</small></h2>
+  <div style="margin-top:48px"><!--news-->
+<ul class="news"><li><a href="https://blog.naver.com/applesuwon/224455752683" target="_blank" rel="noopener"><img src="blog/n/35c01d293a4b.jpg" alt="" loading="lazy" decoding="async"><span class="k">태블릿PC</span><strong>[힐링쉴드 부착점] 삼성 갤럭시 탭S12 플러스 - 종이질감 액정보호필름 부착 작업사진입니다</strong><span class="t">안녕하세요^^ IT디바이스 보호필름 부착 전문점 애플스퀘어입니다! 금일 필름부착하게될 제품은 삼성 갤럭시 탭S12 플러스 고객님께서 선택해주신 필름은 힐링쉴드 종이질감 AB 안티-블루라이트 차단 액정보호필름 입니다!…</span><time datetime="2026-10-27">2026년 10월 27일</time></a></li><li><a href="https://blog.naver.com/applesuwon/224416408095" target="_blank" rel="noopener"><span class="k">스마트폰</span><strong>힐링쉴드 수원점 - 아이폰18프로 측후면 풀커버 외부 보호필름 부착 완료!</strong><span class="t">안녕하세요^^ IT 디바이스 보호필름부착전문점 애플스퀘어입니다! 금일 필름부착하게될 제품은 아이폰18프로 고객님께서는 측후면 보호필름 부착으로 방문해주셨습니다! 항상 찾아주셔서 감사합니다! 최고의 만족과 결과물로 보…</span><time datetime="2026-09-18">2026년 9월 18일</time></a></li><li><a href="https://blog.naver.com/applesuwon/224413928719" target="_blank" rel="noopener"><img src="blog/n/5b1799034b29.jpg" alt="" loading="lazy" decoding="async"><span class="k">스마트폰</span><strong>아이폰17에어 - 프라이버시 사생활보호 액정보호필름 작업사진입니다</strong><span class="t">안녕하세요^^ IT 디바이스 보호필름부착전문점 애플스퀘어입니다 금일 부착하게될 제품은 아이폰17 에어 고객님께서 선택해주신 필름은 힐링쉴드 사생활 보호 프라이버시 저반사 지문방지 액정보호필름입니다 가까운 부착점으로…</span><time datetime="2026-09-16">2026년 9월 16일</time></a></li><li><a href="https://blog.naver.com/applesuwon/224411503801" target="_blank" rel="noopener"><img src="blog/n/5b6fd8712c69.jpg" alt="" loading="lazy" decoding="async"><span class="k">노트북</span><strong>[노트북 필름부착점] LG 그램 15Z80T 고화질 액정 보호필름과 외부보호필름 부착해드렸습니다</strong><span class="t">안녕하세요^^ IT 디바이스 보호필름부착전문점 애플스퀘어입니다 금일 필름부착하게될 제품은 LG 그램 2025 15Z90T 고객님께서 선택해주신 필름은 AR고화질 액정보호필름과 외부 3종세트 (상판,하판, 팜레스트)…</span><time datetime="2026-09-14">2026년 9월 14일</time></a></li><li><a href="https://blog.naver.com/applesuwon/224404087127" target="_blank" rel="noopener"><img src="blog/n/5f41d690cb06.jpg" alt="" loading="lazy" decoding="async"><span class="k">기타</span><strong>닌텐도 스위치2 액정 / 본체 필름 부착해드렸습니다! 힐링쉴드 부착점</strong><span class="t">안녕하세요 IT 디바이스 보호필름부착전문점 애플스퀘어입니다! 금일 작업하게될 제품은 9월1일부터 가격인상으로 요즘 많이 찾아주시는 닌텐도 스위치2 입니다 고객님께서 선택해주신 필름은 힐링쉴드 AR 고화질 액정과 본체…</span><time datetime="2026-09-07">2026년 9월 7일</time></a></li><li><a href="https://blog.naver.com/applesuwon/224392390459" target="_blank" rel="noopener"><img src="blog/n/291ee66052aa.png" alt="" loading="lazy" decoding="async"><span class="k">스마트폰</span><strong>[힐링쉴드 부착점] 삼성 갤럭시 z폴드8 와이드 - 사생활 프라이버시 보호필름 부착해드렸습니다!</strong><span class="t">안녕하세요^^ IT 디바이스 보호필름부착전문점 애플스퀘어입니다! 금일 필름부착하게될 제품은 요즘 가장 바쁘신 갤럭시 Z폴드8 (와이드) 입니다 고객님께서 선택해주신 필름은 힐링쉴드 프라이버시 사생활보호필름이구요 종류…</span><time datetime="2026-08-27">2026년 8월 27일</time></a></li></ul><p class="more-links"><a href="blog/">소식 전체 보기 ›</a><a href="https://blog.naver.com/applesuwon" target="_blank" rel="noopener">네이버 블로그 ›</a></p>
+<!--/news--></div>
+</section>
+<section class="dark" id="visit">
+  <h2 data-reveal>오시는 길<small>수원역 지하상가 13번 출구로 나오면 아이메카빌딩 1층 엘리베이터 앞입니다.</small></h2>
+  <div class="ends">
+    <dl class="info">
+      <dt>주소</dt><dd>경기 수원시 팔달구 덕영대로 905 아이메카빌딩 1층 108호<br>지번 매산로1가 11-12</dd>
+      <dt>영업</dt><dd>월~금 13:00~19:30 · 토 12:00~17:30<br>일요일 정기휴무</dd>
+      <dt>주차</dt><dd><span class="need">주차 가능 여부 확인 필요</span></dd>
+      <dt>문의</dt><dd><a href="tel:01032015482">010-3201-5482</a> · 카카오톡 ID <a href="#visit" data-copy="apple7368">apple7368</a></dd>
+    </dl>
+    <p class="acts"><a class="btn" href="https://naver.me/F5bFCdPR" target="_blank" rel="noopener">네이버 지도로 길찾기</a><a href="https://map.kakao.com/link/map/%EC%95%A0%ED%94%8C%EC%8A%A4%ED%80%98%EC%96%B4%20%EC%88%98%EC%9B%90%EC%A0%90,37.2677752,127.0005168" target="_blank" rel="noopener">카카오맵</a><a href="https://m.place.naver.com/place/36830396/home" target="_blank" rel="noopener">네이버 플레이스</a></p>
+  </div>
+  <div class="visit-pics"><figure class="wide" data-wipe><a href="https://naver.me/F5bFCdPR" target="_blank" rel="noopener" aria-label="네이버 지도에서 애플스퀘어 수원점 위치 보기(새 창)"><img src="img/mapB-1200.webp" width="1200" height="800" alt="애플스퀘어 수원점 위치 지도" loading="lazy" decoding="async"></a><figcaption>지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자 · 누르면 네이버 지도</figcaption></figure><figure class="wide" data-wipe><img src="img/gate-480.webp" srcset="img/gate-480.webp 480w, img/gate-966.webp 966w" sizes="(max-width: 860px) 92vw, 600px" width="966" height="449" alt="아이메카빌딩 앞 거리. 사진 위에 &quot;수원역 지하상가 13번출구, 아이메카빌딩 1층 엘리베이터앞&quot; 안내 글과 13번 출구 표지" loading="lazy" decoding="async"><figcaption>건물 앞 · 업체 안내 사진(2019년)</figcaption></figure></div>
+</section>
+<section class="side rule" id="faq">
+  <h2 data-reveal>자주 묻는 질문</h2>
+  <div class="faq"><details><summary>애플스퀘어 수원점은 어떤 매장인가요?</summary><p>2015년부터 수원 팔달구에서 힐링쉴드 액정보호필름 부착, 아이폰·아이패드 수리, 중고폰 매입·판매를 해 온 매장입니다.</p></details><details><summary>어디에 있나요?</summary><p>경기 수원시 팔달구 덕영대로 905 아이메카빌딩 1층 108호(지번 매산로1가 11-12)입니다. 수원역 지하상가 13번 출구로 나오면 아이메카빌딩 1층 엘리베이터 앞에 있습니다.</p></details><details><summary>영업시간은 어떻게 되나요?</summary><p>월요일부터 금요일까지 13:00~19:30, 토요일 12:00~17:30에 영업하며 일요일은 정기휴무입니다.</p></details><details><summary>어떤 기기에 보호필름을 붙이나요?</summary><p>노트북, 태블릿PC(아이패드·갤럭시탭), 스마트폰에 액정보호필름과 전신보호필름을 붙이고, 돔글라스 같은 강화유리도 부착합니다. 게임기·차량 화면·모니터 필름도 부착합니다.</p></details><details><summary>힐링쉴드 필름을 붙일 수 있나요?</summary><p>힐링쉴드 부착점이라 기종에 맞는 힐링쉴드 필름을 부착합니다.</p></details><details><summary>어떤 수리를 하나요?</summary><p>애플 아이폰·아이패드 전 기종의 액정 파손, 침수, 배터리 교체, 메인보드 고장을 수리합니다.</p></details><details><summary>필름·수리 비용은 얼마인가요?</summary><p>기기 모델과 필름 종류, 증상에 따라 달라 전화나 카카오톡으로 안내해 드립니다. <span class="need">대표 가격을 실을지 확인 필요</span></p></details><details><summary>중고폰도 사고파나요?</summary><p>모든 중고폰을 매입하고 판매합니다. 기종·용량·상태를 전화나 카카오톡으로 알려 주세요.</p></details><details><summary>학교·회사 단체 부착도 하나요?</summary><p>초·중·고 교육기관, 관공서, 기업의 스마트 단말기 액정보호필름을 대량으로 출장 부착합니다. 수량과 일정을 전화로 알려 주세요.</p></details><details><summary>주차할 수 있나요?</summary><p><span class="need">주차 가능 여부 확인 필요</span></p></details><details><summary>애플스퀘어 천안점과 같은 매장인가요?</summary><p>아닙니다. 애플스퀘어 수원점은 수원 팔달구 덕영대로 905에서 따로 운영하는 매장입니다. <span class="need">이 질문을 실을지 확인 필요</span></p></details><details><summary>Apple 공인 서비스 센터인가요?</summary><p><span class="need">Apple 공인 서비스 제공업체 여부 확인 필요</span></p></details><details><summary>문의는 어떻게 하나요?</summary><p>휴대폰 010-3201-5482로 전화·문자를 주시거나 카카오톡 ID apple7368, 네이버 톡톡으로 문의하실 수 있습니다.</p></details></div>
+</section>
+</main>
+<footer class="foot">
+  <a class="logo" href="#top">애플스퀘어<span>수원점</span></a>
+  <dl>
+    <dt>주소</dt><dd>경기 수원시 팔달구 덕영대로 905 아이메카빌딩 1층 108호</dd>
+    <dt>영업</dt><dd>월~금 13:00~19:30 · 토 12:00~17:30 · 일 휴무</dd>
+    <dt>문의</dt><dd>010-3201-5482 · 카카오톡 ID apple7368</dd>
+    <dt>더 보기</dt><dd><a href="https://blog.naver.com/applesuwon" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://m.place.naver.com/place/36830396/home" target="_blank" rel="noopener">네이버 플레이스</a> · <a href="https://map.kakao.com/link/map/%EC%95%A0%ED%94%8C%EC%8A%A4%ED%80%98%EC%96%B4%20%EC%88%98%EC%9B%90%EC%A0%90,37.2677752,127.0005168" target="_blank" rel="noopener">카카오맵</a> · <a href="https://www.pontree.co.kr/" target="_blank" rel="noopener">힐링쉴드 홈페이지</a></dd>
+  </dl>
+  <p>Apple, iPhone, iPad는 미국과 그 밖의 나라·지역에 등록된 Apple Inc.의 상표입니다. 첫 화면 수리 사진: <a href="https://unsplash.com/photos/y2QUqmEzjzA" target="_blank" rel="noopener">Vitalijus, Unsplash</a> 참고 사진(매장 사진 아님).</p>
+  <p>제작 브랜드리움 <a href="https://brandrium.kr/" target="_blank" rel="noopener">brandrium.kr</a></p>
+</footer>
+<nav class="dock" aria-label="빠른 연락"><div class="bar"><a href="#visit" data-copy="apple7368">카톡 ID 복사</a><a href="tel:01032015482">전화하기</a></div></nav>
+<p class="toast" id="toast" role="status" hidden></p>
+<script>
+/* 브랜드리움 고급형 틀 — 움직임 (2026-12-21). 생성기가 </body> 바로 앞 <script>에 그대로 넣는다(premium.py의 script()).
+   하는 일 네 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
+   ③ 첫 화면 사진만 스크롤을 조금 늦게 따라옴 ④ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
+   움직임 줄이기: CSS가 처음부터 다 보이게 두고, 여기서는 사진 따라오기만 끈다. */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 제목 줄마다 0.12초, 같은 구역 안 덩어리마다 0.1초 차례(--i)
+  document.querySelectorAll('.hero .line > span').forEach((s, i) => s.style.setProperty('--i', i));
+  const els = [...document.querySelectorAll('[data-reveal],[data-wipe]')], n = new Map();
+  els.forEach(el => { const s = el.closest('section,header,footer') || document.body, i = n.get(s) || 0; n.set(s, i + 1); el.style.setProperty('--i', i); });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.bar');
+  if (hero && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('show', e.intersectionRatio < .15), { threshold: [0, .15] }).observe(hero);
+  else if (bar) bar.classList.add('show');
+
+  const img = hero && hero.querySelector('.hero-pic img');
+  if (img && !still) {
+    let t = 0;
+    const move = () => { t = 0; const r = img.parentElement.getBoundingClientRect(), p = Math.min(Math.max(-r.top / r.height, 0), 1); img.style.translate = `0 ${(p * r.height * .12).toFixed(1)}px`; };
+    addEventListener('scroll', () => { t ||= requestAnimationFrame(move); }, { passive: true });
+  }
+})();
+</script>
+<script>
+{
+const toast = document.getElementById('toast'); let tt = 0;
+for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async e => {
+  e.preventDefault(); const id = b.dataset.copy; let ok = false;
+  try { await navigator.clipboard.writeText(id); ok = true; } catch (_) {}
+  toast.textContent = (ok ? `카카오톡 ID 복사 완료: ${id}` : `카카오톡 ID: ${id}`) + ' · 카카오톡 친구 추가 → ID로 추가에서 찾을 수 있습니다.';
+  toast.hidden = false; clearTimeout(tt); tt = setTimeout(() => { toast.hidden = true; }, 6000);
+});
+// shortcut: 공휴일·임시 휴무는 모름 — 옆에 영업시간 전체를 같이 보여 준다
+const now = document.getElementById('now');
+if (now) {
+  const H = {"1": ["13:00", "19:30"], "2": ["13:00", "19:30"], "3": ["13:00", "19:30"], "4": ["13:00", "19:30"], "5": ["13:00", "19:30"], "6": ["12:00", "17:30"]}, f = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(f.weekday), hm = `${f.hour}:${f.minute}`, h = H[day];
+  const next = () => { for (let i = 1; i < 8; i++) { const n = (day + i) % 7; if (H[n]) return `${'일월화수목금토'[n]}요일 ${H[n][0]}`; } };
+  const on = h && hm >= h[0] && hm < h[1];
+  now.textContent = on ? `지금 영업 중 · ${h[1]}까지` : h && hm < h[0] ? `오늘 ${h[0]}에 문을 엽니다` : `영업 종료 · ${next()}에 엽니다`;
+  now.classList.toggle('on', !!on);
+}
+}
+</script>
+</body>
+</html>

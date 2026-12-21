@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko" data-gyeol="warm">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[시안] C안 따뜻한 감성 · 더순결에스테틱 | 성신여대 얼굴윤곽·피부관리 프라이빗 에스테틱">
+<meta property="og:description" content="브랜드리움이 원장님 확인용으로 만든 시안이며 공식 페이지가 아닙니다. 성신여대 얼굴윤곽·피부·바디관리 프라이빗 에스테틱 더순결. 대표원장 1:1 예약제, 수기관리 80% 맞춤 관리. 동소문로13가길 40, 매일 10~22시.">
+<meta property="og:url" content="https://brandrium.kr/preview/thesoongyeol-c2/">
+<meta property="og:image" content="https://brandrium.kr/preview/thesoongyeol-c2/og-3.jpg">
+<meta property="og:image:alt" content="C안 따뜻한 감성 · 더순결에스테틱 | 성신여대 얼굴윤곽·피부관리 프라이빗 에스테틱 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C안 따뜻한 감성 · 더순결에스테틱 | 성신여대 얼굴윤곽·피부관리 프라이빗 에스테틱</title>
+<meta name="claude:search" content="더순결에스테틱 매장 홈페이지 시안(따뜻한 감성, 고급형). 매장 사진이 주인공인 첫 화면과 큰 제목, 관리와 가격, 대표원장, 공간, 예약·상담, 자주 묻는 질문, 오시는 길을 담은 에스테틱 홈페이지 초안입니다.">
+<meta name="description" content="성신여대 얼굴윤곽·피부·바디관리 프라이빗 에스테틱 더순결. 대표원장 1:1 예약제, 수기관리 80% 맞춤 관리. 동소문로13가길 40, 매일 10~22시.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thesoongyeol.brandrium.kr/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F1E9DF">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5/700.css">
+<style>
+/* 브랜드리움 고급형 틀 — 기본 CSS (2026-12-21)
+   생성기가 이 파일을 <style> 안에 그대로 넣는다(premium.py의 head()). 외부 라이브러리 없음.
+   <html data-gyeol="quiet|solid|warm"> 로 결을 고르고, 업체 색은 이 CSS 뒤에 :root{--paper;--ink;--accent}만 덮어쓴다.
+   첫 화면 배치는 <header class="hero" data-hero="full|split|stack">. 규칙: .claude/skills/franchise-site/premium.md */
+
+/* ── 공통 값 ── */
+:root {
+  --text: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.05, .7, .1, 1);       /* 들어올 때(감속) */
+  --ease-out: cubic-bezier(.3, 0, .8, .15);   /* 나갈 때 */
+  --pad: clamp(20px, 5vw, 72px);           /* 화면 가장자리 여백 */
+  --gap: clamp(40px, 7vw, 120px);          /* 두 칸 사이 */
+  --sec: clamp(96px, 12vw, 160px);         /* 구역 위아래 여백(조사: 휴대폰 96·PC 160 안팎) */
+  --radius: 0px;
+  /* 글씨 크기 6단: 휴대폰(360px) 비율 1.2 → PC(1440px) 1.25로 한 단씩(조사 1장 3번). 이 밖의 크기는 쓰지 않는다 */
+  --t-small: clamp(13.3px, 0.828rem + 0.025vw, 13.6px);   /* -1단 */
+  --t-body: clamp(16px, 0.979rem + 0.093vw, 17px);        /* 0단 */
+  --t-lead: clamp(19.2px, 1.157rem + 0.190vw, 21.2px);    /* 1단 */
+  --t-h3: clamp(23px, 1.367rem + 0.326vw, 26.6px);        /* 2단 */
+  --t-h2: clamp(27.6px, 1.439rem + 1.283vw, 41.5px);      /* 휴대폰 3단 → PC 4단(휴대폰에서 큰 문장이 4줄 넘지 않게) */
+  --t-hero: clamp(39.8px, 1.629rem + 3.819vw, 81.1px);    /* 첫 화면 제목만 단을 건너뜀: 휴대폰 5단 → PC 7단 */
+}
+/* ── 결: 글꼴 짝·색 3개·제목 굵기 ── */
+[data-gyeol="quiet"] {   /* 고요한 명조형: 뷰티·에스테틱·학원 / 첫 화면 full */
+  --paper: #ECE8E3; --ink: #2A2421; --accent: #6E5442;
+  --display: 'Noto Serif KR', serif; --display-w: 300; --display-w2: 400;
+  --hero-lh: 1.22; --hero-ls: -0.03em;
+}
+[data-gyeol="solid"] {   /* 단단한 고딕형: 수리·시공·휴대폰 / 첫 화면 split */
+  --paper: #EDEEEC; --ink: #16191B; --accent: #3E6A86;
+  --display: var(--text); --display-w: 600; --display-w2: 600;
+  --hero-lh: 1.16; --hero-ls: -0.03em;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+[data-gyeol="warm"] {    /* 따뜻한 식당형: 음식점·카페 / 첫 화면 stack */
+  --paper: #F4EEE4; --ink: #2A211C; --accent: #A2472A;
+  --display: 'Gowun Batang', serif; --display-w: 400; --display-w2: 700;
+  --hero-lh: 1.3; --hero-ls: -0.02em; --radius: 999px;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+/* 세 색에서 만드는 보조색(바탕 위 대비 5:1 이상) */
+:root { --soft: color-mix(in srgb, var(--ink) 72%, var(--paper)); --line: color-mix(in srgb, var(--ink) 16%, transparent); --on-photo: #F6F1EA; }
+
+/* ── 바탕 ── */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.75 var(--text); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+.draft { height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--ink); color: var(--paper); font-size: var(--t-small); line-height: 30px; text-align: center; padding: 0 12px; }
+body:has(> .draft) { --draft-h: 30px; }   /* 안내 띠가 있으면 첫 화면을 그만큼 줄인다 */
+.need { background: #CFE0F5; color: #1E3550; padding: 1px 6px; font-size: var(--t-small); }   /* 업체 확인 필요(파란 메모) */
+
+/* ── 단추: 첫 화면 2개, 하단 막대 2개까지 ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; font: 500 var(--t-body)/1.2 var(--text); letter-spacing: -0.01em; padding: 16px 30px; border-radius: var(--radius); background: var(--ink); color: var(--paper); }   /* 누르는 곳 44px 이상(조사 7장) */
+.btn:hover { opacity: .86; }
+.btn.light { background: var(--paper); color: var(--ink); }
+.btn.line { background: none; color: inherit; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); padding: 8px 18px; font-size: var(--t-small); }
+
+/* ── 첫 화면 ── */
+.hero { position: relative; min-height: calc(100svh - var(--draft-h, 0px)); min-height: max(calc(100svh - var(--draft-h, 0px)), 520px); overflow: hidden; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px; }
+.logo { display: block; text-decoration: none; font: var(--display-w2) var(--t-lead)/1 var(--display); letter-spacing: -0.02em; }
+.logo img { height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: var(--t-small); }
+.top nav a:not(.btn) { text-decoration: none; opacity: .86; }
+.top nav a:hover { opacity: 1; }
+.hero-pic { display: block; position: relative; overflow: hidden; }
+.hero-pic img { position: absolute; left: 0; top: -12%; width: 100%; height: 112%; object-fit: cover; }   /* 위 12%는 따라오기 여유 */
+.hero h1 { font: var(--display-w) var(--t-hero)/var(--hero-lh) var(--display); letter-spacing: var(--hero-ls); }
+.line { display: block; overflow: hidden; padding-bottom: .06em; }
+.line > span { display: block; text-wrap: balance; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+.hero-foot p { max-width: 30em; opacity: .9; }
+
+/* full: 사진 한 장이 화면 가득, 글은 왼쪽 아래 (quiet) */
+.hero[data-hero="full"] { display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-photo); }
+.hero[data-hero="full"] .hero-pic { position: absolute; inset: 0; }
+.hero[data-hero="full"] .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 40%, transparent) 0%, transparent 22%, transparent 38%, color-mix(in srgb, var(--ink) 40%, transparent) 62%, color-mix(in srgb, var(--ink) 80%, transparent) 100%); }
+.hero[data-hero="full"] .hero-text { position: relative; z-index: 5; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+
+/* split: 왼쪽 먹색 판에 글, 오른쪽 사진이 위아래 끝까지 (solid) */
+.hero[data-hero="split"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
+.hero[data-hero="split"] .top { color: var(--on-photo); }
+.hero[data-hero="split"] .hero-pic { grid-area: 1 / 2; }
+.hero[data-hero="split"] .hero-pic::after { content: ''; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent), transparent); }
+.hero[data-hero="split"] .hero-text { grid-area: 1 / 1; align-self: end; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+.hero[data-hero="split"] .hero-foot { display: block; }
+.hero[data-hero="split"] .hero-foot .btn { margin-top: 32px; }
+
+/* stack: 종이 위 가운데 제목, 아래로 사진이 가로 끝까지 (warm) */
+.hero[data-hero="stack"] { display: flex; flex-direction: column; color: var(--ink); }
+.hero[data-hero="stack"] .top { position: relative; }
+.hero[data-hero="stack"] .hero-text { padding: clamp(8px, 3vh, 40px) var(--pad) clamp(32px, 6vh, 64px); text-align: center; }
+.hero[data-hero="stack"] .hero-foot { flex-direction: column; align-items: center; gap: 24px; margin-top: 22px; }
+.hero[data-hero="stack"] .hero-pic { flex: 1; min-height: 42svh; }
+
+/* ── 구역 ── */
+section { padding: var(--sec) max(var(--pad), calc((100% - 1320px) / 2)); }
+h2 { font: var(--display-w) var(--t-h2)/1.3 var(--display); letter-spacing: -0.03em; }
+h2 small { display: block; margin-top: 16px; font: 400 var(--t-body)/1.7 var(--text); letter-spacing: -0.01em; color: var(--soft); }
+.say { font: var(--display-w) var(--t-h2)/1.5 var(--display); letter-spacing: -0.025em; max-width: 14em; }
+h2, .say { text-wrap: balance; }
+.muted { color: var(--soft); }
+.lead { font-size: var(--t-lead); max-width: 30em; }
+.rule { border-top: 1px solid var(--line); }
+/* 두 칸: 글 + 사진(.cols), 고정 제목 + 목록(.side) */
+.cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: end; }
+.side { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); }
+.side > :first-child { position: sticky; top: 80px; align-self: start; }
+/* 짧은 사실 3칸 */
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 48px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--t-small); color: var(--soft); }
+.facts dd { font: var(--display-w2) var(--t-h3)/1.4 var(--display); letter-spacing: -0.02em; }
+/* 이름·값·설명 목록(프로그램·메뉴·시공 종류) */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; }
+.list b { font: var(--display-w2) var(--t-h3)/1.35 var(--display); letter-spacing: -0.02em; }
+.list em { font-style: normal; color: var(--accent); align-self: center; white-space: nowrap; }
+.list span { grid-column: 1 / -1; color: var(--soft); }
+/* 사진: 세로 4:5 한 장(.photo), 크기가 다른 두 장(.pair) */
+.photo { overflow: hidden; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo figcaption { margin-top: 14px; font-size: var(--t-small); color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.pair > :nth-child(2) { margin-top: clamp(80px, 14vw, 200px); }
+/* 어두운 구역(예약·오시는 길) */
+.dark { background: var(--ink); color: var(--paper); --soft: color-mix(in srgb, var(--paper) 64%, var(--ink)); --line: color-mix(in srgb, var(--paper) 20%, transparent); }
+.dark .btn { background: var(--paper); color: var(--ink); }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; }
+.info dt { color: var(--soft); }
+.ends { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: end; justify-content: space-between; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+footer { padding: 40px var(--pad) 120px; font-size: var(--t-small); color: var(--soft); }
+
+/* ── 휴대폰 ── */
+.bar { display: none; }
+@media (max-width: 860px) {
+  .top nav a:not(.btn) { display: none; }
+  .logo img { height: 24px; }
+  .hero-foot .btn { display: none; }   /* 휴대폰 첫 화면 단추는 머리의 하나만, 지나면 하단 막대 */
+  .hero[data-hero="split"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56svh auto; }
+  .hero[data-hero="split"] .hero-pic { grid-area: 1 / 1; }
+  .hero[data-hero="split"] .hero-text { grid-area: 2 / 1; align-self: start; padding: 36px var(--pad) 48px; }
+  .cols, .side, .pair { grid-template-columns: minmax(0, 1fr); }
+  .side > :first-child { position: static; }
+  .pair > :nth-child(2) { margin-top: 0; width: 72%; margin-left: auto; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; }
+  .facts dd { font-size: var(--t-body); }   /* 세 칸 폭에서 '매일 10–22시'가 갈라지지 않게 */
+  .bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; position: fixed; z-index: 40; inset: auto 0 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); }
+  .bar.show { transform: none; }
+  .bar a { text-align: center; text-decoration: none; padding: 14px 0; font-weight: 500; border: 1px solid var(--ink); border-radius: var(--radius); }
+  .bar a:last-child { background: var(--ink); color: var(--paper); }
+}
+
+/* ── 움직임 3가지만, 움직임 줄이기를 켜지 않은 사람에게만 (조사 6·7장) ──
+   ① 첫 화면 등장 1번 ② 구역 제목이 아래에서 열림(data-reveal) ③ 사진이 아래에서 열림(data-wipe).
+   본문 문단·목록·숫자에는 붙이지 않는다. 시간: 큰 연출 0.7~1초, 화면 요소 0.2~0.4초. 곡선: 들어올 때 --ease, 나갈 때 --ease-out */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* 첫 화면 사진만 1.8초로 천천히 제자리(조사 6장 '아주 천천히 확대'는 관찰뿐, 수치는 우리 시작값) */
+  .js .hero-pic img { transform: scale(1.08); transition: transform 1.8s var(--ease); will-change: transform; }
+  .js .line > span { transform: translateY(105%); transition: transform 1s var(--ease) calc(.2s + var(--i, 0) * .12s); }
+  .js .hero-foot, .js .hero .top { opacity: 0; transition: opacity .8s var(--ease) .7s; }
+  .ready .hero-pic img, .ready .line > span { transform: none; }
+  .ready .hero-foot, .ready .hero .top { opacity: 1; }
+  .js [data-reveal] { clip-path: inset(100% 0 0 0); transform: translateY(.3em); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
+  .js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) calc(var(--i, 0) * .1s); }
+  .js [data-wipe] img { transform: scale(1.08); transition: transform 1s var(--ease); }
+  .js [data-reveal].in { clip-path: inset(-.5em); transform: none; }   /* 글자 아랫부분이 잘리지 않게 바깥으로 여유 */
+  .js [data-wipe].in { clip-path: inset(0); }
+  .js [data-wipe].in img { transform: none; }
+  .btn { transition: opacity .2s var(--ease); }
+  .bar { transition: transform .25s var(--ease-out); }
+  .bar.show { transition: transform .4s var(--ease); }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<style>:root{--paper:#F1E9DF;--ink:#2E241D;--accent:#7A4E30}
+input,select,textarea,button{font:inherit;color:inherit;letter-spacing:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.photo img,.map img{height:auto}
+.mt{margin-top:32px}
+.say+.pair,h2+.groups,h2+.pick{margin-top:64px}
+mark.ask{background:#CFE0F5;color:#1E3550;padding:1px 6px;font-size:var(--t-small)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--paper)}
+section:not(.dark)+section:not(.dark):not(.rule){padding-top:calc(var(--sec) * .4)}
+.now{display:flex;align-items:center;gap:10px;font-size:var(--t-small)}
+.now i{width:8px;height:8px;border-radius:50%;background:#4F9A6A}
+.now.off i{background:currentColor;opacity:.5}
+/* 관리와 가격: 줄 전체가 네이버 예약 링크 */
+.grp+.grp{margin-top:56px}
+.grp h3{font:500 var(--t-small)/1.6 var(--text);color:var(--accent);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.menu{list-style:none;margin:0;padding:0}
+.menu a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.menu b{font:var(--display-w2) var(--t-h3)/1.35 var(--display);letter-spacing:-.02em}
+.menu em{font-style:normal;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu span{grid-column:1/-1;color:var(--soft);font-size:var(--t-small)}
+.menu a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.extra{margin-top:32px;font-size:var(--t-small);color:var(--soft)}
+.board .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
+.board .grp+.grp{margin-top:0}
+.board .menu b{font-size:var(--t-h2);font-weight:var(--display-w)}
+/* 내게 맞는 관리 찾기(B) */
+.pick{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--gap);align-items:center}
+.chips{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips label{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 24px;font-size:var(--t-lead);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.chips input{margin:0;accent-color:var(--accent)}
+.chips label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.chips input:focus-visible{outline:0}
+.rs{border-top:1px solid var(--ink);padding-top:28px}
+.rs .g{font-size:var(--t-small);color:var(--accent)}
+.rs b{display:block;margin-top:6px;font:var(--display-w) var(--t-h2)/1.3 var(--display);letter-spacing:-.03em}
+.rs .p{color:var(--soft)}
+.rs .w{margin:20px 0 28px;font:var(--display-w2) var(--t-h3)/1.4 var(--display)}
+/* 상담 신청 */
+.ch{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.ch li{border-bottom:1px solid var(--line)}
+.ch a,.ch .r{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;align-items:center;min-height:52px;padding:8px 0;text-decoration:none}
+.ch span{color:var(--soft)}
+.form{display:grid;gap:24px}
+.form label,.form legend{display:block;padding:0;margin-bottom:4px;font-size:var(--t-small);color:var(--soft)}
+.form .f{width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none}
+textarea.f{min-height:120px;resize:vertical}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.checks{display:flex;flex-wrap:wrap;gap:0 24px}
+.form .ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;color:var(--ink);font-size:var(--t-body)}
+.form input[type=checkbox],.form input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.req{margin-left:6px;color:var(--accent)}
+.err{color:#A03030;font-size:var(--t-small)}
+.err:empty,.hp{display:none}
+.terms summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:var(--t-small);color:var(--soft)}
+.terms table{border-collapse:collapse;font-size:var(--t-small)}
+.terms th,.terms td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+.terms th{white-space:nowrap;font-weight:500}
+.form .btn{justify-self:start;border:0;cursor:pointer}
+.status{font-size:var(--t-small);color:var(--soft)}
+/* 자주 묻는 질문 */
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--accent);font-size:var(--t-lead);line-height:1}
+.faq details[open] summary::after{content:'\2212'}
+.faq p{max-width:36em;padding:0 0 24px;color:var(--soft)}
+/* 오시는 길 */
+.visit{align-items:center}
+.map{position:relative;display:block}
+.map img{width:100%;aspect-ratio:5/3;object-fit:cover;filter:grayscale(1) contrast(.92)}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin b{padding:6px 12px;background:var(--ink);color:var(--paper);font-size:var(--t-small);font-weight:500;white-space:nowrap}
+.pin i{width:1px;height:16px;background:var(--ink)}
+.osm{margin-top:10px;font-size:var(--t-small);color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.cols.dir{grid-template-columns:.8fr 1.2fr;align-items:center}
+footer .ft-logo{height:28px;width:auto;margin-bottom:24px}
+footer p+p{margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .terms{margin:16px 0}
+footer .terms ol{max-width:52em;margin:8px 0 0;padding-left:1.2em}
+footer .terms li+li{margin-top:6px}
+[data-gyeol="warm"] .photo img{border-radius:999px 999px 0 0}
+/* 반반 첫 화면은 판이 좁아 제목을 한 단 작게(틀의 solid·warm 단), 사진 가득 첫 화면은 글 아래를 조금 더 어둡게(밝은 관리실 사진) */
+.hero[data-hero="split"]{--t-hero:clamp(33.2px, 1.414rem + 2.933vw, 64.8px)}
+.hero[data-hero="full"] .hero-pic::after{background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 50%, transparent) 0%, transparent 20%, transparent 30%, color-mix(in srgb, var(--ink) 55%, transparent) 55%, color-mix(in srgb, var(--ink) 85%, transparent) 100%)}
+@media (max-width: 860px) {
+  .board .groups,.pick,.cols.dir,.row2{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="draft">브랜드리움 시안이며 더순결에스테틱 공식 페이지가 아닙니다. 파란 칸은 확인이 필요한 곳이고, 상담 신청은 실제로 접수되지 않습니다.</div>
+<header class="hero" data-hero="stack">
+<div class="top">
+  <a class="logo" href="#"><img src="img/logo-word-brown.webp" alt="THE SOONGYEOL ESTHETIC 더순결에스테틱" width="520" height="105"></a>
+  <nav aria-label="주요 메뉴"><a href="#menu">관리와 가격</a><a href="#space">공간</a><a href="#visit">오시는 길</a><a class="btn line" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버 예약</a></nav>
+</div>
+<div class="hero-text">
+  <h1><span class="line"><span>손끝으로 맞추는</span></span><span class="line"><span>얼굴윤곽 관리,</span></span><span class="line"><span>더순결에스테틱</span></span></h1>
+  <div class="hero-foot"><p>한 번의 경험이, 관리의 기준을 바꿉니다. 손끝의 깊이, 아름다움의 차이.</p><a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버로 예약하기</a></div>
+</div>
+<picture class="hero-pic">
+  <source media="(max-width: 860px)" srcset="img/consult-960.webp">
+  <img src="img/consult-1254.webp" fetchpriority="high" alt="상담 테이블과 의자 너머 아치 문 안쪽에 관리 베드가 보이는 더순결에스테틱 실내" style="object-position:50% 62%">
+</picture>
+</header>
+<main>
+<section class="cols" id="about">
+<div>
+<p class="say" data-reveal>정해진 관리에 고객을 맞추는 것이 아닌, 고객에게 관리를 맞추는 공간.</p>
+<p class="lead muted mt">성신여대 근처의 얼굴윤곽·피부관리·바디관리 전문 프라이빗 에스테틱입니다. 국내 및 중국의 얼굴윤곽 전문 에스테틱에서 쌓아 온 실무 경험으로, 얼굴형과 피부 컨디션, 근육 긴장도, 생활 습관을 먼저 살핀 뒤 수기관리와 피부미용기기를 병행합니다.</p>
+<dl class="facts"><div><dt>관리하는 사람</dt><dd>대표원장 1:1</dd></div><div><dt>수기 : 기기</dt><dd>80 : 20</dd></div><div><dt>운영</dt><dd>매일 10–22시</dd></div></dl>
+</div>
+<figure class="photo" data-wipe><img src="img/room-1086.webp" srcset="img/room-480.webp 480w, img/room-960.webp 960w, img/room-1086.webp 1086w" sizes="(max-width: 860px) 90vw, 40vw" width="1086" height="1448" alt="관리 베드와 피부미용기기가 놓인 관리실" loading="lazy" decoding="async"><figcaption>관리실</figcaption></figure>
+</section>
+<section class="side rule" id="menu">
+<h2 data-reveal>관리와 가격<small>관리 이름을 누르면 네이버 예약으로 이어집니다. 첫 방문 이벤트 최대 30,000원.</small></h2>
+<div><div class="grp"><h3>얼굴관리</h3><ul class="menu"><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>순결</b><em>140,000원</em><span>시그니처 맞춤 윤곽 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>청결</b><em>70,000원</em><span>아쿠아 클리어 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>선결</b><em>70,000원</em><span>베이직 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>탄결</b><em>90,000원</em><span>리프팅 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>윤결</b><em>90,000원</em><span>이중턱 집중 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li></ul></div><div class="grp"><h3>바디관리</h3><ul class="menu"><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>휴결</b><em>80,000원</em><span>어깨·목 집중 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>여결</b><em>100,000원</em><span>상체 밸런스 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>슬결</b><em>100,000원</em><span>하체 밸런스 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>온결</b><em>150,000원</em><span>전신 밸런스 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li></ul></div><div class="grp"><h3>스페셜관리</h3><ul class="menu"><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>품결</b><em>100,000원</em><span>산전·산후 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>빛결</b><em>160,000원</em><span>웨딩 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>온전결</b><em>220,000원</em><span>프리미엄 토탈 관리</span><span class="sr">, 네이버 예약(새 창)</span></a></li></ul></div><p class="extra">추가 관리: 페이셜 30,000원, 윤곽 집중 40,000원, 바디 20분 30,000원</p></div>
+</section>
+<section id="space">
+<p class="say" data-reveal>따뜻하고 편안한 공간에서 오롯이 나에게 집중하는 시간.</p>
+<div class="pair">
+<figure class="photo" data-wipe><img src="img/hall-1254.webp" srcset="img/hall-480.webp 480w, img/hall-960.webp 960w, img/hall-1254.webp 1254w" sizes="(max-width: 860px) 90vw, 56vw" width="1254" height="1254" alt="둥근 금색 거울이 걸린 복도와 아치 너머 관리실" loading="lazy" decoding="async"><figcaption>관리실로 이어지는 복도</figcaption></figure>
+<figure class="photo" data-wipe><img src="img/consult-1254.webp" srcset="img/consult-480.webp 480w, img/consult-960.webp 960w, img/consult-1254.webp 1254w" sizes="(max-width: 860px) 65vw, 40vw" width="1254" height="1254" alt="상담 테이블과 의자 너머 아치 문 안쪽에 관리 베드가 보이는 더순결에스테틱 실내" loading="lazy" decoding="async"><figcaption>상담 공간</figcaption></figure>
+</div>
+</section>
+<section class="cols dir" id="director">
+<figure class="photo" data-wipe><img src="img/person-1080.webp" srcset="img/person-480.webp 480w, img/person-960.webp 960w, img/person-1080.webp 1080w" sizes="(max-width: 860px) 90vw, 36vw" width="1080" height="1080" alt="흰 티셔츠를 입은 긴 머리 여성의 프로필 사진" loading="lazy" decoding="async"><figcaption><mark class="ask">본인 사진인지 원장님 확인</mark></figcaption></figure>
+<div>
+<h2 data-reveal>대표원장<small><mark class="ask">성함 원장님 확인</mark> 국내 및 중국의 얼굴윤곽 전문 에스테틱 근무</small></h2>
+<p class="lead mt">무조건 많은 관리를 권유하기보다 지금 고객님께 필요한 관리가 무엇인지 먼저 고민합니다.</p>
+<p class="muted mt">상담부터 마무리까지 대표원장이 직접 관리합니다.</p>
+</div>
+</section>
+<section class="side rule" id="point">
+<h2 data-reveal>더순결이 다른 점</h2>
+<ul class="list"><li><b>얼굴윤곽 전문 경력</b><span>국내 및 중국의 얼굴윤곽 전문 에스테틱에서 실무 경험을 쌓았습니다.</span></li><li><b>대표원장 직접 관리</b><span>상담부터 마무리까지 대표원장이 직접 관리합니다.</span></li><li><b>수기 80 · 기기 20</b><span>수기관리를 중심으로 피부미용기기를 병행합니다.</span></li><li><b>얼굴·바디 통합 관리</b><span>얼굴과 바디를 함께 고려하는 체계적인 관리입니다.</span></li><li><b>합리적인 가격</b><span>프리미엄 관리를 합리적인 가격으로 받으실 수 있습니다.</span></li><li><b>1:1 프라이빗</b><span>한 분에게 집중하는 예약제로 운영합니다.</span></li></ul>
+</section>
+<section class="dark" id="reserve">
+<p class="say" data-reveal>예약은 네이버 예약으로 받습니다. 첫 방문 고객께 최대 30,000원 혜택을 드립니다.</p>
+<div class="ends">
+<div><p class="now"><i aria-hidden="true"></i><span>매일 10:00–22:00</span></p>
+<dl class="info mt"><dt>시간</dt><dd>매일 10:00–22:00, 대표원장 1:1 예약제</dd><dt>회원권</dt><dd>네이버 예약에서 '회원권 이용 고객 전용 예약'을 골라 주세요</dd><dt>전화</dt><dd><mark class="ask">전화번호 원장님 확인</mark></dd></dl></div>
+<a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버로 예약하기</a>
+</div>
+</section>
+<section class="side rule" id="contact">
+<div><h2>상담 신청<small>예약 전에 궁금한 점이 있으시면 남겨 주세요. 대표원장이 직접 연락드립니다.</small></h2><ul class="ch"><li><div class="r"><b>전화</b><span><mark class="ask">전화번호 원장님 확인</mark></span></div></li><li><div class="r"><b>카카오톡</b><span><mark class="ask">카카오톡 채널 주소 원장님 확인</mark></span></div></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>네이버 예약</b><span>빈 시간을 보고 바로 예약</span></a></li><li><a href="https://m.place.naver.com/place/3435498018/home" target="_blank" rel="noopener"><b>네이버 플레이스</b><span>리뷰, 사진, 길찾기</span></a></li><li><a href="https://www.instagram.com/the_soongyeol/" target="_blank" rel="noopener"><b>인스타그램</b><span>@the_soongyeol</span></a></li><li><a href="https://blog.naver.com/the_soongyeol" target="_blank" rel="noopener"><b>블로그</b><span>blog.naver.com/the_soongyeol</span></a></li></ul></div>
+<div>
+<form id="qf" class="form" novalidate>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row2">
+<div><label for="f-name">이름<span class="req">필수</span></label><input class="f" id="f-name" name="name" type="text" autocomplete="name" maxlength="20" aria-describedby="f-name-e"><p class="err" id="f-name-e"></p></div>
+<div><label for="f-phone">연락처<span class="req">필수</span></label><input class="f" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="010-0000-0000" aria-describedby="f-phone-e"><p class="err" id="f-phone-e"></p></div>
+</div>
+<fieldset><legend>관심 프로그램 (여러 개 고를 수 있습니다)</legend><div class="checks"><label class="ck"><input type="checkbox" name="prog" value="얼굴윤곽관리">얼굴윤곽관리</label><label class="ck"><input type="checkbox" name="prog" value="시그니처 윤곽관리">시그니처 윤곽관리</label><label class="ck"><input type="checkbox" name="prog" value="피부관리">피부관리</label><label class="ck"><input type="checkbox" name="prog" value="바디관리">바디관리</label><label class="ck"><input type="checkbox" name="prog" value="웨딩관리">웨딩관리</label><label class="ck"><input type="checkbox" name="prog" value="상담 후 정할게요">상담 후 정할게요</label></div></fieldset>
+<fieldset><legend>연락받기 좋은 시간</legend><div class="checks"><label class="ck"><input type="radio" name="time" value="오전(10~12시)">오전(10~12시)</label><label class="ck"><input type="radio" name="time" value="오후(12~18시)">오후(12~18시)</label><label class="ck"><input type="radio" name="time" value="저녁(18~22시)">저녁(18~22시)</label></div></fieldset>
+<div><label for="f-msg">문의 내용</label><textarea class="f" id="f-msg" name="msg" maxlength="500" placeholder="원하시는 관리나 궁금한 점을 적어 주세요. 건강 상태처럼 민감한 내용은 적지 말아 주세요."></textarea></div>
+<div><label class="ck"><input type="checkbox" id="f-ok" name="ok" aria-describedby="f-ok-e"><span>개인정보 수집·이용에 동의합니다<span class="req">필수</span></span></label><p class="err" id="f-ok-e"></p></div>
+<details class="terms"><summary>동의 내용 보기</summary><table>
+<tr><th>목적</th><td>예약·상담 신청 접수와 연락</td></tr>
+<tr><th>항목</th><td>필수: 이름, 연락처 / 선택: 관심 프로그램, 연락받기 좋은 시간, 문의 내용</td></tr>
+<tr><th>보유 기간</th><td>접수 후 1년이 지나면 파기합니다</td></tr>
+<tr><th>처리 위탁</th><td>아키라인(브랜드리움)에 홈페이지와 신청 접수 운영을 맡깁니다. 자세한 내용은 <a href="#privacy">개인정보 처리방침</a>에 있습니다.</td></tr>
+<tr><th>국외 이전</th><td>신청 내용은 Google LLC의 구글 시트(미국 등 국외 서버)에 저장되고, 새 신청 알림은 메일과 Telegram으로 전송됩니다(Telegram에는 이름·연락처를 가려서). 원하지 않으시면 전화로 문의하실 수 있습니다.</td></tr>
+<tr><th>거부 권리</th><td>동의하지 않을 수 있습니다. 다만 동의하지 않으면 신청을 받을 수 없습니다.</td></tr>
+</table></details>
+<button type="submit" class="btn send">상담 신청하기</button>
+<p class="status" id="f-status" role="status"></p>
+</form>
+<div class="done" id="done" hidden tabindex="-1"><h3>상담 신청을 받았습니다</h3><p>남겨 주신 번호로 연락드리겠습니다.</p><p id="done-demo" hidden>초안이라 실제로 접수되지는 않았습니다.</p></div>
+</div>
+</section>
+<section class="side rule" id="faq">
+<h2>자주 묻는 질문</h2>
+<div class="faq"><details><summary>더순결에스테틱은 어디에 있나요?</summary><p>서울 성북구 동소문로13가길 40 103호에 있습니다. 성신여대 근처이며, 지번 주소는 서울 성북구 동소문동4가 135입니다.</p></details><details><summary>영업시간은 어떻게 되나요?</summary><p>매일 10:00부터 22:00까지 운영합니다. 대표원장 1:1 프라이빗 예약제라 미리 예약해 주세요.</p></details><details><summary>예약은 어떻게 하나요?</summary><p>네이버 예약에서 빈 시간을 보고 바로 예약하실 수 있습니다. 전화<mark class="ask">전화번호 원장님 확인</mark>나 홈페이지 상담 신청으로도 문의하실 수 있습니다.</p></details><details><summary>회원권이 있으면 어떻게 예약하나요?</summary><p>네이버 예약에 회원권 이용 고객 전용 예약 페이지가 따로 있습니다. 희망하시는 관리와 날짜, 시간을 골라 주세요.</p></details><details><summary>관리는 누가 하나요?</summary><p>상담부터 마무리까지 대표원장이 직접 관리합니다.</p></details><details><summary>어떤 관리를 받을 수 있나요?</summary><p>얼굴윤곽관리, 시그니처 윤곽관리, 피부관리, 바디관리, 웨딩관리, 산전 및 산후관리가 있습니다.</p></details><details><summary>수기관리와 기기관리는 어떻게 나뉘나요?</summary><p>얼굴형·피부 컨디션·근육 긴장도·생활 습관을 살펴 수기관리 80%, 기기관리 20%로 맞춤 관리합니다.</p></details><details><summary>시그니처 윤곽관리는 어떤 프로그램인가요?</summary><p>등·데콜테·팔·얼굴·두피까지 함께 관리하는 더순결에스테틱의 대표 프리미엄 프로그램입니다.</p></details><details><summary>웨딩관리는 어디를 관리하나요?</summary><p>얼굴선·쇄골·어깨라인·팔라인 등 드레스라인을 관리합니다.</p></details><details><summary>산전·산후에도 관리받을 수 있나요?</summary><p>네, 산전 및 산후관리는 컨디션과 시기를 고려한 맞춤 바디관리로 진행합니다.</p></details><details><summary>첫 방문 혜택이 있나요?</summary><p>네, 첫 방문 고객께 최대 30,000원 혜택을 드립니다.</p></details><details><summary>관리 가격은 어떻게 되나요?</summary><p>얼굴관리 70,000원~140,000원, 바디관리 80,000원~150,000원, 스페셜관리 100,000원~220,000원입니다. 관리별 가격은 관리와 가격표에 있습니다.</p></details><details><summary>관리를 많이 권하나요?</summary><p>무조건 많은 관리를 권유하기보다 지금 고객님께 필요한 관리가 무엇인지 먼저 고민합니다.</p></details></div>
+</section>
+<section class="cols visit rule" id="visit">
+<div><a class="map" href="https://map.naver.com/p/entry/place/3435498018" target="_blank" rel="noopener" aria-label="네이버 지도에서 더순결에스테틱 위치 보기"><img src="img/map-1200.webp" srcset="img/map-480.webp 480w, img/map-960.webp 960w, img/map-1200.webp 1200w" sizes="(max-width: 860px) 90vw, 56vw" width="1200" height="720" alt="더순결에스테틱 주변 지도. 가운데 표시가 매장이고, 오른쪽 위에 성신여대입구역이 있습니다" loading="lazy" decoding="async"><span class="pin" aria-hidden="true"><b>더순결에스테틱</b><i></i></span></a>
+<p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p></div>
+<div>
+<h2>오시는 길<small>서울 성북구 동소문로13가길 40 103호</small></h2>
+<dl class="info mt"><dt>위치</dt><dd>성신여대 근처</dd><dt>지번</dt><dd>서울 성북구 동소문동4가 135</dd><dt>영업시간</dt><dd>매일 10:00–22:00</dd><dt>예약</dt><dd>대표원장 1:1 프라이빗 예약제</dd><dt>주차</dt><dd><mark class="ask">주차 안내 원장님 확인</mark></dd><dt>전화</dt><dd><mark class="ask">전화번호 원장님 확인</mark></dd></dl>
+<div class="btns"><a class="btn" href="https://map.naver.com/p/entry/place/3435498018" target="_blank" rel="noopener">네이버 지도</a><a class="btn line" href="https://map.kakao.com/link/map/%EB%8D%94%EC%88%9C%EA%B2%B0%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1,37.5913493,127.0109678" target="_blank" rel="noopener">카카오맵</a></div>
+</div>
+</section>
+</main>
+<footer>
+<img class="ft-logo" src="img/logo-word-brown.webp" alt="더순결에스테틱" width="520" height="105">
+<p>더순결에스테틱 · 서울 성북구 동소문로13가길 40 103호 · 매일 10:00–22:00, 대표원장 1:1 예약제<br>전화 <mark class="ask">전화번호 원장님 확인</mark></p>
+<p class="links"><a href="https://m.place.naver.com/place/3435498018/home" target="_blank" rel="noopener">네이버 플레이스</a><a href="https://www.instagram.com/the_soongyeol/" target="_blank" rel="noopener">인스타그램</a><a href="https://blog.naver.com/the_soongyeol" target="_blank" rel="noopener">블로그</a></p>
+<details class="terms" id="privacy"><summary>개인정보 처리방침</summary>
+<ol>
+<li><b>시행일</b> <mark class="ask">홈페이지 공개일 원장님 확인</mark>. 더순결에스테틱(이하 "업체")는 「개인정보 보호법」에 따라 아래와 같이 개인정보를 처리합니다.</li>
+<li><b>상담 신청</b> 필수: 이름, 연락처 / 선택: 관심 프로그램, 연락받기 좋은 시간, 문의 내용. 예약·상담 접수와 연락에 쓰고, 접수 후 1년이 지나면 이름·연락처 등을 파기합니다.</li>
+<li><b>방문 기록</b> 방문한 페이지, 들어온 경로(검색·광고 등), 기기 종류, 브라우저 탭마다 새로 만드는 임의 번호. 방문 통계에 쓰고, 수집 후 1년이 지나면 삭제합니다. 이름·연락처는 들어가지 않고 쿠키를 쓰지 않습니다.</li>
+<li><b>처리 위탁·국외 이전</b> 아키라인(브랜드리움): 홈페이지와 신청 접수 운영. Google LLC(미국 등): 신청 내용·방문 기록 저장(구글 시트)과 새 신청 알림 메일 발송, 신청 시 네트워크로 전송. Telegram Messenger Inc.: 새 신청 알림(가린 이름·연락처). 원하지 않으시면 전화로 문의하실 수 있습니다.</li>
+<li><b>제3자 제공</b> 업체는 개인정보를 제3자에게 제공하지 않습니다. 법령에 특별한 규정이 있는 경우는 예외입니다.</li>
+<li><b>정보주체의 권리</b> 언제든 자신의 개인정보 열람·정정·삭제·처리 정지를 요구할 수 있으며, 아래 책임자에게 요청하시면 지체 없이 처리합니다.</li>
+<li><b>개인정보 보호책임자</b> 대표원장 <mark class="ask">성함 원장님 확인</mark></li>
+</ol>
+</details>
+<p>제작 브랜드리움 <a href="https://brandrium.kr/">brandrium.kr</a> · 방문 통계(들어온 경로·기기 종류)만 모으며, 이름·연락처와 쿠키는 쓰지 않습니다.</p>
+</footer>
+<nav class="bar" aria-label="예약 바로가기"><a href="#contact">상담 신청</a><a class="" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버로 예약하기</a></nav>
+<script>
+/* 브랜드리움 고급형 틀 — 움직임 (2026-12-21). 생성기가 </body> 바로 앞 <script>에 그대로 넣는다(premium.py의 script()).
+   하는 일 네 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
+   ③ 첫 화면 사진만 스크롤을 조금 늦게 따라옴 ④ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
+   움직임 줄이기: CSS가 처음부터 다 보이게 두고, 여기서는 사진 따라오기만 끈다. */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 제목 줄마다 0.12초, 같은 구역 안 덩어리마다 0.1초 차례(--i)
+  document.querySelectorAll('.hero .line > span').forEach((s, i) => s.style.setProperty('--i', i));
+  const els = [...document.querySelectorAll('[data-reveal],[data-wipe]')], n = new Map();
+  els.forEach(el => { const s = el.closest('section,header,footer') || document.body, i = n.get(s) || 0; n.set(s, i + 1); el.style.setProperty('--i', i); });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.bar');
+  if (hero && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('show', e.intersectionRatio < .15), { threshold: [0, .15] }).observe(hero);
+  else if (bar) bar.classList.add('show');
+
+  const img = hero && hero.querySelector('.hero-pic img');
+  if (img && !still) {
+    let t = 0;
+    const move = () => { t = 0; const r = img.parentElement.getBoundingClientRect(), p = Math.min(Math.max(-r.top / r.height, 0), 1); img.style.translate = `0 ${(p * r.height * .12).toFixed(1)}px`; };
+    addEventListener('scroll', () => { t ||= requestAnimationFrame(move); }, { passive: true });
+  }
+})();
+</script>
+<script>{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  // 영업 상태: 서울 시각 기준(매일 OPEN_H~CLOSE_H시). 글 없이 열면 '매일 10:00–22:00'이 그대로 남음
+  const kst = new Date(Date.now() + 9 * 36e5), hh = kst.getUTCHours() + kst.getUTCMinutes() / 60, OPEN_H = 10, CLOSE_H = 22, isOpen = hh >= OPEN_H && hh < CLOSE_H;
+  $$('.now').forEach(el => {
+    el.classList.toggle('off', !isOpen);
+    el.lastElementChild.textContent = isOpen ? `지금 영업 중, 오후 ${CLOSE_H - 12}시까지` : hh < OPEN_H ? `오늘 오전 ${OPEN_H}시에 문을 엽니다` : `오늘 영업을 마쳤습니다. 내일 오전 ${OPEN_H}시부터`;
+  });
+  // 내게 맞는 관리 찾기(B 시안만 있음): 고르면 묶음·이름·관리·가격을 바꿔 보여 줌
+  const rs = $('#rs');
+  if (rs) $$('input[name="worry"]').forEach(r => r.addEventListener('change', () => {
+    rs.querySelector('.g').textContent = r.dataset.g; rs.querySelector('b').textContent = r.value;
+    rs.querySelector('.p').textContent = r.dataset.p; rs.querySelector('.w').textContent = r.dataset.w;
+  }));
+  // 상담 신청: 브랜드리움 문의 서버(t.js의 YJ)가 있으면 보내고, 없으면 초안은 예시 처리(밖으로 나가는 요청 없음)
+  // 공개판(LIVE)에서 t.js를 못 받았으면(광고 차단·느린 인터넷) 실패로 알린다 — 받았다고 띄우면 문의가 조용히 사라진다
+  const CONSENT = 'thesoongyeol-privacy-2026-12', LIVE = false, f = $('#qf'), v = n => (f.elements[n].value || '').trim();
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    let first = null;
+    const check = (id, ok, msg) => {
+      $('#f-' + id + '-e').textContent = ok ? '' : msg;
+      $('#f-' + id).setAttribute('aria-invalid', String(!ok));
+      if (!ok && !first) first = $('#f-' + id);
+    };
+    const name = v('name'), phone = v('phone').replace(/\D/g, '');
+    check('name', name.length >= 2, '이름을 적어 주세요.');
+    check('phone', /^0\d{8,10}$/.test(phone), '연락받을 전화번호를 숫자로 적어 주세요.');
+    check('ok', $('#f-ok').checked, '상담 신청을 받으려면 개인정보 수집·이용 동의가 필요합니다.');
+    if (first) { first.focus(); return; }
+    const btn = f.querySelector('.send'), st = $('#f-status');
+    btn.disabled = true; st.textContent = '보내는 중입니다…';
+    const data = { name, phone, '관심 프로그램': $$('#qf input[name="prog"]:checked').map(x => x.value).join(', '), '연락받기 좋은 시간': v('time'), '문의 내용': v('msg').slice(0, 500) };
+    const r = await (window.YJ ? window.YJ.lead({ ...data, hp: v('website') }, CONSENT) : Promise.resolve(LIVE ? { ok: false } : { ok: true, demo: true })).catch(() => ({ ok: false }));
+    if (r && r.ok) { f.hidden = true; $('#done').hidden = false; $('#done-demo').hidden = !r.demo; $('#done').focus(); f.reset(); }
+    else { btn.disabled = false; st.textContent = "보내지 못했습니다. 잠시 뒤 다시 눌러 주시거나 네이버 플레이스로 연락 주세요."; }
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
