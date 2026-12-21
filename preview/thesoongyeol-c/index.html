@@ -130,7 +130,7 @@ figcaption{margin-top:10px;font-size:13px;color:var(--ink2)}
 .rsv .when small{display:block;margin-top:8px;font:400 16px/1.6 var(--ko);color:var(--ink2);letter-spacing:-.01em}
 .ch{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
 .ch li{border-bottom:1px solid var(--line)}
-.ch a,.ch .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;padding:8px 0;text-decoration:none}
+.ch a,.ch .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;padding:8px 0;text-decoration:none}
 .ch b{font-weight:600}
 .ch span{color:var(--ink2);overflow-wrap:anywhere}
 .ch a::after{content:'→';transition:transform .3s var(--ease)}
@@ -198,6 +198,21 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 .ft .made{margin:36px 0 0;padding-top:18px;border-top:1px solid rgba(243,236,227,.15);font-size:12px;color:#a99d90}
 .ft .made + .made{margin-top:4px;padding-top:0;border:0}
 .ft .made a{color:#a99d90}
+/* 영업 상태(서울 시각, JS가 바꿈) */
+.now{display:flex;align-items:center;gap:10px;margin:0;font-size:15px}
+.now i{width:8px;height:8px;border-radius:50%;background:#3d8a5f;flex:none}
+.now.off i{background:#a3a3a3}
+.rsv .now{margin-top:16px}
+/* 관리와 가격(플레이스 메뉴, 이름을 누르면 네이버 예약) */
+.mn h3{margin:0 0 4px;font-size:13.5px;font-weight:600;color:var(--accent);letter-spacing:.01em}
+.mn ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mn .grp a{display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s}
+.mn .grp a:hover{background:var(--bg2)}
+.mn .grp b{font:var(--display-w) 22px/1.35 var(--display);padding-left:4px;letter-spacing:-.01em}
+.mn .grp span{font-size:15px}
+.mn .grp em{font-style:normal;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.extra{margin:12px 0 0;font-size:14px;color:var(--ink2)}
+.price .mn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3vw,48px);align-items:start}
 /* 휴대폰 아래 막대 */
 .bar{display:none}
 /* 움직임: 첫 화면(로드 때 한 번) · 구역 제목 묶음(보일 때 한 번) · 수기/기기 막대(한 번). 움직임 줄이기면 모두 끔 */
@@ -222,6 +237,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pts{grid-template-columns:1fr 1fr}
   .first .band{grid-template-columns:1fr}
+  .price .mn{grid-template-columns:1fr}
   .ft .cols{grid-template-columns:1fr}.ft .links{justify-content:flex-start}
   .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
   .bar a{min-height:50px;padding:0 8px}
@@ -231,7 +247,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
   .pts{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
   .visit dl div{grid-template-columns:5.5em minmax(0,1fr)}
-  .ch a,.ch .row{grid-template-columns:6em minmax(0,1fr) auto}
+  .ch a,.ch .row{grid-template-columns:7.5em minmax(0,1fr) auto}
   .hero .cta .btn{flex:1 1 100%}
 }
 @media (min-width:1440px){body{font-size:17px}}
@@ -369,55 +385,127 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
    ],
    "potentialAction": {
     "@type": "ReserveAction",
-    "target": "https://m.place.naver.com/place/3435498018/home"
+    "target": "https://m.booking.naver.com/booking/13/bizes/1807646"
    },
    "makesOffer": [
     {
      "@type": "Offer",
+     "price": 140000,
+     "priceCurrency": "KRW",
+     "category": "얼굴관리",
      "itemOffered": {
       "@type": "Service",
-      "name": "얼굴윤곽관리",
-      "description": "얼굴형과 근육 긴장도를 살펴 윤곽을 정리합니다. (작은얼굴·비대칭·이중턱·턱선·리프팅·탄력)"
+      "name": "순결 시그니처 맞춤 윤곽 관리"
      }
     },
     {
      "@type": "Offer",
+     "price": 70000,
+     "priceCurrency": "KRW",
+     "category": "얼굴관리",
      "itemOffered": {
       "@type": "Service",
-      "name": "시그니처 윤곽관리",
-      "description": "얼굴과 바디를 이어서 관리하는 더순결의 대표 프리미엄 프로그램입니다. (등·데콜테·팔·얼굴·두피)"
+      "name": "청결 아쿠아 클리어 관리"
      }
     },
     {
      "@type": "Offer",
+     "price": 70000,
+     "priceCurrency": "KRW",
+     "category": "얼굴관리",
      "itemOffered": {
       "@type": "Service",
-      "name": "피부관리",
-      "description": "피부 컨디션을 살펴 맞춤으로 관리합니다. (수분·진정·모공·각질·피부결·탄력)"
+      "name": "선결 베이직 관리"
      }
     },
     {
      "@type": "Offer",
+     "price": 90000,
+     "priceCurrency": "KRW",
+     "category": "얼굴관리",
      "itemOffered": {
       "@type": "Service",
-      "name": "바디관리",
-      "description": "생활 습관과 근육 긴장도를 살펴 부위별로 관리합니다. (상체·하체·전신 밸런스·어깨·목·팔 집중)"
+      "name": "탄결 리프팅 관리"
      }
     },
     {
      "@type": "Offer",
+     "price": 90000,
+     "priceCurrency": "KRW",
+     "category": "얼굴관리",
      "itemOffered": {
       "@type": "Service",
-      "name": "웨딩관리",
-      "description": "드레스를 입었을 때 드러나는 라인을 관리합니다. (얼굴선·쇄골·어깨라인·팔라인)"
+      "name": "윤결 이중턱 집중 관리"
      }
     },
     {
      "@type": "Offer",
+     "price": 80000,
+     "priceCurrency": "KRW",
+     "category": "바디관리",
      "itemOffered": {
       "@type": "Service",
-      "name": "산전·산후관리",
-      "description": "컨디션과 시기를 고려한 맞춤 바디관리입니다. (산전·산후)"
+      "name": "휴결 어깨·목 집중 관리"
+     }
+    },
+    {
+     "@type": "Offer",
+     "price": 100000,
+     "priceCurrency": "KRW",
+     "category": "바디관리",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "여결 상체 밸런스 관리"
+     }
+    },
+    {
+     "@type": "Offer",
+     "price": 100000,
+     "priceCurrency": "KRW",
+     "category": "바디관리",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "슬결 하체 밸런스 관리"
+     }
+    },
+    {
+     "@type": "Offer",
+     "price": 150000,
+     "priceCurrency": "KRW",
+     "category": "바디관리",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "온결 전신 밸런스 관리"
+     }
+    },
+    {
+     "@type": "Offer",
+     "price": 100000,
+     "priceCurrency": "KRW",
+     "category": "스페셜관리",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "품결 산전·산후 관리"
+     }
+    },
+    {
+     "@type": "Offer",
+     "price": 160000,
+     "priceCurrency": "KRW",
+     "category": "스페셜관리",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "빛결 웨딩 관리"
+     }
+    },
+    {
+     "@type": "Offer",
+     "price": 220000,
+     "priceCurrency": "KRW",
+     "category": "스페셜관리",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "온전결 프리미엄 토탈 관리"
      }
     }
    ]
@@ -453,6 +541,14 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "매일 10:00부터 22:00까지 운영합니다. 대표원장 1:1 프라이빗 예약제라 미리 예약해 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "회원권이 있으면 어떻게 예약하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네이버 예약에 회원권 이용 고객 전용 예약 페이지가 따로 있습니다. 희망하시는 관리와 날짜, 시간을 골라 주세요."
      }
     },
     {
@@ -505,6 +601,22 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
     },
     {
      "@type": "Question",
+     "name": "첫 방문 혜택이 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네, 첫 방문 고객께 최대 30,000원 혜택을 드립니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "관리 가격은 어떻게 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "얼굴관리 70,000원~140,000원, 바디관리 80,000원~150,000원, 스페셜관리 100,000원~220,000원입니다. 관리별 가격은 관리와 가격표에 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "관리를 많이 권하나요?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -522,20 +634,20 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 <header class="hd" id="top">
 <div class="wrap">
 <a class="logo" href="#top" aria-label="더순결에스테틱 처음으로"><span class="logo-in "><img class="mk" src="img/logo-mark-brown.webp" width="200" height="196" alt=""><img class="wm" src="img/logo-word-brown.webp" width="520" height="105" alt="THE SOONGYEOL ESTHETIC"></span></a>
-<nav class="nav" aria-label="구역"><a href="#about">소개</a><a href="#program">프로그램</a><a href="#point">차별점</a><a href="#director">대표원장</a><a href="#space">공간</a><a href="#reserve">예약·상담</a><a href="#faq">질문</a><a href="#visit">오시는 길</a></nav>
-<a class="btn sm" href="#reserve">예약·상담</a>
+<nav class="nav" aria-label="구역"><a href="#program">프로그램</a><a href="#menu">관리와 가격</a><a href="#point">차별점</a><a href="#director">대표원장</a><a href="#space">공간</a><a href="#reserve">예약·상담</a><a href="#visit">오시는 길</a></nav>
+<a class="btn sm" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버 예약</a>
 <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </div>
 </header>
 <dialog class="menu" id="menu" aria-label="메뉴"><div class="top"><span class="logo-in "><img class="mk" src="img/logo-mark-brown.webp" width="200" height="196" alt=""><img class="wm" src="img/logo-word-brown.webp" width="520" height="105" alt="THE SOONGYEOL ESTHETIC"></span><button class="x" type="button" aria-label="메뉴 닫기">×</button></div>
-<ul><li><a href="#about">소개</a></li><li><a href="#program">프로그램</a></li><li><a href="#point">차별점</a></li><li><a href="#director">대표원장</a></li><li><a href="#space">공간</a></li><li><a href="#reserve">예약·상담</a></li><li><a href="#faq">질문</a></li><li><a href="#visit">오시는 길</a></li></ul><a class="btn" href="#reserve">예약·상담</a></dialog>
+<ul><li><a href="#about">소개</a></li><li><a href="#program">프로그램</a></li><li><a href="#menu">관리와 가격</a></li><li><a href="#point">차별점</a></li><li><a href="#director">대표원장</a></li><li><a href="#space">공간</a></li><li><a href="#reserve">예약·상담</a></li><li><a href="#faq">질문</a></li><li><a href="#visit">오시는 길</a></li></ul><a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버 예약</a></dialog>
 <main id="main">
 <section class="hero" aria-label="첫 화면">
 <div class="wrap in"><div class="txt"><img class="mark" src="img/logo-mark-brown.webp" width="200" height="196" alt="">
 <h1 class="kick">성신여대 피부·체형관리 더순결에스테틱</h1>
 <p class="big"><span>얼굴윤곽 전문</span><span>프라이빗 에스테틱,</span><span class="nm">더순결</span></p>
 <p class="sub">한 번의 경험이, 관리의 기준을 바꿉니다.<br>손끝의 깊이, 아름다움의 차이.</p>
-<div class="cta"><a class="btn" href="#reserve">예약·상담</a><a class="btn line" href="#program">관리 프로그램</a></div>
+<div class="cta"><a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버 예약</a><a class="btn line" href="#program">관리 프로그램</a></div>
 <dl class="info"><div><dt>영업시간</dt><dd>매일 10:00–22:00</dd></div><div><dt>예약</dt><dd>대표원장 1:1 예약제</dd></div><div><dt>관리</dt><dd>수기 80 · 기기 20</dd></div><div><dt>위치</dt><dd>성신여대 근처</dd></div></dl>
 </div>
 <figure class="ph"><img src="img/hall-1254.webp" srcset="img/hall-480.webp 480w, img/hall-960.webp 960w, img/hall-1254.webp 1254w" sizes="(max-width: 899px) 90vw, 46vw" width="1254" height="1254" alt="둥근 금색 거울이 걸린 복도와 아치 너머 관리실" fetchpriority="high"></figure></div>
@@ -558,18 +670,19 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 <div class="wrap">
 <div class="head rv"><h2>관리 프로그램</h2><p>얼굴형·피부 컨디션·근육 긴장도를 살펴 프로그램 안에서 관리를 맞춥니다.</p></div>
 <div class="prog-wrap"><ul class="prog" id="prog-list" tabindex="0" aria-label="관리 프로그램 목록, 좌우 화살표로 넘김"><li><div class="pn"><h3>얼굴윤곽관리</h3></div>
-<div class="pb"><p class="pd">얼굴형과 근육 긴장도를 살펴 윤곽을 정리합니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>작은얼굴</li><li>비대칭</li><li>이중턱</li><li>턱선</li><li>리프팅</li><li>탄력</li></ul></div>
-<p class="pp"><span>가격</span><b><mark class="ask">가격 원장님 확인</mark></b></p></li><li><div class="pn"><h3>시그니처 윤곽관리</h3><span class="badge">대표 프로그램</span></div>
-<div class="pb"><p class="pd">얼굴과 바디를 이어서 관리하는 더순결의 대표 프리미엄 프로그램입니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>등</li><li>데콜테</li><li>팔</li><li>얼굴</li><li>두피</li></ul></div>
-<p class="pp"><span>가격</span><b><mark class="ask">가격 원장님 확인</mark></b></p></li><li><div class="pn"><h3>피부관리</h3></div>
-<div class="pb"><p class="pd">피부 컨디션을 살펴 맞춤으로 관리합니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>수분</li><li>진정</li><li>모공</li><li>각질</li><li>피부결</li><li>탄력</li></ul></div>
-<p class="pp"><span>가격</span><b><mark class="ask">가격 원장님 확인</mark></b></p></li><li><div class="pn"><h3>바디관리</h3></div>
-<div class="pb"><p class="pd">생활 습관과 근육 긴장도를 살펴 부위별로 관리합니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>상체</li><li>하체</li><li>전신 밸런스</li><li>어깨·목</li><li>팔 집중</li></ul></div>
-<p class="pp"><span>가격</span><b><mark class="ask">가격 원장님 확인</mark></b></p></li><li><div class="pn"><h3>웨딩관리</h3></div>
-<div class="pb"><p class="pd">드레스를 입었을 때 드러나는 라인을 관리합니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>얼굴선</li><li>쇄골</li><li>어깨라인</li><li>팔라인</li></ul></div>
-<p class="pp"><span>가격</span><b><mark class="ask">가격 원장님 확인</mark></b></p></li><li><div class="pn"><h3>산전·산후관리</h3></div>
-<div class="pb"><p class="pd">컨디션과 시기를 고려한 맞춤 바디관리입니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>산전</li><li>산후</li></ul></div>
-<p class="pp"><span>가격</span><b><mark class="ask">가격 원장님 확인</mark></b></p></li></ul><div class="c-btns"><button type="button" data-d="-1" aria-label="이전 프로그램" aria-controls="prog-list">←</button><button type="button" data-d="1" aria-label="다음 프로그램" aria-controls="prog-list">→</button></div></div>
+<div class="pb"><p class="pd">얼굴형과 근육 긴장도를 살펴 윤곽을 정리합니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>작은얼굴</li><li>비대칭</li><li>이중턱</li><li>턱선</li><li>리프팅</li><li>탄력</li></ul></div></li><li><div class="pn"><h3>시그니처 윤곽관리</h3><span class="badge">대표 프로그램</span></div>
+<div class="pb"><p class="pd">얼굴과 바디를 이어서 관리하는 더순결의 대표 프리미엄 프로그램입니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>등</li><li>데콜테</li><li>팔</li><li>얼굴</li><li>두피</li></ul></div></li><li><div class="pn"><h3>피부관리</h3></div>
+<div class="pb"><p class="pd">피부 컨디션을 살펴 맞춤으로 관리합니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>수분</li><li>진정</li><li>모공</li><li>각질</li><li>피부결</li><li>탄력</li></ul></div></li><li><div class="pn"><h3>바디관리</h3></div>
+<div class="pb"><p class="pd">생활 습관과 근육 긴장도를 살펴 부위별로 관리합니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>상체</li><li>하체</li><li>전신 밸런스</li><li>어깨·목</li><li>팔 집중</li></ul></div></li><li><div class="pn"><h3>웨딩관리</h3></div>
+<div class="pb"><p class="pd">드레스를 입었을 때 드러나는 라인을 관리합니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>얼굴선</li><li>쇄골</li><li>어깨라인</li><li>팔라인</li></ul></div></li><li><div class="pn"><h3>산전·산후관리</h3></div>
+<div class="pb"><p class="pd">컨디션과 시기를 고려한 맞춤 바디관리입니다.</p><ul class="tags" aria-label="관리 부위·내용"><li>산전</li><li>산후</li></ul></div></li></ul><div class="c-btns"><button type="button" data-d="-1" aria-label="이전 프로그램" aria-controls="prog-list">←</button><button type="button" data-d="1" aria-label="다음 프로그램" aria-controls="prog-list">→</button></div></div>
+</div>
+</section>
+<section class="price" id="menu">
+<div class="wrap">
+<div class="head rv"><h2>관리와 가격</h2><p>이름을 누르면 네이버 예약으로 이어집니다. 첫 방문 이벤트 최대 30,000원.</p></div>
+<div class="mn"><div class="grp"><h3>얼굴관리</h3><ul><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>순결</b><span>시그니처 맞춤 윤곽 관리</span><em>140,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>청결</b><span>아쿠아 클리어 관리</span><em>70,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>선결</b><span>베이직 관리</span><em>70,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>탄결</b><span>리프팅 관리</span><em>90,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>윤결</b><span>이중턱 집중 관리</span><em>90,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li></ul></div><div class="grp"><h3>바디관리</h3><ul><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>휴결</b><span>어깨·목 집중 관리</span><em>80,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>여결</b><span>상체 밸런스 관리</span><em>100,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>슬결</b><span>하체 밸런스 관리</span><em>100,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>온결</b><span>전신 밸런스 관리</span><em>150,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li></ul></div><div class="grp"><h3>스페셜관리</h3><ul><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>품결</b><span>산전·산후 관리</span><em>100,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>빛결</b><span>웨딩 관리</span><em>160,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>온전결</b><span>프리미엄 토탈 관리</span><em>220,000원</em><span class="sr">, 네이버 예약(새 창)</span></a></li></ul></div></div>
+<p class="extra">추가 관리: 페이셜 30,000원, 윤곽 집중 40,000원, 바디 20분 30,000원</p>
 </div>
 </section>
 <section class="point" id="point">
@@ -604,8 +717,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 </section>
 <section class="first" id="first">
 <div class="wrap"><div class="band rv">
-<div><h2>첫 방문 고객 특별 혜택</h2><p><mark class="ask">혜택 내용 원장님 확인</mark></p></div>
-<a class="btn" href="#reserve">예약·상담</a>
+<div><h2>첫 방문 이벤트</h2><p>첫 방문 고객께 최대 30,000원 혜택을 드립니다.</p></div>
+<a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버로 예약하기</a>
 </div></div>
 </section>
 <section class="rsv" id="reserve">
@@ -614,7 +727,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 <div class="grid">
 <div class="rv">
 <p class="when">매일 10:00–22:00<small>매일 같은 시간에 운영합니다. 원하시는 시간을 미리 예약해 주세요.</small></p>
-<ul class="ch"><li><div class="row"><b>전화</b><span><mark class="ask">전화번호 원장님 확인</mark></span></div></li><li><div class="row"><b>카카오톡</b><span><mark class="ask">카카오톡 채널 주소 원장님 확인</mark></span></div></li><li><a href="https://m.place.naver.com/place/3435498018/home" target="_blank" rel="noopener"><b>네이버</b><span>플레이스 · 예약 · 리뷰</span></a></li><li><a href="https://www.instagram.com/the_soongyeol/" target="_blank" rel="noopener"><b>인스타그램</b><span>@the_soongyeol</span></a></li><li><a href="https://blog.naver.com/the_soongyeol" target="_blank" rel="noopener"><b>블로그</b><span>blog.naver.com/the_soongyeol</span></a></li></ul>
+<p class="now"><i aria-hidden="true"></i><span>매일 10:00–22:00</span></p>
+<ul class="ch"><li><div class="row"><b>전화</b><span><mark class="ask">전화번호 원장님 확인</mark></span></div></li><li><div class="row"><b>카카오톡</b><span><mark class="ask">카카오톡 채널 주소 원장님 확인</mark></span></div></li><li><a href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener"><b>네이버 예약</b><span>빈 시간을 보고 바로 예약</span></a></li><li><a href="https://m.place.naver.com/place/3435498018/home" target="_blank" rel="noopener"><b>네이버 플레이스</b><span>리뷰, 사진, 길찾기</span></a></li><li><a href="https://www.instagram.com/the_soongyeol/" target="_blank" rel="noopener"><b>인스타그램</b><span>@the_soongyeol</span></a></li><li><a href="https://blog.naver.com/the_soongyeol" target="_blank" rel="noopener"><b>블로그</b><span>blog.naver.com/the_soongyeol</span></a></li></ul>
 </div>
 <div>
 <form id="qf" novalidate>
@@ -648,7 +762,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 <section id="faq">
 <div class="wrap">
 <div class="head rv"><h2>자주 묻는 질문</h2></div>
-<div class="faq"><details><summary>더순결에스테틱은 어디에 있나요?</summary><p>서울 성북구 동소문로13가길 40 103호에 있습니다. 성신여대 근처이며, 지번 주소는 서울 성북구 동소문동4가 135입니다.</p></details><details><summary>영업시간은 어떻게 되나요?</summary><p>매일 10:00부터 22:00까지 운영합니다. 대표원장 1:1 프라이빗 예약제라 미리 예약해 주세요.</p></details><details><summary>예약은 어떻게 하나요?</summary><p>네이버 플레이스, 전화<mark class="ask">전화번호 원장님 확인</mark>, 홈페이지 상담 신청으로 예약·상담하실 수 있습니다.</p></details><details><summary>관리는 누가 하나요?</summary><p>상담부터 마무리까지 대표원장이 직접 관리합니다.</p></details><details><summary>어떤 관리를 받을 수 있나요?</summary><p>얼굴윤곽관리, 시그니처 윤곽관리, 피부관리, 바디관리, 웨딩관리, 산전 및 산후관리가 있습니다.</p></details><details><summary>수기관리와 기기관리는 어떻게 나뉘나요?</summary><p>얼굴형·피부 컨디션·근육 긴장도·생활 습관을 살펴 수기관리 80%, 기기관리 20%로 맞춤 관리합니다.</p></details><details><summary>시그니처 윤곽관리는 어떤 프로그램인가요?</summary><p>등·데콜테·팔·얼굴·두피까지 함께 관리하는 더순결에스테틱의 대표 프리미엄 프로그램입니다.</p></details><details><summary>웨딩관리는 어디를 관리하나요?</summary><p>얼굴선·쇄골·어깨라인·팔라인 등 드레스라인을 관리합니다.</p></details><details><summary>산전·산후에도 관리받을 수 있나요?</summary><p>네, 산전 및 산후관리는 컨디션과 시기를 고려한 맞춤 바디관리로 진행합니다.</p></details><details><summary>첫 방문 혜택이 있나요?</summary><p>네, 첫 방문 고객께 특별 혜택을 드립니다. <mark class="ask">혜택 내용 원장님 확인</mark></p></details><details><summary>관리 가격은 어떻게 되나요?</summary><p><mark class="ask">프로그램별 가격 원장님 확인</mark></p></details><details><summary>관리를 많이 권하나요?</summary><p>무조건 많은 관리를 권유하기보다 지금 고객님께 필요한 관리가 무엇인지 먼저 고민합니다.</p></details></div>
+<div class="faq"><details><summary>더순결에스테틱은 어디에 있나요?</summary><p>서울 성북구 동소문로13가길 40 103호에 있습니다. 성신여대 근처이며, 지번 주소는 서울 성북구 동소문동4가 135입니다.</p></details><details><summary>영업시간은 어떻게 되나요?</summary><p>매일 10:00부터 22:00까지 운영합니다. 대표원장 1:1 프라이빗 예약제라 미리 예약해 주세요.</p></details><details><summary>예약은 어떻게 하나요?</summary><p>네이버 예약에서 빈 시간을 보고 바로 예약하실 수 있습니다. 전화<mark class="ask">전화번호 원장님 확인</mark>나 홈페이지 상담 신청으로도 문의하실 수 있습니다.</p></details><details><summary>회원권이 있으면 어떻게 예약하나요?</summary><p>네이버 예약에 회원권 이용 고객 전용 예약 페이지가 따로 있습니다. 희망하시는 관리와 날짜, 시간을 골라 주세요.</p></details><details><summary>관리는 누가 하나요?</summary><p>상담부터 마무리까지 대표원장이 직접 관리합니다.</p></details><details><summary>어떤 관리를 받을 수 있나요?</summary><p>얼굴윤곽관리, 시그니처 윤곽관리, 피부관리, 바디관리, 웨딩관리, 산전 및 산후관리가 있습니다.</p></details><details><summary>수기관리와 기기관리는 어떻게 나뉘나요?</summary><p>얼굴형·피부 컨디션·근육 긴장도·생활 습관을 살펴 수기관리 80%, 기기관리 20%로 맞춤 관리합니다.</p></details><details><summary>시그니처 윤곽관리는 어떤 프로그램인가요?</summary><p>등·데콜테·팔·얼굴·두피까지 함께 관리하는 더순결에스테틱의 대표 프리미엄 프로그램입니다.</p></details><details><summary>웨딩관리는 어디를 관리하나요?</summary><p>얼굴선·쇄골·어깨라인·팔라인 등 드레스라인을 관리합니다.</p></details><details><summary>산전·산후에도 관리받을 수 있나요?</summary><p>네, 산전 및 산후관리는 컨디션과 시기를 고려한 맞춤 바디관리로 진행합니다.</p></details><details><summary>첫 방문 혜택이 있나요?</summary><p>네, 첫 방문 고객께 최대 30,000원 혜택을 드립니다.</p></details><details><summary>관리 가격은 어떻게 되나요?</summary><p>얼굴관리 70,000원~140,000원, 바디관리 80,000원~150,000원, 스페셜관리 100,000원~220,000원입니다. 관리별 가격은 관리와 가격표에 있습니다.</p></details><details><summary>관리를 많이 권하나요?</summary><p>무조건 많은 관리를 권유하기보다 지금 고객님께 필요한 관리가 무엇인지 먼저 고민합니다.</p></details></div>
 </div>
 </section>
 <section class="visit" id="visit">
@@ -688,14 +802,14 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 <li><b>처리 위탁·국외 이전</b> 아키라인(브랜드리움): 홈페이지와 신청 접수 운영. Google LLC(미국 등): 신청 내용·방문 기록 저장(구글 시트)과 새 신청 알림 메일 발송, 신청 시 네트워크로 전송. Telegram Messenger Inc.: 새 신청 알림(가린 이름·연락처). 원하지 않으시면 전화로 문의하실 수 있습니다.</li>
 <li><b>제3자 제공</b> 업체는 개인정보를 제3자에게 제공하지 않습니다. 법령에 특별한 규정이 있는 경우는 예외입니다.</li>
 <li><b>정보주체의 권리</b> 언제든 자신의 개인정보 열람·정정·삭제·처리 정지를 요구할 수 있으며, 아래 책임자에게 요청하시면 지체 없이 처리합니다.</li>
-<li><b>개인정보 보호책임자</b> <mark class="ask">보호책임자 이름·연락처 원장님 확인</mark></li>
+<li><b>개인정보 보호책임자</b> 대표원장 <mark class="ask">성함 원장님 확인</mark></li>
 </ol>
 </details>
 <p class="made">제작 브랜드리움 <a href="https://brandrium.kr/">brandrium.kr</a></p>
 <p class="made">방문 통계(들어온 경로·기기 종류)만 모으며, 이름·연락처와 쿠키는 쓰지 않습니다.</p>
 </div>
 </footer>
-<nav class="bar" aria-label="빠른 연락"><a class="btn line" href="#reserve">전화</a><a class="btn line" href="#reserve">카톡</a><a class="btn" href="#reserve">예약·상담</a></nav>
+<nav class="bar" aria-label="빠른 연락"><a class="btn line" href="#reserve">전화</a><a class="btn line" href="#reserve">카톡</a><a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버 예약</a></nav>
 <script>
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -722,6 +836,18 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
   const step = d => list.scrollBy({ left: d * (list.firstElementChild.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth' });
   $$('.c-btns button').forEach(b => b.addEventListener('click', () => step(+b.dataset.d)));
   list.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+  // 영업 상태: 서울 시각 기준(매일 OPEN_H~CLOSE_H시). 글 없이 열면 '매일 10:00–22:00'이 그대로 남음
+  const kst = new Date(Date.now() + 9 * 36e5), hh = kst.getUTCHours() + kst.getUTCMinutes() / 60, OPEN_H = 10, CLOSE_H = 22, isOpen = hh >= OPEN_H && hh < CLOSE_H;
+  $$('.now').forEach(el => {
+    el.classList.toggle('off', !isOpen);
+    el.lastElementChild.textContent = isOpen ? `지금 영업 중, 오후 ${CLOSE_H - 12}시까지` : hh < OPEN_H ? `오늘 오전 ${OPEN_H}시에 문을 엽니다` : `오늘 영업을 마쳤습니다. 내일 오전 ${OPEN_H}시부터`;
+  });
+  // 고민 도우미(B 시안만 있음): 고르면 관리 이름·가격을 바꿔 보여 줌
+  const rs = $('#rs');
+  if (rs) $$('input[name="worry"]').forEach(r => r.addEventListener('change', () => {
+    rs.querySelector('b').textContent = r.value; rs.querySelector('.nm span').textContent = r.dataset.p; rs.querySelector('.pr').textContent = r.dataset.w;
+    rs.classList.remove('swap'); void rs.offsetWidth; rs.classList.add('swap');
+  }));
   // 상담 신청: 브랜드리움 문의 서버(t.js의 YJ)가 있으면 보내고, 없으면 초안은 예시 처리(밖으로 나가는 요청 없음)
   // 공개판(LIVE)에서 t.js를 못 받았으면(광고 차단·느린 인터넷) 실패로 알린다 — 받았다고 띄우면 문의가 조용히 사라진다
   const CONSENT = 'thesoongyeol-privacy-2026-12', LIVE = false, f = $('#qf'), v = n => (f.elements[n].value || '').trim();
