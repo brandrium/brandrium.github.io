@@ -939,11 +939,15 @@ function bindReport() {
 }
 
 /* ---------- 설정 ---------- */
+// 처리방침에 12-21 알리고 7일 뒤(12-28)부터 알림 메일 칸을 보인다
+const mailOn = () => Date.now() >= Date.parse('2026-12-28T00:00:00+09:00');
+const MAIL_RE = /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/;
 function vSettings() {
   const me = API.me() || {}, perm = 'Notification' in window ? Notification.permission : 'unsupported';
   return `<div class="top"><div><h1>설정</h1></div></div>
   ${API.isLive() ? `<section class="panel"><h2>내 계정</h2><p style="margin:0 0 14px">${esc(me.name)} · 아이디 <b>${esc(me.id)}</b> · ${me.role === 'owner' ? '최고 관리자(전체 업체)' : '업체 계정 · 볼 업체 ' + esc(me.sites.map(siteName).join(', ') || '없음')}</p>
     ${me.role === 'owner' ? '<p class="hint" style="margin:-6px 0 14px">대표 비밀번호를 잊으면 어드민 주소 끝에 <b>#boot</b>를 붙여 열고, ADMIN_KEY로 다시 정해요.</p>' : ''}
+    ${me.role === 'client' && mailOn() ? `<form id="mailf" style="margin-bottom:20px"><h3 style="margin:0 0 4px;font-size:15px">알림 받을 메일</h3><p class="hint" style="margin:0 0 8px">새 문의가 들어오면 이 주소로 메일을 보내요. 비우면 메일을 보내지 않아요.</p><div class="row"><input type="email" name="email" autocomplete="email" maxlength="100" value="${esc(me.email || '')}" aria-label="알림 받을 메일"><button class="btn pri">저장</button></div><p class="err" id="mailerr" role="alert"></p></form>` : ''}
     <form id="pwf"><h3 style="margin:0 0 8px;font-size:15px">비밀번호 바꾸기</h3>${pwFields('지금 비밀번호')}<div class="row"><button class="btn pri">비밀번호 바꾸기</button><button class="btn" type="button" id="slogout">로그아웃</button></div></form></section>`
   : `<section class="panel"><h2>예시 화면</h2><p class="hint" style="margin:-6px 0 12px">가상 업체로 만든 예시예요. 실제 문의는 로그인해야 보여요.</p><button class="btn pri" type="button" id="todemo">로그인 화면으로</button></section>`}
   <section class="panel"><h2>새 문의 알림</h2><p class="hint" style="margin:-6px 0 12px">이 화면을 열어 두면 ${API.isLive() ? '30초' : '8초'}마다 새 문의를 확인해 화면 오른쪽 아래에 알려요. 화면을 닫아도 메일 알림은 서버가 보냅니다.</p>
@@ -954,6 +958,12 @@ function vSettings() {
 }
 function bindSettings() {
   const pf = $('#pwf'); if (pf) bindPw(pf, () => toast('비밀번호를 바꿨어요', '다음 로그인부터 새 비밀번호를 쓰세요.'));
+  const mf = $('#mailf'); if (mf) mf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = mf.email.value.trim(), er = $('#mailerr');
+    if (v && !MAIL_RE.test(v)) { er.textContent = ERR.email; return; }
+    try { await API.setEmail(v); er.textContent = ''; toast('알림 메일을 저장했어요', v || '메일 알림을 받지 않아요'); } catch (x) { er.textContent = errMsg(x); }
+  });
   const so = $('#slogout'); if (so) so.addEventListener('click', logout);
   const td = $('#todemo'); if (td) td.addEventListener('click', async () => { API.setDemo(false); await refresh(true); });
   const p = $('#perm'); if (p) p.addEventListener('click', () => Notification.requestPermission().then(render));
@@ -985,6 +995,7 @@ function vGate(msg) {
     <div class="form1">${uidField(true)}${newPwFields('비밀번호')}
     <label class="f">이름<input type="text" name="name" autocomplete="name" required maxlength="30"></label>
     <label class="f">연락처<input type="tel" name="phone" autocomplete="tel" required placeholder="010-0000-0000"></label>
+    ${mailOn() ? '<label class="f">알림 받을 메일<input type="email" name="email" autocomplete="email" required maxlength="100" placeholder="새 문의 알림을 받을 주소"></label>' : ''}
     <label class="f">브랜드<input type="text" name="brand" autocomplete="organization" required maxlength="40"></label>
     <input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>`
     : m === 'boot' ? `<h1>최고 관리자 설정</h1><p class="hint">처음 한 번 대표 계정을 만들 때, 또는 대표 비밀번호를 잊었을 때 다시 정하는 곳이에요. ADMIN_KEY는 구글 앱스 스크립트의 프로젝트 설정 → 스크립트 속성에 있어요.</p>
@@ -1012,10 +1023,11 @@ function bindGate() {
       if (d.pw !== d.pw2) { err.textContent = '비밀번호 확인이 달라요.'; return; }
     }
     if (m === 'signup' && !/^0\d{8,10}$/.test(d.phone.replace(/\D/g, ''))) { err.textContent = '연락처를 확인해 주세요.'; return; }
+    if (m === 'signup' && mailOn() && !MAIL_RE.test(String(d.email || '').trim())) { err.textContent = ERR.email; return; }
     btn.disabled = true; err.textContent = '';
     try {
       if (m === 'login') { await API.login(d.uid, d.pw); S.err = ''; S.gateOk = ''; await refresh(true); return; }
-      if (m === 'signup') await API.signup({ uid: d.uid, pw: d.pw, name: d.name, phone: d.phone, brand: d.brand, hp: d.hp });
+      if (m === 'signup') await API.signup({ uid: d.uid, pw: d.pw, name: d.name, phone: d.phone, brand: d.brand, email: String(d.email || '').trim(), hp: d.hp });
       else await API.bootstrap({ key: d.key, uid: d.uid, pw: d.pw, name: d.name });
       S.gate = 'login'; unboot(); S.gateOk = m === 'signup' ? '가입 신청을 보냈어요. 승인되면 로그인할 수 있어요.' : '저장했어요. 방금 정한 아이디로 로그인하세요.'; render();
     } catch (x) { err.textContent = errMsg(x); btn.disabled = false; }
@@ -1036,7 +1048,7 @@ const USER_ST = { pending: '승인 대기', active: '사용 중', blocked: '정�
 function vUsers() {
   const U = S.data.users || [], id = qs().get('id'), u = U.find(x => x.id === id), order = { pending: 0, active: 1, blocked: 2 };
   const list = U.slice().sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || b.created - a.created);
-  return `<div class="top"><div><h1>계정</h1><p class="hint">업체 대표님이 어드민 첫 화면에서 가입 신청을 하면 '승인 대기'로 들어와요. 승인하면서 볼 업체를 골라 주세요.</p></div></div>
+  return `<div class="top"><div><h1>계정</h1><p class="hint">업체 대표님이 어드민 첫 화면에서 가입 신청을 하면 '승인 대기'로 들어와요. 승인하면서 볼 업체를 골라 주세요. 고른 업체의 새 문의는 그 계정의 알림 메일로도 가요.</p></div></div>
   <section class="panel"><div class="tw"><table><thead><tr><th>상태</th><th>아이디</th><th>이름</th><th>브랜드</th><th>연락처</th><th>볼 업체</th><th>가입일</th><th>최근 로그인</th></tr></thead><tbody>
   ${list.map(x => `<tr class="click ${x.id === id ? 'sel' : ''}" data-href="#users?id=${esc(x.id)}" tabindex="0"><td><span class="pill ${x.status === 'pending' ? 'new' : ''}">${USER_ST[x.status] || esc(x.status)}</span></td><td><b>${esc(x.id)}</b>${x.role === 'owner' ? ' <span class="pill">최고 관리자</span>' : ''}</td><td>${esc(x.name)}</td><td>${esc(x.brand || '-')}</td><td>${esc(telFmt(x.phone) || '-')}</td><td>${x.role === 'owner' ? '전체' : esc(x.sites.map(siteName).join(', ') || '-')}</td><td class="muted">${x.created ? md(kday(x.created)) : '-'}</td><td class="muted">${x.lastLogin ? when(x.lastLogin) : '-'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">아직 계정이 없어요.</td></tr>'}
   </tbody></table></div></section>
@@ -1050,6 +1062,7 @@ function userForm(u) {
     <label class="f">상태<select name="status" ${mine ? 'disabled' : ''}>${Object.entries(USER_ST).map(([k, v]) => `<option value="${k}" ${u.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label class="f">권한<select name="role" ${mine ? 'disabled' : ''}><option value="client" ${u.role === 'client' ? 'selected' : ''}>업체 계정 (고른 업체만)</option><option value="owner" ${u.role === 'owner' ? 'selected' : ''}>최고 관리자 (전체)</option></select></label>
     <label class="f">메모<input type="text" name="memo" maxlength="500" value="${esc(u.memo)}"></label>
+    ${u.role !== 'owner' && (mailOn() || u.email) ? `<label class="f">알림 메일<input type="email" name="email" maxlength="100" value="${esc(u.email || '')}"></label>` : ''}
   </div>
   ${u.role === 'owner' ? '' : `<fieldset class="sites"><legend>볼 업체</legend>${sites().map(s => `<label class="row"><input type="checkbox" name="sites" value="${esc(s.id)}" ${u.sites.includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('') || '<p class="muted">먼저 업체 메뉴에서 업체를 등록하세요.</p>'}</fieldset>`}
   <p class="err" id="usererr" role="alert"></p>
@@ -1065,6 +1078,7 @@ function bindUsers() {
     const user = { id, sites: d.getAll('sites'), memo: d.get('memo') };
     if (d.has('status')) user.status = approve ? 'active' : d.get('status'); // 내 계정은 칸이 잠겨 있어 보내지 않는다
     if (d.has('role')) user.role = d.get('role');
+    if (d.has('email')) { user.email = String(d.get('email')).trim(); if (user.email && !MAIL_RE.test(user.email)) { $('#usererr').textContent = ERR.email; return; } }
     if (user.role === 'client' && user.status === 'active' && !user.sites.length) { $('#usererr').textContent = '업체 계정은 볼 업체를 하나 이상 골라 주세요.'; return; }
     try {
       await API.setUser(user); toast(approve ? '승인했어요' : '저장했어요', id);
@@ -1112,7 +1126,7 @@ function checkNew(first) {
 }
 
 /* ---------- 틀·이동 ---------- */
-const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.' };
+const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.', email: '메일 주소를 확인해 주세요.' };
 const errMsg = e => ERR[e && e.message] || '처리하지 못했어요 (' + esc(e && e.message) + ')';
 const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], posts: ['소식', vPosts], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
 const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'report', 'settings']; // 업체 계정이 보는 메뉴

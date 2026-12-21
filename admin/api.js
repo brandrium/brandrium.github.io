@@ -224,6 +224,7 @@ const API = (() => {
     async login(uid, pw) { const j = await call('login', { uid, pw }); setSession(j.tok, j.me); return j.me; },
     signup: f => call('signup', f),
     bootstrap: f => call('bootstrap', f),
+    async setEmail(email) { if (!isLive()) throw new Error('demo'); await call('setEmail', { email }); const m = myInfo(); if (m) { m.email = email; SS.set('yj_me', JSON.stringify(m)); } },
     async changePw(old, pw) { await call('changePw', { old, pw }); const m = myInfo(); if (m) { m.temp = false; SS.set('yj_me', JSON.stringify(m)); } },
     async logout() { try { await call('logout'); } catch (_) { /* 이미 풀렸어도 이 창에서는 지운다 */ } setSession('', null); },
     setUser: u => impl().setUser(u), resetPw: id => impl().resetPw(id),
