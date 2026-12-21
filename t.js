@@ -19,10 +19,12 @@
     const kw = (q.get('n_keyword') || q.get('n_query') || q.get('utm_term') || '').slice(0, 60);
     const camp = (q.get('utm_campaign') || '').slice(0, 60);
     const um = (q.get('utm_medium') || '').toLowerCase();
+    const us = (q.get('utm_source') || '').toLowerCase();
     let host = '';
     try { host = ref ? new URL(ref).hostname : ''; } catch (_) { /* 잘못된 referrer는 직접 유입으로 */ }
     let src = 'etc';
     if (q.has('n_media') || q.has('n_keyword') || q.has('n_query') || /^(cpc|ad|sa|powerlink)$/.test(um)) src = 'ad';
+    else if (us === 'chatgpt.com' || /(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai)$/.test(host)) src = 'ai';
     else if (um === 'blog' || /(^|\.)blog\.naver\.com$|tistory\.com$|brunch\.co\.kr$|(^|\.)post\.naver\.com$/.test(host)) src = 'blog';
     else if (/(^|\.)search\.naver\.com$|(^|\.)google\.|search\.daum\.net$|bing\.com$|search\.zum\.com$/.test(host)) src = 'search';
     else if (/instagram\.com$|facebook\.com$|kakao\.com$|youtube\.com$|(^|\.)t\.co$|threads\.net$/.test(host) || um === 'sns') src = 'sns';

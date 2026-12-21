@@ -16,7 +16,7 @@ const API = (() => {
   };
   const DB = 'yj_demo_db_v6', INBOX = 'yj_demo_inbox';
   const EV_TYPES = ['view', 'start', 'call', 'kakao'];
-  const SRCS = ['ad', 'blog', 'search', 'sns', 'direct', 'etc'];
+  const SRCS = ['ad', 'blog', 'search', 'sns', 'direct', 'etc', 'ai'];
 
   const kday = ts => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ts));
 
