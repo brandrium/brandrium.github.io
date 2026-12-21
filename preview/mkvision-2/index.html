@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko" data-gyeol="quiet">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[시안] 엠케이비젼학원 | 수원 정자동 초중고 영어·수학 학원">
+<meta property="og:description" content="브랜드리움이 원장님 확인용으로 만든 시안이며 공식 페이지가 아닙니다. 수원 정자동 엠케이비젼학원은 초중고 영어·수학 학원입니다. 영어는 원장 직강, 학교별·단계별 소수정예 반, 중고등은 지필고사 4주 전부터 시험 대비 수업을 합니다.">
+<meta property="og:url" content="https://brandrium.kr/preview/mkvision-2/">
+<meta property="og:image" content="https://brandrium.kr/preview/mkvision-2/og-3.jpg">
+<meta property="og:image:alt" content="엠케이비젼학원 | 수원 정자동 초중고 영어·수학 학원 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>엠케이비젼학원 | 수원 정자동 초중고 영어·수학 학원</title>
+<meta name="description" content="수원 정자동 엠케이비젼학원은 초중고 영어·수학 학원입니다. 영어는 원장 직강, 학교별·단계별 소수정예 반, 중고등은 지필고사 4주 전부터 시험 대비 수업을 합니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F1D2C">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/300.css?v=5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css?v=5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 브랜드리움 고급형 틀 — 기본 CSS (2026-12-21)
+   생성기가 이 파일을 <style> 안에 그대로 넣는다(premium.py의 head()). 외부 라이브러리 없음.
+   <html data-gyeol="quiet|solid|warm"> 로 결을 고르고, 업체 색은 이 CSS 뒤에 :root{--paper;--ink;--accent}만 덮어쓴다.
+   첫 화면 배치는 <header class="hero" data-hero="full|split|stack">. 규칙: .claude/skills/franchise-site/premium.md */
+
+/* ── 공통 값 ── */
+:root {
+  --text: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.05, .7, .1, 1);       /* 들어올 때(감속) */
+  --ease-out: cubic-bezier(.3, 0, .8, .15);   /* 나갈 때 */
+  --pad: clamp(20px, 5vw, 72px);           /* 화면 가장자리 여백 */
+  --gap: clamp(40px, 7vw, 120px);          /* 두 칸 사이 */
+  --sec: clamp(96px, 12vw, 160px);         /* 구역 위아래 여백(조사: 휴대폰 96·PC 160 안팎) */
+  --radius: 0px;
+  /* 글씨 크기 6단: 휴대폰(360px) 비율 1.2 → PC(1440px) 1.25로 한 단씩(조사 1장 3번). 이 밖의 크기는 쓰지 않는다 */
+  --t-small: clamp(13.3px, 0.828rem + 0.025vw, 13.6px);   /* -1단 */
+  --t-body: clamp(16px, 0.979rem + 0.093vw, 17px);        /* 0단 */
+  --t-lead: clamp(19.2px, 1.157rem + 0.190vw, 21.2px);    /* 1단 */
+  --t-h3: clamp(23px, 1.367rem + 0.326vw, 26.6px);        /* 2단 */
+  --t-h2: clamp(27.6px, 1.439rem + 1.283vw, 41.5px);      /* 휴대폰 3단 → PC 4단(휴대폰에서 큰 문장이 4줄 넘지 않게) */
+  --t-hero: clamp(39.8px, 1.629rem + 3.819vw, 81.1px);    /* 첫 화면 제목만 단을 건너뜀: 휴대폰 5단 → PC 7단 */
+}
+/* ── 결: 글꼴 짝·색 3개·제목 굵기 ── */
+[data-gyeol="quiet"] {   /* 고요한 명조형: 뷰티·에스테틱·학원 / 첫 화면 full */
+  --paper: #ECE8E3; --ink: #2A2421; --accent: #6E5442;
+  --display: 'Noto Serif KR', serif; --display-w: 300; --display-w2: 400;
+  --hero-lh: 1.22; --hero-ls: -0.03em;
+}
+[data-gyeol="solid"] {   /* 단단한 고딕형: 수리·시공·휴대폰 / 첫 화면 split */
+  --paper: #EDEEEC; --ink: #16191B; --accent: #3E6A86;
+  --display: var(--text); --display-w: 600; --display-w2: 600;
+  --hero-lh: 1.16; --hero-ls: -0.03em;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+[data-gyeol="warm"] {    /* 따뜻한 식당형: 음식점·카페 / 첫 화면 stack */
+  --paper: #F4EEE4; --ink: #2A211C; --accent: #A2472A;
+  --display: 'Gowun Batang', serif; --display-w: 400; --display-w2: 700;
+  --hero-lh: 1.3; --hero-ls: -0.02em; --radius: 999px;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+/* 세 색에서 만드는 보조색(바탕 위 대비 5:1 이상) */
+:root { --soft: color-mix(in srgb, var(--ink) 72%, var(--paper)); --line: color-mix(in srgb, var(--ink) 16%, transparent); --on-photo: #F6F1EA; }
+
+/* ── 바탕 ── */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.75 var(--text); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }   /* width·height 속성이 있으면 그 높이가 남아 사진이 늘어난다(수원점 12-21) */
+a { color: inherit; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+.draft { height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--ink); color: var(--paper); font-size: var(--t-small); line-height: 30px; text-align: center; padding: 0 12px; }
+body:has(> .draft) { --draft-h: 30px; }   /* 안내 띠가 있으면 첫 화면을 그만큼 줄인다 */
+.need { background: #CFE0F5; color: #1E3550; padding: 1px 6px; font-size: var(--t-small); }   /* 업체 확인 필요(파란 메모) */
+
+/* ── 단추: 첫 화면 2개, 하단 막대 2개까지 ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; font: 500 var(--t-body)/1.2 var(--text); letter-spacing: -0.01em; padding: 16px 30px; border-radius: var(--radius); background: var(--ink); color: var(--paper); }   /* 누르는 곳 44px 이상(조사 7장) */
+.btn:hover { opacity: .86; }
+.btn.light { background: var(--paper); color: var(--ink); }
+.btn.line { background: none; color: inherit; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); padding: 8px 18px; font-size: var(--t-small); }
+
+/* ── 첫 화면 ── */
+.hero { position: relative; min-height: calc(100svh - var(--draft-h, 0px)); min-height: max(calc(100svh - var(--draft-h, 0px)), 520px); overflow: hidden; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px; }
+.logo { display: block; text-decoration: none; font: var(--display-w2) var(--t-lead)/1 var(--display); letter-spacing: -0.02em; }
+.logo img { height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: var(--t-small); }
+.top nav a:not(.btn) { text-decoration: none; opacity: .86; }
+.top nav a:hover { opacity: 1; }
+.hero-pic { display: block; position: relative; overflow: hidden; }
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { font: var(--display-w) var(--t-hero)/var(--hero-lh) var(--display); letter-spacing: var(--hero-ls); }
+.line { display: block; overflow: hidden; padding-bottom: .06em; }
+.line > span { display: block; text-wrap: balance; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+.hero-foot p { max-width: 30em; opacity: .9; }
+
+/* full: 사진 한 장이 화면 가득, 글은 왼쪽 아래 (quiet) */
+.hero[data-hero="full"] { display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-photo); }
+.hero[data-hero="full"] .hero-pic { position: absolute; inset: 0; }
+.hero[data-hero="full"] .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 40%, transparent) 0%, transparent 22%, transparent 38%, color-mix(in srgb, var(--ink) 40%, transparent) 62%, color-mix(in srgb, var(--ink) 80%, transparent) 100%); }
+.hero[data-hero="full"] .hero-text { position: relative; z-index: 5; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+
+/* split: 왼쪽 먹색 판에 글, 오른쪽 사진이 위아래 끝까지 (solid) */
+.hero[data-hero="split"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
+.hero[data-hero="split"] .top { color: var(--on-photo); }
+.hero[data-hero="split"] .hero-pic { grid-area: 1 / 2; }
+.hero[data-hero="split"] .hero-pic::after { content: ''; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent), transparent); }
+.hero[data-hero="split"] .hero-text { grid-area: 1 / 1; align-self: end; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+.hero[data-hero="split"] .hero-foot { display: block; }
+.hero[data-hero="split"] .hero-foot .btn { margin-top: 32px; }
+
+/* stack: 종이 위 가운데 제목, 아래로 사진이 가로 끝까지 (warm) */
+.hero[data-hero="stack"] { display: flex; flex-direction: column; color: var(--ink); }
+.hero[data-hero="stack"] .top { position: relative; }
+.hero[data-hero="stack"] .hero-text { padding: clamp(8px, 3vh, 40px) var(--pad) clamp(32px, 6vh, 64px); text-align: center; }
+.hero[data-hero="stack"] .hero-foot { flex-direction: column; align-items: center; gap: 24px; margin-top: 22px; }
+.hero[data-hero="stack"] .hero-pic { flex: 1; min-height: 42svh; }
+
+/* ── 구역 ── */
+section { padding: var(--sec) max(var(--pad), calc((100% - 1320px) / 2)); }
+h2 { font: var(--display-w) var(--t-h2)/1.3 var(--display); letter-spacing: -0.03em; }
+h2 small { display: block; margin-top: 16px; font: 400 var(--t-body)/1.7 var(--text); letter-spacing: -0.01em; color: var(--soft); }
+.say { font: var(--display-w) var(--t-h2)/1.5 var(--display); letter-spacing: -0.025em; max-width: 14em; }
+h2, .say { text-wrap: balance; }
+.muted { color: var(--soft); }
+.lead { font-size: var(--t-lead); max-width: 30em; }
+.rule { border-top: 1px solid var(--line); }
+/* 두 칸: 글 + 사진(.cols), 고정 제목 + 목록(.side) */
+.cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: end; }
+.side { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); }
+.side > :first-child { position: sticky; top: 80px; align-self: start; }
+/* 짧은 사실 3칸 */
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 48px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--t-small); color: var(--soft); }
+.facts dd { font: var(--display-w2) var(--t-h3)/1.4 var(--display); letter-spacing: -0.02em; }
+/* 이름·값·설명 목록(프로그램·메뉴·시공 종류) */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; }
+.list b { font: var(--display-w2) var(--t-h3)/1.35 var(--display); letter-spacing: -0.02em; }
+.list em { font-style: normal; color: var(--accent); align-self: center; white-space: nowrap; }
+.list span { grid-column: 1 / -1; color: var(--soft); }
+/* 사진: 세로 4:5 한 장(.photo), 크기가 다른 두 장(.pair) */
+.photo { overflow: hidden; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo figcaption { margin-top: 14px; font-size: var(--t-small); color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.pair > :nth-child(2) { margin-top: clamp(80px, 14vw, 200px); }
+/* 어두운 구역(예약·오시는 길) */
+.dark { background: var(--ink); color: var(--paper); --soft: color-mix(in srgb, var(--paper) 64%, var(--ink)); --line: color-mix(in srgb, var(--paper) 20%, transparent); }
+.dark .btn { background: var(--paper); color: var(--ink); }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; }
+.info dt { color: var(--soft); }
+.ends { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: end; justify-content: space-between; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+footer { padding: 40px var(--pad) 120px; font-size: var(--t-small); color: var(--soft); }
+
+/* ── 휴대폰 ── */
+.bar { display: none; }
+@media (max-width: 860px) {
+  .top nav a:not(.btn) { display: none; }
+  .logo img { height: 24px; }
+  .hero-foot .btn { display: none; }   /* 휴대폰 첫 화면 단추는 머리의 하나만, 지나면 하단 막대 */
+  .hero[data-hero="split"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56svh auto; }
+  .hero[data-hero="split"] .hero-pic { grid-area: 1 / 1; }
+  .hero[data-hero="split"] .hero-text { grid-area: 2 / 1; align-self: start; padding: 36px var(--pad) 48px; }
+  .cols, .side, .pair { grid-template-columns: minmax(0, 1fr); }
+  .side > :first-child { position: static; }
+  .pair > :nth-child(2) { margin-top: 0; width: 72%; margin-left: auto; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; }
+  .facts dd { font-size: var(--t-body); }   /* 세 칸 폭에서 '매일 10–22시'가 갈라지지 않게 */
+  .bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; position: fixed; z-index: 40; inset: auto 0 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); }
+  .bar.show { transform: none; }
+  .bar a { text-align: center; text-decoration: none; padding: 14px 0; font-weight: 500; border: 1px solid var(--ink); border-radius: var(--radius); }
+  .bar a:last-child { background: var(--ink); color: var(--paper); }
+}
+
+/* ── 움직임 3가지만, 움직임 줄이기를 켜지 않은 사람에게만 (조사 6·7장) ──
+   ① 첫 화면 등장 1번 ② 구역 제목이 아래에서 열림(data-reveal) ③ 사진이 아래에서 열림(data-wipe).
+   본문 문단·목록·숫자에는 붙이지 않는다. 시간: 큰 연출 0.7~1초, 화면 요소 0.2~0.4초. 곡선: 들어올 때 --ease, 나갈 때 --ease-out */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* 첫 화면 사진만 1.8초로 천천히 제자리(조사 6장 '아주 천천히 확대'는 관찰뿐, 수치는 우리 시작값) */
+  .js .hero-pic img { transform: scale(1.08); transition: transform 1.8s var(--ease); will-change: transform; }
+  .js .line > span { transform: translateY(105%); transition: transform 1s var(--ease) calc(.2s + var(--i, 0) * .12s); }
+  .js .hero-foot, .js .hero .top { opacity: 0; transition: opacity .8s var(--ease) .7s; }
+  .ready .hero-pic img, .ready .line > span { transform: none; }
+  .ready .hero-foot, .ready .hero .top { opacity: 1; }
+  .js [data-reveal] { clip-path: inset(100% 0 0 0); transform: translateY(.3em); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
+  .js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) calc(var(--i, 0) * .1s); }
+  .js [data-reveal].in { clip-path: inset(-.5em); transform: none; }   /* 글자 아랫부분이 잘리지 않게 바깥으로 여유 */
+  .js [data-wipe].in { clip-path: inset(0); }
+  /* 구역 사진 확대(scale)·스크롤 따라 사진 움직이기는 넣지 않는다: 휴대폰에서 버벅이고 튕김(대표 12-21) */
+  .btn { transition: opacity .2s var(--ease); }
+  .bar { transition: transform .25s var(--ease-out); }
+  .bar.show { transition: transform .4s var(--ease); }
+}
+
+/* ── 엠케이비젼학원(고급형 틀 위에 덧붙임) ── */
+.skip{position:absolute;left:12px;top:12px;z-index:60;background:var(--ink);color:var(--paper);padding:12px 18px;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark :focus-visible,.hero :focus-visible{outline-color:currentColor}
+.hero h1 .line.sm{font-size:.6em}
+.note{margin-top:28px;color:var(--soft);max-width:40em}
+.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.acts a:not(.btn){font-size:var(--t-small);color:inherit;opacity:.8}
+.list b{font-weight:var(--display-w2)}
+.facts.voice dt{color:var(--ink)}
+.facts.voice dd{color:var(--accent)}
+.map{margin:64px 0 0;max-width:900px}
+.map a{display:block;position:relative}
+.map img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05) brightness(1.02)}
+.pin{position:absolute;left:54.3%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pin b{background:var(--accent);color:var(--paper);font:500 var(--t-small)/1 var(--text);padding:9px 12px;white-space:nowrap}
+.pin i{width:2px;height:12px;background:var(--accent)}
+.map figcaption{margin-top:12px;font-size:var(--t-small);color:var(--soft)}
+/* 자주 묻는 질문 */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font:var(--display-w2) var(--t-lead)/1.45 var(--display);letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--accent);font-weight:400}
+.faq details[open] summary::after{content:'\2212'}
+.faq details:first-child summary{padding-top:0}
+.faq details p{padding:0 0 28px;color:var(--soft);max-width:40em}
+/* 소식(첫 화면 칸·소식 페이지): 카드 상자 대신 줄 목록 */
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.news li a{display:grid;grid-template-columns:7em 1fr auto;gap:6px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.news img,.news .t{display:none}
+.news .k{font-size:var(--t-small);color:var(--accent)}
+.news strong{font-weight:500}
+.news time{font-size:var(--t-small);color:var(--soft);white-space:nowrap}
+.news li a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.more-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-size:var(--t-small)}
+.more-links a{color:var(--soft)}
+body:not(:has(.hero))>.top{position:relative;background:var(--ink);color:var(--paper)}
+body:not(:has(.hero)) .bar{transform:none}
+.sec .wrap{max-width:900px}
+.h-page{font:var(--display-w) var(--t-h2)/1.3 var(--display);letter-spacing:-.03em}
+.sub{margin-top:16px;color:var(--soft);max-width:40em}
+.h-sub{font:var(--display-w2) var(--t-h3)/1.35 var(--display);letter-spacing:-.02em;margin:64px 0 20px}
+.sec .news li a{grid-template-columns:96px 1fr;align-items:start}
+.sec .news img{display:block;grid-row:span 4;width:96px;height:96px;object-fit:cover}
+.sec .news li a>:not(img){grid-column:2}
+.sec .news .t{display:block;color:var(--soft);font-size:var(--t-small)}
+.post h1{font:var(--display-w) var(--t-h2)/1.3 var(--display);letter-spacing:-.03em;margin:8px 0 12px}
+.post .body{margin-top:40px}.post .body p{margin:0 0 1.2em}.post figure{margin:32px 0}
+.post .k a,.post time{font-size:var(--t-small);color:var(--soft)}
+.back{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;background:var(--ink);color:var(--paper);text-decoration:none}
+.pill.line{background:none;color:var(--ink);border:1px solid var(--ink)}
+footer.foot{border-top:1px solid var(--line);padding-top:56px}
+footer .logo{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+footer .logo img{height:40px;width:auto;mix-blend-mode:multiply}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:0 0 24px}
+footer p{margin-top:8px}
+@media (max-width:860px){
+  .draft{height:auto;white-space:normal;line-height:1.5;padding:7px 14px}
+  body:has(> .draft){--draft-h:52px}
+  .news li a{grid-template-columns:minmax(0,1fr);gap:4px}
+  .facts.voice{grid-template-columns:minmax(0,1fr);gap:4px}
+  .facts.voice div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+  footer dl{grid-template-columns:minmax(0,1fr);gap:0}
+  footer dd{margin:0 0 10px}
+}
+:root{--paper:#EDEBE7;--ink:#1F1D2C;--accent:#3B3577;--display:'Noto Serif KR', serif;--display-w:300;--display-w2:400}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<p class="draft">브랜드리움이 엠케이비젼학원에 제안하려고 만든 고급형 시안이며, 학원 공식 홈페이지가 아닙니다(2026.12.21 초안). 사진은 참고 사진입니다. 파란 표시는 학원 확인이 필요한 곳입니다.</p>
+<div class="hero" data-hero="full" id="top">
+  <picture class="hero-pic">
+    <source media="(max-width: 860px)" srcset="img/hero-stock-m-1000.webp">
+    <img src="img/hero-stock-1920.webp" fetchpriority="high" alt="빨간 펜으로 책에 필기하는 손(참고 사진)" style="object-position:60% 50%">
+  </picture>
+  <header class="top">
+    <a class="logo" href="#top">엠케이비젼학원</a>
+    <nav aria-label="주요 메뉴"><a href="#classes">수업</a><a href="#exam">시험 대비</a><a href="#news">소식</a><a href="#visit">오시는 길</a><a class="btn line" href="tel:0507-1483-0272">전화 상담</a></nav>
+  </header>
+  <div class="hero-text">
+    <h1><span class="line sm"><span>영어는 원장 직강,</span></span><span class="line"><span>초중고 영수 전문</span></span><span class="line"><span>엠케이비젼학원</span></span></h1>
+    <div class="hero-foot">
+      <p>수원 정자동 화이트쇼핑몰 5층에서 초등부터 고등까지 영어와 수학을 가르칩니다.</p>
+      <a class="btn light" href="tel:0507-1483-0272">전화 상담 0507-1483-0272</a>
+    </div>
+  </div>
+</div>
+<main id="main">
+<section class="cols" id="about">
+  <div>
+    <p class="say" data-reveal>반은 학교별·단계별 소수정예로 나눕니다.</p>
+    <p class="lead muted" style="margin-top:36px">강사진이 학생별로 맞춤 피드백을 하고, 학교별 시험 유형을 분석해 만든 자체 교재로 수업합니다.</p>
+    <dl class="facts">
+      <div><dt>대상</dt><dd>초·중·고</dd></div>
+      <div><dt>과목</dt><dd>영어·수학</dd></div>
+      <div><dt>영어</dt><dd>원장 직강</dd></div>
+    </dl>
+    <p class="note">수업 방식은 학원 블로그의 윈터 특강 안내(2026.12.16)와 고1 영어 개강반 안내(2026.02.27)에 적힌 내용입니다.</p>
+  </div>
+  <figure class="photo" data-wipe><img src="img/books-stock-960.webp" width="960" height="1200" alt="칠판 앞 책상에 쌓인 오래된 책과 공책(참고 사진)" loading="lazy"><figcaption>참고 사진</figcaption></figure>
+</section>
+<section class="side rule" id="classes">
+  <h2 data-reveal>학년별 수업<small>영어는 원장이 직접 가르칩니다.</small></h2>
+  <ul class="list"><li><b>초등 영어</b><em>기초</em><span>파닉스와 기초 문법, 영단어를 익힙니다. 영어 문장을 직접 쓰고 통문장으로 외웁니다.</span></li><li><b>중등 영어</b><em>내신</em><span>독해·문법·듣기·영단어를 함께 공부합니다. 수행평가와 지필평가 서술형, 학교 내신을 대비합니다.</span></li><li><b>고등 영어</b><em>내신·수능</em><span>학교 내신과 수능을 함께 준비합니다.</span></li><li><b>수학</b><em>초·중·고</em><span>학교 내신을 대비합니다. 고등부 주말반은 토·일 15:00–18:00, 시험 대비 기간에는 15:00–19:00에 수업합니다(블로그 2026.02.26). <span class="need">담당 강사·학년별 과정 확인 필요</span></span></li></ul>
+</section>
+<section class="side rule" id="exam">
+  <h2 data-reveal>시험 대비<small>학교마다 다른 시험 범위와 일정에 맞춰 준비합니다.</small></h2>
+  <div>
+    <ul class="list"><li><b>평소</b><em>정규 수업</em><span>교과 진도에 맞춰 기본기를 다집니다.</span></li><li><b>지필고사 4주 전</b><em>시험 대비</em><span>다니는 학교의 시험 범위로 수업을 바꿉니다.</span></li><li><b>시험 기간 주말</b><em>특별 운영</em><span>시험 기간에는 주말에도 수업합니다.</span></li><li><b>실전 모의고사 특강</b><em>고등</em><span>시대인재·종로·메가스터디 등 입시기관의 출제 경향을 반영한 모의고사를 풉니다(2026.12.20–2027.02.28).</span></li></ul>
+    <p class="note">학원 블로그에 학교별 시험 범위를 정리해 올립니다. 중학교는 대평중·명인중·송원중·삼일중·정천중, 고등학교는 대평고·수성고·수일고·율천고·천천고 글이 있습니다.</p>
+  </div>
+</section>
+<section class="rule" id="voice">
+  <h2 data-reveal>방문자 리뷰 키워드<small>네이버 플레이스 방문자 리뷰에서 많이 고른 항목입니다. 숫자는 그 항목을 고른 횟수입니다.</small></h2>
+  <dl class="facts voice">
+    <div><dt>맞춤 지도를 잘해줘요</dt><dd>25</dd></div>
+    <div><dt>선생님이 열정적이에요</dt><dd>25</dd></div>
+    <div><dt>수업이 체계적이에요</dt><dd>17</dd></div>
+  </dl>
+  <p class="note">2026년 12월 21일 네이버 플레이스 기준 · 방문자 리뷰 78개 · <a href="https://m.place.naver.com/place/38508519/review/visitor" target="_blank" rel="noopener">리뷰 보기</a></p>
+</section>
+<section class="side rule" id="fee">
+  <h2 data-reveal>시간표·교습비<small>교습비는 교육청에 신고한 금액입니다.</small></h2>
+  <ul class="list"><li><b>학년별 시간표</b><em><span class="need">시간표 확인 필요</span></em><span>초등·중등·고등 반별 요일과 시간, 시험 대비 기간 보충 수업, 방학 중 시간표</span></li><li><b>과정별 교습비</b><em><span class="need">교습비 게시표 확인 필요</span></em><span>과정, 월 교습시간, 월 교습비, 교재비 등 기타 경비</span></li><li><b>결제</b><em></em><span>지역화폐(카드형·모바일형), 제로페이, 네이버페이로도 결제할 수 있습니다.</span></li><li><b>교습비 반환</b><em></em><span>「학원의 설립·운영 및 과외교습에 관한 법률」의 반환 기준을 따릅니다.</span></li></ul>
+</section>
+<section class="rule" id="news">
+  <h2 data-reveal>학원 소식<small>학원 블로그에 올린 글이 이곳에도 올라옵니다.</small></h2>
+  <div style="margin-top:48px"><!--news-->
+<ul class="news"><li><a href="https://blog.naver.com/cjdtkvh55/224525286627" target="_blank" rel="noopener"><img src="blog/n/3ae6fab7bc60.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK 수학</span><strong>고등 1학년 1학기 공통수학1 범위, 개념부터 실전까지!</strong><span class="t">안녕하세요! 오늘은 예비 고1 친구들을 위해 공통수학1 파트의 핵심 개념을 소개해 볼게요. 공통수학1은 고등학교 수학의 첫 관문이에요. 중학교에서 배운 식의 계산을 바탕으로 복소수, 경우의 수, 행렬 같은 새로운 개…</span><time datetime="2026-12-21">2026년 12월 21일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224522055915" target="_blank" rel="noopener"><img src="blog/n/c5db67b852d8.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>송원중 2학년 임O리, 3연속 전교 1등 달성!</strong><span class="t">[수원 정자동 MK비젼학원] 송원중 2학년 임O리, 3연속 전교 1등 달성! 안녕하세요. MK비젼학원입니다. 오늘은 또 한 번의 기쁜 성적 소식을 전해 드립니다. MK비젼학원 영어·수학 동시 수강생인 송원중학교 2학…</span><time datetime="2026-12-18">2026년 12월 18일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224522055292" target="_blank" rel="noopener"><img src="blog/n/e9af631b9a7e.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>고등 2027 실전 모의고사 집중 특강, 수능 고득점을 향한 9번의 실전 훈련!</strong><span class="t">[수원 정자동 MK비젼학원] 2027 실전 모의고사 집중 특강 수능 고득점을 향한 9번의 실전 훈련! 안녕하세요. 학생들의 실력 향상과 성공적인 입시를 위해 함께하는 MK비젼학원입니다. 수능에서 좋은 성적을 얻기 위…</span><time datetime="2026-12-18">2026년 12월 18일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224518069945" target="_blank" rel="noopener"><img src="blog/n/d88efd3c3a26.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2027 중·고등부 윈터 특강 대개강! 겨울방학, 새 학년을 준비하는 골든타임 ⏳</strong><span class="t">[수원 정자동 MK비젼학원] 2027 중·고등부 윈터 특강 대개강! 겨울방학, 새 학년을 준비하는 골든타임 ⏳ 안녕하세요. 학생들의 실력 향상과 성장을 위해 늘 최선을 다하는 수원 정자동 MK비젼학원입니다. 어느덧…</span><time datetime="2026-12-16">2026년 12월 16일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224496246481" target="_blank" rel="noopener"><img src="blog/n/b668da086a0e.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>대평중1, 명인중1 시험 범위- to부정사와 동명사를 모두 목적어로 취하는 동사</strong><span class="t">대평중1, 명인중1 시험 범위 to부정사와 동명사를 모두 목적어로 취하는 동사 안녕하세요~ 엠케이비젼학원입니다. 영어 문법을 공부하다 보면 to부정사와 동명사(-ing)를 자주 만나게 되죠. 이번에 첫 시험을 보는…</span><time datetime="2026-11-28">2026년 11월 28일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224495019114" target="_blank" rel="noopener"><img src="blog/n/a2d0f3bdf905.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK 수학</span><strong>중학교 1학년 1학기 수학 핵심 정리: 교육과정부터 오개념, 실전개념까지</strong><span class="t">중학교 1학년 1학기 수학은 초등학교 수학에서 중학교 수학으로 넘어가는 첫 단계입니다. 음수, 문자와 식, 방정식, 좌표평면 등 새로운 개념이 등장하며, 이후 중학교 수학의 기초가 되는 중요한 내용을 학습합니다. 이…</span><time datetime="2026-11-27">2026년 11월 27일</time></a></li></ul><p class="more-links"><a href="blog/">소식 전체 보기 ›</a><a href="https://blog.naver.com/cjdtkvh55" target="_blank" rel="noopener">네이버 블로그 ›</a></p>
+<!--/news--></div>
+</section>
+<section class="side rule" id="faq">
+  <h2 data-reveal>자주 묻는 질문</h2>
+  <div class="faq"><details><summary>영어는 누가 가르치나요?</summary><p>영어 수업은 원장이 직접 맡습니다. <span class="need">원장 경력 연수 확인 필요</span></p></details><details><summary>시험 대비는 언제부터 하나요?</summary><p>중고등은 평소에 정규 수업을 하고, 학교 지필고사 4주 전부터 시험 대비 수업으로 바꿉니다.</p></details><details><summary>상담은 어떻게 받나요?</summary><p>전화로 먼저 문의해 주세요. 학생의 학년과 과목, 다니는 학교를 알려 주시면 됩니다. <span class="need">방문 상담·레벨 테스트 방법 확인 필요</span></p></details><details><summary>학원 차량을 운행하나요?</summary><p>운행합니다. <span class="need">노선·시간 확인 필요</span></p></details><details><summary>주차할 수 있나요?</summary><p>건물 주차장을 이용할 수 있습니다. 처음 30분은 무료이고, 이후 30분마다 1,500원(최대 20,000원)입니다.</p></details><details><summary>교습비는 어떻게 내나요?</summary><p>지역화폐(카드형·모바일형), 제로페이, 네이버페이로도 결제할 수 있습니다.</p></details></div>
+</section>
+<section class="dark" id="visit">
+  <p class="say" data-reveal>정자3동 행정복지센터 맞은편, 화이트쇼핑몰 5층입니다.</p>
+  <div class="ends">
+    <dl class="info">
+      <dt>주소</dt><dd>경기도 수원시 장안구 대평로 86, 화이트쇼핑몰 5층<br>지번 정자동 877-3</dd>
+      <dt>버스</dt><dd>정자3동행정복지센터·정자동중심상가 정류장 도보 1분<br>일반 30, 30-1, 61, 92-1, 98 · 직행 1009, 3003, 7780 · 마을 2-5</dd>
+      <dt>운영</dt><dd><span class="need">운영 시간 확인 필요</span></dd>
+      <dt>주차</dt><dd>건물 주차장, 처음 30분 무료, 이후 30분당 1,500원(최대 20,000원)</dd>
+      <dt>차량</dt><dd>운행 <span class="need">노선 확인 필요</span></dd>
+      <dt>편의</dt><dd>대기 공간, 휠체어로 드나들 수 있는 출입구·화장실, 장애인 주차구역</dd>
+    </dl>
+    <p class="acts"><a class="btn" href="https://map.naver.com/p/entry/place/38508519" target="_blank" rel="noopener">네이버 지도로 길찾기</a><a href="https://map.kakao.com/link/map/%EC%97%A0%EC%BC%80%EC%9D%B4%EB%B9%84%EC%A0%BC%ED%95%99%EC%9B%90,37.2959497,126.9933249" target="_blank" rel="noopener">카카오맵</a><a href="https://m.place.naver.com/place/38508519/home" target="_blank" rel="noopener">네이버 플레이스</a></p>
+  </div>
+  <figure class="map" data-wipe><a href="https://map.naver.com/p/entry/place/38508519" target="_blank" rel="noopener" aria-label="네이버 지도에서 엠케이비젼학원 위치 보기(새 창)"><img src="img/map-1200.webp" srcset="img/map-640.webp 640w, img/map-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 900px" width="1200" height="720" alt="엠케이비젼학원 주변 지도. 표시한 곳이 학원이고, 왼쪽 아래에 정자3동 행정복지센터가 있습니다" loading="lazy"><span class="pin"><b>엠케이비젼학원</b><i></i></span></a>
+    <figcaption>지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자 · 누르면 네이버 지도</figcaption></figure>
+</section>
+</main>
+<footer class="foot">
+  <a class="logo" href="#top"><img src="img/logo.png" width="116" height="91" alt="">엠케이비젼학원</a>
+  <dl>
+    <dt>대표</dt><dd><span class="need">성함 확인 필요</span></dd>
+    <dt>사업자등록번호</dt><dd>561-99-01532</dd>
+    <dt>학원 등록번호</dt><dd><span class="need">등록번호 확인 필요</span></dd>
+    <dt>교습과정</dt><dd>보통교과·보습(영어, 수학)</dd>
+    <dt>주소</dt><dd>경기도 수원시 장안구 대평로 86, 화이트쇼핑몰 5층</dd>
+    <dt>전화</dt><dd><a href="tel:0507-1483-0272">0507-1483-0272</a></dd>
+    <dt>개인정보 보호책임자</dt><dd>대표 <span class="need">성함 확인 필요</span> · 0507-1483-0272</dd>
+  </dl>
+  <p>이 홈페이지는 상담 신청서를 받지 않습니다.</p>
+  <p>사진: <a href="https://unsplash.com/photos/333oj7zFsdg" target="_blank" rel="noopener">lilartsy</a>·<a href="https://unsplash.com/photos/asviIGR3CPE" target="_blank" rel="noopener">Debby Hudson</a>, Unsplash 참고 사진(학원 사진 아님) · 로고: 엠케이비젼학원 블로그 · 지도: © OpenStreetMap 기여자</p>
+  <p class="made">제작 브랜드리움 <a href="https://brandrium.kr/" target="_blank" rel="noopener">brandrium.kr</a></p>
+</footer>
+<nav class="dock" aria-label="빠른 연락"><div class="bar"><a href="#visit">오시는 길</a><a href="tel:0507-1483-0272">전화 상담</a></div></nav>
+<script>
+/* 브랜드리움 고급형 틀 — 움직임 (2026-12-21). 생성기가 </body> 바로 앞 <script>에 그대로 넣는다(premium.py의 script()).
+   하는 일 세 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
+   ③ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
+   움직임 줄이기: CSS가 처음부터 다 보이게 둔다. 스크롤 따라 사진 움직이기는 휴대폰에서 버벅여 뺐다(대표 12-21). */
+(() => {
+  // 제목 줄마다 0.12초, 같은 구역 안 덩어리마다 0.1초 차례(--i)
+  document.querySelectorAll('.hero .line > span').forEach((s, i) => s.style.setProperty('--i', i));
+  const els = [...document.querySelectorAll('[data-reveal],[data-wipe]')], n = new Map();
+  els.forEach(el => { const s = el.closest('section,header,footer') || document.body, i = n.get(s) || 0; n.set(s, i + 1); el.style.setProperty('--i', i); });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.bar');
+  if (hero && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('show', e.intersectionRatio < .15), { threshold: [0, .15] }).observe(hero);
+  else if (bar) bar.classList.add('show');
+
+})();
+</script>
+</body>
+</html>
