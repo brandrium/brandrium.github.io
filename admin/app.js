@@ -693,7 +693,7 @@ function bindList(kind) {
 }
 
 /* ---------- 소식(업체 정식 사이트 글, 12-14 · 블록식 글쓰기 12-15) ---------- */
-// 업체 사이트가 3시간마다 서버에서 읽어 '소식' 칸·글 페이지를 만든다(사이트 쪽 tools/site-blog-update.py). 글 형식 약속은 SKILL '정식 사이트 소식'
+// 업체 사이트가 하루 한 번(새벽 5시쯤) 서버에서 읽어 '소식' 칸·글 페이지를 만든다(사이트 쪽 tools/site-blog-update.py). 글 형식 약속은 SKILL '정식 사이트 소식'
 // 화면에서는 글·소제목·사진 칸을 위에서 아래로 쌓고(네이버 블로그처럼), 저장할 때만 약속된 본문(빈 줄 = 문단, '## ' = 소제목, 한 줄 [사진N] = 사진)으로 바꾼다
 const POST_PHOTOS = 20; // 서버 savePost_·사이트 update.py와 같은 수
 const postsOf = site => (S.data.posts || []).filter(p => p.site === site);
@@ -758,7 +758,7 @@ function vPosts() {
   const key = qs().get('edit'), d = key && postDraft(site, key);
   if (d) return vPostEdit(d);
   const list = postsOf(site), sr = p => `<span class="sr"> (${esc(p.title)})</span>`;
-  return `<div class="top"><div><h1>소식</h1><p class="hint">업체 사이트의 '소식' 칸에 나오는 글이에요. 저장한 글은 3시간 안에 사이트에 올라가요. 네이버 블로그를 연결한 사이트는 블로그 글도 함께 나와요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
+  return `<div class="top"><div><h1>소식</h1><p class="hint">업체 사이트의 '소식' 칸에 나오는 글이에요. 저장한 글은 하루 안에 사이트에 올라가요. 네이버 블로그를 연결한 사이트는 블로그 글도 함께 나와요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
   <section class="panel"><div class="row" style="margin-bottom:12px"><a class="btn pri" href="${esc(postHref(site, 'new'))}">새 글 쓰기</a><span class="muted" role="status">${list.length ? `글 ${list.length}개` : ''}</span></div>
   ${list.length ? `<ul class="plist">${list.map(p => `<li><span class="muted nw">${esc(p.date)}</span><span class="pt">${esc(p.title)}</span>${p.show ? '' : '<span class="pill">숨김</span>'}
     <span class="row"><a class="btn sm" href="${esc(postHref(site, p.id))}">고치기${sr(p)}</a><button class="btn sm" type="button" data-pact="show" data-id="${esc(p.id)}">${p.show ? '숨기기' : '공개하기'}${sr(p)}</button><button class="btn sm" type="button" data-pact="del" data-id="${esc(p.id)}">지우기${sr(p)}</button></span></li>`).join('')}</ul>` : `<p class="muted">아직 쓴 글이 없어요. '새 글 쓰기'를 눌러 첫 글을 써 보세요.</p>`}
@@ -776,7 +776,7 @@ function vPostEdit(d) {
     if (b.t === 'h') return `<div ${on}><input class="bh" type="text" data-b="${i}" value="${esc(b.v)}" maxlength="60" placeholder="소제목" aria-label="${k}: 소제목">${tools}</div>`;
     return `<div ${on}><textarea data-b="${i}" rows="1" maxlength="20000" placeholder="${esc(b.ph || (i ? '이어서 적어 주세요' : '내용을 적어 주세요'))}" aria-label="${k}: 글">${esc(b.v)}</textarea>${tools}</div>`;
   };
-  return `<div class="top"><div><h1>${d.id ? '글 고치기' : '새 글 쓰기'}</h1><p class="hint">${esc(siteName(d.site))} 사이트의 '소식'에 올라가요. 저장하면 3시간 안에 사이트에 반영돼요.</p></div><div class="row"><button class="btn" type="button" id="postcancel">목록으로</button></div></div>
+  return `<div class="top"><div><h1>${d.id ? '글 고치기' : '새 글 쓰기'}</h1><p class="hint">${esc(siteName(d.site))} 사이트의 '소식'에 올라가요. 저장하면 하루 안에 사이트에 반영돼요.</p></div><div class="row"><button class="btn" type="button" id="postcancel">목록으로</button></div></div>
   <section class="panel" id="postedit">
   ${d.saved ? `<div class="ok row" style="margin-bottom:14px">이 기기에 저장하지 않고 남은 글이 있어요(${esc(when)}).<button class="btn sm" type="button" data-draft="load">이어 쓰기</button><button class="btn sm" type="button" data-draft="drop">버리기</button></div>` : ''}
   ${tpls.length ? `<div class="row" style="margin-bottom:14px"><span class="muted">틀로 시작하기</span>${tpls.map((t, j) => `<button class="btn" type="button" data-tpl="${j}">${esc(t[0])}</button>`).join('')}</div>` : ''}
@@ -791,11 +791,11 @@ function bindPosts() {
   const site = storeSite(), err = t => { const m = $('#posterr'); if (m) m.textContent = t; };
   $$('[data-pact]').forEach(b => b.addEventListener('click', async () => {
     const p = postsOf(site).find(x => x.id === b.dataset.id), del = b.dataset.pact === 'del';
-    if (!p || (del && !confirm(`'${p.title}' 글을 지울까요? 되돌릴 수 없고, 사이트에서도 3시간 안에 사라져요.`))) return;
+    if (!p || (del && !confirm(`'${p.title}' 글을 지울까요? 되돌릴 수 없고, 사이트에서도 하루 안에 사라져요.`))) return;
     b.disabled = true;
     try {
-      if (del) { await API.delPost(site, p.id); S.data.posts = S.data.posts.filter(x => x !== p); toast('지웠어요', '사이트에서는 3시간 안에 사라져요.'); }
-      else { const show = !p.show; await API.savePost(site, { id: p.id, title: p.title, date: p.date, body: p.body, photos: p.photos, show }); p.show = show; toast(show ? '공개했어요' : '숨겼어요', '사이트에는 3시간 안에 반영돼요.'); }
+      if (del) { await API.delPost(site, p.id); S.data.posts = S.data.posts.filter(x => x !== p); toast('지웠어요', '사이트에서는 하루 안에 사라져요.'); }
+      else { const show = !p.show; await API.savePost(site, { id: p.id, title: p.title, date: p.date, body: p.body, photos: p.photos, show }); p.show = show; toast(show ? '공개했어요' : '숨겼어요', '사이트에는 하루 안에 반영돼요.'); }
       render(); refresh();
     } catch (er) { b.disabled = false; err(errMsg(er)); }
   }));
@@ -894,7 +894,7 @@ function bindPosts() {
       const id = await saving(btn, () => API.savePost(d.site, post));
       LS.del(key);
       S.data.posts = (S.data.posts || []).filter(x => !(x.site === d.site && x.id === id)).concat([{ site: d.site, ...post, id }]).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-      S.postDraft = null; toast('저장했어요', '사이트에는 3시간 안에 올라가요.'); go('posts', { site: d.site }); refresh();
+      S.postDraft = null; toast('저장했어요', '사이트에는 하루 안에 올라가요.'); go('posts', { site: d.site }); refresh();
     } catch (er) {
       err(errMsg(er));
       const f = { title: 'title', date: 'date' }[er.message]; if (f) $(`[data-p=${f}]`).focus();
