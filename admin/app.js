@@ -57,14 +57,16 @@ function stats(ids, r) {
   const leads = S.data.leads.filter(l => ids.includes(l.site) && inR(kday(l.ts)));
   const ads = S.data.ads.filter(a => ids.includes(a.site) && inR(a.d));
   const sum = (arr, k) => arr.reduce((a, x) => a + (+x[k] || 0), 0);
-  const has = st => leads.filter(l => st.includes(l.status)).length;
+  // 같은 사람(같은 사이트·같은 번호)이 여러 번 보낸 문의는 한 사람으로 센다: 가온밀면 간편 상담 → 자세한 신청서(12-22 점검). 파기돼 번호가 빈 건은 한 건씩
+  const people = arr => new Set(arr.map(l => (l.phone ? l.site + '|' + l.phone : l.id))).size;
+  const has = st => people(leads.filter(l => st.includes(l.status)));
   return {
     view: sum(daily, 'view'), uv: sum(daily, 'uv'), start: sum(daily, 'start'), call: sum(daily, 'call'), kakao: sum(daily, 'kakao'),
     mobile: daily.reduce((a, x) => a + (x.dev ? x.dev.m : 0), 0),
-    leads: leads.length, cost: sum(ads, 'cost'), imp: sum(ads, 'imp'), clk: sum(ads, 'clk'),
+    leads: people(leads), cost: sum(ads, 'cost'), imp: sum(ads, 'imp'), clk: sum(ads, 'clk'),
     rankW: ads.reduce((a, x) => a + (+x.rank || 0) * (+x.imp || 0), 0),
     talk: has(['contacted', 'meeting', 'contract', 'open']), meet: has(['meeting', 'contract', 'open']), contract: has(['contract', 'open']), open: has(['open']),
-    adLeads: leads.filter(l => l.src === 'ad').length, daily, list: leads, ads
+    adLeads: people(leads.filter(l => l.src === 'ad')), daily, list: leads, ads
   };
 }
 const perDay = (st, r, k) => r.days.map(d => st.daily.filter(x => x.d === d).reduce((a, x) => a + (+x[k] || 0), 0));
