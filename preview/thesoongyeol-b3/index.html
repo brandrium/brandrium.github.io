@@ -71,7 +71,7 @@
 /* ── 바탕 ── */
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.75 var(--text); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }   /* width·height 속성이 있으면 그 높이가 남아 사진이 늘어난다(수원점 12-21) */
 a { color: inherit; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .draft { height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--ink); color: var(--paper); font-size: var(--t-small); line-height: 30px; text-align: center; padding: 0 12px; }
@@ -93,7 +93,7 @@ body:has(> .draft) { --draft-h: 30px; }   /* 안내 띠가 있으면 첫 화면�
 .top nav a:not(.btn) { text-decoration: none; opacity: .86; }
 .top nav a:hover { opacity: 1; }
 .hero-pic { display: block; position: relative; overflow: hidden; }
-.hero-pic img { position: absolute; left: 0; top: -12%; width: 100%; height: 112%; object-fit: cover; }   /* 위 12%는 따라오기 여유 */
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero h1 { font: var(--display-w) var(--t-hero)/var(--hero-lh) var(--display); letter-spacing: var(--hero-ls); }
 .line { display: block; overflow: hidden; padding-bottom: .06em; }
 .line > span { display: block; text-wrap: balance; }
@@ -193,10 +193,9 @@ footer { padding: 40px var(--pad) 120px; font-size: var(--t-small); color: var(-
   .ready .hero-foot, .ready .hero .top { opacity: 1; }
   .js [data-reveal] { clip-path: inset(100% 0 0 0); transform: translateY(.3em); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
   .js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) calc(var(--i, 0) * .1s); }
-  .js [data-wipe] img { transform: scale(1.08); transition: transform 1s var(--ease); }
   .js [data-reveal].in { clip-path: inset(-.5em); transform: none; }   /* 글자 아랫부분이 잘리지 않게 바깥으로 여유 */
   .js [data-wipe].in { clip-path: inset(0); }
-  .js [data-wipe].in img { transform: none; }
+  /* 구역 사진 확대(scale)·스크롤 따라 사진 움직이기는 넣지 않는다: 휴대폰에서 버벅이고 튕김(대표 12-21) */
   .btn { transition: opacity .2s var(--ease); }
   .bar { transition: transform .25s var(--ease-out); }
   .bar.show { transition: transform .4s var(--ease); }
@@ -422,11 +421,10 @@ footer .terms li+li{margin-top:6px}
 <nav class="bar" aria-label="예약 바로가기"><a href="#contact">상담 신청</a><a class="" href="https://m.booking.naver.com/booking/13/bizes/1807646" target="_blank" rel="noopener">네이버로 예약하기</a></nav>
 <script>
 /* 브랜드리움 고급형 틀 — 움직임 (2026-12-21). 생성기가 </body> 바로 앞 <script>에 그대로 넣는다(premium.py의 script()).
-   하는 일 네 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
-   ③ 첫 화면 사진만 스크롤을 조금 늦게 따라옴 ④ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
-   움직임 줄이기: CSS가 처음부터 다 보이게 두고, 여기서는 사진 따라오기만 끈다. */
+   하는 일 세 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
+   ③ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
+   움직임 줄이기: CSS가 처음부터 다 보이게 둔다. 스크롤 따라 사진 움직이기는 휴대폰에서 버벅여 뺐다(대표 12-21). */
 (() => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 제목 줄마다 0.12초, 같은 구역 안 덩어리마다 0.1초 차례(--i)
   document.querySelectorAll('.hero .line > span').forEach((s, i) => s.style.setProperty('--i', i));
   const els = [...document.querySelectorAll('[data-reveal],[data-wipe]')], n = new Map();
@@ -442,12 +440,6 @@ footer .terms li+li{margin-top:6px}
   if (hero && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('show', e.intersectionRatio < .15), { threshold: [0, .15] }).observe(hero);
   else if (bar) bar.classList.add('show');
 
-  const img = hero && hero.querySelector('.hero-pic img');
-  if (img && !still) {
-    let t = 0;
-    const move = () => { t = 0; const r = img.parentElement.getBoundingClientRect(), p = Math.min(Math.max(-r.top / r.height, 0), 1); img.style.translate = `0 ${(p * r.height * .12).toFixed(1)}px`; };
-    addEventListener('scroll', () => { t ||= requestAnimationFrame(move); }, { passive: true });
-  }
 })();
 </script>
 <script>{
