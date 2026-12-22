@@ -95,8 +95,9 @@ h3{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.02em;font-w
 .hero .btn:hover{background:#fff;border-color:#fff}
 .hero .tlink{color:var(--on-deep);background-image:linear-gradient(var(--aqua),var(--aqua))}
 .hcond{margin-top:18px;font-size:14px;color:var(--on-deep2)}
-/* 휴대폰: 검은 테두리 + 위 가운데 카메라 자리, 세 대 모두 잘리지 않게(대표 12-21 "핸드폰 테두리가 초록색이라 이상한데", "밑에가 어색하게 잘리는데") */
-.phones{--pw:clamp(150px,16vw,250px);position:relative;align-self:center;justify-self:center;display:flex;align-items:flex-end;padding:56px 0 64px}
+/* 휴대폰: 검은 테두리 + 위 가운데 카메라 자리, 세 대 모두 잘리지 않게(대표 12-21 "핸드폰 테두리가 초록색이라 이상한데", "밑에가 어색하게 잘리는데") 
+   넓은 화면(1440px 이상)에서 휴대폰 세 대가 오른쪽 칸보다 넓어 가운데 정렬이면 제목·설명 글 위로 넘침 → 왼쪽을 칸 시작에 맞추고 오른쪽 여백으로 넘기게(대표 12-22 "이거는 왜이래") */
+.phones{--pw:clamp(150px,16vw,250px);position:relative;align-self:center;justify-self:start;display:flex;align-items:flex-end;padding:56px 0 64px}
 .ph{position:relative;margin:0;width:var(--pw);flex:none;border-radius:calc(var(--pw) * .17);border:calc(var(--pw) * .035) solid #121416;overflow:hidden;background:#121416;box-shadow:0 0 0 1px rgb(255 255 255 / .16),0 40px 80px -24px rgb(0 0 0 / .6)}
 .ph::after{content:"";position:absolute;top:calc(var(--pw) * .028);left:50%;width:calc(var(--pw) * .28);height:calc(var(--pw) * .08);transform:translateX(-50%);border-radius:99px;background:#000}
 .ph img{display:block;width:100%;height:auto}
@@ -348,7 +349,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
   .why,.rep,.screen,.ap,.fit{grid-template-columns:minmax(0,1fr)}
   .hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px}
   .hcopy{padding:24px 0 0}
-  .phones{--pw:min(30vw,200px);padding:44px 0 56px}
+  .phones{--pw:min(30vw,200px);padding:44px 0 56px;justify-self:center}
   .hcap{right:0;text-align:center}
   .why h2{position:static}
   .egrid{grid-template-columns:minmax(0,1fr)}
