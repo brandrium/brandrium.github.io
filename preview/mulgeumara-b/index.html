@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko" data-gyeol="solid">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[시안] B안 검은 돌판 · 물금아라돌짜장 | 양산 물금 돌짜장 중식당">
+<meta property="og:description" content="브랜드리움이 대표님 확인용으로 만든 시안이며 공식 페이지가 아닙니다. 양산 물금 중식당 물금아라돌짜장. 주문 즉시 돌판에서 조리하는 돌짜장, 브레이크 타임 없이 매일 10:30~21:00, 주차 약 10대, 단체회식 예약.">
+<meta property="og:url" content="https://brandrium.kr/preview/mulgeumara-b/">
+<meta property="og:image" content="https://brandrium.kr/preview/mulgeumara-b/og-1deb4eb5.jpg">
+<meta property="og:image:alt" content="B안 검은 돌판 · 물금아라돌짜장 | 양산 물금 돌짜장 중식당 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B안 검은 돌판 · 물금아라돌짜장 | 양산 물금 돌짜장 중식당</title>
+<meta name="description" content="양산 물금 중식당 물금아라돌짜장. 주문 즉시 돌판에서 조리하는 돌짜장, 브레이크 타임 없이 매일 10:30~21:00, 주차 약 10대, 단체회식 예약.">
+<link rel="canonical" href="https://brandrium.kr/preview/mulgeumara-b/">
+<meta name="theme-color" content="#EDECE8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 브랜드리움 고급형 틀 — 기본 CSS (2026-12-21)
+   생성기가 이 파일을 <style> 안에 그대로 넣는다(premium.py의 head()). 외부 라이브러리 없음.
+   <html data-gyeol="quiet|solid|warm"> 로 결을 고르고, 업체 색은 이 CSS 뒤에 :root{--paper;--ink;--accent}만 덮어쓴다.
+   첫 화면 배치는 <header class="hero" data-hero="full|split|stack">. 규칙: .claude/skills/franchise-site/premium.md */
+
+/* ── 공통 값 ── */
+:root {
+  --text: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.05, .7, .1, 1);       /* 들어올 때(감속) */
+  --ease-out: cubic-bezier(.3, 0, .8, .15);   /* 나갈 때 */
+  --pad: clamp(20px, 5vw, 72px);           /* 화면 가장자리 여백 */
+  --gap: clamp(40px, 7vw, 120px);          /* 두 칸 사이 */
+  --sec: clamp(96px, 12vw, 160px);         /* 구역 위아래 여백(조사: 휴대폰 96·PC 160 안팎) */
+  --radius: 0px;
+  /* 글씨 크기 6단: 휴대폰(360px) 비율 1.2 → PC(1440px) 1.25로 한 단씩(조사 1장 3번). 이 밖의 크기는 쓰지 않는다 */
+  --t-small: clamp(13.3px, 0.828rem + 0.025vw, 13.6px);   /* -1단 */
+  --t-body: clamp(16px, 0.979rem + 0.093vw, 17px);        /* 0단 */
+  --t-lead: clamp(19.2px, 1.157rem + 0.190vw, 21.2px);    /* 1단 */
+  --t-h3: clamp(23px, 1.367rem + 0.326vw, 26.6px);        /* 2단 */
+  --t-h2: clamp(27.6px, 1.439rem + 1.283vw, 41.5px);      /* 휴대폰 3단 → PC 4단(휴대폰에서 큰 문장이 4줄 넘지 않게) */
+  --t-hero: clamp(39.8px, 1.629rem + 3.819vw, 81.1px);    /* 첫 화면 제목만 단을 건너뜀: 휴대폰 5단 → PC 7단 */
+}
+/* ── 결: 글꼴 짝·색 3개·제목 굵기 ── */
+[data-gyeol="quiet"] {   /* 고요한 명조형: 뷰티·에스테틱·학원 / 첫 화면 full */
+  --paper: #ECE8E3; --ink: #2A2421; --accent: #6E5442;
+  --display: 'Noto Serif KR', serif; --display-w: 300; --display-w2: 400;
+  --hero-lh: 1.22; --hero-ls: -0.03em;
+}
+[data-gyeol="solid"] {   /* 단단한 고딕형: 수리·시공·휴대폰 / 첫 화면 split */
+  --paper: #EDEEEC; --ink: #16191B; --accent: #3E6A86;
+  --display: var(--text); --display-w: 600; --display-w2: 600;
+  --hero-lh: 1.16; --hero-ls: -0.03em;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+[data-gyeol="warm"] {    /* 따뜻한 식당형: 음식점·카페 / 첫 화면 stack */
+  --paper: #F4EEE4; --ink: #2A211C; --accent: #A2472A;
+  --display: 'Gowun Batang', serif; --display-w: 400; --display-w2: 700;
+  --hero-lh: 1.3; --hero-ls: -0.02em; --radius: 999px;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+/* 세 색에서 만드는 보조색(바탕 위 대비 5:1 이상) */
+:root { --soft: color-mix(in srgb, var(--ink) 72%, var(--paper)); --line: color-mix(in srgb, var(--ink) 16%, transparent); --on-photo: #F6F1EA; }
+
+/* ── 바탕 ── */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.75 var(--text); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }   /* width·height 속성이 있으면 그 높이가 남아 사진이 늘어난다(수원점 12-21) */
+a { color: inherit; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+.draft { height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--ink); color: var(--paper); font-size: var(--t-small); line-height: 30px; text-align: center; padding: 0 12px; }
+body:has(> .draft) { --draft-h: 30px; }   /* 안내 띠가 있으면 첫 화면을 그만큼 줄인다 */
+.need { background: #CFE0F5; color: #1E3550; padding: 1px 6px; font-size: var(--t-small); }   /* 업체 확인 필요(파란 메모) */
+
+/* ── 단추: 첫 화면 2개, 하단 막대 2개까지 ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; font: 500 var(--t-body)/1.2 var(--text); letter-spacing: -0.01em; padding: 16px 30px; border-radius: var(--radius); background: var(--ink); color: var(--paper); }   /* 누르는 곳 44px 이상(조사 7장) */
+.btn:hover { opacity: .86; }
+.btn.light { background: var(--paper); color: var(--ink); }
+.btn.line { background: none; color: inherit; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); padding: 8px 18px; font-size: var(--t-small); }
+
+/* ── 첫 화면 ── */
+.hero { position: relative; min-height: calc(100svh - var(--draft-h, 0px)); min-height: max(calc(100svh - var(--draft-h, 0px)), 520px); overflow: hidden; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px; }
+.logo { display: block; text-decoration: none; font: var(--display-w2) var(--t-lead)/1 var(--display); letter-spacing: -0.02em; }
+.logo img { height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: var(--t-small); }
+.top nav a:not(.btn) { text-decoration: none; opacity: .86; }
+.top nav a:hover { opacity: 1; }
+.hero-pic { display: block; position: relative; overflow: hidden; }
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { font: var(--display-w) var(--t-hero)/var(--hero-lh) var(--display); letter-spacing: var(--hero-ls); }
+.line { display: block; overflow: hidden; padding-bottom: .06em; }
+.line > span { display: block; text-wrap: balance; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+.hero-foot p { max-width: 30em; opacity: .9; }
+
+/* full: 사진 한 장이 화면 가득, 글은 왼쪽 아래 (quiet) */
+.hero[data-hero="full"] { display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-photo); }
+.hero[data-hero="full"] .hero-pic { position: absolute; inset: 0; }
+.hero[data-hero="full"] .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 40%, transparent) 0%, transparent 22%, transparent 38%, color-mix(in srgb, var(--ink) 40%, transparent) 62%, color-mix(in srgb, var(--ink) 80%, transparent) 100%); }
+.hero[data-hero="full"] .hero-text { position: relative; z-index: 5; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+
+/* split: 왼쪽 먹색 판에 글, 오른쪽 사진이 위아래 끝까지 (solid) */
+.hero[data-hero="split"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
+.hero[data-hero="split"] .top { color: var(--on-photo); }
+.hero[data-hero="split"] .hero-pic { grid-area: 1 / 2; }
+.hero[data-hero="split"] .hero-pic::after { content: ''; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent), transparent); }
+.hero[data-hero="split"] .hero-text { grid-area: 1 / 1; align-self: end; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+.hero[data-hero="split"] .hero-foot { display: block; }
+.hero[data-hero="split"] .hero-foot .btn { margin-top: 32px; }
+
+/* stack: 종이 위 가운데 제목, 아래로 사진이 가로 끝까지 (warm) */
+.hero[data-hero="stack"] { display: flex; flex-direction: column; color: var(--ink); }
+.hero[data-hero="stack"] .top { position: relative; }
+.hero[data-hero="stack"] .hero-text { padding: clamp(8px, 3vh, 40px) var(--pad) clamp(32px, 6vh, 64px); text-align: center; }
+.hero[data-hero="stack"] .hero-foot { flex-direction: column; align-items: center; gap: 24px; margin-top: 22px; }
+.hero[data-hero="stack"] .hero-pic { flex: 1; min-height: 42svh; }
+
+/* ── 구역 ── */
+section { padding: var(--sec) max(var(--pad), calc((100% - 1320px) / 2)); }
+h2 { font: var(--display-w) var(--t-h2)/1.3 var(--display); letter-spacing: -0.03em; }
+h2 small { display: block; margin-top: 16px; font: 400 var(--t-body)/1.7 var(--text); letter-spacing: -0.01em; color: var(--soft); }
+.say { font: var(--display-w) var(--t-h2)/1.5 var(--display); letter-spacing: -0.025em; max-width: 14em; }
+h2, .say { text-wrap: balance; }
+.muted { color: var(--soft); }
+.lead { font-size: var(--t-lead); max-width: 30em; }
+.rule { border-top: 1px solid var(--line); }
+/* 두 칸: 글 + 사진(.cols), 고정 제목 + 목록(.side) */
+.cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: end; }
+.side { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); }
+.side > :first-child { position: sticky; top: 80px; align-self: start; }
+/* 짧은 사실 3칸 */
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 48px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--t-small); color: var(--soft); }
+.facts dd { font: var(--display-w2) var(--t-h3)/1.4 var(--display); letter-spacing: -0.02em; }
+/* 이름·값·설명 목록(프로그램·메뉴·시공 종류) */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; }
+.list b { font: var(--display-w2) var(--t-h3)/1.35 var(--display); letter-spacing: -0.02em; }
+.list em { font-style: normal; color: var(--accent); align-self: center; white-space: nowrap; }
+.list span { grid-column: 1 / -1; color: var(--soft); }
+/* 사진: 세로 4:5 한 장(.photo), 크기가 다른 두 장(.pair) */
+.photo { overflow: hidden; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo figcaption { margin-top: 14px; font-size: var(--t-small); color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.pair > :nth-child(2) { margin-top: clamp(80px, 14vw, 200px); }
+/* 어두운 구역(예약·오시는 길) */
+.dark { background: var(--ink); color: var(--paper); --soft: color-mix(in srgb, var(--paper) 64%, var(--ink)); --line: color-mix(in srgb, var(--paper) 20%, transparent); }
+.dark .btn { background: var(--paper); color: var(--ink); }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; }
+.info dt { color: var(--soft); }
+.ends { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: end; justify-content: space-between; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+footer { padding: 40px var(--pad) 120px; font-size: var(--t-small); color: var(--soft); }
+
+/* ── 휴대폰 ── */
+.bar { display: none; }
+@media (max-width: 860px) {
+  .top nav a:not(.btn) { display: none; }
+  .logo img { height: 24px; }
+  .hero-foot .btn { display: none; }   /* 휴대폰 첫 화면 단추는 머리의 하나만, 지나면 하단 막대 */
+  .hero[data-hero="split"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56svh auto; }
+  .hero[data-hero="split"] .hero-pic { grid-area: 1 / 1; }
+  .hero[data-hero="split"] .hero-text { grid-area: 2 / 1; align-self: start; padding: 36px var(--pad) 48px; }
+  .cols, .side, .pair { grid-template-columns: minmax(0, 1fr); }
+  .side > :first-child { position: static; }
+  .pair > :nth-child(2) { margin-top: 0; width: 72%; margin-left: auto; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; }
+  .facts dd { font-size: var(--t-body); }   /* 세 칸 폭에서 '매일 10–22시'가 갈라지지 않게 */
+  .bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; position: fixed; z-index: 40; inset: auto 0 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); }
+  .bar.show { transform: none; }
+  .bar a { text-align: center; text-decoration: none; padding: 14px 0; font-weight: 500; border: 1px solid var(--ink); border-radius: var(--radius); }
+  .bar a:last-child { background: var(--ink); color: var(--paper); }
+}
+
+/* ── 움직임 3가지만, 움직임 줄이기를 켜지 않은 사람에게만 (조사 6·7장) ──
+   ① 첫 화면 등장 1번 ② 구역 제목이 아래에서 열림(data-reveal) ③ 사진이 아래에서 열림(data-wipe).
+   본문 문단·목록·숫자에는 붙이지 않는다. 시간: 큰 연출 0.7~1초, 화면 요소 0.2~0.4초. 곡선: 들어올 때 --ease, 나갈 때 --ease-out */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* 첫 화면 사진만 1.8초로 천천히 제자리(조사 6장 '아주 천천히 확대'는 관찰뿐, 수치는 우리 시작값) */
+  .js .hero-pic img { transform: scale(1.08); transition: transform 1.8s var(--ease); will-change: transform; }
+  .js .line > span { transform: translateY(105%); transition: transform 1s var(--ease) calc(.2s + var(--i, 0) * .12s); }
+  .js .hero-foot, .js .hero .top { opacity: 0; transition: opacity .8s var(--ease) .7s; }
+  .ready .hero-pic img, .ready .line > span { transform: none; }
+  .ready .hero-foot, .ready .hero .top { opacity: 1; }
+  .js [data-reveal] { clip-path: inset(100% 0 0 0); transform: translateY(.3em); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
+  .js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) calc(var(--i, 0) * .1s); }
+  .js [data-reveal].in { clip-path: inset(-.5em); transform: none; }   /* 글자 아랫부분이 잘리지 않게 바깥으로 여유 */
+  .js [data-wipe].in { clip-path: inset(0); }
+  /* 구역 사진 확대(scale)·스크롤 따라 사진 움직이기는 넣지 않는다: 휴대폰에서 버벅이고 튕김(대표 12-21) */
+  .btn { transition: opacity .2s var(--ease); }
+  .bar { transition: transform .25s var(--ease-out); }
+  .bar.show { transition: transform .4s var(--ease); }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<style>:root{--paper:#EDECE8;--ink:#19181A;--accent:#A03A22}
+button{font:inherit}
+.mt{margin-top:32px}
+.need{white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--paper)}
+section:not(.dark)+section:not(.dark):not(.rule){padding-top:calc(var(--sec) * .4)}
+.photo.wide img{aspect-ratio:3/2}
+.svc{align-items:center}
+.hero-foot p{text-wrap:balance}
+.photo img,.map img{height:auto}
+.say+.pair,.side+.pair,h2+.groups{margin-top:64px}
+.now{display:flex;align-items:center;gap:10px;font-size:var(--t-small)}
+.now i{width:8px;height:8px;border-radius:50%;background:#4F9A6A}
+.now.off i{background:currentColor;opacity:.5}
+/* 메뉴: 이름과 인원(가격 없음) */
+.grp+.grp{margin-top:56px}
+.grp h3{font:500 var(--t-small)/1.6 var(--text);color:var(--accent);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.menu b{font:var(--display-w2) var(--t-h3)/1.35 var(--display);letter-spacing:-.02em}
+.menu em{font-style:normal;color:var(--accent);white-space:nowrap;font-size:var(--t-small)}
+.extra{margin-top:28px;font-size:var(--t-small);color:var(--soft)}
+.board .groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.board .grp+.grp{margin-top:0}
+.board .menu b{font-size:var(--t-lead)}
+/* 리뷰 */
+.tags{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tags li{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:var(--t-small)}
+.tags b{font-weight:500}
+.tags span{color:var(--accent);margin-left:6px;font-variant-numeric:tabular-nums}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:var(--t-small);color:var(--soft)}
+/* 자주 묻는 질문 */
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--accent);font-size:var(--t-lead);line-height:1}
+.faq details[open] summary::after{content:'\2212'}
+.faq p{max-width:36em;padding:0 0 24px;color:var(--soft)}
+/* 오시는 길 */
+.visit{align-items:center}
+.map{position:relative;display:block}
+.map img{width:100%;aspect-ratio:5/3;object-fit:cover;filter:grayscale(1) contrast(.92)}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin b{padding:6px 12px;background:var(--ink);color:var(--paper);font-size:var(--t-small);font-weight:500;white-space:nowrap}
+.pin i{width:1px;height:16px;background:var(--ink)}
+.osm{margin-top:10px;font-size:var(--t-small);color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btns .btn.line{padding:16px 30px;font-size:var(--t-body)}
+footer p+p{margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.links a{display:inline-flex;align-items:center;min-height:32px}
+[data-gyeol="warm"] .photo:not(.wide) img{border-radius:999px 999px 0 0}
+/* 반반 첫 화면은 판이 좁아 제목을 한 단 작게, 사진 가득 첫 화면은 글 아래를 조금 더 어둡게(밝은 음식 사진) */
+.hero[data-hero="split"]{--t-hero:clamp(33.2px, 1.414rem + 2.933vw, 64.8px)}
+.hero[data-hero="full"] .hero-pic::after{background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 78%, transparent) 0%, color-mix(in srgb, var(--ink) 35%, transparent) 14%, transparent 30%, color-mix(in srgb, var(--ink) 60%, transparent) 58%, color-mix(in srgb, var(--ink) 88%, transparent) 100%)}
+@media (max-width: 1100px) { .board .groups{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width: 860px) { .board .groups{grid-template-columns:minmax(0,1fr)} }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Restaurant", "@id": "https://brandrium.kr/preview/mulgeumara-b/#restaurant", "name": "물금아라돌짜장", "url": "https://brandrium.kr/preview/mulgeumara-b/", "image": "https://brandrium.kr/preview/mulgeumara-b/og.jpg", "telephone": "0507-1391-4755", "address": {"@type": "PostalAddress", "streetAddress": "버들3길 10 1층", "addressLocality": "양산시 물금읍", "addressRegion": "경상남도", "addressCountry": "KR"}, "geo": {"@type": "GeoCoordinates", "latitude": 35.3083274, "longitude": 128.9887326}, "hasMap": "https://map.naver.com/p/entry/place/1774322595", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:30", "closes": "21:00"}], "servesCuisine": ["중식", "돌짜장", "짬뽕"], "acceptsReservations": true, "sameAs": ["https://m.place.naver.com/restaurant/1774322595/home"], "hasMenu": {"@type": "Menu", "hasMenuSection": [{"@type": "MenuSection", "name": "돌짜장", "hasMenuItem": [{"@type": "MenuItem", "name": "혼자서도 돌짜장"}, {"@type": "MenuItem", "name": "돌짜장 (중)"}, {"@type": "MenuItem", "name": "돌짜장 (큰중)"}, {"@type": "MenuItem", "name": "돌짜장 (대)"}]}, {"@type": "MenuSection", "name": "돌짬뽕 · 짬뽕", "hasMenuItem": [{"@type": "MenuItem", "name": "명품 돌짬뽕 (중)"}, {"@type": "MenuItem", "name": "돌짬뽕 (대)"}, {"@type": "MenuItem", "name": "프리미엄 해물짬뽕"}]}, {"@type": "MenuSection", "name": "세트", "hasMenuItem": [{"@type": "MenuItem", "name": "돌짜장 + 탕수육"}, {"@type": "MenuItem", "name": "돌짬뽕 + 탕수육"}]}, {"@type": "MenuSection", "name": "요리 · 곁들임", "hasMenuItem": [{"@type": "MenuItem", "name": "정통 등심 탕수육"}, {"@type": "MenuItem", "name": "특선 깐풍기"}, {"@type": "MenuItem", "name": "스페셜 유린기"}, {"@type": "MenuItem", "name": "프리미엄 멘보샤"}, {"@type": "MenuItem", "name": "바삭 정통 군만두"}, {"@type": "MenuItem", "name": "따끈한 꽃빵"}]}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "브레이크 타임이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "없습니다. 매일 10:30–21:00, 쉬는 시간 없이 운영하며 라스트오더는 20:00입니다."}}, {"@type": "Question", "name": "주차할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 약 10대까지 주차할 수 있습니다."}}, {"@type": "Question", "name": "예약할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 예약을 받습니다. 가족모임·직장 회식·단체회식은 전화(0507-1391-4755)로 문의해 주세요."}}, {"@type": "Question", "name": "혼자 가도 돌짜장을 먹을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 1인용 메뉴 '혼자서도 돌짜장'이 있습니다."}}, {"@type": "Question", "name": "돌짜장은 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "주문과 동시에 뜨거운 돌판에서 조리해 돌판째 냅니다. 식사가 끝날 때까지 따뜻하게 드실 수 있습니다."}}, {"@type": "Question", "name": "기다리는 동안 먹을 것이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "매장에서 준비한 부침개를 직접 구워 드실 수 있고, 식사 뒤에는 보리강정을 드립니다."}}, {"@type": "Question", "name": "콩국수는 언제부터 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "5월부터 여름 시즌 메뉴로 냅니다. 한정 수량이라 일찍 품절될 수 있습니다."}}, {"@type": "Question", "name": "어디에 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "경남 양산시 물금읍 버들3길 10 1층에 있습니다. 물금역·황산공원 근처입니다."}}]}]}</script>
+</head>
+<body>
+<div class="draft">브랜드리움 시안이며 물금아라돌짜장 공식 페이지가 아닙니다. '참고 사진'은 매장 사진으로 바꿀 자리입니다.</div>
+<header class="hero" data-hero="split">
+<picture class="hero-pic">
+  <source media="(max-width: 860px)" srcset="img/pot-620.webp">
+  <img style="object-position:45% 50%" src="img/pot-620.webp" srcset="img/pot-480.webp 480w, img/pot-620.webp 620w" sizes="100vw" width="620" height="685" alt="뜨거운 돌판에 담긴 돌짜장" fetchpriority="high">
+</picture>
+<div class="top">
+  <a class="logo" href="#">물금아라돌짜장</a>
+  <nav aria-label="주요 메뉴"><a href="#menu">메뉴</a><a href="#service">매장 이용</a><a href="#visit">오시는 길</a><a class="btn line" href="tel:050713914755">전화 예약</a></nav>
+</div>
+<div class="hero-text">
+  <h1><span class="line"><span>끝까지 따뜻한 돌짜장,</span></span><span class="line"><span>물금아라돌짜장</span></span></h1>
+  <div class="hero-foot"><p>주문과 동시에 뜨거운 돌판에서 조리해, 식사가 끝날 때까지 따뜻합니다.</p><a class="btn light" href="#menu">메뉴 보기</a></div>
+</div>
+</header>
+<main>
+<section class="board" id="menu">
+<h2 data-reveal>메뉴<small>돌짜장과 돌짬뽕은 인원에 맞춰 크기를 고르실 수 있습니다.</small></h2>
+<div><div class="groups"><div class="grp"><h3>돌짜장</h3><ul class="menu"><li><b>혼자서도 돌짜장</b><em>1인</em></li><li><b>돌짜장 (중)</b><em>2인 · 대표 메뉴</em></li><li><b>돌짜장 (큰중)</b><em>2~3인</em></li><li><b>돌짜장 (대)</b><em>3~4인</em></li></ul></div><div class="grp"><h3>돌짬뽕 · 짬뽕</h3><ul class="menu"><li><b>명품 돌짬뽕 (중)</b><em>2인</em></li><li><b>돌짬뽕 (대)</b><em>3~4인</em></li><li><b>프리미엄 해물짬뽕</b></li></ul></div><div class="grp"><h3>세트</h3><ul class="menu"><li><b>돌짜장 + 탕수육</b></li><li><b>돌짬뽕 + 탕수육</b></li></ul></div><div class="grp"><h3>요리 · 곁들임</h3><ul class="menu"><li><b>정통 등심 탕수육</b><em>소 · 중 · 대</em></li><li><b>특선 깐풍기</b></li><li><b>스페셜 유린기</b><em>돌짜장 사이드</em></li><li><b>프리미엄 멘보샤</b><em>8개</em></li><li><b>바삭 정통 군만두</b></li><li><b>따끈한 꽃빵</b><em>2개</em></li></ul></div></div>
+<p class="extra"><span class="need">메뉴 가격 확인 필요</span> 네이버 플레이스에 가격이 없어 비워 두었습니다.</p></div>
+</section>
+<section class="cols" id="signature">
+<div>
+<h2 data-reveal>대표 메뉴, 돌짜장<small>혼자서도 돌짜장(1인)부터 3~4인 대까지</small></h2>
+<p class="lead mt">주문과 동시에 뜨거운 돌판에서 조리합니다. 짜장 소스와 쫄깃한 면을 돌판째 내어, 식사가 끝날 때까지 따뜻하게 드실 수 있습니다.</p>
+<ul class="list mt"><li><b>혼자서도 돌짜장</b><em>1인</em></li><li><b>돌짜장 (중)</b><em>2인 · 대표 메뉴</em></li><li><b>돌짜장 (큰중)</b><em>2~3인</em></li><li><b>돌짜장 (대)</b><em>3~4인</em></li></ul>
+</div>
+<figure class="photo wide" data-wipe><img src="img/set-945.webp" srcset="img/set-480.webp 480w, img/set-945.webp 945w" sizes="(max-width: 860px) 90vw, 40vw" width="945" height="580" alt="돌판에 담긴 돌짜장과 접시에 담긴 탕수육" loading="lazy" decoding="async"></figure>
+</section>
+<section class="cols" id="about">
+<figure class="photo" data-wipe><img src="img/wok-1440.webp" srcset="img/wok-480.webp 480w, img/wok-960.webp 960w, img/wok-1440.webp 1440w" sizes="(max-width: 860px) 90vw, 36vw" width="1440" height="1920" alt="불길이 오르는 웍에서 음식을 볶는 모습" loading="lazy" decoding="async"><figcaption>참고 사진</figcaption></figure>
+<div>
+<p class="say" data-reveal>물금역·황산공원 근처, 점심 식사부터 가족외식과 단체 모임까지 받는 중식당입니다.</p>
+<p class="lead muted mt">식재료는 매일 확인하고, 주방과 조리 공간은 매일 정리합니다. 오랜 조리 경험으로 기본 맛을 꾸준히 지킵니다.</p>
+<dl class="facts"><div><dt>영업</dt><dd>매일 10:30–21:00</dd></div><div><dt>브레이크 타임</dt><dd>없음</dd></div><div><dt>주차</dt><dd>약 10대</dd></div></dl>
+</div>
+</section>
+<section id="review">
+<p class="say" data-reveal>네이버 리뷰에 가장 많이 나오는 메뉴는 짬뽕입니다.</p>
+<dl class="facts"><div><dt>방문자 리뷰</dt><dd>379건</dd></div><div><dt>블로그 리뷰</dt><dd>273건</dd></div><div><dt>리뷰 속 짬뽕</dt><dd>60건</dd></div></dl>
+<ul class="tags" aria-label="리뷰에 자주 나오는 메뉴"><li><b>짬뽕</b><span>60</span></li><li><b>계란후라이</b><span>44</span></li><li><b>부추전</b><span>42</span></li><li><b>탕수육</b><span>40</span></li><li><b>부침개</b><span>32</span></li><li><b>짜장면</b><span>27</span></li><li><b>고기</b><span>22</span></li><li><b>꽃빵</b><span>21</span></li></ul>
+<p class="muted"><a class="more" href="https://m.place.naver.com/restaurant/1774322595/review/visitor" target="_blank" rel="noopener">2026년 12월 22일 네이버 플레이스 기준 · 리뷰 보기</a></p>
+<div class="pair"><figure class="photo" data-wipe><img src="img/jjamppong-1440.webp" srcset="img/jjamppong-480.webp 480w, img/jjamppong-960.webp 960w, img/jjamppong-1440.webp 1440w" sizes="(max-width: 860px) 90vw, 56vw" width="1440" height="808" alt="해물이 올라간 짬뽕 한 그릇" loading="lazy" decoding="async"><figcaption>참고 사진</figcaption></figure><figure class="photo" data-wipe><img src="img/tangsuyuk-1440.webp" srcset="img/tangsuyuk-480.webp 480w, img/tangsuyuk-960.webp 960w, img/tangsuyuk-1440.webp 1440w" sizes="(max-width: 860px) 65vw, 40vw" width="1440" height="955" alt="소스를 올린 탕수육 한 접시" loading="lazy" decoding="async"><figcaption>참고 사진</figcaption></figure></div>
+</section>
+<section class="cols svc rule" id="service">
+<div>
+<h2 data-reveal>매장 이용 안내</h2>
+<ul class="list mt"><li><b>브레이크 타임 없음</b><span>매일 10:30–21:00, 쉬는 시간 없이 운영합니다. 라스트오더는 20:00입니다.</span></li><li><b>주차 약 10대</b><span>약 10대까지 주차할 수 있습니다.</span></li><li><b>예약</b><span>가족모임, 직장 회식, 단체회식 예약을 받습니다. 전화(0507-1391-4755)로 문의해 주세요.</span></li><li><b>셀프 부침개</b><span>음식을 기다리는 동안 매장에서 준비한 부침개를 직접 구워 드실 수 있습니다.</span></li><li><b>후식 보리강정</b><span>식사를 마치면 달콤한 보리강정을 드립니다.</span></li></ul>
+</div>
+<figure class="photo wide" data-wipe><img src="img/buchu-1440.webp" srcset="img/buchu-480.webp 480w, img/buchu-960.webp 960w, img/buchu-1440.webp 1440w" sizes="(max-width: 860px) 90vw, 40vw" width="1440" height="960" alt="접시에 담긴 부침개" loading="lazy" decoding="async"><figcaption>참고 사진</figcaption></figure>
+</section>
+<section class="cols" id="season">
+<div>
+<h2>여름 시즌 메뉴<small>5월부터</small></h2>
+<p class="lead mt">5월부터 진한 콩물로 만든 콩국수를 냅니다. 시원한 물만두와 매콤한 왕김치만두도 함께 준비합니다. 시즌 메뉴는 한정 수량이라 일찍 품절될 수 있습니다.</p>
+</div>
+<figure class="photo wide" data-wipe><img src="img/kongguksu-1440.webp" srcset="img/kongguksu-480.webp 480w, img/kongguksu-960.webp 960w, img/kongguksu-1440.webp 1440w" sizes="(max-width: 860px) 90vw, 40vw" width="1440" height="1080" alt="콩물에 담긴 콩국수 한 그릇" loading="lazy" decoding="async"><figcaption>참고 사진</figcaption></figure>
+</section>
+<section class="dark" id="reserve">
+<p class="say">가족모임, 직장 회식, 단체회식 예약을 받습니다.</p>
+<div class="ends">
+<div><p class="now"><i aria-hidden="true"></i><span>매일 10:30–21:00</span></p>
+<dl class="info mt"><dt>영업시간</dt><dd>매일 10:30–21:00, 브레이크 타임 없음</dd><dt>라스트오더</dt><dd>20:00</dd><dt>주차</dt><dd>약 10대</dd><dt>전화</dt><dd><a href="tel:050713914755">0507-1391-4755</a></dd></dl></div>
+<a class="btn" href="tel:050713914755">전화로 예약 문의</a>
+</div>
+</section>
+<section class="side rule" id="faq">
+<h2>자주 묻는 질문</h2>
+<div class="faq"><details><summary>브레이크 타임이 있나요?</summary><p>없습니다. 매일 10:30–21:00, 쉬는 시간 없이 운영하며 라스트오더는 20:00입니다.</p></details><details><summary>주차할 수 있나요?</summary><p>네, 약 10대까지 주차할 수 있습니다.</p></details><details><summary>예약할 수 있나요?</summary><p>네, 예약을 받습니다. 가족모임·직장 회식·단체회식은 전화(0507-1391-4755)로 문의해 주세요.</p></details><details><summary>혼자 가도 돌짜장을 먹을 수 있나요?</summary><p>네, 1인용 메뉴 '혼자서도 돌짜장'이 있습니다.</p></details><details><summary>돌짜장은 무엇이 다른가요?</summary><p>주문과 동시에 뜨거운 돌판에서 조리해 돌판째 냅니다. 식사가 끝날 때까지 따뜻하게 드실 수 있습니다.</p></details><details><summary>기다리는 동안 먹을 것이 있나요?</summary><p>매장에서 준비한 부침개를 직접 구워 드실 수 있고, 식사 뒤에는 보리강정을 드립니다.</p></details><details><summary>콩국수는 언제부터 하나요?</summary><p>5월부터 여름 시즌 메뉴로 냅니다. 한정 수량이라 일찍 품절될 수 있습니다.</p></details><details><summary>어디에 있나요?</summary><p>경남 양산시 물금읍 버들3길 10 1층에 있습니다. 물금역·황산공원 근처입니다.</p></details></div>
+</section>
+<section class="cols visit rule" id="visit">
+<div><a class="map" href="https://map.naver.com/p/entry/place/1774322595" target="_blank" rel="noopener" aria-label="네이버 지도에서 물금아라돌짜장 위치 보기"><img src="img/map-1200.webp" srcset="img/map-480.webp 480w, img/map-960.webp 960w, img/map-1200.webp 1200w" sizes="(max-width: 860px) 90vw, 56vw" width="1200" height="720" alt="물금아라돌짜장 주변 지도. 가운데 표시가 매장이고, 왼쪽 아래에 물금역이 있습니다" loading="lazy" decoding="async"><span class="pin" aria-hidden="true"><b>물금아라돌짜장</b><i></i></span></a>
+<p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p></div>
+<div>
+<h2>오시는 길<small>경남 양산시 물금읍 버들3길 10 1층</small></h2>
+<dl class="info mt"><dt>위치</dt><dd>물금역·황산공원 근처</dd><dt>지번</dt><dd>경남 양산시 물금읍 물금리 874-1</dd><dt>영업시간</dt><dd>매일 10:30–21:00, 라스트오더 20:00</dd><dt>주차</dt><dd>약 10대</dd><dt>전화</dt><dd><a href="tel:050713914755">0507-1391-4755</a></dd></dl>
+<div class="btns"><a class="btn" href="https://map.naver.com/p/entry/place/1774322595" target="_blank" rel="noopener">네이버 지도</a><a class="btn line" href="https://map.kakao.com/link/map/%EB%AC%BC%EA%B8%88%EC%95%84%EB%9D%BC%EB%8F%8C%EC%A7%9C%EC%9E%A5,35.3083274,128.9887326" target="_blank" rel="noopener">카카오맵</a></div>
+</div>
+</section>
+</main>
+<footer>
+<p>물금아라돌짜장 · 경남 양산시 물금읍 버들3길 10 1층 · 매일 10:30–21:00(라스트오더 20:00)<br>전화 <a href="tel:050713914755">0507-1391-4755</a></p>
+<p class="links"><a href="https://m.place.naver.com/restaurant/1774322595/home" target="_blank" rel="noopener">네이버 플레이스</a><a href="https://map.naver.com/p/entry/place/1774322595" target="_blank" rel="noopener">네이버 지도</a></p>
+<p>사진: 돌짜장·탕수육 세트는 매장 사진, '참고 사진'은 Unsplash 무료 사진(<a href="https://unsplash.com/photos/vUlsoVpTbZs" target="_blank" rel="noopener">웍</a>, <a href="https://unsplash.com/photos/inraxGxJUts" target="_blank" rel="noopener">짬뽕</a>, <a href="https://unsplash.com/photos/8iiaALrjR54" target="_blank" rel="noopener">탕수육</a>, <a href="https://unsplash.com/photos/lRHVnuO7x2s" target="_blank" rel="noopener">부침개</a>, <a href="https://unsplash.com/photos/UzAu2CSJT2c" target="_blank" rel="noopener">콩국수</a>)</p>
+<p>제작 브랜드리움 <a href="https://brandrium.kr/">brandrium.kr</a></p>
+</footer>
+<nav class="bar" aria-label="바로가기"><a href="https://map.naver.com/p/entry/place/1774322595" target="_blank" rel="noopener">길찾기</a><a href="tel:050713914755">전화 걸기</a></nav>
+<script>
+/* 브랜드리움 고급형 틀 — 움직임 (2026-12-21). 생성기가 </body> 바로 앞 <script>에 그대로 넣는다(premium.py의 script()).
+   하는 일 세 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
+   ③ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
+   움직임 줄이기: CSS가 처음부터 다 보이게 둔다. 스크롤 따라 사진 움직이기는 휴대폰에서 버벅여 뺐다(대표 12-21). */
+(() => {
+  // 제목 줄마다 0.12초, 같은 구역 안 덩어리마다 0.1초 차례(--i)
+  document.querySelectorAll('.hero .line > span').forEach((s, i) => s.style.setProperty('--i', i));
+  const els = [...document.querySelectorAll('[data-reveal],[data-wipe]')], n = new Map();
+  els.forEach(el => { const s = el.closest('section,header,footer') || document.body, i = n.get(s) || 0; n.set(s, i + 1); el.style.setProperty('--i', i); });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.bar');
+  if (hero && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('show', e.intersectionRatio < .15), { threshold: [0, .15] }).observe(hero);
+  else if (bar) bar.classList.add('show');
+
+})();
+</script>
+<script>(() => {
+  // 영업 상태: 한국 시간으로 지금 영업 중인지(JS가 없으면 영업시간 글이 그대로 보임)
+  const el = document.querySelector('.now');
+  if (!el) return;
+  const [h, mi] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':').map(Number);
+  const t = h * 60 + mi, on = t >= 630 && t < 1260;
+  el.classList.toggle('off', !on);
+  el.querySelector('span').textContent = !on ? '지금은 영업시간이 아닙니다 · 매일 10:30–21:00' : t >= 1200 ? '지금 영업 중 · 라스트오더 20:00가 지났습니다' : '지금 영업 중 · 라스트오더 20:00';
+})();
+</script>
+</body>
+</html>
