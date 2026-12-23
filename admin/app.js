@@ -478,12 +478,12 @@ function vSites() {
     const fr = x.kind !== 'site', done = CHECKS.filter(([k]) => (x.checks || {})[k]).length, n = opened(x.id);
     const age = x.status === 'pilot' && x.started ? `<span class="muted">${Math.round((Date.parse(today()) - Date.parse(x.started)) / D) + 1}일째</span>` : '-';
     return `<tr class="click ${x.id === id ? 'sel' : ''}" data-href="#sites?${kq}id=${esc(x.id)}" tabindex="0"><td><b title="사이트 ID ${esc(x.id)}">${esc(x.name)}</b><br><span class="muted">${esc(x.industry || '')}</span></td><td>${x.kind ? `<span class="pill ${fr ? 'sent' : ''}">${SITE_KIND[x.kind]}</span>` : '-'}</td><td class="nw">${x.started ? md(x.started) : '-'}</td><td class="nw">${x.launched ? md(x.launched) : age}</td>
-      <td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(shortUrl(x.url))}</a>` : '<span class="muted">아직 없음</span>'}</td>
+      <td>${x.url ? `<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)} 사이트 새 창으로 열기">열기</a> <span class="muted">${esc(shortUrl(x.url))}</span>` : '<span class="muted">아직 없음</span>'}</td>
       <td>${fr ? `${done === CHECKS.length ? '<span class="pill contract">점검 완료</span>' : `<span class="tag">점검표 ${done}/${CHECKS.length}</span>`} <span class="muted">정보공개서 ${x.disclosureChecked ? md(String(x.disclosureChecked)) : '없음'}${n ? ` · 새 가맹점 ${n}` : ''}</span>` : '<span class="muted">해당 없음</span>'}</td></tr>`;
   };
   const groups = SITE_GROUPS.map(([st, hint, by]) => {
     const g = list.filter(x => x.status === st).sort((a, b) => String(b[by] || '').localeCompare(String(a[by] || '')) || String(a.name).localeCompare(String(b.name)));
-    return g.length ? `<section class="panel"><h2>${SITE_ST[st]} <span class="muted">${g.length}곳</span></h2>${hint ? `<p class="hint" style="margin:-8px 0 10px">${hint}</p>` : ''}<div class="tw"><table><thead><tr><th>브랜드·업종</th><th>종류</th><th>시작</th><th>정식 공개</th><th>주소</th><th>가맹 점검</th></tr></thead><tbody>
+    return g.length ? `<section class="panel"><h2>${SITE_ST[st]} <span class="muted">${g.length}곳</span></h2>${hint ? `<p class="hint" style="margin:-8px 0 10px">${hint}</p>` : ''}<div class="tw"><table><thead><tr><th>브랜드·업종</th><th>종류</th><th>시작</th><th>정식 공개</th><th>사이트</th><th>가맹 점검</th></tr></thead><tbody>
       ${g.map(row).join('')}</tbody></table></div></section>` : '';
   }).join('');
   return `<div class="top"><div><h1>업체</h1><p class="hint">브랜드리움이 만든 사이트를 상태별로 묶었어요. 줄을 누르면 아래에 그 업체 정보가 열려요.</p></div><a class="btn pri" href="#sites?id=new">업체 추가</a></div>
@@ -520,7 +520,7 @@ function siteForm(s, isNew) {
   <pre style="white-space:pre-wrap;word-break:break-all;background:var(--panel2);padding:12px;border-radius:8px;font-size:13px">${esc(snippet)}</pre>
   <button class="btn sm" type="button" data-copy="${esc(snippet)}">코드 복사</button>
   <p class="err" id="siteerr" role="alert"></p>
-  <div class="ptb">${isNew ? '' : `<a class="btn" href="#traffic?site=${v('id')}">유입 보기</a><a class="btn" href="#report?site=${v('id')}">리포트</a>`}<button class="btn pri" type="submit" data-save>저장하기</button></div></form>`;
+  <div class="ptb">${s.url ? `<a class="btn" href="${v('url')}" target="_blank" rel="noopener">사이트 열기</a>` : ''}${isNew ? '' : `<a class="btn" href="#traffic?site=${v('id')}">유입 보기</a><a class="btn" href="#report?site=${v('id')}">리포트</a>`}<button class="btn pri" type="submit" data-save>저장하기</button></div></form>`;
 }
 function bindSites() {
   const f = $('#sitef'), sid = qs().get('id') || '';
