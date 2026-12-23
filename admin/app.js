@@ -19,7 +19,8 @@ const ST_AG = { new: '새 문의', sent: '확인함', contacted: '상담', meeti
 const FLOW = ['new', 'sent', 'contacted', 'meeting', 'contract', 'open', 'hold', 'invalid'];
 const SRC = { ad: '네이버 광고', blog: '블로그', search: '검색', ai: 'AI 답변', sns: 'SNS', direct: '직접 방문', etc: '기타' };
 const WHERE = { blog: '블로그', place: '플레이스', web: '웹문서', ad: '광고' };
-const SITE_ST = { pilot: '파일럿', active: '운영', paused: '중지' };
+const SITE_ST = { pilot: '시안', active: '정식 운영', paused: '멈춤' }; // 값은 시트·서버와 같고 이름만 바꿈(12-23 대표 "시안인지 정식 운영인지 한눈에")
+const SITE_KIND = { franchise: '가맹모집', site: '업체 홈페이지' };
 const CHECKS = [['disclosure', '정보공개서 등록 확인 (franchise.ftc.go.kr)'], ['direct1y', '직영점 1년 이상 운영 확인'], ['consign', '개인정보 처리위탁 계약 체결'], ['privacy', '본사 처리방침에 우리 회사를 수탁자로 기재'], ['copyOk', '광고·페이지 문구 본사 서면 승인']];
 const WEEK = '일월화수목금토';
 
@@ -84,14 +85,14 @@ function alerts() {
     for (let i = 2; i < 16; i++) before += dv(addDays(t, -i));
     if (before > 0 && dv(t) + dv(addDays(t, -1)) === 0) out.push(['warn', `${s.name}: 이틀째 방문 기록이 없어요. 사이트가 열리는지, 추적 코드가 붙어 있는지 확인하세요.`, `#sites?id=${s.id}`, '업체 보기']);
     const chk = s.disclosureChecked ? Date.parse(s.disclosureChecked) : 0;
-    if (!chk || now - chk > 90 * D) out.push(['warn', `${s.name}: 정보공개서 등록 확인이 ${chk ? '90일 넘었어요' : '없어요'}. 등록 전 본사는 모집 광고를 하지 않아요.`, `#sites?id=${s.id}`, '확인 기록하기']);
+    if (s.kind !== 'site' && (!chk || now - chk > 90 * D)) out.push(['warn', `${s.name}: 정보공개서 등록 확인이 ${chk ? '90일 넘었어요' : '없어요'}. 등록 전 본사는 모집 광고를 하지 않아요.`, `#sites?id=${s.id}`, '확인 기록하기']);
     const r14 = range('14'), kw = {};
     S.data.ads.filter(a => a.site === s.id && a.d >= r14.from).forEach(a => { kw[a.kw] = (kw[a.kw] || 0) + (+a.cost || 0); });
     Object.keys(kw).filter(k => kw[k] >= 50000 && !L.some(l => l.site === s.id && l.src === 'ad' && l.kw === k && kday(l.ts) >= r14.from))
       .sort((a, b) => kw[b] - kw[a]).slice(0, 2)
       .forEach(k => out.push(['warn', `${s.name}: '${k}' 키워드에 최근 14일 광고비 ${won(kw[k])}을 썼는데 문의가 없어요.`, `#exposure?site=${s.id}`, '키워드 보기']));
     const miss = CHECKS.filter(([k]) => !(s.checks || {})[k]).length;
-    if (miss) out.push(['info', `${s.name}: 법규 점검표 ${miss}개가 비어 있어요.`, `#sites?id=${s.id}`, '점검표 열기']);
+    if (miss && s.kind !== 'site') out.push(['info', `${s.name}: 법규 점검표 ${miss}개가 비어 있어요.`, `#sites?id=${s.id}`, '점검표 열기']);
   });
   const nw = L.filter(l => l.site !== '_agency' && l.status === 'new').length;
   if (nw) out.push(['info', `확인하지 않은 새 가맹 문의가 ${nw}건 있어요.`, '#leads?status=new', '문의함']);
@@ -465,12 +466,29 @@ function bindExposure() {
 /* ---------- 업체 ---------- */
 // monthlyFee는 이름만 옛것(시트 열 위치·서버와 맞춤), 뜻은 페이지 제작비
 const opened = id => (S.data ? S.data.leads : []).filter(l => l.site === id && l.status === 'open').length;
+// 표는 상태(정식 운영·시안·멈춤)로 묶고, 위 단추로 종류(가맹모집·업체 홈페이지)를 거른다
+const SITE_GROUPS = [['active', '정식 주소로 공개한 사이트, 최근 공개 순', 'launched'], ['pilot', '만드는 중이거나 대표님·원장님이 확인 중인 시안, 최근 시작 순', 'started'], ['paused', '', 'started']];
+const shortUrl = u => String(u || '').replace(/^https?:\/\//, '').replace(/\/(index\.html)?$/, '');
 function vSites() {
-  const id = qs().get('id'), s = id === 'new' ? { id: '', status: 'pilot', checks: {} } : sites().find(x => x.id === id);
-  return `<div class="top"><div><h1>업체</h1><p class="hint">관리 중인 가맹 사이트와 법규 점검표예요.</p></div><a class="btn pri" href="#sites?id=new">업체 추가</a></div>
-  <section class="panel"><div class="tw"><table><thead><tr><th>브랜드</th><th>업종</th><th>상태</th><th>계약 시작</th><th class="n">제작비</th><th class="n" title="문의 중 '가맹점 오픈'까지 간 건수. 새 가맹점마다 광고 계약을 맺습니다.">새 가맹점</th><th>점검표</th><th>정보공개서 확인</th></tr></thead><tbody>
-  ${sites().map(x => { const done = CHECKS.filter(([k]) => (x.checks || {})[k]).length; return `<tr class="click ${x.id === id ? 'sel' : ''}" data-href="#sites?id=${esc(x.id)}" tabindex="0"><td><b>${esc(x.name)}</b> <span class="muted">${esc(x.id)}</span></td><td>${esc(x.industry)}</td><td><span class="pill">${SITE_ST[x.status] || ''}</span></td><td>${esc(x.contractStart || '-')}</td><td class="n">${x.monthlyFee ? won(x.monthlyFee) : '-'}</td><td class="n">${opened(x.id) || '-'}</td><td>${done === CHECKS.length ? '<span class="pill contract">완료</span>' : `<span class="tag">${done}/${CHECKS.length}</span>`}</td><td>${esc(x.disclosureChecked || '없음')}</td></tr>`; }).join('')}
-  </tbody></table></div></section>
+  const q = qs(), id = q.get('id'), fk = SITE_KIND[q.get('kind')] ? q.get('kind') : 'all';
+  const s = id === 'new' ? { id: '', status: 'pilot', kind: 'site', started: today(), checks: {} } : sites().find(x => x.id === id);
+  const list = sites().filter(x => fk === 'all' || x.kind === fk), kq = fk === 'all' ? '' : `kind=${fk}&`;
+  const tab = (k, t, n) => `<a href="#sites?kind=${k}" aria-current="${fk === k}">${t} <b>${n}</b></a>`;
+  const row = x => {
+    const fr = x.kind !== 'site', done = CHECKS.filter(([k]) => (x.checks || {})[k]).length, n = opened(x.id);
+    const age = x.status === 'pilot' && x.started ? `<span class="muted">${Math.round((Date.parse(today()) - Date.parse(x.started)) / D) + 1}일째</span>` : '-';
+    return `<tr class="click ${x.id === id ? 'sel' : ''}" data-href="#sites?${kq}id=${esc(x.id)}" tabindex="0"><td><b title="사이트 ID ${esc(x.id)}">${esc(x.name)}</b><br><span class="muted">${esc(x.industry || '')}</span></td><td>${x.kind ? `<span class="pill ${fr ? 'sent' : ''}">${SITE_KIND[x.kind]}</span>` : '-'}</td><td class="nw">${x.started ? md(x.started) : '-'}</td><td class="nw">${x.launched ? md(x.launched) : age}</td>
+      <td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(shortUrl(x.url))}</a>` : '<span class="muted">아직 없음</span>'}</td>
+      <td>${fr ? `${done === CHECKS.length ? '<span class="pill contract">점검 완료</span>' : `<span class="tag">점검표 ${done}/${CHECKS.length}</span>`} <span class="muted">정보공개서 ${x.disclosureChecked ? md(String(x.disclosureChecked)) : '없음'}${n ? ` · 새 가맹점 ${n}` : ''}</span>` : '<span class="muted">해당 없음</span>'}</td></tr>`;
+  };
+  const groups = SITE_GROUPS.map(([st, hint, by]) => {
+    const g = list.filter(x => x.status === st).sort((a, b) => String(b[by] || '').localeCompare(String(a[by] || '')) || String(a.name).localeCompare(String(b.name)));
+    return g.length ? `<section class="panel"><h2>${SITE_ST[st]} <span class="muted">${g.length}곳</span></h2>${hint ? `<p class="hint" style="margin:-8px 0 10px">${hint}</p>` : ''}<div class="tw"><table><thead><tr><th>브랜드·업종</th><th>종류</th><th>시작</th><th>정식 공개</th><th>주소</th><th>가맹 점검</th></tr></thead><tbody>
+      ${g.map(row).join('')}</tbody></table></div></section>` : '';
+  }).join('');
+  return `<div class="top"><div><h1>업체</h1><p class="hint">브랜드리움이 만든 사이트를 상태별로 묶었어요. 줄을 누르면 아래에 그 업체 정보가 열려요.</p></div><a class="btn pri" href="#sites?id=new">업체 추가</a></div>
+  <nav class="seg" aria-label="종류로 거르기">${tab('all', '전체', sites().length)}${Object.entries(SITE_KIND).map(([k, t]) => tab(k, t, sites().filter(x => x.kind === k).length)).join('')}</nav>
+  ${groups || '<section class="panel muted">이 종류의 업체가 아직 없어요.</section>'}
   ${s ? siteForm(s, id === 'new') : ''}`;
 }
 function siteForm(s, isNew) {
@@ -481,7 +499,11 @@ function siteForm(s, isNew) {
     <label class="f">사이트 ID (영문 소문자·숫자)<input type="text" name="id" value="${v('id')}" ${isNew ? '' : 'readonly'} pattern="[a-z0-9_-]{2,24}" required></label>
     <label class="f">브랜드<input type="text" name="name" value="${v('name')}" maxlength="40" required></label>
     <label class="f">업종<input type="text" name="industry" value="${v('industry')}" maxlength="30"></label>
-    <label class="f">가맹 사이트 주소<input type="url" name="url" value="${v('url')}" maxlength="200"></label>
+    <label class="f">종류<select name="kind">${Object.entries(SITE_KIND).map(([k, t]) => `<option value="${k}" ${(s.kind || 'franchise') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label class="f">상태<select name="status">${Object.entries(SITE_ST).map(([k, t]) => `<option value="${k}" ${s.status === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label class="f">시작일 (자료 조사·시안 시작)<input type="date" name="started" value="${v('started')}"></label>
+    <label class="f">정식 공개일 (정식 주소로 연 날)<input type="date" name="launched" value="${v('launched')}"></label>
+    <label class="f">사이트 주소<input type="url" name="url" value="${v('url')}" maxlength="200"></label>
     <label class="f">본사 담당<input type="text" name="hqName" value="${v('hqName')}" maxlength="30"></label>
     <label class="f">본사 연락처<input type="text" name="hqPhone" value="${v('hqPhone')}" maxlength="20"></label>
     <label class="f">문의 알림 받을 본사 메일 (쉼표로 3개까지)<input type="text" name="notify" value="${v('notify')}" maxlength="200"></label>
@@ -489,7 +511,6 @@ function siteForm(s, isNew) {
     <label class="f">정보공개서 확인일<input type="date" name="disclosureChecked" value="${v('disclosureChecked')}"></label>
     <label class="f">계약 시작일<input type="date" name="contractStart" value="${v('contractStart')}"></label>
     <label class="f">제작비 (원, 한 번)<input type="number" name="monthlyFee" value="${v('monthlyFee')}" min="0" step="10000"></label>
-    <label class="f">상태<select name="status">${Object.entries(SITE_ST).map(([k, t]) => `<option value="${k}" ${s.status === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   </div>
   <fieldset style="border:0;padding:0;margin:18px 0 0"><legend><h2 style="margin:0 0 4px">법규 점검표</h2><span class="hint">한 날짜를 적으면 완료로 봅니다. 정보공개서는 공정위 가맹사업거래 사이트에서 직접 조회하세요.</span></legend>
     <div class="form" style="margin-top:10px">${CHECKS.map(([k, t]) => `<label class="f">${esc(t)}<input type="date" name="ck_${k}" value="${esc((s.checks || {})[k] || '')}"></label>`).join('')}</div></fieldset>
@@ -512,13 +533,14 @@ function bindSites() {
     const err = !/^[a-z0-9_-]{2,24}$/.test(d.id) || d.id === '_agency' ? '사이트 ID는 영문 소문자·숫자·-·_ 로 2~24자예요.' : !d.name.trim() ? '브랜드 이름을 적어 주세요.'
       : qs().get('id') === 'new' && sites().some(x => x.id === d.id) ? '이미 있는 사이트 ID예요.' : d.notify && d.notify.split(',').some(x => x.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim())) ? '알림 메일 주소 형식을 확인하세요.' : '';
     if (err) { $('#siteerr').textContent = err; return; }
-    const site = { id: d.id, name: d.name.trim(), industry: d.industry, url: d.url, hqName: d.hqName, hqPhone: d.hqPhone, notify: d.notify, disclosureNo: d.disclosureNo, disclosureChecked: d.disclosureChecked, contractStart: d.contractStart, monthlyFee: +d.monthlyFee || 0, status: d.status, memo: d.memo, checks: {} };
+    const site = { id: d.id, name: d.name.trim(), industry: d.industry, url: d.url, hqName: d.hqName, hqPhone: d.hqPhone, notify: d.notify, disclosureNo: d.disclosureNo, disclosureChecked: d.disclosureChecked, contractStart: d.contractStart, monthlyFee: +d.monthlyFee || 0, status: d.status, memo: d.memo, checks: {},
+      kind: d.kind, started: d.started, launched: d.launched || (d.status === 'active' ? today() : '') }; // 정식 운영으로 바꾸며 공개일을 비워 두면 오늘로
     CHECKS.forEach(([k]) => { if (d['ck_' + k]) site.checks[k] = d['ck_' + k]; });
     try {
       await saving($('[data-save]', f), () => API.saveSite(site)); toast('저장했어요', site.name);
       const i = S.data.sites.findIndex(x => x.id === site.id);
       S.data.sites[i < 0 ? S.data.sites.length : i] = Object.assign({}, S.data.sites[i], site); // 전체를 다시 받는 4~7초를 기다리지 않게 화면부터 바꾼다
-      go('sites', { id: site.id }); render(); refresh();
+      go('sites', Object.assign(SITE_KIND[qs().get('kind')] ? { kind: qs().get('kind') } : {}, { id: site.id })); render(); refresh();
     }
     catch (er) { $('#siteerr').textContent = errMsg(er); }
   });
@@ -1168,7 +1190,8 @@ function render() {
   document.title = `${cnt.leads + cnt.agency ? `(${cnt.leads + cnt.agency}) ` : ''}${title} · 브랜드리움 어드민`;
   $$('[data-period]').forEach(b => b.addEventListener('click', () => setQ({ p: b.dataset.period })));
   $$('.top select[name=site]').forEach(sel => sel.addEventListener('change', () => setQ({ site: sel.value })));
-  $$('tr[data-href]').forEach(tr => { const open = () => { location.hash = tr.dataset.href; }; tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
+  /* 줄 안 링크(업체 주소)는 링크만 연다 */
+  $$('tr[data-href]').forEach(tr => { const open = e => { if (e.target.closest('a')) return; location.hash = tr.dataset.href; }; tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
   (BIND[route] || (() => {}))();
 }
 

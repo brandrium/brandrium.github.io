@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko" data-gyeol="solid">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[시안] C안 작업 방식 · 1971 디테일링 세차장 | 진해 경화동 손세차·디테일링">
+<meta property="og:description" content="브랜드리움이 대표님 확인용으로 만든 시안이며 공식 페이지가 아닙니다. 창원 진해구 경화동 1971 디테일링 세차장 본점. 손세차·실내 크리닝·유리막 코팅·광택, 기본 코스 45,000원부터, 휴무일 없이 매일 영업, 무료 주차.">
+<meta property="og:url" content="https://brandrium.kr/preview/d1971-c/">
+<meta property="og:image" content="https://brandrium.kr/preview/d1971-c/og-b638d7eb.jpg">
+<meta property="og:image:alt" content="C안 작업 방식 · 1971 디테일링 세차장 | 진해 경화동 손세차·디테일링 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C안 작업 방식 · 1971 디테일링 세차장 | 진해 경화동 손세차·디테일링</title>
+<meta name="description" content="창원 진해구 경화동 1971 디테일링 세차장 본점. 손세차·실내 크리닝·유리막 코팅·광택, 기본 코스 45,000원부터, 휴무일 없이 매일 영업, 무료 주차.">
+<link rel="canonical" href="https://brandrium.kr/preview/1971gyeonghwa-c/">
+<meta name="theme-color" content="#F3F4F2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 브랜드리움 고급형 틀 — 기본 CSS (2026-12-21)
+   생성기가 이 파일을 <style> 안에 그대로 넣는다(premium.py의 head()). 외부 라이브러리 없음.
+   <html data-gyeol="quiet|solid|warm"> 로 결을 고르고, 업체 색은 이 CSS 뒤에 :root{--paper;--ink;--accent}만 덮어쓴다.
+   첫 화면 배치는 <header class="hero" data-hero="full|split|stack">. 규칙: .claude/skills/franchise-site/premium.md */
+
+/* ── 공통 값 ── */
+:root {
+  --text: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.05, .7, .1, 1);       /* 들어올 때(감속) */
+  --ease-out: cubic-bezier(.3, 0, .8, .15);   /* 나갈 때 */
+  --pad: clamp(20px, 5vw, 72px);           /* 화면 가장자리 여백 */
+  --gap: clamp(40px, 7vw, 120px);          /* 두 칸 사이 */
+  --sec: clamp(96px, 12vw, 160px);         /* 구역 위아래 여백(조사: 휴대폰 96·PC 160 안팎) */
+  --radius: 0px;
+  /* 글씨 크기 6단: 휴대폰(360px) 비율 1.2 → PC(1440px) 1.25로 한 단씩(조사 1장 3번). 이 밖의 크기는 쓰지 않는다 */
+  --t-small: clamp(13.3px, 0.828rem + 0.025vw, 13.6px);   /* -1단 */
+  --t-body: clamp(16px, 0.979rem + 0.093vw, 17px);        /* 0단 */
+  --t-lead: clamp(19.2px, 1.157rem + 0.190vw, 21.2px);    /* 1단 */
+  --t-h3: clamp(23px, 1.367rem + 0.326vw, 26.6px);        /* 2단 */
+  --t-h2: clamp(27.6px, 1.439rem + 1.283vw, 41.5px);      /* 휴대폰 3단 → PC 4단(휴대폰에서 큰 문장이 4줄 넘지 않게) */
+  --t-hero: clamp(39.8px, 1.629rem + 3.819vw, 81.1px);    /* 첫 화면 제목만 단을 건너뜀: 휴대폰 5단 → PC 7단 */
+}
+/* ── 결: 글꼴 짝·색 3개·제목 굵기 ── */
+[data-gyeol="quiet"] {   /* 고요한 명조형: 뷰티·에스테틱·학원 / 첫 화면 full */
+  --paper: #ECE8E3; --ink: #2A2421; --accent: #6E5442;
+  --display: 'Noto Serif KR', serif; --display-w: 300; --display-w2: 400;
+  --hero-lh: 1.22; --hero-ls: -0.03em;
+}
+[data-gyeol="solid"] {   /* 단단한 고딕형: 수리·시공·휴대폰 / 첫 화면 split */
+  --paper: #EDEEEC; --ink: #16191B; --accent: #3E6A86;
+  --display: var(--text); --display-w: 600; --display-w2: 600;
+  --hero-lh: 1.16; --hero-ls: -0.03em;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+[data-gyeol="warm"] {    /* 따뜻한 식당형: 음식점·카페 / 첫 화면 stack */
+  --paper: #F4EEE4; --ink: #2A211C; --accent: #A2472A;
+  --display: 'Gowun Batang', serif; --display-w: 400; --display-w2: 700;
+  --hero-lh: 1.3; --hero-ls: -0.02em; --radius: 999px;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+/* 세 색에서 만드는 보조색(바탕 위 대비 5:1 이상) */
+:root { --soft: color-mix(in srgb, var(--ink) 72%, var(--paper)); --line: color-mix(in srgb, var(--ink) 16%, transparent); --on-photo: #F6F1EA; }
+
+/* ── 바탕 ── */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.75 var(--text); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }   /* width·height 속성이 있으면 그 높이가 남아 사진이 늘어난다(수원점 12-21) */
+a { color: inherit; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+.draft { height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--ink); color: var(--paper); font-size: var(--t-small); line-height: 30px; text-align: center; padding: 0 12px; }
+body:has(> .draft) { --draft-h: 30px; }   /* 안내 띠가 있으면 첫 화면을 그만큼 줄인다 */
+.need { background: #CFE0F5; color: #1E3550; padding: 1px 6px; font-size: var(--t-small); }   /* 업체 확인 필요(파란 메모) */
+
+/* ── 단추: 첫 화면 2개, 하단 막대 2개까지 ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; font: 500 var(--t-body)/1.2 var(--text); letter-spacing: -0.01em; padding: 16px 30px; border-radius: var(--radius); background: var(--ink); color: var(--paper); }   /* 누르는 곳 44px 이상(조사 7장) */
+.btn:hover { opacity: .86; }
+.btn.light { background: var(--paper); color: var(--ink); }
+.btn.line { background: none; color: inherit; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); padding: 8px 18px; font-size: var(--t-small); }
+
+/* ── 첫 화면 ── */
+.hero { position: relative; min-height: calc(100svh - var(--draft-h, 0px)); min-height: max(calc(100svh - var(--draft-h, 0px)), 520px); overflow: hidden; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px; }
+.logo { display: block; text-decoration: none; font: var(--display-w2) var(--t-lead)/1 var(--display); letter-spacing: -0.02em; }
+.logo img { height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: var(--t-small); }
+.top nav a:not(.btn) { text-decoration: none; opacity: .86; }
+.top nav a:hover { opacity: 1; }
+.hero-pic { display: block; position: relative; overflow: hidden; }
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { font: var(--display-w) var(--t-hero)/var(--hero-lh) var(--display); letter-spacing: var(--hero-ls); }
+.line { display: block; overflow: hidden; padding-bottom: .06em; }
+.line > span { display: block; text-wrap: balance; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+.hero-foot p { max-width: 30em; opacity: .9; }
+
+/* full: 사진 한 장이 화면 가득, 글은 왼쪽 아래 (quiet) */
+.hero[data-hero="full"] { display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-photo); }
+.hero[data-hero="full"] .hero-pic { position: absolute; inset: 0; }
+.hero[data-hero="full"] .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 40%, transparent) 0%, transparent 22%, transparent 38%, color-mix(in srgb, var(--ink) 40%, transparent) 62%, color-mix(in srgb, var(--ink) 80%, transparent) 100%); }
+.hero[data-hero="full"] .hero-text { position: relative; z-index: 5; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+
+/* split: 왼쪽 먹색 판에 글, 오른쪽 사진이 위아래 끝까지 (solid) */
+.hero[data-hero="split"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
+.hero[data-hero="split"] .top { color: var(--on-photo); }
+.hero[data-hero="split"] .hero-pic { grid-area: 1 / 2; }
+.hero[data-hero="split"] .hero-pic::after { content: ''; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent), transparent); }
+.hero[data-hero="split"] .hero-text { grid-area: 1 / 1; align-self: end; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+.hero[data-hero="split"] .hero-foot { display: block; }
+.hero[data-hero="split"] .hero-foot .btn { margin-top: 32px; }
+
+/* stack: 종이 위 가운데 제목, 아래로 사진이 가로 끝까지 (warm) */
+.hero[data-hero="stack"] { display: flex; flex-direction: column; color: var(--ink); }
+.hero[data-hero="stack"] .top { position: relative; }
+.hero[data-hero="stack"] .hero-text { padding: clamp(8px, 3vh, 40px) var(--pad) clamp(32px, 6vh, 64px); text-align: center; }
+.hero[data-hero="stack"] .hero-foot { flex-direction: column; align-items: center; gap: 24px; margin-top: 22px; }
+.hero[data-hero="stack"] .hero-pic { flex: 1; min-height: 42svh; }
+
+/* ── 구역 ── */
+section { padding: var(--sec) max(var(--pad), calc((100% - 1320px) / 2)); }
+h2 { font: var(--display-w) var(--t-h2)/1.3 var(--display); letter-spacing: -0.03em; }
+h2 small { display: block; margin-top: 16px; font: 400 var(--t-body)/1.7 var(--text); letter-spacing: -0.01em; color: var(--soft); }
+.say { font: var(--display-w) var(--t-h2)/1.5 var(--display); letter-spacing: -0.025em; max-width: 14em; }
+h2, .say { text-wrap: balance; }
+.muted { color: var(--soft); }
+.lead { font-size: var(--t-lead); max-width: 30em; }
+.rule { border-top: 1px solid var(--line); }
+/* 두 칸: 글 + 사진(.cols), 고정 제목 + 목록(.side) */
+.cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: end; }
+.side { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); }
+.side > :first-child { position: sticky; top: 80px; align-self: start; }
+/* 짧은 사실 3칸 */
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 48px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--t-small); color: var(--soft); }
+.facts dd { font: var(--display-w2) var(--t-h3)/1.4 var(--display); letter-spacing: -0.02em; }
+/* 이름·값·설명 목록(프로그램·메뉴·시공 종류) */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; }
+.list b { font: var(--display-w2) var(--t-h3)/1.35 var(--display); letter-spacing: -0.02em; }
+.list em { font-style: normal; color: var(--accent); align-self: center; white-space: nowrap; }
+.list span { grid-column: 1 / -1; color: var(--soft); }
+/* 사진: 세로 4:5 한 장(.photo), 크기가 다른 두 장(.pair) */
+.photo { overflow: hidden; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo figcaption { margin-top: 14px; font-size: var(--t-small); color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.pair > :nth-child(2) { margin-top: clamp(80px, 14vw, 200px); }
+/* 어두운 구역(예약·오시는 길) */
+.dark { background: var(--ink); color: var(--paper); --soft: color-mix(in srgb, var(--paper) 64%, var(--ink)); --line: color-mix(in srgb, var(--paper) 20%, transparent); }
+.dark .btn { background: var(--paper); color: var(--ink); }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; }
+.info dt { color: var(--soft); }
+.ends { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: end; justify-content: space-between; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+footer { padding: 40px var(--pad) 120px; font-size: var(--t-small); color: var(--soft); }
+
+/* ── 휴대폰 ── */
+.bar { display: none; }
+@media (max-width: 860px) {
+  .top nav a:not(.btn) { display: none; }
+  .logo img { height: 24px; }
+  .hero-foot .btn { display: none; }   /* 휴대폰 첫 화면 단추는 머리의 하나만, 지나면 하단 막대 */
+  .hero[data-hero="split"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56svh auto; }
+  .hero[data-hero="split"] .hero-pic { grid-area: 1 / 1; }
+  .hero[data-hero="split"] .hero-text { grid-area: 2 / 1; align-self: start; padding: 36px var(--pad) 48px; }
+  .cols, .side, .pair { grid-template-columns: minmax(0, 1fr); }
+  .side > :first-child { position: static; }
+  .pair > :nth-child(2) { margin-top: 0; width: 72%; margin-left: auto; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; }
+  .facts dd { font-size: var(--t-body); }   /* 세 칸 폭에서 '매일 10–22시'가 갈라지지 않게 */
+  .bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; position: fixed; z-index: 40; inset: auto 0 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); }
+  .bar.show { transform: none; }
+  .bar a { text-align: center; text-decoration: none; padding: 14px 0; font-weight: 500; border: 1px solid var(--ink); border-radius: var(--radius); }
+  .bar a:last-child { background: var(--ink); color: var(--paper); }
+}
+
+/* ── 움직임 3가지만, 움직임 줄이기를 켜지 않은 사람에게만 (조사 6·7장) ──
+   ① 첫 화면 등장 1번 ② 구역 제목이 아래에서 열림(data-reveal) ③ 사진이 아래에서 열림(data-wipe).
+   본문 문단·목록·숫자에는 붙이지 않는다. 시간: 큰 연출 0.7~1초, 화면 요소 0.2~0.4초. 곡선: 들어올 때 --ease, 나갈 때 --ease-out */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* 첫 화면 사진만 1.8초로 천천히 제자리(조사 6장 '아주 천천히 확대'는 관찰뿐, 수치는 우리 시작값) */
+  .js .hero-pic img { transform: scale(1.08); transition: transform 1.8s var(--ease); will-change: transform; }
+  .js .line > span { transform: translateY(105%); transition: transform 1s var(--ease) calc(.2s + var(--i, 0) * .12s); }
+  .js .hero-foot, .js .hero .top { opacity: 0; transition: opacity .8s var(--ease) .7s; }
+  .ready .hero-pic img, .ready .line > span { transform: none; }
+  .ready .hero-foot, .ready .hero .top { opacity: 1; }
+  .js [data-reveal] { clip-path: inset(100% 0 0 0); transform: translateY(.3em); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
+  .js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) calc(var(--i, 0) * .1s); }
+  .js [data-reveal].in { clip-path: inset(-.5em); transform: none; }   /* 글자 아랫부분이 잘리지 않게 바깥으로 여유 */
+  .js [data-wipe].in { clip-path: inset(0); }
+  /* 구역 사진 확대(scale)·스크롤 따라 사진 움직이기는 넣지 않는다: 휴대폰에서 버벅이고 튕김(대표 12-21) */
+  .btn { transition: opacity .2s var(--ease); }
+  .bar { transition: transform .25s var(--ease-out); }
+  .bar.show { transition: transform .4s var(--ease); }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<style>:root{--paper:#F3F4F2;--ink:#1A2026;--accent:#0069A1}
+button{font:inherit}
+.mt{margin-top:32px}
+.need{white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--paper)}
+section:not(.dark)+section:not(.dark):not(.rule){padding-top:calc(var(--sec) * .4)}
+.photo.wide img{aspect-ratio:4/3}
+.photo img,.map img{height:auto}
+.logo img{height:44px}
+.hero-foot p{text-wrap:balance}
+.hero[data-hero="split"]{--t-hero:clamp(33.2px, 1.414rem + 2.933vw, 64.8px)}
+.hero[data-hero="full"] .hero-pic::after{background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 70%, transparent) 0%, transparent 26%, transparent 40%, color-mix(in srgb, var(--ink) 55%, transparent) 62%, color-mix(in srgb, var(--ink) 90%, transparent) 100%)}
+.hero-pic picture{position:absolute;inset:0}
+.now{display:flex;align-items:center;gap:10px;font-size:var(--t-small)}
+.now i{width:8px;height:8px;border-radius:50%;background:#4F9A6A}
+.now.off i{background:currentColor;opacity:.5}
+/* 코스·가격 */
+.course h3{margin-top:72px;padding-bottom:12px;border-bottom:1px solid var(--ink);font:500 var(--t-small)/1.6 var(--text);color:var(--accent)}
+.course h3:first-child{margin-top:0}
+.price{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.price th,.price td{padding:16px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:400;vertical-align:baseline}
+.price thead th{padding:14px 0 10px;font-size:var(--t-small);color:var(--soft)}
+.price tbody th{text-align:left}
+.price tbody th b{display:block;font:var(--display-w2) var(--t-lead)/1.4 var(--display);letter-spacing:-.02em}
+.price tbody th small{display:block;margin-top:2px;font-size:var(--t-small);color:var(--soft)}
+.price td{width:24%;font:var(--display-w2) var(--t-lead)/1.4 var(--display);letter-spacing:-.01em}
+.price td.no{color:var(--soft)}
+.incl{margin-top:20px;font-size:var(--t-small);color:var(--soft)}
+.incl b{font-weight:500;color:var(--ink)}
+.note{margin-top:40px;font-size:var(--t-small);color:var(--soft)}
+.list em{font-variant-numeric:tabular-nums}
+.list.small li{padding:20px 0}
+.list.small b{font-size:var(--t-lead)}
+.list.small em{white-space:normal;text-align:right}
+/* 작업 사진·상패 */
+.trio{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(12px,2vw,28px);margin-top:56px;align-items:start}
+.trio > :nth-child(2){margin-top:clamp(40px,7vw,120px)}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px;margin-top:40px}
+.awards .photo img{aspect-ratio:1}
+/* 리뷰 */
+.tags{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tags li{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:var(--t-small)}
+.tags span{color:var(--accent);margin-left:6px;font-variant-numeric:tabular-nums}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:var(--t-small);color:var(--soft)}
+/* 자주 묻는 질문 */
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--accent);font-size:var(--t-lead);line-height:1}
+.faq details[open] summary::after{content:'\2212'}
+.faq p{max-width:36em;padding:0 0 24px;color:var(--soft)}
+/* 오시는 길 */
+.visit{align-items:center}
+.map{position:relative;display:block}
+.map img{width:100%;aspect-ratio:5/3;object-fit:cover;filter:grayscale(1) contrast(.92)}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin b{padding:6px 12px;background:var(--ink);color:var(--paper);font-size:var(--t-small);font-weight:500;white-space:nowrap}
+.pin i{width:1px;height:16px;background:var(--ink)}
+.osm{margin-top:10px;font-size:var(--t-small);color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btns .btn.line{padding:16px 30px;font-size:var(--t-body)}
+.list a{text-underline-offset:3px}
+a[href^="tel"]{white-space:nowrap}
+footer p+p{margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.links a{display:inline-flex;align-items:center;min-height:32px}
+@media (max-width: 860px) {
+  .logo img{height:34px}
+  .price td{width:28%}
+  .trio{grid-template-columns:1fr 1fr}
+  .trio > :first-child{grid-column:1 / -1}
+  .trio > :nth-child(2){margin-top:0}
+}
+@media (max-width: 480px) {
+  .list.small li{grid-template-columns:minmax(0,1fr)}
+  .list.small em{text-align:left;align-self:start}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.xn--1971-en5rd32c.com/#org", "name": "1971 디테일링", "url": "https://www.xn--1971-en5rd32c.com/"}, {"@type": "AutoWash", "@id": "https://brandrium.kr/preview/1971gyeonghwa-c/#shop", "name": "1971 디테일링 세차장 경화동 본점", "url": "https://brandrium.kr/preview/1971gyeonghwa-c/", "image": "https://brandrium.kr/preview/1971gyeonghwa-c/og.jpg", "telephone": "010-8782-0048", "address": {"@type": "PostalAddress", "streetAddress": "중초로37번길 14 1층", "addressLocality": "창원시 진해구", "addressRegion": "경상남도", "addressCountry": "KR"}, "geo": {"@type": "GeoCoordinates", "latitude": 35.1565189, "longitude": 128.6797601}, "hasMap": "https://map.naver.com/p/entry/place/1127760385", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "19:00"}], "priceRange": "₩45,000~", "parentOrganization": {"@id": "https://www.xn--1971-en5rd32c.com/#org"}, "sameAs": ["https://m.place.naver.com/place/1127760385/home"], "potentialAction": {"@type": "ReserveAction", "target": "https://m.booking.naver.com/booking/13/bizes/1250265"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "쉬는 날이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "휴무일 없이 매일 엽니다. 평일 09:00–18:00, 주말 09:00–19:00입니다."}}, {"@type": "Question", "name": "예약해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네이버 예약에서 날짜와 시간을 고르시거나 전화(010-8782-0048)로 예약해 주세요."}}, {"@type": "Question", "name": "가격에 부가세가 들어 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요, 모든 가격은 부가세 별도입니다."}}, {"@type": "Question", "name": "오염이 심하면 가격이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "오염도는 작업자가 차의 틈새와 바닥 매트 아래 상태를 보고 판단합니다. 기본 코스는 2~3주 간격으로 관리하는 차에 맞춘 가격이고, 타르·철분·수액·새똥·반려동물 털 같은 특수 오염물은 별도 비용이 듭니다."}}, {"@type": "Question", "name": "주차할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "무료 주차와 무료 발렛파킹을 이용할 수 있습니다."}}, {"@type": "Question", "name": "기다릴 곳이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "대기공간과 무선 인터넷이 있습니다."}}, {"@type": "Question", "name": "반려동물과 함께 가도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 반려동물과 함께 오실 수 있습니다. 차 안 반려동물 털 제거는 별도 비용입니다."}}, {"@type": "Question", "name": "카시트가 있어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "카시트는 떼지 않고 시공합니다. 탈거·장착을 원하시면 별도 비용이 듭니다."}}, {"@type": "Question", "name": "차에 흠집이나 재도장한 곳이 있으면요?", "acceptedAnswer": {"@type": "Answer", "text": "파손·스크래치·도장 불량·재도장·붓 펜 터치·튜닝·특수 소재는 맡기실 때 미리 알려 주세요."}}, {"@type": "Question", "name": "광택이나 유리막 코팅은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "유리막 코팅 350,000원부터, 세미 광택 400,000원부터, 정밀 광택 700,000원부터입니다. 차 상태를 보고 작업자와 상담해 정합니다."}}, {"@type": "Question", "name": "정기권이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "대표님 코스 1년권(13회)을 매년 12월에 정해진 수량만 판매합니다. 전화로 문의해 주세요."}}]}]}</script>
+</head>
+<body>
+<div class="draft">브랜드리움 시안(12-23)이며 1971 디테일링 공식 페이지가 아닙니다. 사진은 사용 허락 전입니다.</div>
+<header class="hero" data-hero="stack">
+<div class="top">
+  <a class="logo" href="#"><img src="img/logo.png" width="360" height="194" alt="1971 DETAILING 세차"></a>
+  <nav aria-label="주요 메뉴"><a href="#course">코스·가격</a><a href="#work">작업 방식</a><a href="#visit">오시는 길</a><a href="#branch">부산명지점</a><a class="btn line" href="https://m.booking.naver.com/booking/13/bizes/1250265" target="_blank" rel="noopener">네이버 예약</a></nav>
+</div>
+<div class="hero-text">
+  <h1><span class="line"><span>도장면 손상을 줄이는 손세차,</span></span><span class="line"><span>1971 디테일링</span></span></h1>
+  <div class="hero-foot"><p>외부 고압수로 먼저 씻고, 차의 위쪽과 아래쪽은 미트를 나눠 닦습니다. 창원 진해구 경화동 본점입니다.</p><a class="btn" href="#work">작업 방식 보기</a></div>
+</div>
+<div class="hero-pic"><picture>
+  <source media="(max-width: 860px)" srcset="img/sunset-1280.webp">
+  <img style="object-position:50% 42%" src="img/sunset-1280.webp" srcset="img/sunset-480.webp 480w, img/sunset-960.webp 960w, img/sunset-1280.webp 1280w" sizes="100vw" width="1280" height="1280" alt="해 질 녘 1971 DETAILING 세차 매장 건물" fetchpriority="high">
+</picture></div>
+</header>
+<main>
+<section class="cols" id="work">
+<div>
+<h2 data-reveal>작업 방식<small>매장에서 지키는 방식입니다.</small></h2>
+<ul class="list mt"><li><b>외부 고압수 세척</b><span>폐수처리시설 허가를 받은 작업장에서 고압수로 먼저 오염을 씻어 내 도장면 손상을 줄입니다.</span></li><li><b>상부·하부 미트 구분</b><span>오염도가 다른 차의 위쪽과 아래쪽을 서로 다른 미트로 닦습니다.</span></li><li><b>용도별 타월</b><span>타월은 쓰는 곳에 맞게 나눠 씁니다.</span></li><li><b>친환경 실내 클리너</b><span>실내 클리너는 아이들에게도 무해한 친환경 제품을 씁니다.</span></li></ul>
+<p class="incl"><b>기본 코스 작업</b> 외부 고압 세척, 버킷 세척, 타이어 갈변 제거, 타이어 광택, 휠 세척, 일반 왁스 코팅 / 내부 실내 진공 청소, 매트 살균 세척, 시트 보습제<br><span class="need">걸리는 시간 사장님 확인</span></p>
+</div>
+<figure class="photo wide" data-wipe><img src="img/wash-960.webp" srcset="img/wash-480.webp 480w, img/wash-960.webp 960w" sizes="(max-width: 860px) 90vw, 40vw" width="960" height="720" alt="거품을 낸 화물차 앞부분을 미트로 닦는 작업자" loading="lazy" decoding="async"></figure>
+</section>
+<section class="side rule" id="course">
+<h2 data-reveal>코스·가격<small>기본 코스에 원하는 코스를 더하는 방식입니다. 단위는 원, 부가세 별도입니다.</small></h2>
+<div class="course">
+<h3>1971 기본 코스(외부 + 내부)</h3>
+<table class="price"><thead><tr><th scope="col"><span class="sr">차 크기</span></th><th scope="col">승용차</th><th scope="col">SUV</th></tr></thead><tbody><tr><th scope="row"><b>소형</b><small>레이·캐스퍼</small></th><td>45,000</td><td>50,000</td></tr><tr><th scope="row"><b>준중형</b><small>셀토스·니로·XM3·티볼리</small></th><td>50,000</td><td>55,000</td></tr><tr><th scope="row"><b>중형</b><small>스포티지·투싼</small></th><td>55,000</td><td>60,000</td></tr><tr><th scope="row"><b>준대형</b><small>싼타페·쏘렌토·GV70·X3·X4</small></th><td>60,000</td><td>65,000</td></tr><tr><th scope="row"><b>대형</b><small>GV80·X5·X6</small></th><td>65,000</td><td>70,000</td></tr><tr><th scope="row"><b>특대형</b><small>팰리세이드·X7</small></th><td>75,000</td><td>80,000</td></tr><tr><th scope="row"><b>카니발</b></th><td>100,000</td><td class="no"><span aria-label="해당 없음">—</span></td></tr><tr><th scope="row"><b>카니발 리무진</b></th><td>130,000</td><td class="no"><span aria-label="해당 없음">—</span></td></tr></tbody></table>
+<p class="incl"><b>외부</b> 고압 세척, 버킷 세척, 타이어 갈변 제거, 타이어 광택, 휠 세척, 일반 왁스 코팅<br><b>내부</b> 실내 진공 청소, 매트 살균 세척, 시트 보습제</p>
+<h3>기본 코스에 더하는 코스</h3>
+<ul class="list"><li><b>가성비 코스</b><em>+30,000원</em><span>휠 코팅, 가니쉬 코팅, 실내 항균 케어, 실내 탈취 케어</span></li><li><b>대표님 코스</b><em>+60,000원</em><span>앞유리 유막 제거, 앞유리 발수 코팅, 타르 제거, 철분·낙진 제거, 프리미엄 왁스, 실내 가죽 코팅, 피톤치드 연무 소독</span></li><li><b>어머니 코스</b><em>+100,000원</em><span>전체 유막 제거, 전면 발수 코팅, 외부 고체 왁스, 엔진룸 세척, 실내 가죽 코팅, 살균 탈취 케어, 피톤치드 연무 소독</span></li></ul>
+<h3>따로 맡기는 작업</h3>
+<ul class="list small"><li><b>외부만 세차</b><em>승용 35,000–60,000원 · SUV 40,000–65,000원</em><span>차 크기별, 기본 코스의 외부 작업만</span></li><li><b>내부만 세차</b><em>승용 35,000원 · SUV 45,000원</em><span>전 차종, 3열 추가 15,000원</span></li><li><b>앞유리 유막 제거 + 발수 코팅</b><em>50,000원</em><span>차종 상관없이</span></li><li><b>신생아 클리닝</b><em>기본 코스 + 120,000원</em><span>바닥·천장 딥 클리닝, 실내 효소 살균, 에어컨 살균 탈취, 피톤치드 연무 훈증 소독</span></li><li><b>염화칼슘 작업</b><em>기본 코스 + 100,000원부터</em></li><li><b>실내 크리닝</b><em>200,000원부터</em></li><li><b>유리막 코팅</b><em>350,000원부터</em></li><li><b>세미 광택</b><em>400,000원부터</em></li><li><b>정밀 광택</b><em>700,000원부터</em></li><li><b>크롬 복원·라이트 복원·가죽 크리닝</b><em>상담</em><span>차 상태를 보고 정합니다</span></li></ul>
+<p class="note">모든 가격은 부가세 별도입니다. 차의 오염도와 상태에 따라 달라질 수 있습니다. 2026년 6월 매장 가격표와 네이버 플레이스 메뉴 기준입니다.</p>
+</div>
+</section>
+<section id="gallery">
+<h2>작업 사진<small>매장과 1971 디테일링 본사가 올린 사진입니다.</small></h2>
+<div class="trio"><figure class="photo" data-wipe><img src="img/i8-1280.webp" srcset="img/i8-480.webp 480w, img/i8-960.webp 960w, img/i8-1280.webp 1280w" sizes="(max-width: 860px) 90vw, 40vw" width="1280" height="960" alt="작업장 안에서 문을 위로 연 흰색 스포츠카" loading="lazy" decoding="async"></figure><figure class="photo" data-wipe><img src="img/genesis-1280.webp" srcset="img/genesis-480.webp 480w, img/genesis-960.webp 960w, img/genesis-1280.webp 1280w" sizes="(max-width: 860px) 45vw, 30vw" width="1280" height="1280" alt="작업장 조명 아래 광택이 도는 검은색 세단" loading="lazy" decoding="async"></figure><figure class="photo" data-wipe><img src="img/front-960.webp" srcset="img/front-480.webp 480w, img/front-960.webp 960w" sizes="(max-width: 860px) 45vw, 30vw" width="960" height="1280" alt="1971 간판 아래 매장 앞에 세운 흰색 세단" loading="lazy" decoding="async"></figure></div>
+</section>
+<section class="cols" id="story">
+<div>
+<p class="say" data-reveal>1971은 대표의 어머니가 태어난 해입니다.</p>
+<p class="lead muted mt">어머니의 생년을 이름에 새겨, 부끄러운 일은 하지 않겠다는 약속으로 삼았습니다. 가장 많은 작업을 담은 코스의 이름도 ‘어머니 코스’입니다.</p>
+<p class="mt">KCIA 한국소비자산업평가에서 2024년과 2025년에 경상남도 창원시 진해구 디테일링 부문 우수를 받았습니다.</p>
+</div>
+<div class="awards"><figure class="photo" data-wipe><img src="img/award24-704.webp" srcset="img/award24-480.webp 480w, img/award24-704.webp 704w" sizes="(max-width: 860px) 45vw, 260px" width="704" height="700" alt="KCIA 한국소비자산업평가 2024 우수 상패, 1971 디테일링 세차" loading="lazy" decoding="async"><figcaption>2024 우수</figcaption></figure><figure class="photo" data-wipe><img src="img/award25-1280.webp" srcset="img/award25-480.webp 480w, img/award25-960.webp 960w, img/award25-1280.webp 1280w" sizes="(max-width: 860px) 45vw, 260px" width="1280" height="1280" alt="KCIA 한국소비자산업평가 2025 우수 상패, 1971 디테일링 세차" loading="lazy" decoding="async"><figcaption>2025 우수</figcaption></figure></div>
+</section>
+<section class="rule" id="review">
+<p class="say" data-reveal>네이버 리뷰에서 가장 많이 고른 말은 ‘친절해요’입니다.</p>
+<dl class="facts"><div><dt>방문자 리뷰</dt><dd>299건</dd></div><div><dt>블로그 리뷰</dt><dd>41건</dd></div><div><dt>‘차를 소중하게 다뤄요’</dt><dd>169명</dd></div></dl>
+<ul class="tags" aria-label="리뷰 키워드"><li>친절해요<span>230</span></li><li>시설이 깔끔해요<span>173</span></li><li>가격이 합리적이에요<span>173</span></li><li>차를 소중하게 다뤄요<span>169</span></li><li>꼼꼼해요<span>152</span></li><li>맞춤 케어를 잘해줘요<span>71</span></li><li>손이 빨라요<span>67</span></li><li>대기공간이 잘 되어있어요<span>61</span></li></ul>
+<p class="muted"><a class="more" href="https://m.place.naver.com/place/1127760385/review/visitor" target="_blank" rel="noopener">2026년 12월 23일 네이버 플레이스 기준 · 리뷰 보기</a></p>
+</section>
+<section class="dark" id="reserve">
+<p class="say">네이버 예약에서 날짜와 시간을 고를 수 있습니다.</p>
+<div class="ends">
+<div><p class="now"><i aria-hidden="true"></i><span>평일 09:00–18:00, 주말 09:00–19:00</span></p>
+<dl class="info mt"><dt>영업시간</dt><dd>평일 09:00–18:00, 주말 09:00–19:00</dd><dt>휴무</dt><dd>휴무일 없음</dd><dt>전화</dt><dd><a href="tel:01087820048">010-8782-0048</a></dd><dt>문의</dt><dd><a href="http://talk.naver.com/wd0v440" target="_blank" rel="noopener">네이버 톡톡</a></dd></dl></div>
+<a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1250265" target="_blank" rel="noopener">네이버 예약</a>
+</div>
+</section>
+<section class="side rule" id="faq">
+<h2>자주 묻는 질문</h2>
+<div class="faq"><details><summary>쉬는 날이 있나요?</summary><p>휴무일 없이 매일 엽니다. 평일 09:00–18:00, 주말 09:00–19:00입니다.</p></details><details><summary>예약해야 하나요?</summary><p>네이버 예약에서 날짜와 시간을 고르시거나 전화(010-8782-0048)로 예약해 주세요.</p></details><details><summary>가격에 부가세가 들어 있나요?</summary><p>아니요, 모든 가격은 부가세 별도입니다.</p></details><details><summary>오염이 심하면 가격이 달라지나요?</summary><p>오염도는 작업자가 차의 틈새와 바닥 매트 아래 상태를 보고 판단합니다. 기본 코스는 2~3주 간격으로 관리하는 차에 맞춘 가격이고, 타르·철분·수액·새똥·반려동물 털 같은 특수 오염물은 별도 비용이 듭니다.</p></details><details><summary>주차할 수 있나요?</summary><p>무료 주차와 무료 발렛파킹을 이용할 수 있습니다.</p></details><details><summary>기다릴 곳이 있나요?</summary><p>대기공간과 무선 인터넷이 있습니다.</p></details><details><summary>반려동물과 함께 가도 되나요?</summary><p>네, 반려동물과 함께 오실 수 있습니다. 차 안 반려동물 털 제거는 별도 비용입니다.</p></details><details><summary>카시트가 있어도 되나요?</summary><p>카시트는 떼지 않고 시공합니다. 탈거·장착을 원하시면 별도 비용이 듭니다.</p></details><details><summary>차에 흠집이나 재도장한 곳이 있으면요?</summary><p>파손·스크래치·도장 불량·재도장·붓 펜 터치·튜닝·특수 소재는 맡기실 때 미리 알려 주세요.</p></details><details><summary>광택이나 유리막 코팅은 얼마인가요?</summary><p>유리막 코팅 350,000원부터, 세미 광택 400,000원부터, 정밀 광택 700,000원부터입니다. 차 상태를 보고 작업자와 상담해 정합니다.</p></details><details><summary>정기권이 있나요?</summary><p>대표님 코스 1년권(13회)을 매년 12월에 정해진 수량만 판매합니다. 전화로 문의해 주세요.</p></details></div>
+</section>
+<section class="cols visit rule" id="visit">
+<div><a class="map" href="https://map.naver.com/p/entry/place/1127760385" target="_blank" rel="noopener" aria-label="네이버 지도에서 1971 디테일링 세차장 위치 보기"><img src="img/map-1200.webp" srcset="img/map-480.webp 480w, img/map-960.webp 960w, img/map-1200.webp 1200w" sizes="(max-width: 860px) 90vw, 56vw" width="1200" height="720" alt="1971 디테일링 세차장 주변 지도. 가운데 표시가 매장이고, 위쪽으로 진해대로가 지나갑니다" loading="lazy" decoding="async"><span class="pin" aria-hidden="true"><b>1971 디테일링</b><i></i></span></a>
+<p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</p></div>
+<div>
+<h2>오시는 길<small>경남 창원시 진해구 중초로37번길 14 1층</small></h2>
+<dl class="info mt"><dt>찾아오기</dt><dd>중부시장 굽네치킨 경화태백점 골목에서 150m</dd><dt>지번</dt><dd>경남 창원시 진해구 경화동 1142-50</dd><dt>영업시간</dt><dd>평일 09:00–18:00, 주말 09:00–19:00, 휴무일 없음</dd><dt>주차</dt><dd>무료 주차, 무료 발렛파킹</dd><dt>편의</dt><dd>대기공간, 무선 인터넷, 반려동물 동반</dd><dt>전화</dt><dd><a href="tel:01087820048">010-8782-0048</a></dd></dl>
+<div class="btns"><a class="btn" href="https://map.naver.com/p/entry/place/1127760385" target="_blank" rel="noopener">네이버 지도</a><a class="btn line" href="https://place.map.kakao.com/1609440688" target="_blank" rel="noopener">카카오맵</a></div>
+</div>
+</section>
+<section class="side rule" id="branch">
+<h2>지점 안내</h2>
+<div>
+<ul class="list small">
+<li><b>경화동 본점</b><em>지금 보는 곳</em><span>경남 창원시 진해구 중초로37번길 14 1층 · <a href="tel:01087820048">010-8782-0048</a></span></li>
+<li><b>부산명지점</b><em><a href="https://place.map.kakao.com/142007618" target="_blank" rel="noopener">지도 보기</a></em><span>부산 강서구 명지오션시티9로 35</span></li>
+</ul>
+<p class="note">가맹 문의는 <a href="https://www.xn--1971-en5rd32c.com/" target="_blank" rel="noopener">1971 디테일링 본사 사이트</a>에서 받습니다.</p>
+</div>
+</section>
+</main>
+<footer>
+<p>1971 디테일링 세차장 경화동 본점 · 경남 창원시 진해구 중초로37번길 14 1층<br>전화 <a href="tel:01087820048">010-8782-0048</a> · 평일 09:00–18:00, 주말 09:00–19:00, 휴무일 없음</p>
+<p>대표 · 사업자등록번호 <span class="need">사장님 확인</span></p>
+<p class="links"><a href="https://m.place.naver.com/place/1127760385/home" target="_blank" rel="noopener">네이버 플레이스</a><a href="https://m.booking.naver.com/booking/13/bizes/1250265" target="_blank" rel="noopener">네이버 예약</a><a href="https://blog.naver.com/jun_detailing_" target="_blank" rel="noopener">블로그</a></p>
+<p>사진: 매장이 네이버 플레이스와 1971 디테일링 본사 사이트에 올린 사진</p>
+<p>제작 브랜드리움 <a href="https://brandrium.kr/">brandrium.kr</a></p>
+</footer>
+<nav class="bar" aria-label="바로가기"><a href="tel:01087820048">전화</a><a href="https://m.booking.naver.com/booking/13/bizes/1250265" target="_blank" rel="noopener">네이버 예약</a></nav>
+<script>
+/* 브랜드리움 고급형 틀 — 움직임 (2026-12-21). 생성기가 </body> 바로 앞 <script>에 그대로 넣는다(premium.py의 script()).
+   하는 일 세 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
+   ③ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
+   움직임 줄이기: CSS가 처음부터 다 보이게 둔다. 스크롤 따라 사진 움직이기는 휴대폰에서 버벅여 뺐다(대표 12-21). */
+(() => {
+  // 제목 줄마다 0.12초, 같은 구역 안 덩어리마다 0.1초 차례(--i)
+  document.querySelectorAll('.hero .line > span').forEach((s, i) => s.style.setProperty('--i', i));
+  const els = [...document.querySelectorAll('[data-reveal],[data-wipe]')], n = new Map();
+  els.forEach(el => { const s = el.closest('section,header,footer') || document.body, i = n.get(s) || 0; n.set(s, i + 1); el.style.setProperty('--i', i); });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.bar');
+  if (hero && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('show', e.intersectionRatio < .15), { threshold: [0, .15] }).observe(hero);
+  else if (bar) bar.classList.add('show');
+
+})();
+</script>
+<script>(() => {
+  // 영업 상태: 한국 시간·요일로 지금 영업 중인지(JS가 없으면 영업시간 글이 그대로 보임)
+  const el = document.querySelector('.now');
+  if (!el) return;
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  const we = g('weekday') === 'Sat' || g('weekday') === 'Sun';
+  const t = +g('hour') * 60 + +g('minute'), close = we ? 1140 : 1080, on = t >= 540 && t < close;
+  el.classList.toggle('off', !on);
+  el.querySelector('span').textContent = on ? '지금 영업 중 · 오늘 ' + (we ? '19:00' : '18:00') + '까지' : '지금은 영업시간이 아닙니다 · 평일 09:00–18:00, 주말 09:00–19:00';
+})();
+</script>
+</body>
+</html>

@@ -128,7 +128,7 @@ const API = (() => {
       .forEach(([ago, name, brand, stores, disc, svc, st], i) => leads.push({ id: kday(now - ago * D).slice(2).replace(/-/g, '') + '-a' + i, ts: now - ago * D, site: '_agency', name, phone: '0100000' + (2100 + i * 37),
         region: '', extra: { 브랜드: brand, '가맹점 수': stores, 정보공개서: disc, '원하는 서비스': svc }, src: i % 2 ? 'search' : 'ad', kw: i % 2 ? '' : '가맹 모집 마케팅', camp: '', dev: 'd',
         consent: 'agency-2026-12', status: st, statusAt: now - ago * D, contactedAt: st === 'new' ? '' : now - ago * D + 3 * 36e5, memo: '', dup: false }));
-    sites.forEach(s => { delete s.start; delete s.base; delete s.kws; });
+    sites.forEach(s => { Object.assign(s, { kind: 'franchise', started: kday(now - (s.start + 14) * D), launched: s.status === 'active' ? kday(now - s.start * D) : '' }); delete s.start; delete s.base; delete s.kws; });
     leads.sort((a, b) => b.ts - a.ts);
     // 대표 메뉴 예시. 가격이 매장마다 다른 메뉴는 가격을 비워 둔다
     const menus = [['sotdam', '전복 솥밥', '가마솥에 바로 지어 내는 대표 메뉴', '13,900원', '대표', true], ['sotdam', '반찬 정식', '저녁 손님이 많이 찾는 구성', '', '저녁', true],
