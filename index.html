@@ -160,7 +160,7 @@ h3{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.02em;font-w
 .arrows{display:flex;gap:10px;flex:none}
 .arrows button{font:inherit;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
 .arrows button:hover{background:var(--ink);color:var(--paper)}.arrows svg{width:18px;height:18px}
-.cgrid{--pw:clamp(180px,16vw,220px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--pw);gap:clamp(20px,2.2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;margin:28px calc(50% - 50vw) 0;padding:6px max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad))) 24px;scroll-padding-inline:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)))}
+.cgrid{--cw:clamp(300px,30vw,420px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--cw);gap:clamp(20px,2.2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;margin:28px calc(50% - 50vw) 0;padding:6px max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad))) 24px;scroll-padding-inline:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)))}
 .cgrid>*{scroll-snap-align:start}
 .cgrid.flow{scroll-snap-type:none}
 .arrows .auto:not(.off) .i-play,.arrows .auto.off .i-pause{display:none}
@@ -171,6 +171,12 @@ h3{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.02em;font-w
 .phone:hover{transform:translateY(-6px)}
 .phone img{transition:transform .7s var(--in)}.phone:hover img{transform:scale(1.03)}
 .phone img{display:block;width:100%;height:auto;aspect-ratio:393/852;object-fit:cover;object-position:top}
+/* 예시 카드: PC 화면 위 오른쪽 아래에 휴대폰을 겹친다(아임웹 템플릿 갤러리 방식, 대표 12-23 "피시화면과 핸드폰화면 둘 다"). 휴대폰 크기는 카드 폭(cqw), 아래 여백은 %(칸 자신의 cqw는 바깥 기준이라 못 씀) */
+.screens{position:relative;display:block;container-type:inline-size;padding-bottom:8%;text-decoration:none}
+.pc{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;padding-top:16px;background-image:radial-gradient(circle at 12px 8px,#d5d2ca 3px,transparent 3.5px),radial-gradient(circle at 24px 8px,#d5d2ca 3px,transparent 3.5px),radial-gradient(circle at 36px 8px,#d5d2ca 3px,transparent 3.5px);background-repeat:no-repeat;box-shadow:0 24px 48px -36px rgb(15 58 64 / .45)}
+.pc img{display:block;width:100%;height:auto;aspect-ratio:1440/900;object-fit:cover;object-position:top}
+.screens .phone{--pw:25cqw;position:absolute;right:4cqw;bottom:0;width:var(--pw)}
+.screens:hover .phone{transform:translateY(-5px)}
 .case h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px}
 .case h3 small{font:500 13.5px var(--sans);color:var(--ink2);letter-spacing:0}
 .case p{font-size:15.5px;color:var(--ink2);margin-bottom:18px}
@@ -371,7 +377,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
   .mk b{font-size:19px}
   .ping{right:8px}
   .dock{display:flex}
-  .cgrid{--pw:54vw;gap:16px}
+  .cgrid{--cw:84vw;gap:16px}
   .hcap{top:12px;font-size:12px}
   /* 휴대폰: 첫 화면 안에 휴대폰 세 대가 다 들어오게(390×844·375×812 기준, 대표 12-21 "밑에가 어색하게 잘리는데") */
   .hcopy{padding-top:8px}
@@ -496,7 +502,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
     <div class="railbar"><span>실제 공개 한 곳, 시안 아홉 개</span><div class="arrows"><button type="button" class="auto" aria-label="자동 넘김 멈춤" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="i-pause" d="M9.5 6v12M14.5 6v12"/><path class="i-play" d="M9 6.5v11l9-5.5z" stroke-linejoin="round"/></svg></button><button type="button" class="prev" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="next" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
     <div class="cgrid" tabindex="0" aria-label="실제 공개한 가맹모집 페이지와 업종별 시안">
       <article class="case">
-        <a class="phone" href="https://gaonmilmyeon.brandrium.kr/" target="_blank" rel="noopener" aria-label="가온밀면 가맹 안내 새 창으로 열기"><img src="img/site-gaonmilmyeon.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://gaonmilmyeon.brandrium.kr/" target="_blank" rel="noopener" aria-label="가온밀면 가맹 안내 새 창으로 열기"><span class="pc"><img src="img/site-gaonmilmyeon-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-gaonmilmyeon.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>가온밀면 <small>밀면 프랜차이즈, 부산·양산·포항 14곳</small></h3>
           <p>매장별 플레이스 연결과 매출·창업비용 안내를 담았습니다.</p>
@@ -504,7 +510,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="sotdam" href="#" target="_blank" rel="noopener" aria-label="솥담 예시 페이지 새 창으로 열기"><img src="img/work-sotdam.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="sotdam" href="#" target="_blank" rel="noopener" aria-label="솥담 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-sotdam-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-sotdam.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>솥담 <small>한식 솥밥, 10평 매장</small></h3>
           <p>평수를 고르면 항목별 창업비용이 나옵니다.</p>
@@ -512,7 +518,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="janttuk" href="#" target="_blank" rel="noopener" aria-label="잔뜩커피 예시 페이지 새 창으로 열기"><img src="img/work-janttuk.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="janttuk" href="#" target="_blank" rel="noopener" aria-label="잔뜩커피 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-janttuk-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-janttuk.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>잔뜩커피 <small>저가커피, 8평 테이크아웃</small></h3>
           <p>겨울 매출처럼 창업자가 자주 묻는 점에 먼저 답합니다.</p>
@@ -520,7 +526,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="goyo" href="#" target="_blank" rel="noopener" aria-label="고요서재 예시 페이지 새 창으로 열기"><img src="img/work-goyo.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="goyo" href="#" target="_blank" rel="noopener" aria-label="고요서재 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-goyo-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-goyo.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>고요서재 <small>무인 스터디카페, 80석</small></h3>
           <p>점주의 하루 업무와 매달 드는 비용을 그대로 보여 줍니다.</p>
@@ -528,7 +534,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="danjeong" href="#" target="_blank" rel="noopener" aria-label="단정헤어 예시 페이지 새 창으로 열기"><img src="img/work-danjeong.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="danjeong" href="#" target="_blank" rel="noopener" aria-label="단정헤어 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-danjeong-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-danjeong.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>단정헤어 <small>미용실, 25평</small></h3>
           <p>디자이너 채용과 미용사 면허 질문에 답합니다.</p>
@@ -536,7 +542,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="yunseul" href="#" target="_blank" rel="noopener" aria-label="윤슬디테일링 예시 페이지 새 창으로 열기"><img src="img/work-yunseul.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="yunseul" href="#" target="_blank" rel="noopener" aria-label="윤슬디테일링 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-yunseul-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-yunseul.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>윤슬디테일링 <small>디테일링 세차, 2베이</small></h3>
           <p>입점 건물 조건과 4주 기술 교육을 계약 전에 안내합니다.</p>
@@ -544,7 +550,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="deungjan" href="#" target="_blank" rel="noopener" aria-label="등잔 예시 페이지 새 창으로 열기"><img src="img/work-deungjan.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="deungjan" href="#" target="_blank" rel="noopener" aria-label="등잔 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-deungjan-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-deungjan.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>등잔 <small>꼬치구이 선술집, 12평</small></h3>
           <p>영업시간과 운영 인원을 숫자로 보여 줍니다.</p>
@@ -552,7 +558,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="milbyeot" href="#" target="_blank" rel="noopener" aria-label="밀볕당 예시 페이지 새 창으로 열기"><img src="img/work-milbyeot.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="milbyeot" href="#" target="_blank" rel="noopener" aria-label="밀볕당 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-milbyeot-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-milbyeot.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>밀볕당 <small>동네 베이커리, 15~20평</small></h3>
           <p>반죽은 본사가 공급하고 매장은 하루 두 번 굽는 운영 방식을 보여 줍니다.</p>
@@ -560,7 +566,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="gajireon" href="#" target="_blank" rel="noopener" aria-label="가지런 필라테스 예시 페이지 새 창으로 열기"><img src="img/work-gajireon.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="gajireon" href="#" target="_blank" rel="noopener" aria-label="가지런 필라테스 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-gajireon-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-gajireon.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>가지런 필라테스 <small>기구 필라테스, 25~35평</small></h3>
           <p>강사 연결과 대체 강사 질문에 답합니다.</p>
@@ -568,7 +574,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="sobandagwa" href="#" target="_blank" rel="noopener" aria-label="소반다과 예시 페이지 새 창으로 열기"><img src="img/work-sobandagwa.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="sobandagwa" href="#" target="_blank" rel="noopener" aria-label="소반다과 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-sobandagwa-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-sobandagwa.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>소반다과 <small>떡·차 다과점, 15~25평</small></h3>
           <p>본사 공방과 매장이 맡는 일을 나눠 밝힙니다.</p>
@@ -606,7 +612,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
     <div class="railbar"><span>실제 공개한 업체 여덟 곳과 가상 매장 예시 여섯 곳</span><div class="arrows"><button type="button" class="auto" aria-label="자동 넘김 멈춤" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="i-pause" d="M9.5 6v12M14.5 6v12"/><path class="i-play" d="M9 6.5v11l9-5.5z" stroke-linejoin="round"/></svg></button><button type="button" class="prev" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="next" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
     <div class="cgrid" tabindex="0" aria-label="자사 홈페이지 제작 사례와 예시">
       <article class="case">
-        <a class="phone" href="https://cranepasta.brandrium.kr/" target="_blank" rel="noopener" aria-label="크레인파스타 홈페이지 새 창으로 열기"><img src="img/site-cranepasta.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://cranepasta.brandrium.kr/" target="_blank" rel="noopener" aria-label="크레인파스타 홈페이지 새 창으로 열기"><span class="pc"><img src="img/site-cranepasta-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-cranepasta.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>크레인파스타 <small>파스타 식당, 천안·아산 매장 3곳</small></h3>
           <p>매장별 주소·영업시간·주차·예약 안내를 한 페이지에 담았습니다.</p>
@@ -614,7 +620,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" href="https://bverhair.brandrium.kr/" target="_blank" rel="noopener" aria-label="브에르헤어 청북안중점 홈페이지 새 창으로 열기"><img src="img/site-bverhair.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://bverhair.brandrium.kr/" target="_blank" rel="noopener" aria-label="브에르헤어 청북안중점 홈페이지 새 창으로 열기"><span class="pc"><img src="img/site-bverhair-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-bverhair.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>브에르헤어 청북안중점 <small>미용실, 평택 청북·안중</small></h3>
           <p>디자이너 소개와 룩북, 시술 가격과 네이버 예약을 연결했습니다.</p>
@@ -622,7 +628,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" href="https://muscatacademy.brandrium.kr/" target="_blank" rel="noopener" aria-label="머스캣 아카데미 홈페이지 새 창으로 열기"><img src="img/site-muscatacademy.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://muscatacademy.brandrium.kr/" target="_blank" rel="noopener" aria-label="머스캣 아카데미 홈페이지 새 창으로 열기"><span class="pc"><img src="img/site-muscatacademy-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-muscatacademy.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>머스캣 아카데미 <small>고양이 미용 학원, 천안</small></h3>
           <p>창업반·원데이·세미나 과정과 수강료, 상담 신청을 안내합니다.</p>
@@ -630,7 +636,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" href="https://applesquare.brandrium.kr/" target="_blank" rel="noopener" aria-label="애플스퀘어 천안점 홈페이지 새 창으로 열기"><img src="img/site-applesquare-cheonan.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://applesquare.brandrium.kr/" target="_blank" rel="noopener" aria-label="애플스퀘어 천안점 홈페이지 새 창으로 열기"><span class="pc"><img src="img/site-applesquare-cheonan-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-applesquare-cheonan.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>애플스퀘어 천안점 <small>애플 기기 수리·보호필름, 천안 신부동</small></h3>
           <p>기기별 수리 안내와 수리 전후 사진, 소식 페이지를 담았습니다.</p>
@@ -638,7 +644,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" href="https://hansungglass.brandrium.kr/" target="_blank" rel="noopener" aria-label="한성복층유리 홈페이지 새 창으로 열기"><img src="img/site-hansungglass.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://hansungglass.brandrium.kr/" target="_blank" rel="noopener" aria-label="한성복층유리 홈페이지 새 창으로 열기"><span class="pc"><img src="img/site-hansungglass-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-hansungglass.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>한성복층유리 <small>유리·샤시·창호 시공, 대전 유성구</small></h3>
           <p>시공 전후를 끌어서 비교하고 출장 지역 약도를 보여 줍니다.</p>
@@ -646,7 +652,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" href="https://thesoongyeol.brandrium.kr/" target="_blank" rel="noopener" aria-label="더순결에스테틱 홈페이지 새 창으로 열기"><img src="img/site-thesoongyeol.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://thesoongyeol.brandrium.kr/" target="_blank" rel="noopener" aria-label="더순결에스테틱 홈페이지 새 창으로 열기"><span class="pc"><img src="img/site-thesoongyeol-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-thesoongyeol.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>더순결에스테틱 <small>얼굴윤곽·피부관리 에스테틱, 서울 성북구</small></h3>
           <p>관리별 일반가·첫 방문가·회차권 가격표와 네이버 예약을 연결했습니다.</p>
@@ -654,7 +660,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" href="https://ikidsband.brandrium.kr/" target="_blank" rel="noopener" aria-label="어린음악대 수현원 홈페이지 새 창으로 열기"><img src="img/site-ikidsband.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://ikidsband.brandrium.kr/" target="_blank" rel="noopener" aria-label="어린음악대 수현원 홈페이지 새 창으로 열기"><span class="pc"><img src="img/site-ikidsband-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-ikidsband.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>어린음악대, 어린화가들, 루미북클럽 <small>음악·미술·독서논술 학원, 화성 봉담</small></h3>
           <p>같은 층 세 과목을 과목별 사이트 세 개로 나누고, 위쪽 로고로 서로 오가게 했습니다.</p>
@@ -662,7 +668,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" href="https://mkvision.brandrium.kr/" target="_blank" rel="noopener" aria-label="엠케이비젼학원 홈페이지 새 창으로 열기"><img src="img/site-mkvision.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" href="https://mkvision.brandrium.kr/" target="_blank" rel="noopener" aria-label="엠케이비젼학원 홈페이지 새 창으로 열기"><span class="pc"><img src="img/site-mkvision-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/site-mkvision.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>엠케이비젼학원 <small>초·중·고 영어·수학 학원, 수원 정자동</small></h3>
           <p>반별 시간표와 교습비표, 시험 대비 수업과 학원 블로그 소식을 담았습니다.</p>
@@ -670,7 +676,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="neulsot" href="#" target="_blank" rel="noopener" aria-label="늘솥 예시 페이지 새 창으로 열기"><img src="img/work-neulsot.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="neulsot" href="#" target="_blank" rel="noopener" aria-label="늘솥 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-neulsot-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-neulsot.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>늘솥 <small>사골국밥·백반집</small></h3>
           <p>가격을 벽 메뉴판처럼 크게 보여 주고 포장 주문 순서를 담았습니다.</p>
@@ -678,7 +684,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="gopdan" href="#" target="_blank" rel="noopener" aria-label="곱단 예시 페이지 새 창으로 열기"><img src="img/work-gopdan.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="gopdan" href="#" target="_blank" rel="noopener" aria-label="곱단 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-gopdan-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-gopdan.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>곱단 <small>디저트 카페</small></h3>
           <p>홀케이크 예약 마감일과 픽업 시간을 따로 안내합니다.</p>
@@ -686,7 +692,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="tteokpang" href="#" target="_blank" rel="noopener" aria-label="떡팡 예시 페이지 새 창으로 열기"><img src="img/work-tteokpang.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="tteokpang" href="#" target="_blank" rel="noopener" aria-label="떡팡 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-tteokpang-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-tteokpang.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>떡팡 <small>분식집</small></h3>
           <p>전화 포장, 배달 앱, 단체 주문을 나눠 보여 줍니다.</p>
@@ -694,7 +700,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="gyeoldam" href="#" target="_blank" rel="noopener" aria-label="결담 예시 페이지 새 창으로 열기"><img src="img/work-gyeoldam.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="gyeoldam" href="#" target="_blank" rel="noopener" aria-label="결담 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-gyeoldam-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-gyeoldam.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>결담 <small>네일·속눈썹 샵</small></h3>
           <p>빈 시간을 누르면 예약 안내에 고른 시간이 채워집니다.</p>
@@ -702,7 +708,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="chagok" href="#" target="_blank" rel="noopener" aria-label="차곡학원 예시 페이지 새 창으로 열기"><img src="img/work-chagok.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="chagok" href="#" target="_blank" rel="noopener" aria-label="차곡학원 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-chagok-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-chagok.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>차곡학원 <small>초·중등 영어·수학 학원</small></h3>
           <p>반 편성·시간표·교습비를 표로 정리하고 레벨 테스트 예약 순서를 안내합니다.</p>
@@ -710,7 +716,7 @@ legend small{font:400 14px var(--sans);color:var(--ink2)}
         </div>
       </article>
       <article class="case">
-        <a class="phone" data-work="malgan" href="#" target="_blank" rel="noopener" aria-label="말간집 예시 페이지 새 창으로 열기"><img src="img/work-malgan.jpg" width="393" height="852" loading="lazy" alt=""></a>
+        <a class="screens" data-work="malgan" href="#" target="_blank" rel="noopener" aria-label="말간집 예시 페이지 새 창으로 열기"><span class="pc"><img src="img/work-malgan-pc.jpg" width="1440" height="900" loading="lazy" alt=""></span><span class="phone"><img src="img/work-malgan.jpg" width="393" height="852" loading="lazy" alt=""></span></a>
         <div>
           <h3>말간집 <small>입주청소·집수리</small></h3>
           <p>작업 전후 사진을 끌어서 비교하고 평형별 가격표를 담았습니다.</p>
