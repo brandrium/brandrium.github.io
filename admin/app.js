@@ -85,14 +85,14 @@ function alerts() {
     for (let i = 2; i < 16; i++) before += dv(addDays(t, -i));
     if (before > 0 && dv(t) + dv(addDays(t, -1)) === 0) out.push(['warn', `${s.name}: 이틀째 방문 기록이 없어요. 사이트가 열리는지, 추적 코드가 붙어 있는지 확인하세요.`, `#sites?id=${s.id}`, '업체 보기']);
     const chk = s.disclosureChecked ? Date.parse(s.disclosureChecked) : 0;
-    if (s.kind !== 'site' && (!chk || now - chk > 90 * D)) out.push(['warn', `${s.name}: 정보공개서 등록 확인이 ${chk ? '90일 넘었어요' : '없어요'}. 등록 전 본사는 모집 광고를 하지 않아요.`, `#sites?id=${s.id}`, '확인 기록하기']);
+    if (s.kind !== 'site' && (!chk || now - chk > 90 * D)) out.push(['warn', `${s.name}: 정보공개서 등록 확인이 ${chk ? '90일 넘었어요' : '없어요'}. 등록 전 본사는 모집 광고를 하지 않아요.`, `#sites?id=${s.id}&more=1`, '확인 기록하기']);
     const r14 = range('14'), kw = {};
     S.data.ads.filter(a => a.site === s.id && a.d >= r14.from).forEach(a => { kw[a.kw] = (kw[a.kw] || 0) + (+a.cost || 0); });
     Object.keys(kw).filter(k => kw[k] >= 50000 && !L.some(l => l.site === s.id && l.src === 'ad' && l.kw === k && kday(l.ts) >= r14.from))
       .sort((a, b) => kw[b] - kw[a]).slice(0, 2)
       .forEach(k => out.push(['warn', `${s.name}: '${k}' 키워드에 최근 14일 광고비 ${won(kw[k])}을 썼는데 문의가 없어요.`, `#exposure?site=${s.id}`, '키워드 보기']));
     const miss = CHECKS.filter(([k]) => !(s.checks || {})[k]).length;
-    if (miss && s.kind !== 'site') out.push(['info', `${s.name}: 법규 점검표 ${miss}개가 비어 있어요.`, `#sites?id=${s.id}`, '점검표 열기']);
+    if (miss && s.kind !== 'site') out.push(['info', `${s.name}: 법규 점검표 ${miss}개가 비어 있어요.`, `#sites?id=${s.id}&more=1`, '점검표 열기']);
   });
   const nw = L.filter(l => l.site !== '_agency' && l.status === 'new').length;
   if (nw) out.push(['info', `확인하지 않은 새 가맹 문의가 ${nw}건 있어요.`, '#leads?status=new', '문의함']);
@@ -493,32 +493,35 @@ function vSites() {
 }
 function siteForm(s, isNew) {
   const v = k => esc(s[k] ?? '');
-  const snippet = `<script src="https://(회사 사이트 주소)/t.js" data-site="${s.id || '사이트ID'}" defer></script>`;
+  const fr = (s.kind || 'franchise') !== 'site', ck = s.checks || {};
+  /* 대표 12-23 "너무 어려운 정보입력창들이 너무 많아": 자주 쓰는 칸만 보이고 나머지는 '더 보기'에 접는다(현황판 법규 알림으로 들어오면 &more=1 로 펼침). 접힌 칸도 같이 저장돼 값이 지워지지 않는다 */
   return `<form class="panel" id="sitef" novalidate><h2>${isNew ? '새 업체' : esc(s.name) + ' 정보'}</h2>
   <div class="form">
-    <label class="f">사이트 ID (영문 소문자·숫자)<input type="text" name="id" value="${v('id')}" ${isNew ? '' : 'readonly'} pattern="[a-z0-9_-]{2,24}" required></label>
-    <label class="f">브랜드<input type="text" name="name" value="${v('name')}" maxlength="40" required></label>
+    ${isNew ? `<label class="f">영문 이름 (주소에 쓰는 이름, 예: gaonmilmyeon)<input type="text" name="id" value="${v('id')}" pattern="[a-z0-9_-]{2,24}" required></label>` : `<input type="hidden" name="id" value="${v('id')}">`}
+    <label class="f">업체 이름<input type="text" name="name" value="${v('name')}" maxlength="40" required></label>
     <label class="f">업종<input type="text" name="industry" value="${v('industry')}" maxlength="30"></label>
     <label class="f">종류<select name="kind">${Object.entries(SITE_KIND).map(([k, t]) => `<option value="${k}" ${(s.kind || 'franchise') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
     <label class="f">상태<select name="status">${Object.entries(SITE_ST).map(([k, t]) => `<option value="${k}" ${s.status === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-    <label class="f">시작일 (자료 조사·시안 시작)<input type="date" name="started" value="${v('started')}"></label>
-    <label class="f">정식 공개일 (정식 주소로 연 날)<input type="date" name="launched" value="${v('launched')}"></label>
+    <label class="f">시작일<input type="date" name="started" value="${v('started')}"></label>
+    <label class="f">정식 공개일<input type="date" name="launched" value="${v('launched')}"></label>
     <label class="f">사이트 주소<input type="url" name="url" value="${v('url')}" maxlength="200"></label>
-    <label class="f">본사 담당<input type="text" name="hqName" value="${v('hqName')}" maxlength="30"></label>
-    <label class="f">본사 연락처<input type="text" name="hqPhone" value="${v('hqPhone')}" maxlength="20"></label>
-    <label class="f">문의 알림 받을 본사 메일 (쉼표로 3개까지)<input type="text" name="notify" value="${v('notify')}" maxlength="200"></label>
-    <label class="f">정보공개서 등록번호<input type="text" name="disclosureNo" value="${v('disclosureNo')}" maxlength="30"></label>
-    <label class="f">정보공개서 확인일<input type="date" name="disclosureChecked" value="${v('disclosureChecked')}"></label>
-    <label class="f">계약 시작일<input type="date" name="contractStart" value="${v('contractStart')}"></label>
-    <label class="f">제작비 (원, 한 번)<input type="number" name="monthlyFee" value="${v('monthlyFee')}" min="0" step="10000"></label>
+    <label class="f">담당자<input type="text" name="hqName" value="${v('hqName')}" maxlength="30"></label>
+    <label class="f">담당자 연락처<input type="text" name="hqPhone" value="${v('hqPhone')}" maxlength="20"></label>
+    <label class="f">제작비 (원)<input type="number" name="monthlyFee" value="${v('monthlyFee')}" min="0" step="10000"></label>
   </div>
-  <fieldset style="border:0;padding:0;margin:18px 0 0"><legend><h2 style="margin:0 0 4px">법규 점검표</h2><span class="hint">한 날짜를 적으면 완료로 봅니다. 정보공개서는 공정위 가맹사업거래 사이트에서 직접 조회하세요.</span></legend>
-    <div class="form" style="margin-top:10px">${CHECKS.map(([k, t]) => `<label class="f">${esc(t)}<input type="date" name="ck_${k}" value="${esc((s.checks || {})[k] || '')}"></label>`).join('')}</div></fieldset>
   <label class="f" style="margin-top:14px">메모<textarea name="memo" maxlength="1000">${v('memo')}</textarea></label>
-  <h2 style="margin-top:22px">가맹 사이트에 붙일 코드</h2>
-  <p class="hint" style="margin:-6px 0 8px">사이트의 &lt;/body&gt; 바로 앞에 붙이면 방문·전화·카톡 클릭이 기록됩니다. 문의 폼에는 data-yj-form 을 달고, 보낼 때 YJ.lead(…) 를 부릅니다.</p>
-  <pre style="white-space:pre-wrap;word-break:break-all;background:var(--panel2);padding:12px;border-radius:8px;font-size:13px">${esc(snippet)}</pre>
-  <button class="btn sm" type="button" data-copy="${esc(snippet)}">코드 복사</button>
+  <details class="more" ${qs().get('more') ? 'open' : ''} style="margin:18px 0 0"><summary class="btn sm">더 보기 (자주 안 쓰는 칸)</summary>
+    <div class="form" style="margin-top:12px">
+      <label class="f">문의 알림 메일 (업체가 메일로 받을 때만, 쉼표로 3개까지)<input type="text" name="notify" value="${v('notify')}" maxlength="200"></label>
+      <label class="f">계약 시작일<input type="date" name="contractStart" value="${v('contractStart')}"></label>
+    </div>
+    <fieldset data-legal ${fr ? '' : 'hidden'} style="border:0;padding:0;margin:18px 0 0"><legend><h2 style="margin:0 0 4px">가맹 법규 점검표 (가맹모집 업체만)</h2><span class="hint">날짜를 적으면 완료로 봅니다. 정보공개서는 공정위 가맹사업거래 사이트에서 직접 조회하세요.</span></legend>
+      <div class="form" style="margin-top:10px">
+        <label class="f">정보공개서 등록번호<input type="text" name="disclosureNo" value="${v('disclosureNo')}" maxlength="30"></label>
+        <label class="f">정보공개서 확인일<input type="date" name="disclosureChecked" value="${v('disclosureChecked')}"></label>
+        ${CHECKS.map(([k, t]) => `<label class="f">${esc(t)}<input type="date" name="ck_${k}" value="${esc(ck[k] || '')}"></label>`).join('')}
+      </div></fieldset>
+  </details>
   <p class="err" id="siteerr" role="alert"></p>
   <div class="ptb">${s.url ? `<a class="btn" href="${v('url')}" target="_blank" rel="noopener">사이트 열기</a>` : ''}${isNew ? '' : `<a class="btn" href="#traffic?site=${v('id')}">유입 보기</a><a class="btn" href="#report?site=${v('id')}">리포트</a>`}<button class="btn pri" type="submit" data-save>저장하기</button></div></form>`;
 }
@@ -526,12 +529,13 @@ function bindSites() {
   const f = $('#sitef'), sid = qs().get('id') || '';
   if (sid !== S.siteShown) { S.siteShown = sid; if (f) setTimeout(() => f.scrollIntoView({ block: 'start' })); } // 표에서 업체를 누르면 아래 정보 칸이 보이게(메뉴를 옮길 때 맨 위로 올리는 것보다 뒤에)
   if (!f) return;
-  $$('[data-copy]').forEach(b => b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => toast('복사했어요', '가맹 사이트에 붙여 넣으세요.'), () => toast('복사하지 못했어요', '코드를 직접 선택해 복사하세요.'))));
+  const kind = f.elements.kind;
+  kind.addEventListener('change', () => { $('[data-legal]', f).hidden = kind.value === 'site'; });
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f));
-    const err = !/^[a-z0-9_-]{2,24}$/.test(d.id) || d.id === '_agency' ? '사이트 ID는 영문 소문자·숫자·-·_ 로 2~24자예요.' : !d.name.trim() ? '브랜드 이름을 적어 주세요.'
-      : qs().get('id') === 'new' && sites().some(x => x.id === d.id) ? '이미 있는 사이트 ID예요.' : d.notify && d.notify.split(',').some(x => x.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim())) ? '알림 메일 주소 형식을 확인하세요.' : '';
+    const err = !/^[a-z0-9_-]{2,24}$/.test(d.id) || d.id === '_agency' ? '영문 이름은 영문 소문자·숫자·-·_ 로 2~24자예요.' : !d.name.trim() ? '업체 이름을 적어 주세요.'
+      : qs().get('id') === 'new' && sites().some(x => x.id === d.id) ? '이미 있는 영문 이름이에요.' : d.notify && d.notify.split(',').some(x => x.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim())) ? '알림 메일 주소 형식을 확인하세요.' : '';
     if (err) { $('#siteerr').textContent = err; return; }
     const site = { id: d.id, name: d.name.trim(), industry: d.industry, url: d.url, hqName: d.hqName, hqPhone: d.hqPhone, notify: d.notify, disclosureNo: d.disclosureNo, disclosureChecked: d.disclosureChecked, contractStart: d.contractStart, monthlyFee: +d.monthlyFee || 0, status: d.status, memo: d.memo, checks: {},
       kind: d.kind, started: d.started, launched: d.launched || (d.status === 'active' ? today() : '') }; // 정식 운영으로 바꾸며 공개일을 비워 두면 오늘로
