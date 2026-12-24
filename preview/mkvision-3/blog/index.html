@@ -98,9 +98,20 @@ section[id]{scroll-margin-top:72px}
 .special .ask-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
 .special .btns{display:flex;gap:8px}
 .special .ask-line p a{display:inline-block;padding:9px 0;font-weight:600;color:var(--acc)}
-.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.special .ask-line p a+a{margin-left:18px}
+/* 특강 포스터 팝업 */
+.pop{border:0;padding:0;margin:auto;width:min(780px,calc(100vw - 32px));max-width:none;border-radius:14px;color:var(--ink);background:#fff}
+.hero-text>.pop{animation:none}
+.pop::backdrop{background:rgba(23,33,58,.5)}
+.pop>div{padding:14px 22px 22px}
+.pop-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pop h2{font-size:19px;font-weight:800}
+.pop-h button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:14.5px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.posters{display:flex;gap:12px;margin:4px 0 16px;overflow-x:auto;scroll-snap-type:x proximity}
+.posters a{flex:1 1 0;scroll-snap-align:start}
 .posters img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
-.posters a:hover img{border-color:var(--acc)}
+.pop-b{display:flex;gap:8px}
+.pop-b .btn{flex:1 1 0}
 
 /* 버튼 */
 .btn,.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:600 16px/1 Pretendard,sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,background .15s;white-space:nowrap}
@@ -361,6 +372,11 @@ table{border-collapse:collapse;width:100%}
   .strip .go{display:none}
   .special{margin-top:26px;padding:18px 18px}
   .special ul{grid-template-columns:1fr}
+  .pop{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}
+  .pop>div{padding:8px 20px calc(16px + env(safe-area-inset-bottom))}
+  .posters{margin:2px -20px 12px;padding:0 20px;scroll-padding-left:20px}
+  .posters a{flex:none}
+  .posters img{width:auto;height:min(36vh,330px)}
   .call{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}
   .call>div{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
   .hero .wrap{padding-top:36px;padding-bottom:48px}
