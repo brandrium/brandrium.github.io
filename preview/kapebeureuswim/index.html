@@ -219,6 +219,7 @@ section:not(.dark)+section:not(.dark):not(.rule){padding-top:calc(var(--sec) * .
 .mlist b{font:var(--display-w2) var(--t-h3)/1.35 var(--display);letter-spacing:-.02em}
 .mlist em{font-style:normal;color:var(--accent);white-space:nowrap}
 .top .btn{white-space:nowrap}
+.hero[data-hero="full"] .hero-pic::before,.hero[data-hero="split"] .hero-pic::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:190px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 62%,transparent) 0,color-mix(in srgb,var(--ink) 52%,transparent) 78px,transparent)}
 .mlist span{grid-column:2 / -1;color:var(--soft);font-size:var(--t-small)}
 .mlist li.np{grid-template-columns:minmax(0,1fr) auto}
 .mlist li.np span{grid-column:1 / -1}
@@ -270,7 +271,7 @@ footer p+p{margin-top:10px}
 </section>
 <section class="side rule" id="menu">
 <h2 data-reveal>대표 메뉴<small>가격은 네이버 플레이스 기준(2026-12-24)입니다.</small></h2>
-<div><ul class="mlist"><li class=""><img src="img/m0-360.webp" width="360" height="480" alt="빵과 쿠키, 스프" loading="lazy" decoding="async"><b>빵과 쿠키, 스프</b></li><li class=""><img src="img/m1-360.webp" width="360" height="480" alt="눈꽃빙수" loading="lazy" decoding="async"><b>눈꽃빙수</b><em>15,000원</em></li><li class=""><img src="img/m2-360.webp" width="360" height="480" alt="웰빙쥬스" loading="lazy" decoding="async"><b>웰빙쥬스</b><em>7,000원</em></li><li class=""><img src="img/m3-360.webp" width="360" height="480" alt="Tea" loading="lazy" decoding="async"><b>Tea</b><em>7,000원</em></li><li class=""><img src="img/m4-360.webp" width="360" height="480" alt="아메리카노" loading="lazy" decoding="async"><b>아메리카노</b><em>5,000원</em></li></ul><p class="extra"><a href="https://m.place.naver.com/place/2061951606/home" target="_blank" rel="noopener">전체 메뉴는 네이버 플레이스에서 보실 수 있습니다</a></p></div>
+<div><ul class="mlist"><li class="np"><b>빵과 쿠키, 스프</b></li><li class="np"><b>눈꽃빙수</b><em>15,000원</em></li><li class="np"><b>웰빙쥬스</b><em>7,000원</em></li><li class="np"><b>Tea</b><em>7,000원</em></li><li class="np"><b>아메리카노</b><em>5,000원</em></li></ul><p class="extra"><a href="https://m.place.naver.com/place/2061951606/home" target="_blank" rel="noopener">전체 메뉴는 네이버 플레이스에서 보실 수 있습니다</a></p></div>
 </section>
 <section class="pair" id="photos"><figure class="photo" data-wipe><img src="img/p1-1080.webp" srcset="img/p1-640.webp 640w, img/p1-1080.webp 1080w" sizes="(max-width: 860px) 90vw, 56vw" width="1080" height="608" alt="흰 벽과 큰 창 앞에 테이블이 늘어선 매장" loading="lazy" decoding="async"></figure><figure class="photo" data-wipe><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=65&w=1080" srcset="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=65&w=640 640w, https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=65&w=1080 1080w" sizes="(max-width: 860px) 65vw, 40vw" width="1080" height="1351" alt="초콜릿 조각이 박힌 쿠키 여러 개" loading="lazy" decoding="async"><figcaption>참고 사진</figcaption></figure></section>
 <section class="dark" id="info">
