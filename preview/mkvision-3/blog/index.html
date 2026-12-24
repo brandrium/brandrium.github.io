@@ -100,16 +100,22 @@ section[id]{scroll-margin-top:72px}
 .special .ask-line p a{display:inline-block;padding:9px 0;font-weight:600;color:var(--acc)}
 .special .ask-line p a+a{margin-left:18px}
 /* 특강 포스터 팝업 */
-.pop{border:0;padding:0;margin:auto;width:min(780px,calc(100vw - 32px));max-width:none;border-radius:14px;color:var(--ink);background:#fff}
+.pop{border:0;padding:0;margin:auto;width:min(520px,calc(100vw - 32px));max-width:none;border-radius:14px;color:var(--ink);background:#fff}
 .hero-text>.pop{animation:none}
 .pop::backdrop{background:rgba(23,33,58,.5)}
 .pop>div{padding:14px 22px 22px}
 .pop-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pop h2{font-size:19px;font-weight:800}
 .pop-h button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:14.5px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
-.posters{display:flex;gap:12px;margin:4px 0 16px;overflow-x:auto;scroll-snap-type:x proximity}
-.posters a{flex:1 1 0;scroll-snap-align:start}
-.posters img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.pop h2 span{margin-left:6px;font-size:15px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.pop-p{display:flex;align-items:center;gap:4px;margin:4px 0 16px}
+.pop-p button{flex:none;width:44px;height:64px;padding:0 0 6px;border:0;border-radius:8px;background:none;color:var(--acc);font:400 40px/1 var(--head);cursor:pointer}
+.pop-p button:hover{background:var(--bg2)}
+.posters{flex:1 1 0;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.posters::-webkit-scrollbar{display:none}
+.posters a{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.posters a:focus-visible{outline-offset:-3px}
+.posters img{display:block;margin:0 auto;max-width:100%;max-height:58vh;width:auto;height:auto;border-radius:6px}
 .pop-b{display:flex;gap:8px}
 .pop-b .btn{flex:1 1 0}
 
@@ -374,9 +380,8 @@ table{border-collapse:collapse;width:100%}
   .special ul{grid-template-columns:1fr}
   .pop{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}
   .pop>div{padding:8px 20px calc(16px + env(safe-area-inset-bottom))}
-  .posters{margin:2px -20px 12px;padding:0 20px;scroll-padding-left:20px}
-  .posters a{flex:none}
-  .posters img{width:auto;height:min(36vh,330px)}
+  .pop-p{margin:2px -14px 12px;gap:0}
+  .posters img{max-height:42vh}
   .call{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}
   .call>div{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
   .hero .wrap{padding-top:36px;padding-bottom:48px}
@@ -402,7 +407,7 @@ table{border-collapse:collapse;width:100%}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero-text>*{animation:none}
-  .btn,.pill,.news a,.menu summary i,.menu summary i::before,.menu summary i::after{transition:none}
+  .posters{scroll-behavior:auto} .btn,.pill,.news a,.menu summary i,.menu summary i::before,.menu summary i::after{transition:none}
 }
 </style>
 </head>
