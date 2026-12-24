@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko" data-gyeol="quiet">
+<head>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[시안] 플레이스킨 둔산점 | 대전 둔산동 피부·체형 관리">
+<meta property="og:description" content="브랜드리움이 사장님 확인용으로 만든 시안이며 공식 페이지가 아닙니다. 대전 서구 둔산동 에스테틱 플레이스킨 둔산점. 1:1 상담 뒤 페이스·바디 관리, 첫 방문 30% 할인.">
+<meta property="og:url" content="https://brandrium.kr/preview/peulleiseukindunsanjeom/">
+<meta property="og:image" content="https://brandrium.kr/preview/peulleiseukindunsanjeom/og-607e90cc.jpg">
+<meta property="og:image:alt" content="플레이스킨 둔산점 | 대전 둔산동 피부·체형 관리 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>플레이스킨 둔산점 | 대전 둔산동 피부·체형 관리</title>
+<meta name="description" content="대전 서구 둔산동 에스테틱 플레이스킨 둔산점. 1:1 상담 뒤 페이스·바디 관리, 첫 방문 30% 할인.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/300.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<style>
+/* 브랜드리움 고급형 틀 — 기본 CSS (2026-12-21)
+   생성기가 이 파일을 <style> 안에 그대로 넣는다(premium.py의 head()). 외부 라이브러리 없음.
+   <html data-gyeol="quiet|solid|warm"> 로 결을 고르고, 업체 색은 이 CSS 뒤에 :root{--paper;--ink;--accent}만 덮어쓴다.
+   첫 화면 배치는 <header class="hero" data-hero="full|split|stack">. 규칙: .claude/skills/franchise-site/premium.md */
+
+/* ── 공통 값 ── */
+:root {
+  --text: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.05, .7, .1, 1);       /* 들어올 때(감속) */
+  --ease-out: cubic-bezier(.3, 0, .8, .15);   /* 나갈 때 */
+  --pad: clamp(20px, 5vw, 72px);           /* 화면 가장자리 여백 */
+  --gap: clamp(40px, 7vw, 120px);          /* 두 칸 사이 */
+  --sec: clamp(96px, 12vw, 160px);         /* 구역 위아래 여백(조사: 휴대폰 96·PC 160 안팎) */
+  --radius: 0px;
+  /* 글씨 크기 6단: 휴대폰(360px) 비율 1.2 → PC(1440px) 1.25로 한 단씩(조사 1장 3번). 이 밖의 크기는 쓰지 않는다 */
+  --t-small: clamp(13.3px, 0.828rem + 0.025vw, 13.6px);   /* -1단 */
+  --t-body: clamp(16px, 0.979rem + 0.093vw, 17px);        /* 0단 */
+  --t-lead: clamp(19.2px, 1.157rem + 0.190vw, 21.2px);    /* 1단 */
+  --t-h3: clamp(23px, 1.367rem + 0.326vw, 26.6px);        /* 2단 */
+  --t-h2: clamp(27.6px, 1.439rem + 1.283vw, 41.5px);      /* 휴대폰 3단 → PC 4단(휴대폰에서 큰 문장이 4줄 넘지 않게) */
+  --t-hero: clamp(39.8px, 1.629rem + 3.819vw, 81.1px);    /* 첫 화면 제목만 단을 건너뜀: 휴대폰 5단 → PC 7단 */
+}
+/* ── 결: 글꼴 짝·색 3개·제목 굵기 ── */
+[data-gyeol="quiet"] {   /* 고요한 명조형: 뷰티·에스테틱·학원 / 첫 화면 full */
+  --paper: #ECE8E3; --ink: #2A2421; --accent: #6E5442;
+  --display: 'Noto Serif KR', serif; --display-w: 300; --display-w2: 400;
+  --hero-lh: 1.22; --hero-ls: -0.03em;
+}
+[data-gyeol="solid"] {   /* 단단한 고딕형: 수리·시공·휴대폰 / 첫 화면 split */
+  --paper: #EDEEEC; --ink: #16191B; --accent: #3E6A86;
+  --display: var(--text); --display-w: 600; --display-w2: 600;
+  --hero-lh: 1.16; --hero-ls: -0.03em;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+[data-gyeol="warm"] {    /* 따뜻한 식당형: 음식점·카페 / 첫 화면 stack */
+  --paper: #F4EEE4; --ink: #2A211C; --accent: #A2472A;
+  --display: 'Gowun Batang', serif; --display-w: 400; --display-w2: 700;
+  --hero-lh: 1.3; --hero-ls: -0.02em; --radius: 999px;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+/* 세 색에서 만드는 보조색(바탕 위 대비 5:1 이상) */
+:root { --soft: color-mix(in srgb, var(--ink) 72%, var(--paper)); --line: color-mix(in srgb, var(--ink) 16%, transparent); --on-photo: #F6F1EA; }
+
+/* ── 바탕 ── */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.75 var(--text); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }   /* width·height 속성이 있으면 그 높이가 남아 사진이 늘어난다(수원점 12-21) */
+a { color: inherit; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+.draft { height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--ink); color: var(--paper); font-size: var(--t-small); line-height: 30px; text-align: center; padding: 0 12px; }
+body:has(> .draft) { --draft-h: 30px; }   /* 안내 띠가 있으면 첫 화면을 그만큼 줄인다 */
+.need { background: #CFE0F5; color: #1E3550; padding: 1px 6px; font-size: var(--t-small); }   /* 업체 확인 필요(파란 메모) */
+
+/* ── 단추: 첫 화면 2개, 하단 막대 2개까지 ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; font: 500 var(--t-body)/1.2 var(--text); letter-spacing: -0.01em; padding: 16px 30px; border-radius: var(--radius); background: var(--ink); color: var(--paper); }   /* 누르는 곳 44px 이상(조사 7장) */
+.btn:hover { opacity: .86; }
+.btn.light { background: var(--paper); color: var(--ink); }
+.btn.line { background: none; color: inherit; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); padding: 8px 18px; font-size: var(--t-small); }
+
+/* ── 첫 화면 ── */
+.hero { position: relative; min-height: calc(100svh - var(--draft-h, 0px)); min-height: max(calc(100svh - var(--draft-h, 0px)), 520px); overflow: hidden; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px; }
+.logo { display: block; text-decoration: none; font: var(--display-w2) var(--t-lead)/1 var(--display); letter-spacing: -0.02em; }
+.logo img { height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: var(--t-small); }
+.top nav a:not(.btn) { text-decoration: none; opacity: .86; }
+.top nav a:hover { opacity: 1; }
+.hero-pic { display: block; position: relative; overflow: hidden; }
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { font: var(--display-w) var(--t-hero)/var(--hero-lh) var(--display); letter-spacing: var(--hero-ls); }
+.line { display: block; overflow: hidden; padding-bottom: .06em; }
+.line > span { display: block; text-wrap: balance; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+.hero-foot p { max-width: 30em; opacity: .9; }
+
+/* full: 사진 한 장이 화면 가득, 글은 왼쪽 아래 (quiet) */
+.hero[data-hero="full"] { display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-photo); }
+.hero[data-hero="full"] .hero-pic { position: absolute; inset: 0; }
+.hero[data-hero="full"] .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 40%, transparent) 0%, transparent 22%, transparent 38%, color-mix(in srgb, var(--ink) 40%, transparent) 62%, color-mix(in srgb, var(--ink) 80%, transparent) 100%); }
+.hero[data-hero="full"] .hero-text { position: relative; z-index: 5; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+
+/* split: 왼쪽 먹색 판에 글, 오른쪽 사진이 위아래 끝까지 (solid) */
+.hero[data-hero="split"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
+.hero[data-hero="split"] .top { color: var(--on-photo); }
+.hero[data-hero="split"] .hero-pic { grid-area: 1 / 2; }
+.hero[data-hero="split"] .hero-pic::after { content: ''; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent), transparent); }
+.hero[data-hero="split"] .hero-text { grid-area: 1 / 1; align-self: end; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+.hero[data-hero="split"] .hero-foot { display: block; }
+.hero[data-hero="split"] .hero-foot .btn { margin-top: 32px; }
+
+/* stack: 종이 위 가운데 제목, 아래로 사진이 가로 끝까지 (warm) */
+.hero[data-hero="stack"] { display: flex; flex-direction: column; color: var(--ink); }
+.hero[data-hero="stack"] .top { position: relative; }
+.hero[data-hero="stack"] .hero-text { padding: clamp(8px, 3vh, 40px) var(--pad) clamp(32px, 6vh, 64px); text-align: center; }
+.hero[data-hero="stack"] .hero-foot { flex-direction: column; align-items: center; gap: 24px; margin-top: 22px; }
+.hero[data-hero="stack"] .hero-pic { flex: 1; min-height: 42svh; }
+
+/* ── 구역 ── */
+section { padding: var(--sec) max(var(--pad), calc((100% - 1320px) / 2)); }
+h2 { font: var(--display-w) var(--t-h2)/1.3 var(--display); letter-spacing: -0.03em; }
+h2 small { display: block; margin-top: 16px; font: 400 var(--t-body)/1.7 var(--text); letter-spacing: -0.01em; color: var(--soft); }
+.say { font: var(--display-w) var(--t-h2)/1.5 var(--display); letter-spacing: -0.025em; max-width: 14em; }
+h2, .say { text-wrap: balance; }
+.muted { color: var(--soft); }
+.lead { font-size: var(--t-lead); max-width: 30em; }
+.rule { border-top: 1px solid var(--line); }
+/* 두 칸: 글 + 사진(.cols), 고정 제목 + 목록(.side) */
+.cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: end; }
+.side { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); }
+.side > :first-child { position: sticky; top: 80px; align-self: start; }
+/* 짧은 사실 3칸 */
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 48px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--t-small); color: var(--soft); }
+.facts dd { font: var(--display-w2) var(--t-h3)/1.4 var(--display); letter-spacing: -0.02em; }
+/* 이름·값·설명 목록(프로그램·메뉴·시공 종류) */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; }
+.list b { font: var(--display-w2) var(--t-h3)/1.35 var(--display); letter-spacing: -0.02em; }
+.list em { font-style: normal; color: var(--accent); align-self: center; white-space: nowrap; }
+.list span { grid-column: 1 / -1; color: var(--soft); }
+/* 사진: 세로 4:5 한 장(.photo), 크기가 다른 두 장(.pair) */
+.photo { overflow: hidden; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo figcaption { margin-top: 14px; font-size: var(--t-small); color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.pair > :nth-child(2) { margin-top: clamp(80px, 14vw, 200px); }
+/* 어두운 구역(예약·오시는 길) */
+.dark { background: var(--ink); color: var(--paper); --soft: color-mix(in srgb, var(--paper) 64%, var(--ink)); --line: color-mix(in srgb, var(--paper) 20%, transparent); }
+.dark .btn { background: var(--paper); color: var(--ink); }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; }
+.info dt { color: var(--soft); }
+.ends { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: end; justify-content: space-between; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+footer { padding: 40px var(--pad) 120px; font-size: var(--t-small); color: var(--soft); }
+
+/* ── 휴대폰 ── */
+.bar { display: none; }
+@media (max-width: 860px) {
+  .top nav a:not(.btn) { display: none; }
+  .logo img { height: 24px; }
+  .hero-foot .btn { display: none; }   /* 휴대폰 첫 화면 단추는 머리의 하나만, 지나면 하단 막대 */
+  .hero[data-hero="split"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56svh auto; }
+  .hero[data-hero="split"] .hero-pic { grid-area: 1 / 1; }
+  .hero[data-hero="split"] .hero-text { grid-area: 2 / 1; align-self: start; padding: 36px var(--pad) 48px; }
+  .cols, .side, .pair { grid-template-columns: minmax(0, 1fr); }
+  .side > :first-child { position: static; }
+  .pair > :nth-child(2) { margin-top: 0; width: 72%; margin-left: auto; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; }
+  .facts dd { font-size: var(--t-body); }   /* 세 칸 폭에서 '매일 10–22시'가 갈라지지 않게 */
+  .bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; position: fixed; z-index: 40; inset: auto 0 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); }
+  .bar.show { transform: none; }
+  .bar a { text-align: center; text-decoration: none; padding: 14px 0; font-weight: 500; border: 1px solid var(--ink); border-radius: var(--radius); }
+  .bar a:last-child { background: var(--ink); color: var(--paper); }
+}
+
+/* ── 움직임 3가지만, 움직임 줄이기를 켜지 않은 사람에게만 (조사 6·7장) ──
+   ① 첫 화면 등장 1번 ② 구역 제목이 아래에서 열림(data-reveal) ③ 사진이 아래에서 열림(data-wipe).
+   본문 문단·목록·숫자에는 붙이지 않는다. 시간: 큰 연출 0.7~1초, 화면 요소 0.2~0.4초. 곡선: 들어올 때 --ease, 나갈 때 --ease-out */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* 첫 화면 사진만 1.8초로 천천히 제자리(조사 6장 '아주 천천히 확대'는 관찰뿐, 수치는 우리 시작값) */
+  .js .hero-pic img { transform: scale(1.08); transition: transform 1.8s var(--ease); will-change: transform; }
+  .js .line > span { transform: translateY(105%); transition: transform 1s var(--ease) calc(.2s + var(--i, 0) * .12s); }
+  .js .hero-foot, .js .hero .top { opacity: 0; transition: opacity .8s var(--ease) .7s; }
+  .ready .hero-pic img, .ready .line > span { transform: none; }
+  .ready .hero-foot, .ready .hero .top { opacity: 1; }
+  .js [data-reveal] { clip-path: inset(100% 0 0 0); transform: translateY(.3em); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
+  .js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) calc(var(--i, 0) * .1s); }
+  .js [data-reveal].in { clip-path: inset(-.5em); transform: none; }   /* 글자 아랫부분이 잘리지 않게 바깥으로 여유 */
+  .js [data-wipe].in { clip-path: inset(0); }
+  /* 구역 사진 확대(scale)·스크롤 따라 사진 움직이기는 넣지 않는다: 휴대폰에서 버벅이고 튕김(대표 12-21) */
+  .btn { transition: opacity .2s var(--ease); }
+  .bar { transition: transform .25s var(--ease-out); }
+  .bar.show { transition: transform .4s var(--ease); }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<style>:root{--paper:#F6F1EE;--ink:#2A2224;--accent:#8A4B57}
+button{font:inherit}
+.draft{font-weight:600}
+@media (max-width: 860px){.draft{height:auto;white-space:normal;line-height:1.5;padding:6px 14px}body:has(> .draft){--draft-h:0px}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--paper)}
+.mt{margin-top:32px}
+.hero-foot p{text-wrap:balance}
+.hero[data-hero="split"]{--t-hero:clamp(33.2px, 1.414rem + 2.933vw, 64.8px)}
+.hero[data-hero="full"] .hero-pic::after{background:linear-gradient(180deg, color-mix(in srgb, var(--ink) 78%, transparent) 0%, color-mix(in srgb, var(--ink) 35%, transparent) 14%, transparent 30%, color-mix(in srgb, var(--ink) 60%, transparent) 58%, color-mix(in srgb, var(--ink) 88%, transparent) 100%)}
+section:not(.dark)+section:not(.dark):not(.rule){padding-top:calc(var(--sec) * .4)}
+.photo img{height:auto}
+.photo.wide img{aspect-ratio:3/2}
+[data-gyeol="warm"] .photo:not(.wide) img{border-radius:999px 999px 0 0}
+.solo{max-width:960px}
+/* 대표 메뉴: 사진·이름·가격(있을 때만)·설명 */
+.mlist{list-style:none;margin:0;padding:0}
+.mlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.mlist li:first-child{padding-top:0}
+.mlist img{grid-row:1 / span 2;width:88px;height:88px;object-fit:cover}
+.mlist b{font:var(--display-w2) var(--t-h3)/1.35 var(--display);letter-spacing:-.02em}
+.mlist em{font-style:normal;color:var(--accent);white-space:nowrap}
+.top .btn{white-space:nowrap}
+.mlist span{grid-column:2 / -1;color:var(--soft);font-size:var(--t-small)}
+.mlist li.np{grid-template-columns:minmax(0,1fr) auto}
+.mlist li.np span{grid-column:1 / -1}
+.extra{margin-top:28px;font-size:var(--t-small);color:var(--soft)}
+/* 이용 안내 */
+.info dd{overflow-wrap:anywhere}
+.info a{text-underline-offset:3px}
+/* 자주 묻는 질문 */
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--accent);font-size:var(--t-lead);line-height:1}
+.faq details[open] summary::after{content:'\2212'}
+.faq p{max-width:36em;padding:0 0 24px;color:var(--soft)}
+/* 오시는 길 */
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btns .btn.line{padding:16px 30px;font-size:var(--t-body)}
+footer p+p{margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.links a{display:inline-flex;align-items:center;min-height:32px}
+@media (max-width: 860px){.mlist img{width:72px;height:72px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "name": "플레이스킨 둔산점", "url": "https://m.place.naver.com/place/1241163766/home", "address": {"@type": "PostalAddress", "streetAddress": "대전 서구 대덕대로 193 2층 201-1호", "addressCountry": "KR"}, "geo": {"@type": "GeoCoordinates", "latitude": 36.3505429, "longitude": 127.3774526}, "hasMap": "https://map.naver.com/p/entry/place/1241163766", "sameAs": ["https://m.place.naver.com/place/1241163766/home", "https://www.instagram.com/playskin_88"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "09:00", "closes": "18:00"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "영업시간이 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "월–금 09:00–21:00, 토 09:00–18:00입니다."}}, {"@type": "Question", "name": "쉬는 날이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "매주 일요일 정기휴무입니다."}}, {"@type": "Question", "name": "예약할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 예약을 받습니다. 네이버 예약으로 하실 수 있습니다."}}, {"@type": "Question", "name": "주차할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "📍 **플레이스킨 둔산점 위치 및 주차 안내**  플레이스킨 둔산점은 하나빌딩 2층(버거킹 건물)에 위치해 있습니다.  🚗 **주차 안내**  건물 내 지하주차장 이용이 가능합니다. ※ SUV 차량은 주차가 불가능합니다. ※ 건물 내 주차장은 오후 7시에 운영이 종료됩니다.  SUV 차량 및 오후 5시 30분 이후 관리 예약 고객님께서는 아래 지정 주차장을 이용해 주시기 바랍니다.  ① 둔산주차타워 (둔산동 1048) ② 나이스파크 둔산코어타워 주차장 (둔산동 1079)  지정 주차장 이용 시 주차비를 지원해 드립니다."}}, {"@type": "Question", "name": "와이파이가 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 무선 인터넷을 쓰실 수 있습니다."}}]}]}</script>
+</head>
+<body>
+<div class="draft">브랜드리움이 사장님 확인용으로 만든 시안이며 플레이스킨 둔산점 공식 페이지가 아닙니다(2026-12-24 초안). 사진은 참고용 무료 사진이며 매장 사진으로 바꿔 드립니다.</div>
+<header class="hero" data-hero="full">
+<picture class="hero-pic">
+  <source media="(max-width: 860px)" srcset="https://images.unsplash.com/photo-1741522509438-a120c0bb5e88?auto=format&fit=crop&q=65&w=480 480w, https://images.unsplash.com/photo-1741522509438-a120c0bb5e88?auto=format&fit=crop&q=65&w=960 960w" sizes="100vw">
+  <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&q=65&w=1440" srcset="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&q=65&w=960 960w, https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&q=65&w=1440 1440w" sizes="100vw" width="1440" height="960" alt="등 위에 핫스톤을 올리는 손" style="object-position:50% 50%" fetchpriority="high">
+</picture>
+<div class="top">
+  <a class="logo" href="#">플레이스킨 둔산점</a>
+  <nav aria-label="주요 메뉴"><a href="#menu">메뉴</a><a href="#info">이용 안내</a><a href="#visit">오시는 길</a><a class="btn line" href="https://m.booking.naver.com/booking/13/bizes/1327964" target="_blank" rel="noopener">네이버 예약</a></nav>
+</div>
+<div class="hero-text">
+  <h1><span class="line"><span>1:1 상담 뒤에 하는 관리,</span></span><span class="line"><span>플레이스킨 둔산점</span></span></h1>
+  <div class="hero-foot"><p>대전 둔산동 대덕대로, 건물 2층의 피부·체형 관리실입니다.</p><a class="btn light" href="#menu">메뉴 보기</a></div>
+</div>
+</header>
+<main>
+<section id="about">
+<p class="say" data-reveal>충분히 상담한 다음, 꼭 필요한 관리만 권해 드립니다.</p>
+<p class="lead muted mt">수기 관리와 미용기기를 함께 씁니다. 관리용품은 한 분씩 따로 준비합니다.</p>
+</section>
+<section class="side rule" id="points">
+<h2 data-reveal>매장 소개</h2>
+<ul class="list"><li><b>바디 전문 원장</b><span>19년 경력의 원장이 상담하고 관리합니다.</span></li><li><b>추가 비용 없는 가격</b><span>안내한 가격 그대로 받으며, 강매 없이 편하게 상담합니다.</span></li><li><b>첫 방문 30% 할인</b><span>처음 오시면 관리 1개의 1회 요금을 30% 할인합니다. 1인 1회입니다.</span></li></ul>
+</section>
+<section class="side rule" id="menu">
+<h2 data-reveal>관리 프로그램<small>가격은 매장에 문의해 주세요.</small></h2>
+<div><ul class="mlist"><li class="np"><b>페이스</b><span>베이직, 재생, 여드름·민감, 리프팅</span></li><li class="np"><b>바디</b><span>복부, 등, 다리, 전신 관리</span></li><li class="np"><b>에너지 테라피</b><span>복부, 등, 다리, 전신</span></li><li class="np"><b>웨딩 케어</b><span>4주 집중 관리</span></li></ul><p class="extra"><a href="https://m.place.naver.com/place/1241163766/home" target="_blank" rel="noopener">전체 메뉴는 네이버 플레이스에서 보실 수 있습니다</a></p></div>
+</section>
+<section class="pair" id="photos"><figure class="photo" data-wipe><img src="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&fit=crop&q=65&w=1080" srcset="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&fit=crop&q=65&w=640 640w, https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&fit=crop&q=65&w=1080 1080w" sizes="(max-width: 860px) 90vw, 56vw" width="1080" height="1620" alt="디퓨저와 말아 둔 수건, 촛불" loading="lazy" decoding="async"><figcaption>참고 사진</figcaption></figure><figure class="photo" data-wipe><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&q=65&w=1080" srcset="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&q=65&w=640 640w, https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&q=65&w=1080 1080w" sizes="(max-width: 860px) 65vw, 40vw" width="1080" height="720" alt="등 위에 올린 핫스톤과 흰 꽃" loading="lazy" decoding="async"><figcaption>참고 사진</figcaption></figure></section>
+<section class="dark" id="info">
+<h2 data-reveal>이용 안내</h2>
+<div class="ends"><dl class="info"><dt>주소</dt><dd>대전 서구 대덕대로 193 2층 201-1호</dd><dt>영업시간</dt><dd>월–금 09:00–21:00<br>토 09:00–18:00</dd><dt>휴무</dt><dd>매주 일요일 정기휴무</dd><dt>주차</dt><dd>📍 **플레이스킨 둔산점 위치 및 주차 안내**  플레이스킨 둔산점은 하나빌딩 2층(버거킹 건물)에 위치해 있습니다.  🚗 **주차 안내**  건물 내 지하주차장 이용이 가능합니다. ※ SUV 차량은 주차가 불가능합니다. ※ 건물 내 주차장은 오후 7시에 운영이 종료됩니다.  SUV 차량 및 오후 5시 30분 이후 관리 예약 고객님께서는 아래 지정 주차장을 이용해 주시기 바랍니다.  ① 둔산주차타워 (둔산동 1048) ② 나이스파크 둔산코어타워 주차장 (둔산동 1079)  지정 주차장 이용 시 주차비를 지원해 드립니다</dd><dt>편의</dt><dd>예약 · 무선 인터넷 · 대기공간 · 간편결제 · 주차</dd><dt>결제</dt><dd>지역화폐 (모바일형) · 지역화폐 (카드형) · 지역화폐 (지류형) · 제로페이</dd><dt>예약</dt><dd><a href="https://m.booking.naver.com/booking/13/bizes/1327964" target="_blank" rel="noopener">네이버 예약</a></dd></dl><a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1327964" target="_blank" rel="noopener">네이버 예약</a></div>
+</section>
+<section class="side rule" id="faq">
+<h2 data-reveal>자주 묻는 질문</h2>
+<div class="faq"><details><summary>영업시간이 어떻게 되나요?</summary><p>월–금 09:00–21:00, 토 09:00–18:00입니다.</p></details><details><summary>쉬는 날이 있나요?</summary><p>매주 일요일 정기휴무입니다.</p></details><details><summary>예약할 수 있나요?</summary><p>네, 예약을 받습니다. 네이버 예약으로 하실 수 있습니다.</p></details><details><summary>주차할 수 있나요?</summary><p>📍 **플레이스킨 둔산점 위치 및 주차 안내**  플레이스킨 둔산점은 하나빌딩 2층(버거킹 건물)에 위치해 있습니다.  🚗 **주차 안내**  건물 내 지하주차장 이용이 가능합니다. ※ SUV 차량은 주차가 불가능합니다. ※ 건물 내 주차장은 오후 7시에 운영이 종료됩니다.  SUV 차량 및 오후 5시 30분 이후 관리 예약 고객님께서는 아래 지정 주차장을 이용해 주시기 바랍니다.  ① 둔산주차타워 (둔산동 1048) ② 나이스파크 둔산코어타워 주차장 (둔산동 1079)  지정 주차장 이용 시 주차비를 지원해 드립니다.</p></details><details><summary>와이파이가 되나요?</summary><p>네, 무선 인터넷을 쓰실 수 있습니다.</p></details></div>
+</section>
+<section class="rule" id="visit">
+<h2 data-reveal>오시는 길<small>대전 서구 대덕대로 193 2층 201-1호</small></h2>
+<p class="lead mt">주차안내 건물 지하1층 기계식주차장 운영시간 저녁 7시까지 외제차,전기차 주차가능 SUV 주차불가 /둔산주차타워 주차가능 저녁 5시 이후로 방문하시는 고객님은 둔산주차타워을 이용해주시기 바랍니다 (관리고객님 둔산주차타워 주차지원)</p>
+<div class="btns"><a class="btn" href="https://map.naver.com/p/entry/place/1241163766" target="_blank" rel="noopener">네이버 지도</a><a class="btn line" href="https://map.kakao.com/link/map/%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%ED%82%A8%20%EB%91%94%EC%82%B0%EC%A0%90,36.3505429,127.3774526" target="_blank" rel="noopener">카카오맵</a></div>
+</section>
+</main>
+<footer>
+<p>플레이스킨 둔산점 · 대전 서구 대덕대로 193 2층 201-1호</p>
+<p class="links"><a href="https://m.place.naver.com/place/1241163766/home" target="_blank" rel="noopener">네이버 플레이스</a><a href="https://map.naver.com/p/entry/place/1241163766" target="_blank" rel="noopener">네이버 지도</a></p>
+<p>사진: Unsplash 무료 사진(참고용이며 매장 사진으로 바꿔 드립니다)</p>
+<p class="made">제작 브랜드리움 brandrium.kr</p>
+</footer>
+<nav class="bar" aria-label="바로가기"><a href="https://map.naver.com/p/entry/place/1241163766" target="_blank" rel="noopener">길찾기</a><a href="https://m.booking.naver.com/booking/13/bizes/1327964" target="_blank" rel="noopener">네이버 예약</a></nav>
+<script>
+/* 브랜드리움 고급형 틀 — 움직임 (2026-12-21). 생성기가 </body> 바로 앞 <script>에 그대로 넣는다(premium.py의 script()).
+   하는 일 세 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
+   ③ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
+   움직임 줄이기: CSS가 처음부터 다 보이게 둔다. 스크롤 따라 사진 움직이기는 휴대폰에서 버벅여 뺐다(대표 12-21). */
+(() => {
+  // 제목 줄마다 0.12초, 같은 구역 안 덩어리마다 0.1초 차례(--i)
+  document.querySelectorAll('.hero .line > span').forEach((s, i) => s.style.setProperty('--i', i));
+  const els = [...document.querySelectorAll('[data-reveal],[data-wipe]')], n = new Map();
+  els.forEach(el => { const s = el.closest('section,header,footer') || document.body, i = n.get(s) || 0; n.set(s, i + 1); el.style.setProperty('--i', i); });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.bar');
+  if (hero && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('show', e.intersectionRatio < .15), { threshold: [0, .15] }).observe(hero);
+  else if (bar) bar.classList.add('show');
+
+})();
+</script>
+</body>
+</html>
