@@ -163,7 +163,10 @@ h3{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.02em;font-w
 .arrows button:hover{background:var(--ink);color:var(--paper)}.arrows svg{width:18px;height:18px}
 .cgrid{--cw:clamp(300px,30vw,420px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--cw);gap:clamp(20px,2.2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;margin:28px calc(50% - 50vw) 0;padding:6px max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad))) 24px;scroll-padding-inline:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)))}
 .cgrid>*{scroll-snap-align:start}
-.cgrid.flow{scroll-snap-type:none}
+/* 저절로 흐를 때(스크립트가 .flow): 안쪽 .belt 전체를 transform으로 옮긴다. 안쪽 여백은 남겨 두어 첫 카드가 제목과 줄이 맞는다 */
+.cgrid.flow{display:block;overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.cgrid.flow.drag{cursor:grabbing}
+.belt{display:grid;grid-auto-flow:column;grid-auto-columns:var(--cw);gap:inherit;width:max-content;will-change:transform}
 .arrows .auto:not(.off) .i-play,.arrows .auto.off .i-pause{display:none}
 .case{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-content:start}
 /* 휴대폰 한 대: 첫 화면 .ph와 같은 공식(--pw = 휴대폰 폭). 화면은 아이폰 15 프로 393×852, 위 가운데 카메라 자리(대표 12-21) */
@@ -1013,64 +1016,98 @@ const onScroll = () => {
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
-// 시안·사례 줄: 천천히 저절로 옆으로 흐르고, 끝에 닿으면 처음으로 이어져 계속 돈다(대표 12-21 "마우스 올려도 자동스크롤은 계속",
-// "끝까지 가면 반대로 가는거 말고 계속해서 돌아가게"). 이어 붙이려고 카드 한 벌을 뒤에 복제한다(화면 읽기·탭 이동에서는 빠짐).
-// 직접 넘기거나 만지면 4초 쉬었다 다시, 키보드 초점이 안에 있으면 멈춤. 화면 밖이면 안 돌고, 움직임 줄이기면 복제도 흐름도 없다. 멈춤 단추(WCAG 2.2.2)
-const SPEED = 26; // 1초에 움직이는 px
+// 시안·사례 줄: 처음부터 쉬지 않고 옆으로 흐르고, 끝에 닿으면 처음으로 이어져 계속 돈다(대표 12-21 "마우스 올려도 자동스크롤은 계속",
+// "끝까지 가면 반대로 가는거 말고 계속해서 돌아가게", 12-28 "크레인파스타 매장안내처럼 자연스럽게, 끊김없이 처음부터 움직이게").
+// transform으로 옮긴다(scrollLeft는 정수 픽셀로만 움직여 뚝뚝 끊긴다). 왼쪽 여백까지 차도록 앞에 마지막 카드 몇 장, 뒤에 한 벌을 복제한다(화면 읽기·탭 이동에서는 빠짐).
+// 끌거나 단추로 넘기면 2.5초 뒤 그 자리에서 다시, 키보드 초점이 안에 있으면 멈춤. 움직임 줄이기면 복제도 흐름도 없이 기본 가로 스크롤. 멈춤 단추(WCAG 2.2.2)
+const SPEED = 30, REST = 2500; // 1초에 움직이는 px, 손댄 뒤 쉬는 시간(ms)
 $$('.railbar').forEach(bar => {
-  const rail = bar.nextElementSibling, auto = bar.querySelector('.auto');
-  const step = () => rail.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
-  let n = 0, loopW = 0; // n: 원래 카드 수(복제했을 때만), loopW: 카드 한 벌의 폭
-  const measure = () => { loopW = n * step(); };
-  const go = d => {
-    hold();
-    if (loopW) { // 복제 구간에 들어가 있으면 같은 그림인 앞쪽 자리로 옮긴 뒤 넘긴다
-      if (rail.scrollLeft >= loopW - step() / 2) rail.scrollLeft -= loopW;
-      else if (d < 0 && rail.scrollLeft < step() / 2) rail.scrollLeft += loopW;
-    }
-    rail.scrollTo({ left: (Math.round(rail.scrollLeft / step()) + d) * step(), behavior: reduce ? 'auto' : 'smooth' });
+  const rail = bar.nextElementSibling, auto = bar.querySelector('.auto'), items = [...rail.children], n = items.length;
+  const bind = go => {
+    bar.querySelector('.prev').addEventListener('click', () => go(-1));
+    bar.querySelector('.next').addEventListener('click', () => go(1));
+    rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
   };
-  bar.querySelector('.prev').addEventListener('click', () => go(-1));
-  bar.querySelector('.next').addEventListener('click', () => go(1));
-  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
-  let on = !reduce, seen = false, pos = 0, last = 0, wait = 0, raf = 0;
-  function hold(ms = 4000) { wait = performance.now() + ms; }
-  const keyFocus = () => { const a = document.activeElement; return rail.contains(a) && a.matches(':focus-visible'); };
-  const loop = t => {
-    raf = 0;
-    if (!on || !seen) return;
-    const dt = last ? Math.min(t - last, 64) / 1000 : 0;
-    last = t;
-    if (t < wait || keyFocus()) pos = rail.scrollLeft;
-    else {
-      if (Math.abs(rail.scrollLeft - pos) > 3) pos = rail.scrollLeft; // 사람이 옮긴 자리에서 이어 간다
-      pos += SPEED * dt;
-      if (pos >= loopW) pos -= loopW;
-      rail.scrollLeft = pos;
-    }
-    raf = requestAnimationFrame(loop);
-  };
-  const run = () => { if (on && seen && !raf) { last = 0; raf = requestAnimationFrame(loop); } };
-  const set = v => {
-    on = v; rail.classList.toggle('flow', v); auto.classList.toggle('off', !v);
-    auto.setAttribute('aria-label', v ? '자동 넘김 멈춤' : '자동 넘김 켜기');
-    if (v) { hold(600); run(); }
-  };
-  if (reduce) return;
-  const items = [...rail.children];
-  items.forEach(el => {
+  if (reduce) { bind(d => rail.scrollBy({ left: d * (items[1].offsetLeft - items[0].offsetLeft) })); return; }
+  const LEAD = 6; // shortcut: 왼쪽 여백에 채울 카드 수. 가로 5,000px쯤까지 빈칸이 없다. 더 넓은 화면이 필요하면 늘린다
+  const clone = el => {
     const c = el.cloneNode(true);
     c.setAttribute('aria-hidden', 'true');
     c.querySelectorAll('a,button').forEach(a => a.setAttribute('tabindex', '-1'));
-    rail.append(c);
+    return c;
+  };
+  const track = document.createElement('div');
+  track.className = 'belt';
+  track.append(...items.slice(-LEAD).map(clone), ...items, ...items.map(clone));
+  track.querySelectorAll('a,img').forEach(el => { el.draggable = false; });
+  rail.append(track);
+  rail.classList.add('flow');
+  // x: 흐른 거리(0이면 첫 카드가 제목 줄에 맞음), goal: 단추로 갈 자리, v: 손 뗀 뒤 관성(px/ms)
+  let x = 0, step = 1, pad = 0, goal = null, v = 0, on = true, seen = false, hold = 0, last = 0, raf = 0, drag = null, moved = false, near = null;
+  const wrap = () => { const L = n * step; return ((x % L) + L) % L; };
+  const paint = () => {
+    const p = LEAD * step + wrap();
+    track.style.transform = `translate3d(${-p}px,0,0)`;
+    const i = Math.max(0, Math.floor((p - pad) / step)); // 화면 왼쪽 끝에 걸린 카드
+    if (!seen || i === near) return;
+    near = i; // 곧 들어올 카드 사진을 미리 받는다(가로로 숨은 사진은 lazy가 늦게 불러 빈칸으로 들어온다)
+    [...track.children].slice(i, i + Math.ceil(rail.clientWidth / step) + 3).forEach(c => c.querySelectorAll('img').forEach(m => { m.loading = 'eager'; }));
+  };
+  const measure = () => {
+    const w = (track.children[n].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left) / n;
+    x = goal === null ? x * w / step : goal * w / step;
+    goal = near = null; step = w; pad = parseFloat(getComputedStyle(rail).paddingLeft); paint();
+  };
+  const keyFocus = () => { const a = document.activeElement; return rail.contains(a) && a.matches(':focus-visible'); };
+  const tick = t => {
+    raf = 0;
+    if (!seen) return;
+    const dt = Math.max(0, Math.min(t - last, 64));
+    last = t;
+    if (goal !== null) {
+      x += (goal - x) * (1 - Math.exp(-dt / 130));
+      if (Math.abs(goal - x) < .3) { x = goal; goal = null; hold = t + REST; }
+    } else if (!drag) {
+      if (Math.abs(v) > .02) { x += v * dt; v *= Math.pow(.94, dt / 16); hold = t + REST; }
+      else if (on && t > hold && !keyFocus()) x += SPEED * dt / 1000;
+      x = wrap();
+    }
+    paint();
+    raf = requestAnimationFrame(tick);
+  };
+  bind(d => { v = 0; goal = (Math.round((goal === null ? x : goal) / step) + d) * step; });
+  rail.addEventListener('pointerdown', e => { moved = false; if (e.button) return; goal = null; v = 0; drag = { id: e.pointerId, sx: e.clientX, x0: x, lx: e.clientX, lt: e.timeStamp }; });
+  rail.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.sx;
+    if (!moved) {
+      if (Math.abs(dx) < 6) return;
+      moved = true; rail.setPointerCapture(e.pointerId); rail.classList.add('drag');
+    }
+    v = (drag.lx - e.clientX) / Math.max(1, e.timeStamp - drag.lt); drag.lx = e.clientX; drag.lt = e.timeStamp;
+    x = drag.x0 - dx; paint();
   });
-  n = items.length; measure();
-  addEventListener('resize', measure);
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (moved) { rail.classList.remove('drag'); if (e.timeStamp - drag.lt > 80) v = 0; hold = performance.now() + REST; } else v = 0;
+    drag = null;
+  };
+  rail.addEventListener('pointerup', end);
+  rail.addEventListener('pointercancel', end);
+  rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); // 끌다가 놓은 건 누른 게 아니다
+  rail.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); goal = null; v = 0; x += e.deltaX; hold = performance.now() + REST; paint(); }, { passive: false });
+  rail.addEventListener('focusin', e => { const i = items.indexOf(e.target.closest('.case')); if (i >= 0 && e.target.matches(':focus-visible')) { v = 0; goal = i * step; } }); // 키보드로 고른 카드가 화면 안에 오게
+  rail.addEventListener('focusout', () => { hold = performance.now() + REST; });
   auto.hidden = false;
-  auto.addEventListener('click', () => set(!on));
-  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => rail.addEventListener(ev, () => hold(), { passive: true }));
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { hold(1500); run(); } }).observe(rail);
-  set(true);
+  auto.addEventListener('click', () => {
+    on = !on; hold = 0;
+    auto.classList.toggle('off', !on);
+    auto.setAttribute('aria-label', on ? '자동 넘김 멈춤' : '자동 넘김 켜기');
+  });
+  measure();
+  new ResizeObserver(measure).observe(rail);
+  // 화면에 들어오기 조금 전부터 움직여서, 보일 때는 이미 흐르고 있다
+  new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; if (seen && !raf) { last = performance.now(); near = null; raf = requestAnimationFrame(tick); } }, { rootMargin: '400px 0px' }).observe(rail);
 });
 
 // 구역 제목: 화면에 들어오면 한 번 열림. 첫 화면 등장은 .ready
