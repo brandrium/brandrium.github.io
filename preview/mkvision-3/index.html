@@ -7,7 +7,7 @@
 <meta property="og:title" content="[시안] 엠케이비젼학원 | 수원 정자동 초중고 영어·수학 학원">
 <meta property="og:description" content="브랜드리움이 원장님 확인용으로 만든 시안이며 공식 페이지가 아닙니다. 수원 정자동 엠케이비젼학원은 초중고 영어·수학 학원입니다. 원장과 강사진의 종합 관리, 학교별·단계별 소수정예 반, 중고등은 지필고사 4주 전부터 시험 대비 수업을 합니다.">
 <meta property="og:url" content="https://brandrium.kr/preview/mkvision-3/">
-<meta property="og:image" content="https://brandrium.kr/preview/mkvision-3/og-44943001.jpg">
+<meta property="og:image" content="https://brandrium.kr/preview/mkvision-3/og-4042a7f0.jpg">
 <meta property="og:image:alt" content="엠케이비젼학원 | 수원 정자동 초중고 영어·수학 학원 페이지 첫 화면">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -87,7 +87,7 @@ section[id]{scroll-margin-top:72px}
 .strip:focus-visible{outline-color:#fff;outline-offset:-4px}
 .strip b{flex:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.65);border-radius:4px;padding:1px 7px}
 .strip:hover .go{text-decoration:underline}
-.special{margin-top:32px;max-width:580px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:0 0 12px 12px;padding:18px 22px;scroll-margin-top:84px}
+.special{background:#fff;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:0 0 12px 12px;padding:18px 22px;scroll-margin-top:84px}
 .special h2{font-size:18px;font-weight:800}
 .special ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .special li a{display:block;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}
@@ -100,7 +100,6 @@ section[id]{scroll-margin-top:72px}
 .special .ask-line p a+a{margin-left:18px}
 /* 특강 포스터 팝업 */
 .pop{border:0;padding:0;margin:auto;width:min(520px,calc(100vw - 32px));max-width:none;border-radius:14px;color:var(--ink);background:#fff}
-.hero-text>.pop{animation:none}
 .pop::backdrop{background:rgba(23,33,58,.5)}
 .pop>div{padding:14px 22px 22px}
 .pop-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -127,26 +126,35 @@ section[id]{scroll-margin-top:72px}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px}
 
 /* 첫 화면 */
-.hero{background:linear-gradient(#e9edf2 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#e9edf2 1px,transparent 1px) 0 0/28px 28px #fafbfc;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:1fr 460px;gap:56px;align-items:start;padding-top:56px;padding-bottom:72px}
-.where{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:18px}
-.hero h1{font-size:clamp(26px,8.2vw,54px);font-weight:800;line-height:1.28}
-.hero h1 span{color:var(--acc)}
-.hero h1 .pre{display:block;font-size:.72em;font-weight:700;color:var(--ink);margin-bottom:.12em}
-.lead{margin-top:22px;font-size:18px;color:var(--ink2);max-width:560px;text-wrap:pretty}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.hero{position:relative;overflow:hidden;background:#fbfbfe;border-bottom:1px solid var(--line);text-align:center}
+.geo{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:60px;padding-bottom:64px}
+.hero h1{font-weight:800;line-height:1.1}
+.hero h1 span{display:block}
+.hero .pre{font-size:clamp(16px,4.3vw,21px);font-weight:700;color:var(--acc)}
+.hero .en{margin-top:10px;font-size:clamp(50px,15.2vw,116px);letter-spacing:-.035em;line-height:1.04}
+.hero .ko{margin-top:4px;font-size:clamp(27px,7.4vw,48px);color:var(--acc)}
+.path{margin-top:34px;font-size:clamp(21px,5.7vw,30px);font-weight:700;line-height:1.5;color:var(--ink2)}
+.path b{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%,rgba(58,51,145,.22) 62% 92%,transparent 92%)}
+.lead{margin-top:22px;font-size:18px;line-height:1.65;color:var(--ink2);font-weight:500;text-wrap:balance}
+.keys{display:flex;justify-content:center;margin:30px 0 0}
+.keys div{padding:2px 26px}
+.keys div+div{border-left:1px solid #b9b6da}
+.keys dt{font-size:14px;color:var(--ink2);line-height:1.4}
+.keys dd{margin:0;font-size:17px;font-weight:700;color:var(--acc);white-space:nowrap}
+.sns{list-style:none;display:flex;justify-content:center;gap:8px;margin:26px 0 0;padding:0}
+.sns li{width:104px}
+.sns a{display:block;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.sns a:hover{text-decoration:underline}
+.sns svg{display:block;width:48px;height:48px;margin:0 auto 6px;padding:12px;border-radius:50%;background:var(--acc);fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.sp{padding-top:40px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.trial.sheets{margin-top:32px;background:#fff}
 .hero-text>*{animation:up .6s ease-out both}
 .hero-text>*:nth-child(2){animation-delay:.06s}
 .hero-text>*:nth-child(3){animation-delay:.12s}
 .hero-text>*:nth-child(n+4){animation-delay:.18s}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.side{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 12px 32px -18px rgba(23,33,58,.35)}
-.side>img{width:100%;aspect-ratio:10/7;object-fit:cover;object-position:50% 35%}
-.facts{margin:0;padding:8px 24px 14px}
-.facts div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
-.facts div:first-child{border-top:0}
-.facts dt{font-weight:700;color:var(--ink2)}
-.facts dd{margin:0;font-weight:500}
 
 /* 구역 공통 */
 .sec{padding:96px 0}
@@ -335,8 +343,6 @@ table{border-collapse:collapse;width:100%}
   .top .tel{margin-left:auto}
   .menu{display:block}
   .top .wrap{gap:12px}
-  .hero .wrap{grid-template-columns:1fr;gap:40px}
-  .side{max-width:620px}
 }
 @media (max-width:860px){
   .news{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -375,7 +381,8 @@ table{border-collapse:collapse;width:100%}
   .menu nav{padding:6px 20px 12px}
   .strip{font-size:14px;gap:8px;padding:8px 12px}
   .strip .go{display:none}
-  .special{margin-top:26px;padding:18px 18px}
+  .sp{padding-top:24px}
+  .special{padding:18px 18px}
   .special ul{grid-template-columns:1fr}
   .pop{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}
   .pop>div{padding:8px 20px calc(16px + env(safe-area-inset-bottom))}
@@ -383,13 +390,19 @@ table{border-collapse:collapse;width:100%}
   .posters img{max-height:42vh}
   .call{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}
   .call>div{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
-  .hero .wrap{padding-top:36px;padding-bottom:48px}
-  .lead{font-size:16.5px}
-  .hero .cta,.special .btns{display:none}
+  .hero .wrap{padding-top:34px;padding-bottom:36px}
+  .path{margin-top:24px}
+  .lead{margin-top:16px;font-size:16px}
+  .keys{margin-top:22px}
+  .keys div{padding:0 13px}
+  .keys dt{font-size:13px}
+  .keys dd{font-size:15px}
+  .sns{margin-top:20px}
+  .sns li{width:96px}
+  .special .btns{display:none}
   .trial{padding:24px 20px}
   .trial .cta{width:100%}
   .trial .cta .btn{flex:1 1 0;padding:0 12px}
-  .facts{padding:4px 18px 10px}
   .flow tbody th{width:auto}
   .flow th,.flow td{padding:14px 6px}
   .kw li{grid-template-columns:1fr 40px;gap:6px 12px;padding:14px 0}
@@ -412,11 +425,8 @@ table{border-collapse:collapse;width:100%}
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<p class="draft">브랜드리움이 엠케이비젼학원에 제안하려고 만든 수정 시안이며, 학원 공식 홈페이지가 아닙니다(2026.12.24).</p>
+<p class="draft">브랜드리움이 엠케이비젼학원에 제안하려고 만든 수정 시안이며, 학원 공식 홈페이지가 아닙니다(2026.12.28).</p>
 
-<!--특강-->
-<a class="strip" href="#special" data-until="2027-02-28"><b>공지</b><span>2027 초·중·고 윈터 특강 <span class="nw">12.20 ~ 2.28</span></span><span class="go">자세히 ›</span></a>
-<!--/특강-->
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#"><img src="img/logo-2.png" width="162" height="134" alt="">엠케이비젼학원</a>
@@ -453,18 +463,26 @@ table{border-collapse:collapse;width:100%}
   })();
   </script>
 </header>
+<!--특강-->
+<a class="strip" href="#special" data-until="2027-02-28"><b>공지</b><span>2027 초·중·고 윈터 특강 <span class="nw">12.20 ~ 2.28</span></span><span class="go">자세히 ›</span></a>
+<!--/특강-->
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-t">
-  <div class="wrap">
-    <div class="hero-text">
-      <p class="where">수원 장안구 정자동 · 정자3동 행정복지센터 맞은편</p>
-      <h1 id="hero-t"><span class="pre">원장과 강사진의 종합 관리,</span>초중고 영수 전문<br><span>엠케이비젼학원</span></h1>
-      <p class="lead">내신부터 입시까지, 35년 경력 원장의 검증된 비전.<br>내 아이의 현재 위치를 정확히 진단하고 <span class="nw">1:1 맞춤형</span> 로드맵을 제안하는 엠케이비젼학원입니다.</p>
-      <div class="cta">
-        <a class="btn pri" href="tel:0507-1483-0272" data-call>전화 상담 0507-1483-0272</a>
-        <a class="btn" href="#location">오시는 길</a>
-      </div>
+  <svg class="geo" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="9" cy="9" r="3.4" fill="#fff"/></pattern><linearGradient id="fade"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="dm"><path fill="url(#fade)" d="M0 0h1440v800H0z"/></mask></defs><path fill="#3a3391" fill-opacity="0.05" d="M720 -60v96L-180 594v-96z"/><path fill="#3a3391" fill-opacity="0.03" d="M720 -60v96L1620 594v-96z"/><path fill="#3a3391" fill-opacity="0.13" d="M720 170v150L-180 878v-150z"/><path fill="#3a3391" fill-opacity="0.07" d="M720 170v150L1620 878v-150z"/><path fill="#3a3391" fill-opacity="0.1" d="M720 440v120L-180 1118v-120z"/><path fill="#3a3391" fill-opacity="0.05" d="M720 440v120L1620 1118v-120z"/><path fill="#3a3391" fill-opacity="0.15" d="M720 660v150L-180 1368v-150z"/><path fill="#3a3391" fill-opacity="0.08" d="M720 660v150L1620 1368v-150z"/><path fill="#3a3391" fill-opacity="0.05" d="M130 -190v110L-1370 850v-110z"/><path fill="#3a3391" fill-opacity="0.05" d="M130 -190v110L1630 850v-110z"/><path fill="#3a3391" fill-opacity="0.04" d="M1310 -190v110L-190 850v-110z"/><path fill="#3a3391" fill-opacity="0.04" d="M1310 -190v110L2810 850v-110z"/><path fill="url(#dot)" mask="url(#dm)" d="M0 330L720 170v150L0 770z"/><path fill="#3a3391" d="M0 800V640l190 160zM1440 800V600l-240 200z"/><path fill="#6d66c4" d="M190 800l120-100 120 100zM1200 800l-90-76-90 76z" fill-opacity=".55"/></svg>
+  <div class="wrap hero-text">
+    <h1 id="hero-t"><span class="pre">정자동 초·중·고 영어·수학 전문</span><span class="en" lang="en">MK VISION</span><span class="ko">엠케이비젼학원</span></h1>
+    <p class="path">초등의 올바른 <b>습관</b>이<br>중등의 탄탄한 <b>실력</b>으로<br>나아가 고등 입시의 <b>경쟁력</b>으로.</p>
+    <p class="lead">35년 강의 경력 전문 원장의 검증된 노하우.<br>내 아이의 현재 위치를 정확히 진단하고 일대일 맞춤형 로드맵을 제안하는 엠케이비젼학원입니다.</p>
+    <dl class="keys"><div><dt>운영</dt><dd>월–금 15–22시</dd></div><div><dt>반 구성</dt><dd>수준별 소수정예</dd></div><div><dt>차량</dt><dd>운행</dd></div></dl>
+    <ul class="sns">
+      <li><a href="https://blog.naver.com/cjdtkvh55" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5l3 3L9 18z"/><path d="M14 7l3 3"/></svg>네이버 블로그</a></li>
+      <li><a href="https://map.naver.com/p/entry/place/38508519" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>네이버 지도</a></li>
+      <li><a href="https://map.kakao.com/link/map/%EC%97%A0%EC%BC%80%EC%9D%B4%EB%B9%84%EC%A0%BC%ED%95%99%EC%9B%90,37.2959497,126.9933249" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>카카오맵</a></li>
+    </ul>
+  </div>
+</section>
+<div class="wrap sp">
       <!--특강-->
       <div class="special" id="special" data-until="2027-02-28">
         <h2>2027 겨울방학 특강</h2>
@@ -502,21 +520,7 @@ table{border-collapse:collapse;width:100%}
       })();
       </script>
       <!--/특강-->
-    </div>
-    <div class="side">
-      <span class="ref">수업 모습 · 학원 블로그 사진</span>
-      <img src="img/class-1-v2.webp" width="900" height="630" alt="칠판 앞에서 수업하는 강사와 뒤에서 듣는 학생들(엠케이비젼학원 블로그 사진)" fetchpriority="high">
-      <dl class="facts">
-        <div><dt>대상</dt><dd>초등 · 중등 · 고등</dd></div>
-        <div><dt>과목</dt><dd>영어, 수학</dd></div>
-        <div><dt>반 구성</dt><dd>학교별·단계별 소수정예</dd></div>
-        <div><dt>시험 대비</dt><dd>학교별 내신·수행평가</dd></div>
-        <div><dt>차량 운행</dt><dd>운행(노선은 상담 때 안내)</dd></div>
-        <div><dt>운영 시간</dt><dd>월–금 15:00–22:00</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
+</div>
 
 <section class="sec" id="classes" aria-labelledby="classes-t">
   <div class="wrap">
@@ -577,6 +581,8 @@ table{border-collapse:collapse;width:100%}
         <p class="eg">학원 블로그에 학교별 시험 일정과 범위를 올립니다. 중학교는 대평중·명인중·송원중·삼일중·정천중, 고등학교는 대평고·수성고·수일고·율천고·천천고 글이 있습니다. 예: <a href="https://blog.naver.com/cjdtkvh55/224496246481" target="_blank" rel="noopener">대평중1·명인중1 시험 범위 문법 정리</a> (2026.11.28)</p>
       </div>
     </div>
+    <div class="trial sheets"><div><h3>학교별 내신 분석</h3><p>시험이 끝나면 문항 구성과 자주 나온 유형, 다음 시험 준비 방법을 학교별로 정리합니다.</p></div>
+      <div class="cta"><a class="btn pri" href="naesin/daepyeong-m1-2026-2-en/">대평중 1학년 2학기 영어</a></div></div>
   </div>
 </section>
 
