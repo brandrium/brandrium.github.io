@@ -175,7 +175,6 @@ h3{font-size:19px;font-weight:700}
 .ways-cta{margin:36px 0 64px;text-align:center}
 .ways-cta .btn{border-radius:999px;padding:0 28px}
 .ways-cta small{font-size:14px;font-weight:500;color:inherit;opacity:.85}
-.ways-src{margin:20px 0 0;font-size:14px;color:var(--ink2)}
 
 /* 학년별 수업 */
 .cls{display:grid;gap:64px}
@@ -207,6 +206,11 @@ h3{font-size:19px;font-weight:700}
 
 /* 1년 내신 로드맵 */
 .year{background:linear-gradient(#fff,#d9d6ef 45%,#d9d6ef 65%,#fff)}
+.subj{display:inline-flex;padding:4px;border-radius:10px;background:#e2e5ec}
+.subj button{min-width:92px;min-height:44px;border:0;border-radius:8px;background:none;font:inherit;font-weight:700;color:var(--ink2);cursor:pointer}
+.subj [aria-pressed=true]{background:#fff;color:var(--acc);box-shadow:0 1px 3px rgba(23,33,58,.2)}
+.year .subj{display:flex;width:max-content;margin:0 auto 36px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.year .subj [aria-pressed=true]{background:var(--acc);color:#fff}
 .y3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:72px}
 .y3>li{position:relative;text-align:center}
 .y3>li+li::before{content:"";position:absolute;left:-47px;top:15px;border:11px solid transparent;border-left:18px solid var(--acc);border-right:0}
@@ -251,12 +255,9 @@ table{border-collapse:collapse;width:100%}
 .lv .on{background:var(--acc)}
 .find{padding:28px 30px 32px;border-radius:14px;background:var(--bg2)}
 .find h3{font-size:18px}
-.subj{display:inline-flex;margin:16px 0 18px;padding:4px;border-radius:10px;background:#e2e5ec}
-.find button{border:0;font:inherit;color:var(--ink);cursor:pointer}
-.subj button{min-width:92px;min-height:44px;border-radius:8px;background:none;font-weight:700;color:var(--ink2)}
-.subj [aria-pressed=true]{background:#fff;color:var(--acc);box-shadow:0 1px 3px rgba(23,33,58,.2)}
+.find .subj{margin:16px 0 18px}
 .schs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.schs button{min-height:60px;padding:6px 4px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:700;line-height:1.35}
+.schs button{border:0;font:inherit;color:var(--ink);cursor:pointer;min-height:60px;padding:6px 4px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:700;line-height:1.35}
 .schs small{display:block;font-size:13px;font-weight:500;color:var(--ink2)}
 .schs .has small{font-weight:700;color:var(--acc)}
 .schs button:hover{box-shadow:inset 0 0 0 1px var(--acc)}
@@ -278,14 +279,6 @@ table{border-collapse:collapse;width:100%}
 @media (max-width:860px){.schs{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}}
 @media (max-width:600px){.find{margin:0 -20px;padding:24px 20px 28px;border-radius:0}.sheet{grid-template-columns:1fr}.sheet .go{grid-column:1;grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.found>div{animation:none}}
-
-/* 리뷰 키워드 */
-.kw{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:860px}
-.kw li{display:grid;grid-template-columns:240px 1fr 44px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.kw b{font-weight:600}
-.kw i{display:block;height:10px;width:var(--w);background:var(--acc);border-radius:2px}
-.kw span{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
-.src{margin-top:16px;font-size:14px;color:var(--ink2)}
 
 /* 시간표·교습비 */
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -379,6 +372,7 @@ table{border-collapse:collapse;width:100%}
 
 .winter{margin-top:56px;scroll-margin-top:96px}
 .trial{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:40px;padding:28px 30px;background:var(--bg2);border-radius:12px}
+.alt .trial{background:#fff}
 .trial h3{font-size:22px;font-weight:800}
 .trial p{margin-top:4px;color:var(--ink2);font-size:15.5px}
 .trial .cta{margin-top:0}
@@ -480,8 +474,6 @@ table{border-collapse:collapse;width:100%}
   .trial .cta .btn{flex:1 1 0;padding:0 12px}
   .flow tbody th{width:auto}
   .flow th,.flow td{padding:14px 6px}
-  .kw li{grid-template-columns:1fr 40px;gap:6px 12px;padding:14px 0}
-  .kw b{grid-column:1/-1}
   .slot{padding:22px 20px}
   .contact{padding:26px 22px}
   .info div{grid-template-columns:72px 1fr}
@@ -497,6 +489,110 @@ table{border-collapse:collapse;width:100%}
   .acc>details>summary::after{transition:none}
   .posters{scroll-behavior:auto} .btn,.pill,.news a,.menu summary i,.menu summary i::before,.menu summary i::after{transition:none}
 }
+
+/* ── 다듬기 12-29: 깊이감과 한 번씩만 움직이는 연출 ── */
+@property --a{syntax:"<angle>";inherits:true;initial-value:360deg}
+:root{--ease:cubic-bezier(.05,.7,.1,1)}
+.head p,.ways p,.plan dd,.sol p,.lead{text-wrap:pretty}
+/* 첫 화면: 습관 → 실력 → 경쟁력으로 밑줄이 진해진다 */
+.path b{background:linear-gradient(rgba(58,51,145,var(--k,.2)),rgba(58,51,145,var(--k,.2))) left 86%/100% 32% no-repeat}
+.path b:nth-of-type(2){--k:.3}
+.path b:nth-of-type(3){--k:.42}
+/* 특강 카드가 첫 화면에 살짝 걸친다 */
+.hero:has(+.sp .special) .wrap{padding-bottom:112px}
+.sp:has(.special){position:relative;padding-top:0;margin-top:-48px}
+.special{border:0;border-top:3px solid var(--acc);border-radius:4px 4px 14px 14px;padding:26px 30px 20px;box-shadow:0 0 0 1px rgba(23,33,58,.06),0 28px 56px -30px rgba(23,33,58,.4)}
+.special h2{font-size:20px}
+/* 구역 제목 윗줄 */
+.head{position:relative;border-top-color:transparent}
+.head::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,var(--acc) 72px,rgba(23,33,58,.16) 72px);transform-origin:left}
+/* 커리큘럼 원 */
+.orb{position:relative;background:radial-gradient(circle at 34% 26%,#faf9ff,#e4e1f6 74%);box-shadow:inset 0 0 0 8px #fff,0 26px 44px -28px rgba(58,51,145,.55)}
+.orb::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(var(--acc) var(--a),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+/* 과목 단추: 고른 쪽으로 미끄러진다 */
+@supports selector(:has(a)){
+  .subj{position:relative}
+  .subj::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(23,33,58,.2)}
+  .year .subj::before{background:var(--acc)}
+  .subj:has(button:last-child[aria-pressed=true])::before{transform:translateX(100%)}
+  .subj button{position:relative}
+  .subj [aria-pressed=true],.year .subj [aria-pressed=true]{background:none;box-shadow:none}
+}
+/* 로드맵: 세 단계가 한 줄로 이어진다 */
+.year .head p{max-width:none}
+.y3-cta{margin-top:34px}
+.y3 h3{border-width:1.5px;box-shadow:0 10px 22px -16px rgba(58,51,145,.7)}
+.y3 div p{border-width:1.5px;background:radial-gradient(circle at 34% 24%,#fff,rgba(255,255,255,.66) 78%);box-shadow:0 20px 34px -26px rgba(58,51,145,.8)}
+.y3 .o1 p{background:radial-gradient(circle at 32% 22%,#5b52b8,var(--acc) 56%,var(--acc-d));box-shadow:0 0 0 6px #fff,0 0 0 7.5px var(--acc),0 34px 50px -24px rgba(42,36,112,.75)}
+@media (min-width:1081px){
+  .y3{position:relative}
+  .y3::before{content:"";position:absolute;top:23px;left:16.6%;right:16.6%;height:2px;background:var(--acc);opacity:.45;transform-origin:left}
+  .y3>li+li::before{top:13px}
+  .y3>li:nth-child(2){--d:.3s}
+  .y3>li:nth-child(3){--d:.6s}
+}
+/* 학교 고르기 */
+.schs button{transition:background .2s,color .2s,box-shadow .2s,translate .2s}
+.schs [aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:0 14px 24px -16px rgba(42,36,112,.9)!important}
+.schs [aria-pressed=true] small,.schs .has[aria-pressed=true] small{color:#dcd9f5}
+.sheet .go{transition:translate .25s var(--ease)}
+/* 상담 카드: 첫 화면의 꺾쇠 무늬 */
+.contact{border-radius:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='xMidYMax slice' fill='%23fff'%3E%3Cpath fill-opacity='.05' d='M200 120v70L-60 410v-70zM200 120v70l260 220v-70z'/%3E%3Cpath fill-opacity='.035' d='M200 250v60L-60 530v-60zM200 250v60l260 220v-60z'/%3E%3C/svg%3E") center/cover,linear-gradient(150deg,#262d5c,var(--ink) 62%);box-shadow:0 30px 50px -34px rgba(23,33,58,.8)}
+.contact .btn{transition:background .2s,border-color .2s}
+.news a,.btn{transition:transform .2s,translate .25s var(--ease),box-shadow .25s,border-color .2s,background .2s}
+@media (hover:hover){
+  .schs button:hover{translate:0 -2px}
+  .sheet:hover .go{translate:4px 0;text-decoration:none}
+  .news a:hover{translate:0 -4px;border-color:transparent;box-shadow:0 0 0 1px rgba(23,33,58,.08),0 26px 40px -28px rgba(23,33,58,.5)}
+  .btn.pri:hover{translate:0 -1px;box-shadow:0 14px 22px -14px rgba(42,36,112,.9)}
+  .contact .btn:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  .nav a{padding:6px 0;background:linear-gradient(var(--acc),var(--acc)) left bottom/0 2px no-repeat;transition:background-size .3s var(--ease),color .2s}
+  .nav a:hover{background-size:100% 2px}
+}
+@media (max-width:767px){
+  .hero:has(+.sp .special) .wrap{padding-bottom:64px}
+  .sp:has(.special){margin-top:-28px}
+  .special{padding:20px 20px 14px}
+}
+@media (prefers-reduced-motion:reduce){.schs button,.contact .btn,.nav a,.sheet .go{transition:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-text>*{animation:up .9s var(--ease) both}
+  .hero-text>*:nth-child(2){animation-delay:.12s}
+  .hero-text>*:nth-child(3){animation-delay:.22s}
+  .hero-text>*:nth-child(n+4){animation-delay:.3s}
+  .geo{animation:geo 1.3s var(--ease) both}
+  .path b{animation:mark .7s var(--ease) .7s backwards}
+  .path b:nth-of-type(2){animation-delay:1s}
+  .path b:nth-of-type(3){animation-delay:1.3s}
+  .head::before{transition:transform 1s var(--ease)}
+  .head h2{transition:opacity .8s ease-out .1s,translate .9s var(--ease) .1s}
+  .head.wait::before,.y3.wait::before{transform:scaleX(0)}
+  .head.wait h2{opacity:0;translate:0 18px}
+  .ways{transition:--a 1.3s cubic-bezier(.4,0,.1,1)}
+  .ways.wait{--a:0deg}
+  .y3{animation:fade .4s ease-out}
+  .y3::before{transition:transform 1.3s cubic-bezier(.4,0,.1,1)}
+  .y3 h3,.y3 div p,.y3 ul,.y3>li::before{transition:opacity .7s ease-out,translate .8s var(--ease);transition-delay:var(--d,0s)}
+  .y3 div p{transition-delay:calc(var(--d,0s) + .15s)}
+  .y3 div p:nth-child(2){transition-delay:calc(var(--d,0s) + .28s)}
+  .y3 div p:nth-child(3),.y3 ul{transition-delay:calc(var(--d,0s) + .41s)}
+  .y3>.wait::before{opacity:0}
+  .subj::before{transition:transform .35s var(--ease)}
+  .subj button{transition:color .2s}
+  .found .lv .on{animation:fade .3s ease-out both}
+  .found .lv i:nth-child(2){animation-delay:.07s}
+  .found .lv i:nth-child(3){animation-delay:.14s}
+  .found .lv i:nth-child(4){animation-delay:.21s}
+  .found .lv i:nth-child(5){animation-delay:.28s}
+  .found .lv i:nth-child(6){animation-delay:.35s}
+  /* 접이식·질문이 부드럽게 열린다(모르는 브라우저는 예전처럼 바로 열림) */
+  .acc>details,.faq details{interpolate-size:allow-keywords}
+  .acc>details::details-content,.faq details::details-content{height:0;overflow:clip;overflow-clip-margin:6px;transition:height .45s var(--ease),content-visibility .45s allow-discrete}
+  .acc>details[open]::details-content,.faq details[open]::details-content{height:auto}
+}
+@keyframes geo{from{opacity:0;transform:translateY(36px)}}
+@keyframes mark{from{background-size:0 32%}}
+@keyframes fade{from{opacity:0}}
 
 /* 내신 분석지 */
 .ns{max-width:1000px;padding-top:28px;padding-bottom:88px}
@@ -536,6 +632,7 @@ table{border-collapse:collapse;width:100%}
 .bars i{height:16px;border-radius:0 4px 4px 0;background:#a9b1c2;transform-origin:left}
 .bars .on th{font-weight:700;color:var(--ink)}
 .bars .on i{background:var(--acc)}
+.hint{margin-top:2px;font-size:14px;color:var(--ink2)}
 .item{margin-top:20px;padding:26px 28px;background:var(--bg2);border-radius:12px}
 .item .no{font-size:15px;font-weight:700;color:var(--acc)}
 .item h3{margin-top:4px;font-size:20px}
@@ -583,7 +680,7 @@ table{border-collapse:collapse;width:100%}
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<p class="draft">브랜드리움이 엠케이비젼학원에 제안하려고 만든 수정 시안이며, 학원 공식 홈페이지가 아닙니다(2026.12.28).</p>
+<p class="draft">브랜드리움이 엠케이비젼학원에 제안하려고 만든 수정 시안이며, 학원 공식 홈페이지가 아닙니다(2026.12.29).</p>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../../"><img src="../../img/logo-2.png" width="162" height="134" alt="">엠케이비젼학원</a>
@@ -592,7 +689,7 @@ table{border-collapse:collapse;width:100%}
     </nav>
     <a class="btn sm tel" href="tel:0507-1483-0272" data-call>전화 0507-1483-0272</a>
     <details class="menu"><summary aria-label="전체 메뉴"><i></i></summary>
-      <nav aria-label="전체 메뉴"><a href="../../#grades">학년별 수업</a><a href="../../#exam">내신 대비</a><a href="../../#archive">내신 분석지</a><a href="../../#voice">방문자 리뷰</a><a href="../../#fee">시간표·교습비</a><a href="../../#booking">상담 안내</a><a href="../../#news">학원 소식</a><a href="../../#faq">자주 묻는 질문</a><a href="../../#location">오시는 길</a></nav>
+      <nav aria-label="전체 메뉴"><a href="../../#grades">학년별 수업</a><a href="../../#exam">내신 대비</a><a href="../../#archive">내신 분석지</a><a href="../../#fee">시간표·교습비</a><a href="../../#booking">상담 안내</a><a href="../../#news">학원 소식</a><a href="../../#faq">자주 묻는 질문</a><a href="../../#location">오시는 길</a></nav>
     </details>
   </div>
   <dialog class="call" id="call" aria-labelledby="call-t"><div>
