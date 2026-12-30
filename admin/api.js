@@ -197,7 +197,9 @@ const API = (() => {
     async saveMenus(site, list) { const db = load(); db.menus = (db.menus || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x }))); save(db); },
     async uploadPhoto() { throw new Error('demo'); },
     async savePost(site, post) { const db = load(), id = post.id || kday(Date.now()).replace(/-/g, '') + '-' + Math.random().toString(16).slice(2, 8); db.posts = (db.posts || []).filter(x => !(x.site === site && x.id === id)).concat([{ site, ...post, id }]); save(db); return id; },
-    async delPost(site, id) { const db = load(); db.posts = (db.posts || []).filter(x => !(x.site === site && x.id === id)); save(db); }
+    async delPost(site, id) { const db = load(); db.posts = (db.posts || []).filter(x => !(x.site === site && x.id === id)); save(db); },
+    async saveContent() { throw new Error('demo'); }, // 예시 업체에는 '사이트 내용' 메뉴가 없다
+    async delContent() { throw new Error('demo'); }
   };
 
   const live = {
@@ -212,7 +214,9 @@ const API = (() => {
     async saveMenus(site, menus) { await call('saveMenus', { site, menus }); },
     async uploadPhoto(site, data) { return (await call('uploadPhoto', { site, data })).id; },
     async savePost(site, post) { return (await call('savePost', { site, post })).id; },
-    async delPost(site, id) { await call('delPost', { site, id }); }
+    async delPost(site, id) { await call('delPost', { site, id }); },
+    async saveContent(site, key, val) { return call('saveContent', { site, key, val }); },
+    async delContent(site, key) { await call('delContent', { site, key }); }
   };
 
   const isLive = () => !!conn().ep;
@@ -233,6 +237,7 @@ const API = (() => {
     importAds: r => impl().importAds(r), addRank: r => impl().addRank(r),
     saveStores: (s, l) => impl().saveStores(s, l), saveMenus: (s, l) => impl().saveMenus(s, l), uploadPhoto: (s, d) => impl().uploadPhoto(s, d),
     savePost: (s, p) => impl().savePost(s, p), delPost: (s, i) => impl().delPost(s, i),
+    saveContent: (s, k, v) => impl().saveContent(s, k, v), delContent: (s, k) => impl().delContent(s, k),
     LS, kday, _aggregate: aggregate, _seed: seed
   };
 })();

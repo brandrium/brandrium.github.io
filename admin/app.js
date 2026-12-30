@@ -45,7 +45,7 @@ const prevOf = r => mk(addDays(r.from, -r.days.length), addDays(r.from, -1), '')
 console.assert(range('7').days.length === 7 && addDays('2026-12-31', 1) === '2027-01-01' && range('2026-02').days.length >= 28, 'range');
 
 /* ---------- 상태 ---------- */
-const S = { data: null, err: '', sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {}, openAt: {}, memoDraft: {}, more: null, checksOpen: false };
+const S = { data: null, base: {}, openD: {}, err: '', sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {}, openAt: {}, memoDraft: {}, more: null, checksOpen: false };
 const isOwner = () => (API.me() || {}).role === 'owner';
 const pwValid = (pw, uid) => pw.length >= 8 && pw.length <= 64 && /[a-zA-Z]/.test(pw) && /\d/.test(pw) && pw !== uid; // 서버 pwOk_ 와 같은 규칙
 const sites = () => (S.data ? S.data.sites : []);
@@ -552,7 +552,7 @@ function bindSites() {
 
 /* ---------- 매장·대표 메뉴 ---------- */
 // 사진 주소는 여기 한 곳에서만 만든다(주소 방식을 바꿀 때 이것만 고친다)
-const photoUrl = id => `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w400`;
+const photoUrl = id => (id.startsWith('img/') ? CONTENT[contentSite()] + id : `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w400`); // img/ = 사이트에 처음부터 있던 그림(사이트 내용의 포스터)
 const STORE_ST = { open: '운영 중', soon: '오픈 예정' };
 const LINKS = [['place', '네이버 플레이스 링크', 'https://naver.me/…', 'naverhelp'], ['kakao', '카카오맵 링크', 'https://place.map.kakao.com/…', 'kakaohelp']];
 const PHOTO_ERR = ['사진을 다시 올려 주세요.', 'up'];
@@ -576,20 +576,20 @@ const LISTS = {
 };
 // 고치는 중인 목록은 목록·사이트마다 S.drafts 에 둔다. 저장 전(dirty)이면 서버에서 새로 받아도 덮지 않는다
 function draftOf(kind, site) {
-  const key = kind + ':' + site, d = S.drafts[key], src = S.data[kind];
+  const L = LISTS[kind], key = kind + ':' + site, d = S.drafts[key], src = L.src ? L.src(site) : S.data[kind];
   if (d && (d.dirty || d.src === src)) return d; // 서버 목록이 그대로면 같은 초안을 쓴다(줄 열기·접기만 해도 새로 만들지 않게)
-  return (S.drafts[key] = { dirty: false, src, list: (src || []).filter(x => x.site === site).map(x => ({ ...LISTS[kind].blank(), ...x, show: !!x.show })) });
+  return (S.drafts[key] = { dirty: false, src, list: (L.src ? src.map(L.load) : (src || []).filter(x => x.site === site)).map(x => ({ ...L.blank(), ...x, show: !!x.show })) });
 }
 // 사진은 브라우저에서 긴 변 1280px, JPEG 82%로 줄여서 보낸다
-async function shrink(file) {
+async function shrink(file, max = 1280) {
   let img;
   try { img = await createImageBitmap(file); } catch (_) { throw new Error('img'); }
-  const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   const g = c.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); // 투명한 PNG가 검게 나오지 않게
   g.drawImage(img, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', 0.82);
+  return { data: c.toDataURL('image/jpeg', 0.82), w: c.width, h: c.height };
 }
 function storeFields(x) {
   return `<label class="f">지점명<input type="text" data-f="name" value="${esc(x.name)}" maxlength="30" required></label>
@@ -609,14 +609,14 @@ function menuFields(x) {
 function rowBox(kind, x, i, n, open) {
   const L = LISTS[kind], lab = `${i + 1}번째 ${L.unit}`, al = t => `aria-label="${lab} ${t}"`;
   const move = `<button class="btn sm" type="button" data-act="up" ${i ? '' : 'disabled'} ${al('위로')}>위로</button><button class="btn sm" type="button" data-act="down" ${i < n - 1 ? '' : 'disabled'} ${al('아래로')}>아래로</button>`;
-  const thumb = x.photo ? `<img class="thumb" src="${esc(photoUrl(x.photo))}" alt="${open ? lab + ' 사진' : ''}" loading="lazy">` : '<span class="thumb muted">사진 없음</span>';
+  const thumb = L.photo === false ? '' : x.photo ? `<img class="thumb" src="${esc(photoUrl(x.photo))}" alt="${open ? lab + ' 사진' : ''}" loading="lazy">` : '<span class="thumb muted">사진 없음</span>';
   if (!open) return `<div class="fold" data-k="${x.k}" data-i="${i}">${thumb}<div class="fs"><b>${i + 1}. ${x.name.trim() ? esc(x.name) : '<span class="muted">이름 없음</span>'}</b><span class="muted">${esc(L.sum(x)) || '&nbsp;'}</span></div>${x.show ? '' : '<span class="pill">숨김</span>'}
   <div class="row">${move}<button class="btn sm" type="button" data-act="open" ${al('고치기')}>고치기</button></div></div>`;
   return `<fieldset class="store" data-k="${x.k}" data-i="${i}"><legend>${lab}${x.name ? ' · ' + esc(x.name) : ''}</legend>
   <div class="form">${L.fields(x)}</div>
-  <div class="row photo">${thumb}
+  ${L.photo === false ? '' : `<div class="row photo">${thumb}
     <div class="form1"><label class="f">사진 올리기<input type="file" accept="image/*" data-up aria-describedby="photohelp"></label>
-    <div class="row">${x.photo ? `<button class="btn sm" type="button" data-act="nophoto" ${al('사진 빼기')}>사진 빼기</button>` : ''}<span class="muted" data-upmsg role="status"></span></div></div></div>
+    <div class="row">${x.photo ? `<button class="btn sm" type="button" data-act="nophoto" ${al('사진 빼기')}>사진 빼기</button>` : ''}<span class="muted" data-upmsg role="status"></span></div></div></div>`}
   <div class="row" style="margin-top:12px"><label class="row"><input type="checkbox" data-f="show" ${x.show ? 'checked' : ''}> 공개 (사이트에 보이기)</label><span style="flex:1"></span>
     ${move}<button class="btn sm" type="button" data-act="del" ${al('삭제')}>삭제</button><button class="btn sm" type="button" data-act="fold" ${al('접기')}>접기</button></div>
 </fieldset>`;
@@ -632,7 +632,7 @@ function vStores() {
   const site = storeSite();
   if (!site) return '<div class="top"><div><h1>매장·메뉴</h1></div></div><section class="panel muted">먼저 업체 메뉴에서 업체를 등록하세요.</section>';
   const tab = qs().get('tab') === 'menus' ? 'menus' : 'stores';
-  const others = allIds().filter(x => x !== site && Object.keys(LISTS).some(k => (S.drafts[k + ':' + x] || {}).dirty)).map(siteName);
+  const others = allIds().filter(x => x !== site && ['stores', 'menus'].some(k => (S.drafts[k + ':' + x] || {}).dirty)).map(siteName);
   const tabs = [['stores', '매장'], ['menus', '대표 메뉴']].map(([k, t]) => { const d = draftOf(k, site); return `<a href="${esc(hrefQ({ tab: k === 'stores' ? '' : k }))}" ${k === tab ? 'aria-current="true"' : ''}>${t} <b>${d.list.length}</b>${d.dirty ? '<span class="tag">저장 안 함</span>' : ''}</a>`; }).join('');
   return `<div class="top"><div><h1>매장·메뉴</h1><p class="hint">가맹 사이트에 나오는 지점 목록과 대표 메뉴예요. 줄의 '고치기'를 눌러 고친 뒤, 아래 '저장하기'를 눌러야 사이트에 반영돼요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
   ${others.length ? `<div class="alert warn" role="status"><span class="ic" aria-hidden="true">!</span><p>${esc(others.join(', '))} 매장·메뉴에 저장하지 않은 변경이 있어요. 위에서 다시 고르면 이어서 고칠 수 있어요.</p></div>` : ''}
@@ -648,10 +648,10 @@ function vStores() {
     ${listBody('menus', site)}
   </section>`}`;
 }
-function bindStores() { Object.keys(LISTS).forEach(bindList); }
+function bindStores() { ['stores', 'menus'].forEach(bindList); }
 function bindList(kind) {
   const sec = $('#' + kind); if (!sec) return;
-  const L = LISTS[kind], site = storeSite(), d = S.drafts[kind + ':' + site], ok = kind + ':' + site;
+  const L = LISTS[kind], site = L.src ? contentSite() : storeSite(), d = S.drafts[kind + ':' + site], ok = kind + ':' + site;
   const q = s => $(`#${kind} ${s}`); // 다시 그린 뒤에도 새 화면에서 찾도록 매번 찾는다
   const fsOf = k => q(`[data-k="${k}"]`);
   const rowOf = el => { const f = el.closest('[data-k]'); return f ? d.list.find(x => x.k === f.dataset.k) : null; };
@@ -673,6 +673,7 @@ function bindList(kind) {
     const t = e.target, x = rowOf(t); if (!x) return;
     if (t.dataset.f === 'show') { x.show = t.checked; mark(); }
     else if (t.dataset.f === 'state') { x.state = t.value; $('[data-f=when]', t.closest('[data-k]')).disabled = x.state !== 'soon'; mark(); }
+    else if (t.dataset.f === 'go') { x.go = t.value; $('[data-urlbox]', t.closest('[data-k]')).hidden = x.go !== 'url'; mark(); }
     else if (t.matches('[data-up]') && t.files[0]) upload(x, t);
   });
   sec.addEventListener('click', e => {
@@ -697,7 +698,8 @@ function bindList(kind) {
     const msg = $('[data-upmsg]', input.closest('[data-k]'));
     d.dirty = true; msg.textContent = '사진을 줄여서 올리는 중…';
     try {
-      x.photo = await API.uploadPhoto(site, await shrink(input.files[0]));
+      const p = await (L.shrink || shrink)(input.files[0]), id = await API.uploadPhoto(site, p.data);
+      x.photo = id; if (L.shrink) { x.w = p.w; x.h = p.h; }
       render(); toast('사진을 올렸어요', '저장하기를 눌러야 사이트에 반영돼요.');
       const fs = fsOf(x.k); if (fs) $('[data-up]', fs).focus();
     } catch (er) { msg.textContent = ''; fail(`${d.list.indexOf(x) + 1}번째 ${L.unit} 사진: ${errMsg(er)}`); }
@@ -709,8 +711,8 @@ function bindList(kind) {
     q('[data-err]').textContent = '';
     try {
       await saving(e.currentTarget, () => L.save(site, list));
-      S.data[kind] = (S.data[kind] || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x })));
-      d.dirty = false; S.openAt[ok] = -1; toast('저장했어요', `${siteName(site)} ${L.unit} ${list.length}${L.count}`); render(); refresh();
+      if (!L.src) S.data[kind] = (S.data[kind] || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x })));
+      d.dirty = false; S.openAt[ok] = -1; toast('저장했어요', L.done || `${siteName(site)} ${L.unit} ${list.length}${L.count}`); render(); refresh();
     } catch (er) {
       const r = L.err[er.message], row = r && er.i != null;
       fail(row ? `${er.i + 1}번째 ${L.unit}의 ${r[0]}` : errMsg(er), row ? er.i : null, row ? r[1] : null);
@@ -902,7 +904,7 @@ function bindPosts() {
     d.busy = true; $$('#postsave, [data-add], [data-pup]', box).forEach(x => { x.disabled = true; }); // 올리는 동안 칸 순서가 바뀌지 않게
     for (let i = 0; i < files.length; i++) {
       state.textContent = `사진을 줄여서 올리는 중… (${i + 1}/${files.length})`;
-      try { ids.push(await API.uploadPhoto(d.site, await shrink(files[i]))); }
+      try { ids.push(await API.uploadPhoto(d.site, (await shrink(files[i])).data)); }
       catch (er) { fail = `${i + 1}번째로 고른 사진: ${errMsg(er)}`; break; }
     }
     d.cur = c; d.busy = false;
@@ -930,6 +932,292 @@ function bindPosts() {
     if (d.dirty && !confirm('저장하지 않은 글은 지워져요. 목록으로 갈까요?')) return;
     if (!d.saved) LS.del(key);
     S.postDraft = null; go('posts', { site: d.site });
+  });
+}
+
+/* ---------- 사이트 내용(업체가 직접 고치는 공지·포스터·내신 분석지·수업 글, 12-30 엠케이비젼학원) ---------- */
+// 서버에는 한 번이라도 저장한 종류만 있다. 없는 종류는 그 사이트의 content.json(처음 내용)에서 시작한다. 칸을 바꾸면 Code.gs CLEAN·tools/mkvision-content.py 도 같이 고친다
+// shortcut: 엠케이비젼 전용 화면, 이 기능을 쓰는 업체가 늘면 업체 설정 칸으로
+const CONTENT = { mkvision: 'https://mkvision.brandrium.kr/' };
+const contentSite = () => { const ids = allIds().filter(x => CONTENT[x]), q = qs().get('site'); return ids.includes(q) ? q : ids[0]; };
+const SUBJ = ['영어', '수학'], STEP = ['초등', '중등', '고등'], LEVELS = ['하', '중하', '중', '중상', '상', '최상'];
+const NEXT_DAY = '사이트에는 다음 날 새벽 5시쯤 반영돼요.';
+const STAR_HELP = '굵게 보일 곳은 *별표*로 감싸 주세요.';
+
+function loadBase(site) { // 처음 내용은 창을 열 때 한 번만 읽는다
+  if (!S.base[site]) {
+    S.base[site] = { wait: true };
+    fetch(CONTENT[site] + 'content.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('base'); return r.json(); })
+      .then(j => { S.base[site] = j; }, () => { S.base[site] = { err: true }; })
+      .then(() => { if (location.hash.startsWith('#content') && S.data) render(); });
+  }
+  return S.base[site];
+}
+const savedC = (site, key) => (S.data.contents || []).find(c => c.site === site && c.key === key);
+const contentVal = (site, key) => { const c = savedC(site, key); return c ? c.val : S.base[site][key]; };
+const setContent = (site, key, val) => { S.data.contents = (S.data.contents || []).filter(c => !(c.site === site && c.key === key)).concat(val ? [{ site, key, val }] : []); };
+async function saveContent(site, key, val) { const r = await API.saveContent(site, key, val); setContent(site, r.key, r.val); return r; }
+// 분석지: 처음부터 있던 것 + 어드민에서 새로 쓴 것(own). 새 것 먼저
+function sheetsOf(site) {
+  const m = {}, base = S.base[site].sheets || {};
+  Object.keys(base).forEach(id => { m[id] = base[id]; });
+  (S.data.contents || []).forEach(c => { if (c.site === site && c.key.startsWith('sheet:')) m[c.key.slice(6)] = c.val; });
+  return Object.keys(m).map(id => ({ id, v: m[id], own: !base[id] })).sort((a, b) => (a.v.date + a.id < b.v.date + b.id ? 1 : -1));
+}
+const sheetName = v => `${v.school} ${v.grade} ${v.term} ${v.subject}`;
+
+/* 공지·포스터: 매장·메뉴와 같은 줄 편집 부품(LISTS)을 쓴다 */
+const NOTICE_GO = [['', '없음 (글만 보이기)'], ['#special', '특강 안내'], ['#fee', '시간표·교습비'], ['#grades', '학년별 수업'], ['#archive', '내신 분석지'], ['#pop', '포스터 보기'], ['blog/', '소식'], ['url', '다른 주소 직접 넣기']];
+const blankNotice = () => ({ k: rowKey(), name: '', go: '', url: '', from: '', to: '', show: true });
+const blankPoster = () => ({ k: rowKey(), name: '', photo: '', w: 0, h: 0, to: '', show: true });
+Object.assign(LISTS, { // src: 어디서 읽나, load: 저장된 모양 → 화면 칸
+  notices: { unit: '공지', count: '개', max: 3, none: '지금 띄운 공지가 없어요.', photo: false, blank: blankNotice, fields: noticeFields, done: '사이트에 바로 보여요.',
+    err: { name: ['내용을 적어 주세요.', 'name'], c_text: ['내용을 적어 주세요.', 'name'], c_link: ['주소는 https://로 시작해야 해요.', 'url'], c_to: ['끝나는 날이 시작하는 날보다 빨라요.', 'to'] },
+    src: s => contentVal(s, 'notices'), load: ({ text, link, from, to, show }) => { const own = link && !NOTICE_GO.some(g => g[0] === link); return { name: text, go: own ? 'url' : link, url: own ? link : '', from, to, show }; },
+    pick: ({ name, go: to_, url, from, to, show }) => ({ text: name.trim(), link: to_ === 'url' ? url.trim() : to_, from, to, show }),
+    sum: x => [period(x), x.go && '누르면 ' + (x.go === 'url' ? x.url : NOTICE_GO.find(g => g[0] === x.go)[1])].filter(Boolean).join(' · '),
+    save: (s, l) => saveContent(s, 'notices', l) },
+  posters: { unit: '포스터', count: '장', max: 6, none: '지금 띄운 포스터가 없어요.', blank: blankPoster, fields: posterFields, shrink: shrinkPoster, done: '사이트에 바로 보여요.',
+    err: { name: ['이름을 적어 주세요.', 'name'], c_title: ['이름을 적어 주세요.', 'name'], c_photo: ['사진을 올려 주세요.', 'up'] },
+    src: s => contentVal(s, 'posters'), load: ({ title, photo, w, h, to, show }) => ({ name: title, photo, w, h, to, show }),
+    pick: ({ name, photo, w, h, to, show }) => ({ title: name.trim(), photo, w, h, to, show }),
+    sum: x => period(x),
+    save: (s, l) => saveContent(s, 'posters', l) }
+});
+function noticeFields(x) {
+  return `<label class="f">공지 내용<input type="text" data-f="name" value="${esc(x.name)}" maxlength="60" placeholder="예: 3월 신입생 모집 상담 중" required></label>
+    <label class="f">누르면 갈 곳<select data-f="go">${NOTICE_GO.map(([v, t]) => `<option value="${v}" ${x.go === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label class="f" data-urlbox ${x.go === 'url' ? '' : 'hidden'}>주소<input type="url" data-f="url" value="${esc(x.url)}" maxlength="300" placeholder="https://…"></label>
+    <label class="f">시작하는 날 (비우면 바로)<input type="date" data-f="from" value="${esc(x.from)}"></label>
+    <label class="f">끝나는 날 (비우면 계속)<input type="date" data-f="to" value="${esc(x.to)}"></label>`;
+}
+function posterFields(x) {
+  return `<label class="f">포스터 이름<input type="text" data-f="name" value="${esc(x.name)}" maxlength="30" placeholder="예: 2027 봄 특강" required></label>
+    <label class="f">끝나는 날 (비우면 계속)<input type="date" data-f="to" value="${esc(x.to)}"></label>`;
+}
+// 포스터는 작은 글씨가 읽혀야 해서 크게 두고, 서버 제한(1.5MB)에 들 때까지만 줄인다
+async function shrinkPoster(file) {
+  let r;
+  for (const max of [2000, 1600, 1280]) { r = await shrink(file, max); if (r.data.length * 0.75 < 1.45e6) break; }
+  return r;
+}
+const period = x => (x.to && x.to < today() ? '기간 끝남' : x.from && x.from > today() ? `${md(x.from)}부터` : x.to ? `${md(x.to)}까지` : '');
+
+/* 분석지: 화면에서는 모든 칸이 글자다. 목록은 한 줄에 하나, 문항 수는 '이름 숫자', 단계는 '이름: 설명' */
+const linesOf = t => t.split('\n').map(x => x.trim()).filter(Boolean);
+const pairOf = l => { const m = /^(.*?\S)[\s:]+(\d+)\s*(?:문항|개)?$/.exec(l); return m && { name: m[1].replace(/:$/, '').trim(), n: +m[2] }; };
+const stepOf = l => { const i = l.indexOf(':'); return i < 0 ? { a: l, b: '' } : { a: l.slice(0, i).trim(), b: l.slice(i + 1).trim() }; };
+const sumOf = t => linesOf(t).reduce((n, l) => n + (pairOf(l) || { n: 0 }).n, 0);
+console.assert(sumOf('*본문 + 어휘* 3\n대화문: 4문항\n3월 모의고사 5') === 12 && !pairOf('본문') && stepOf('1주차: 본문: 읽기').b === '본문: 읽기', 'sheet');
+const SHEET_ONE = ['subject', 'school', 'grade', 'term', 'exam', 'level', 'review', 'brief', 'headline', 'date'];
+const SHEET_LINES = { range: ['출제 범위', 10, 80], grammar: ['출제된 주요 개념', 10, 80], types: ['주목할 만한 유형', 12, 80], skills: ['필요했던 실력', 12, 80], order: ['풀이순서', 12, 120], mistakes: ['자주 하는 실수', 12, 120] };
+const SHEET_PAIRS = { source: ['출처별 문항 수', 4], area: ['영역별 문항 수', 12] };
+const SHEET_GROUPS = { // 여러 개 넣는 칸: [이름, 최대, 빈 것]
+  items: ['대표 문항', 10, () => ({ no: '', pt: '', title: '', about: '', answer: '', note: '' })],
+  solutions: ['솔루션', 4, () => ({ q: '', steps: '', text: '' })],
+  program: ['커리큘럼·학습법', 4, () => ({ title: '', lines: '' })]
+};
+const sheetForm = v => Object.assign(Object.fromEntries(SHEET_ONE.map(k => [k, v[k] || ''])), { total: v.total ? String(v.total) : '', essay0: (v.essay || [])[0] || '', essay1: (v.essay || [])[1] || '', show: v.show !== false },
+  Object.fromEntries(Object.keys(SHEET_LINES).map(k => [k, (v[k] || []).join('\n')])), Object.fromEntries(Object.keys(SHEET_PAIRS).map(k => [k, (v[k] || []).map(x => `${x.name} ${x.n}`).join('\n')])),
+  { items: (v.items || []).map(x => ({ ...x })), solutions: (v.solutions || []).map(x => ({ q: x.q, steps: x.steps.map(s => (s.b ? `${s.a}: ${s.b}` : s.a)).join('\n'), text: x.text })), program: (v.program || []).map(x => ({ title: x.title, lines: x.lines.join('\n') })) });
+const sheetVal = f => Object.assign(Object.fromEntries(SHEET_ONE.map(k => [k, f[k]])), { total: +f.total || 0, essay: [f.essay0, f.essay1], show: f.show },
+  Object.fromEntries(Object.keys(SHEET_LINES).map(k => [k, linesOf(f[k])])), Object.fromEntries(Object.keys(SHEET_PAIRS).map(k => [k, linesOf(f[k]).map(pairOf)])),
+  { items: f.items, solutions: f.solutions.map(x => ({ q: x.q, steps: linesOf(x.steps).map(stepOf), text: x.text })), program: f.program.map(x => ({ title: x.title, lines: linesOf(x.lines) })) });
+// 이 기기에 남은 임시 글은 모양이 달라졌을 수 있어 칸마다 글자로 맞춰 쓴다
+function cleanForm(s) {
+  const f = sheetForm({}), str = v => (typeof v === 'string' ? v : '');
+  Object.keys(f).forEach(k => { if (SHEET_GROUPS[k]) f[k] = (Array.isArray(s[k]) ? s[k] : []).slice(0, SHEET_GROUPS[k][1]).map(x => { const b = SHEET_GROUPS[k][2](); Object.keys(b).forEach(n => { b[n] = str((x || {})[n]); }); return b; }); else f[k] = k === 'show' ? s.show !== false : str(s[k]); });
+  return f;
+}
+// 저장 전에 화면에서 먼저 보는 것: [안내, 칸]. 나머지는 서버가 본다
+function sheetCheck(f) {
+  for (const k of Object.keys(SHEET_LINES)) {
+    const [t, max, n] = SHEET_LINES[k], a = linesOf(f[k]), i = a.findIndex(x => x.length > n);
+    if (i >= 0) return [`${t} ${i + 1}번째 줄이 길어요(${n}자까지).`, k];
+    if (a.length > max) return [`${t}: ${max}줄까지 적을 수 있어요.`, k];
+  }
+  for (const k of Object.keys(SHEET_PAIRS)) {
+    const [t, max] = SHEET_PAIRS[k], a = linesOf(f[k]), bad = a.find(l => !pairOf(l) || pairOf(l).name.length > 20);
+    if (bad) return [`${t}: '${bad.slice(0, 30)}' 줄을 '이름 숫자'로 적어 주세요(이름은 20자까지).`, k];
+    if (a.length > max) return [`${t}: ${max}줄까지 적을 수 있어요.`, k];
+    if (sumOf(f[k]) !== +f.total) return [`${t}를 더하면 ${sumOf(f[k])}인데 총 문항은 ${+f.total || 0}이에요. 둘이 같아야 해요.`, k];
+  }
+  return null;
+}
+const SHEET_ERR = { school: ["학교 이름을 '대평중', '수원여고'처럼 줄여서 적어 주세요.", 'school'], exam: ['시험 이름을 적어 주세요.', 'exam'], review: ['한줄평을 적어 주세요.', 'review'], range: ['출제 범위를 적어 주세요.', 'range'], grammar: ['출제된 주요 개념을 적어 주세요.', 'grammar'],
+  source: ['출처별 문항 수를 확인해 주세요.', 'source'], area: ['영역별 문항 수를 확인해 주세요.', 'area'], types: ['주목할 만한 유형을 적어 주세요.', 'types'], skills: ['필요했던 실력을 적어 주세요.', 'skills'],
+  items: ['대표 문항의 빈칸을 채우거나, 쓰지 않으면 빼 주세요.', 'items', 'no'], solutions: ['솔루션의 빈칸을 채우거나, 쓰지 않으면 빼 주세요.', 'solutions', 'q'], program: ['커리큘럼의 빈칸을 채우거나, 쓰지 않으면 빼 주세요.', 'program', 'title'] };
+
+const contentHref = p => '#content?' + new URLSearchParams(p);
+function vContent() {
+  const site = contentSite(), b = loadBase(site);
+  if (b.wait || b.err) return `<div class="top"><div><h1>사이트 내용</h1></div></div><section class="panel">${b.wait ? '<p class="muted" role="status">사이트에 있는 내용을 불러오는 중…</p>' : '<p class="err" role="alert">사이트에 있는 내용을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.</p><button class="btn pri" type="button" id="basere">다시 시도</button>'}</section>`;
+  const tab = ['sheets', 'lessons'].includes(qs().get('tab')) ? qs().get('tab') : '';
+  const d = tab === 'sheets' && qs().get('edit') && sheetDraft(site);
+  if (d) return vSheetEdit(d);
+  const dirty = { '': ['notices', 'posters'], sheets: ['schools'], lessons: ['lessons'] };
+  const tabs = [['', '공지·포스터'], ['sheets', '내신 분석지'], ['lessons', '학년별 수업']].map(([k, t]) => `<a href="${esc(contentHref(k ? { site, tab: k } : { site }))}" ${k === tab ? 'aria-current="true"' : ''}>${t}${dirty[k].some(x => (S.drafts[x + ':' + site] || {}).dirty) ? '<span class="tag">저장 안 함</span>' : ''}</a>`).join('');
+  return `<div class="top"><div><h1>사이트 내용</h1><p class="hint">${esc(siteName(site))} 홈페이지에서 자주 바뀌는 내용을 직접 고치는 곳이에요. 교습비와 시간표는 등록 서류와 맞춰야 해서 여기서 고치지 않아요. 바뀌면 브랜드리움에 알려 주세요.</p></div></div>
+  <nav class="seg" aria-label="고칠 내용">${tabs}</nav>
+  ${tab === 'sheets' ? vSheets(site) : tab === 'lessons' ? vLessons(site) : `<section class="panel" id="notices"><h2>맨 위 공지</h2><p class="hint" style="margin:-6px 0 12px">홈페이지 맨 위에 한 줄로 보여요. 저장하면 바로 바뀌어요.</p>${listBody('notices', site)}</section>
+  <section class="panel" id="posters"><h2>특강 포스터</h2><p class="hint" id="photohelp" style="margin:-6px 0 12px">홈페이지를 열면 뜨는 포스터예요. 저장하면 바로 바뀌어요. 사진은 세로로 긴 포스터가 잘 보이고, 학원이 쓸 권리가 있는 것만 올려 주세요.</p>${listBody('posters', site)}</section>`}`;
+}
+
+/* 학교 목록·수업 글: 글 칸만 있는 화면. 고치는 중인 글은 S.drafts 에 둔다 */
+function textDraft(key, site) {
+  const id = key + ':' + site, d = S.drafts[id], src = contentVal(site, key);
+  if (d && (d.dirty || d.src === src)) return d;
+  return (S.drafts[id] = { dirty: false, src, v: key === 'schools' ? Object.fromEntries(SUBJ.map(s => [s, src[s].join('\n')])) : JSON.parse(JSON.stringify(src)) });
+}
+const saveBar = (d, t) => `<p class="err" data-err role="alert"></p><div class="ptb"><span data-state role="status" class="${d.dirty ? 'dirty' : 'muted'}">${d.dirty ? '저장하지 않은 변경이 있어요' : ''}</span><button class="btn pri" type="button" data-save>${t}</button></div>`;
+function vSheets(site) {
+  const list = sheetsOf(site), d = textDraft('schools', site), sr = x => `<span class="sr"> (${esc(sheetName(x.v))})</span>`;
+  return `<section class="panel" id="sheets"><h2>내신 분석지</h2><p class="hint" style="margin:-6px 0 12px">${NEXT_DAY} 시험 문제나 교과서 지문은 그대로 옮기지 말고, 분석한 내용만 적어 주세요.</p>
+    <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${esc(contentHref({ site, tab: 'sheets', edit: 'new' }))}">새 분석지 쓰기</a><span class="muted" role="status">분석지 ${list.length}개</span></div>
+    <ul class="plist">${list.map(x => `<li><span class="muted nw">${esc(x.v.date)}</span><span class="pt">${esc(sheetName(x.v))}<br><small class="muted">${esc(x.v.exam)}</small></span>${x.v.show ? '' : '<span class="pill">숨김</span>'}
+      <span class="row"><a class="btn sm" href="${esc(contentHref({ site, tab: 'sheets', edit: x.id }))}">고치기${sr(x)}</a><a class="btn sm" href="${esc(contentHref({ site, tab: 'sheets', edit: 'new', copy: x.id }))}">복사해서 새로 쓰기${sr(x)}</a><button class="btn sm" type="button" data-sact="show" data-id="${esc(x.id)}">${x.v.show ? '숨기기' : '보이기'}${sr(x)}</button>${x.own ? `<button class="btn sm" type="button" data-sact="del" data-id="${esc(x.id)}">지우기${sr(x)}</button>` : ''}</span></li>`).join('')}</ul>
+    <p class="err" id="sheeterr" role="alert"></p></section>
+  <section class="panel" id="schools"><h2>학교 목록</h2><p class="hint" id="schhelp" style="margin:-6px 0 12px">한 줄에 한 학교씩, '대평중'·'수원여고'처럼 줄여서 적어 주세요. 적은 차례대로 보이고, 중학교와 고등학교는 저절로 나뉘어요. 분석지가 있는 학교는 목록에서 빼도 계속 보여요. ${NEXT_DAY}</p>
+    <div class="form">${SUBJ.map(s => `<label class="f">${s}<textarea data-v="${s}" rows="12" aria-describedby="schhelp">${esc(d.v[s])}</textarea></label>`).join('')}</div>
+    ${saveBar(d, '학교 목록 저장')}</section>`;
+}
+function vLessons(site) {
+  const d = textDraft('lessons', site), F = [['goal', '학습 목표', 300, 3], ['book', '교재 구성', 400, 5], ['way', '수업 및 관리 방식', 800, 7]];
+  return `<section class="panel" id="lessons"><h2>학년별 수업</h2><p class="hint" style="margin:-6px 0 12px">${STAR_HELP} 줄을 바꾸면 사이트에서도 바뀌어요. ${NEXT_DAY}</p>
+    ${SUBJ.map(s => STEP.map((t, i) => `<details class="fd" data-d="${s}${i}" ${S.openD[s + i] ? 'open' : ''}><summary>${t} ${s}</summary><div class="form1">${F.map(([k, n, max, rows]) => `<label class="f">${n}<textarea data-v="${s}.${i}.${k}" rows="${rows}" maxlength="${max}">${esc(d.v[s][i][k])}</textarea></label>`).join('')}</div></details>`).join('')).join('')}
+    ${saveBar(d, '저장하기')}</section>`;
+}
+
+function sheetDraft(site) {
+  const id = qs().get('edit'), copy = qs().get('copy') || '', key = id + (copy ? ':' + copy : ''), d = S.sheetDraft;
+  if (d && d.site === site && d.key === key) return d;
+  const src = sheetsOf(site).find(x => x.id === (copy || id));
+  if (!src && (id !== 'new' || copy)) return null;
+  const f = sheetForm(src ? src.v : { subject: '영어', grade: '1학년', term: +today().slice(5, 7) > 2 && +today().slice(5, 7) < 9 ? '1학기' : '2학기', level: '중' });
+  if (id === 'new') { f.date = today(); f.show = true; }
+  let saved = null;
+  try { saved = JSON.parse(LS.get(draftKey(site, 'sheet:' + key)) || 'null'); } catch (_) { /* 깨진 임시 글은 무시 */ }
+  return (S.sheetDraft = { site, key, id: id === 'new' ? '' : id, f, dirty: false, saved: saved && saved.f ? saved : null });
+}
+function vSheetEdit(d) {
+  const f = d.f, val = p => esc(p.split('.').reduce((a, k) => a[k], f));
+  const inp = (p, t, max, ph = '', more = '') => `<label class="f">${t}<input type="text" data-v="${p}" value="${val(p)}" maxlength="${max}" placeholder="${esc(ph)}" ${more}></label>`;
+  const area = (p, t, rows, ph = '', max = 2000) => `<label class="f">${t}<textarea data-v="${p}" rows="${rows}" maxlength="${max}" placeholder="${esc(ph)}">${val(p)}</textarea></label>`;
+  const pick = (p, t, all) => `<label class="f">${t}<select data-v="${p}">${all.map(x => `<option ${f[p] === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`;
+  const when = d.saved && new Date(d.saved.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const group = (k, help, body) => { const [t, max] = SHEET_GROUPS[k], n = f[k].length; return `<details class="fd" data-d="${k}" ${S.openD[k] ? 'open' : ''}><summary>${t} <span class="muted">${n ? n + '개' : '없음'}</span></summary><p class="hint" style="margin:0 0 10px">${help}</p>
+    ${f[k].map((_, i) => `<fieldset class="store"><legend>${i + 1}번째 ${t}</legend><div class="form1">${body(`${k}.${i}.`)}</div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn sm" type="button" data-gdel="${k}.${i}" aria-label="${i + 1}번째 ${t} 빼기">빼기</button></div></fieldset>`).join('')}
+    <button class="btn" type="button" data-gadd="${k}" ${n >= max ? 'disabled' : ''}>+ ${t} 추가</button></details>`; };
+  return `<div class="top"><div><h1>${d.id ? '분석지 고치기' : '새 분석지 쓰기'}</h1><p class="hint">목록 칸은 한 줄에 하나씩 적어 주세요. ${STAR_HELP} 시험 문제나 교과서 지문은 그대로 옮기지 말고, 분석한 내용만 적어 주세요.</p></div><div class="row"><button class="btn" type="button" id="sheetcancel">목록으로</button></div></div>
+  <section class="panel" id="sheetedit">
+  ${d.saved ? `<div class="ok row" style="margin-bottom:14px">이 기기에 저장하지 않고 남은 글이 있어요(${esc(when)}).<button class="btn sm" type="button" data-draft="load">이어 쓰기</button><button class="btn sm" type="button" data-draft="drop">버리기</button></div>` : ''}
+  <h2>기본 정보</h2>
+  <div class="form">${pick('subject', '과목', SUBJ)}${inp('school', '학교 (줄인 이름)', 12, '예: 대평중', 'list="schs"')}${pick('grade', '학년', ['1학년', '2학년', '3학년'])}${pick('term', '학기', ['1학기', '2학기'])}${inp('exam', '시험 이름', 40, '예: 2026학년도 2학기 정기시험')}${pick('level', '난이도', LEVELS)}
+    <label class="f">총 문항<input type="number" data-v="total" value="${val('total')}" min="1" max="200" inputmode="numeric"></label>${inp('essay0', '서논술형 (없으면 비우기)', 20, '예: 2문항 20점')}${inp('essay1', '서논술형 덧붙이는 말', 20, '예: 소문항까지 5문항')}</div>
+  <datalist id="schs">${[...new Set(SUBJ.flatMap(s => contentVal(d.site, 'schools')[s]))].map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+  <div class="form1" style="margin-top:12px">${area('review', '담당 강사의 한줄평', 4, '', 600)}${area('brief', '학교 찾기 칸에 보일 짧은 소개 (비우면 한줄평)', 2, '', 300)}</div>
+  <h2 style="margin-top:24px">문항 구성</h2><p class="hint" style="margin:-6px 0 10px">한 줄에 '이름 숫자'로 적어 주세요. 두 칸 모두 더한 수가 총 문항과 같아야 해요.</p>
+  <div class="form">${['source', 'area'].map(k => `<div class="form1" style="align-content:start">${area(k, SHEET_PAIRS[k][0], 6, k === 'source' ? '교과서 18\n부록 학습지 4' : '*본문* 9\n대화문 3\n어법 2')}<small data-sum="${k}" role="status"></small></div>`).join('')}</div>
+  <div class="form1" style="margin-top:12px">${inp('headline', "문항 구성 제목 (비우면 '22문항 중 9문항이 본문에서 나왔습니다'처럼 저절로)", 60)}</div>
+  <h2 style="margin-top:24px">출제 내용</h2>
+  <div class="form">${['range', 'grammar', 'types', 'skills'].map(k => area(k, SHEET_LINES[k][0], 5)).join('')}</div>
+  <h2 style="margin-top:24px">더 넣을 내용 <span class="muted" style="font-size:14px;font-weight:500">비워 두면 사이트에서 그 칸이 빠져요</span></h2>
+  <details class="fd" data-d="order" ${S.openD.order ? 'open' : ''}><summary>풀이순서·자주 하는 실수 <span class="muted">${f.order.trim() || f.mistakes.trim() ? '있음' : '없음'}</span></summary><div class="form">${['order', 'mistakes'].map(k => area(k, SHEET_LINES[k][0], 5)).join('')}</div></details>
+  ${group('items', '시험 문제는 그대로 옮기지 말고 어떤 문제였는지 설명해 주세요.', p => `<div class="form">${inp(p + 'no', '문항 번호', 12, '예: 10번')}${inp(p + 'pt', '배점 (비워도 됨)', 12, '예: 5점')}</div>${inp(p + 'title', '제목', 60, '예: 본문 내용과 맞는 문장을 모두 고르기')}${area(p + 'about', '어떤 문제였나', 3, '', 400)}${area(p + 'answer', '해설', 4, '', 1000)}${area(p + 'note', '강사의 코멘트', 4, '', 1000)}`)}
+  ${group('solutions', "질문 하나에 단계와 설명을 적어요. 단계는 한 줄에 '이름: 설명'으로 적어 주세요.", p => `${inp(p + 'q', '질문', 60)}${area(p + 'steps', '단계', 4, '본문 익히기: 해석과 어휘 정리', 800)}${area(p + 'text', '설명 (줄을 바꾸면 문단이 나뉘어요)', 5, '', 1500)}`)}
+  ${group('program', '다음 시험 준비 안내에 나오는 칸이에요.', p => `${inp(p + 'title', '제목', 40)}${area(p + 'lines', '내용 (한 줄에 하나씩)', 4)}`)}
+  <p class="err" data-err role="alert"></p>
+  <div class="ptb"><label class="row"><input type="checkbox" data-v="show" ${f.show ? 'checked' : ''}> 사이트에 보이기</label><span class="muted" data-state role="status"></span><button class="btn pri" type="button" data-save>저장하기</button></div></section>`;
+}
+
+function bindContent() {
+  const site = contentSite(), re = $('#basere');
+  if (re) { re.addEventListener('click', () => { delete S.base[site]; render(); }); return; }
+  ['notices', 'posters'].forEach(bindList);
+  $$('details[data-d]').forEach(x => x.addEventListener('toggle', () => { S.openD[x.dataset.d] = x.open; })); // 다시 그려도 펼친 칸은 그대로
+  bindText('schools', site, v => {
+    const out = Object.fromEntries(SUBJ.map(s => [s, linesOf(v[s])]));
+    for (const s of SUBJ) {
+      const a = out[s], bad = a.find((n, i) => !/^[가-힣0-9]{1,11}[중고]$/.test(n) || a.indexOf(n) !== i);
+      if (!a.length || a.length > 40) return { bad: s, msg: `${s} 학교를 1곳에서 40곳 사이로 적어 주세요.` };
+      if (bad) return { bad: s, msg: a.indexOf(bad) !== a.lastIndexOf(bad) ? `${s}에 '${bad}'가 두 번 있어요.` : `${s}의 '${bad}'를 '대평중', '수원여고'처럼 중이나 고로 끝나게 적어 주세요.` };
+    }
+    return { val: out };
+  });
+  bindText('lessons', site, v => {
+    for (const s of SUBJ) for (let i = 0; i < 3; i++) for (const k of ['goal', 'book', 'way']) if (!v[s][i][k].trim()) return { bad: `${s}.${i}.${k}`, msg: `${STEP[i]} ${s}의 빈칸을 채워 주세요.` };
+    return { val: v };
+  });
+  bindSheetList(site);
+  bindSheetEdit(site);
+}
+const putAt = (o, path, v) => { const k = path.split('.'), last = k.pop(); k.reduce((a, x) => a[x], o)[last] = v; };
+const openTo = el => { if (!el) return; const x = el.closest('details'); if (x) x.open = true; el.focus(); };
+function bindText(key, site, make) {
+  const sec = $('#' + key); if (!sec) return;
+  const d = S.drafts[key + ':' + site], err = t => { $('[data-err]', sec).textContent = t; };
+  sec.addEventListener('input', e => {
+    if (!e.target.dataset.v) return;
+    putAt(d.v, e.target.dataset.v, e.target.value); d.dirty = true;
+    const s = $('[data-state]', sec); s.textContent = '저장하지 않은 변경이 있어요'; s.className = 'dirty';
+  });
+  $('[data-save]', sec).addEventListener('click', async e => {
+    const r = make(d.v);
+    err(r.msg || '');
+    if (r.msg) { openTo($(`[data-v="${r.bad}"]`, sec)); return; }
+    try { await saving(e.currentTarget, () => saveContent(site, key, r.val)); d.dirty = false; toast('저장했어요', NEXT_DAY); render(); refresh(); }
+    catch (er) { err(errMsg(er)); }
+  });
+}
+function bindSheetList(site) {
+  $$('[data-sact]').forEach(b => b.addEventListener('click', async () => {
+    const x = sheetsOf(site).find(s => s.id === b.dataset.id), del = b.dataset.sact === 'del';
+    if (!x || (del && !confirm(`'${sheetName(x.v)}' 분석지를 지울까요? 되돌릴 수 없고, 사이트에서도 다음 날 사라져요.`))) return;
+    b.disabled = true;
+    try {
+      if (del) { await API.delContent(site, 'sheet:' + x.id); setContent(site, 'sheet:' + x.id); toast('지웠어요', NEXT_DAY); }
+      else { await saveContent(site, 'sheet:' + x.id, { ...x.v, show: !x.v.show }); toast(x.v.show ? '숨겼어요' : '보이게 했어요', NEXT_DAY); }
+      render(); refresh();
+    } catch (er) { b.disabled = false; $('#sheeterr').textContent = errMsg(er); }
+  }));
+}
+function bindSheetEdit(site) {
+  const box = $('#sheetedit'), d = S.sheetDraft; if (!box || !d) return;
+  const key = draftKey(site, 'sheet:' + d.key), err = t => { const m = $('#sheetedit [data-err]'); if (m) m.textContent = t; };
+  const sums = () => ['source', 'area'].forEach(k => { const n = sumOf(d.f[k]), t = +d.f.total || 0, s = $(`[data-sum="${k}"]`, box); s.textContent = n ? `더하면 ${n}문항${t ? (n === t ? ' · 총 문항과 같아요' : ` · 총 문항 ${t}과 달라요`) : ''}` : ''; s.className = n && t && n !== t ? 'dirty' : 'muted'; });
+  const mark = () => { d.dirty = true; if (!d.saved) LS.set(key, JSON.stringify({ f: d.f, at: Date.now() })); }; // 창이 닫혀도 이어 쓰게 이 기기에 둔다(남은 글을 고르기 전엔 덮어쓰지 않음)
+  const leave = () => { S.sheetDraft = null; go('content', { site, tab: 'sheets' }); };
+  sums();
+  box.addEventListener('input', e => { const t = e.target; if (!t.dataset.v) return; putAt(d.f, t.dataset.v, t.type === 'checkbox' ? t.checked : t.value); mark(); sums(); });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.gadd) { const k = b.dataset.gadd; d.f[k].push(SHEET_GROUPS[k][2]()); S.openD[k] = true; mark(); render(); $(`[data-v^="${k}.${d.f[k].length - 1}."]`).focus(); }
+    else if (b.dataset.gdel) {
+      const [k, i] = b.dataset.gdel.split('.');
+      if (Object.values(d.f[k][i]).some(v => v.trim()) && !confirm(`${+i + 1}번째 ${SHEET_GROUPS[k][0]}을 뺄까요?`)) return;
+      d.f[k].splice(+i, 1); mark(); render(); $(`[data-gadd="${k}"]`).focus();
+    } else if (b.dataset.draft) {
+      if (b.dataset.draft === 'load') { d.f = cleanForm(d.saved.f); d.dirty = true; } else LS.del(key);
+      d.saved = null; render(); $('#sheetedit [data-v=school]').focus();
+    }
+  });
+  const fail = (msg, path) => { err(msg); openTo($(`#sheetedit [data-v="${path}"]`) || $(`#sheetedit [data-gadd="${path.split('.')[0]}"]`)); };
+  $('[data-save]', box).addEventListener('click', async e => {
+    const bad = sheetCheck(d.f);
+    if (bad) { fail(...bad); return; }
+    err('');
+    try {
+      await saving(e.currentTarget, () => saveContent(site, 'sheet:' + (d.id || 'new'), sheetVal(d.f)));
+      LS.del(key); toast('저장했어요', NEXT_DAY); leave(); refresh();
+    } catch (er) {
+      const x = SHEET_ERR[String(er.message).replace(/^c_/, '')];
+      if (x) fail((x[2] ? `${er.i == null ? '' : er.i + 1 + '번째 '}` : '') + x[0], x[2] ? `${x[1]}.${er.i || 0}.${x[2]}` : x[1]); else err(errMsg(er));
+    }
+  });
+  $('#sheetcancel').addEventListener('click', () => {
+    if (d.dirty && !confirm('저장하지 않은 글은 지워져요. 목록으로 갈까요?')) return;
+    if (!d.saved) LS.del(key);
+    leave();
   });
 }
 
@@ -1154,18 +1442,18 @@ function checkNew(first) {
 }
 
 /* ---------- 틀·이동 ---------- */
-const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.', email: '메일 주소를 확인해 주세요.' };
+const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.', email: '메일 주소를 확인해 주세요.', notices: '공지는 3개까지 띄울 수 있어요.', posters: '포스터는 6장까지 띄울 수 있어요.', c_long: '내용이 너무 길어요. 조금 줄여 주세요.' };
 const errMsg = e => ERR[e && e.message] || '처리하지 못했어요 (' + esc(e && e.message) + ')';
-const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], posts: ['소식', vPosts], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
-const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'report', 'settings']; // 업체 계정이 보는 메뉴
-const canSee = k => (k !== 'users' || API.isLive()) && (isOwner() || CLIENT_ROUTES.includes(k));
+const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], posts: ['소식', vPosts], content: ['사이트 내용', vContent], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
+const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'content', 'report', 'settings']; // 업체 계정이 보는 메뉴
+const canSee = k => (k !== 'users' || API.isLive()) && (k !== 'content' || !!contentSite()) && (isOwner() || CLIENT_ROUTES.includes(k));
 // 왼쪽 메뉴 묶음(모든 ROUTES가 한 번씩 들어 있어야 한다). 이름 없는 묶음은 줄만 띄운다
-const GROUPS = [['매일', ['home', 'leads', 'agency']], ['사이트 관리', ['stores', 'posts', 'sites']], ['성과', ['traffic', 'exposure', 'report']], ['', ['users', 'settings']]];
+const GROUPS = [['매일', ['home', 'leads', 'agency']], ['사이트 관리', ['content', 'stores', 'posts', 'sites']], ['성과', ['traffic', 'exposure', 'report']], ['', ['users', 'settings']]];
 console.assert(GROUPS.flatMap(g => g[1]).sort().join() === Object.keys(ROUTES).sort().join(), 'GROUPS');
 // 휴대폰 아래 탭 막대: 자주 쓰는 3개 + 전체 메뉴
 const ic = d => `<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const TABS = [['home', '현황', 'M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z'], ['leads', '문의함', 'M3 11h4l1 2h4l1-2h4M4.5 4.5h11L17 11v5H3v-5z'], ['posts', '소식', 'M5 3h10v14H5zM8 7h4M8 10h4M8 13h2']];
-const BIND = { home: bindHome, leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, stores: bindStores, posts: bindPosts, report: bindReport, users: bindUsers, settings: bindSettings };
+const BIND = { home: bindHome, leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, stores: bindStores, posts: bindPosts, content: bindContent, report: bindReport, users: bindUsers, settings: bindSettings };
 
 function render() {
   const main = $('#main'), me = API.me();
@@ -1206,7 +1494,7 @@ async function refresh(first) {
   try { const d = await API.pull(); if (no !== pullNo) return; firstWait = false; S.data = d; S.err = ''; checkNew(first); } // 저장 전에 출발해 늦게 온 답(옛 값)은 버린다
   catch (e) { if (no !== pullNo) return; firstWait = false; S.err = e.message; if (!S.data || ['auth', 'temp'].includes(e.message)) S.data = null; }
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
-  const route = location.hash.slice(1).split('?')[0], hold = ['settings', 'stores'].includes(route) || (route === 'posts' && qs().get('edit'));
+  const route = location.hash.slice(1).split('?')[0], hold = ['settings', 'stores', 'content'].includes(route) || (route === 'posts' && qs().get('edit'));
   if (first || (!typing && !hold)) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴·글쓰기 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
 }
 
