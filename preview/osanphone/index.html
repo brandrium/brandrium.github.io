@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko" data-gyeol="solid">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브랜드리움">
+<meta property="og:title" content="[시안] 오산 휴대폰성지 | 예상 월 요금 계산과 상담 신청">
+<meta property="og:description" content="브랜드리움이 대표님 확인용으로 만든 시안이며 공식 페이지가 아닙니다. 기종과 요금제를 고르면 기기 할부금과 통신요금을 나눠 예상 월 요금을 보여 드립니다. 오산 휴대폰성지 상담 신청.">
+<meta property="og:url" content="https://brandrium.kr/preview/osanphone/">
+<meta property="og:image" content="https://brandrium.kr/preview/osanphone/og-7d39e105.jpg">
+<meta property="og:image:alt" content="오산 휴대폰성지 | 예상 월 요금 계산과 상담 신청 페이지 첫 화면">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오산 휴대폰성지 | 예상 월 요금 계산과 상담 신청</title>
+<meta name="description" content="기종과 요금제를 고르면 기기 할부금과 통신요금을 나눠 예상 월 요금을 보여 드립니다. 오산 휴대폰성지 상담 신청.">
+<meta name="theme-color" content="#F1F2F3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 브랜드리움 고급형 틀 — 기본 CSS (2026-12-21)
+   생성기가 이 파일을 <style> 안에 그대로 넣는다(premium.py의 head()). 외부 라이브러리 없음.
+   <html data-gyeol="quiet|solid|warm"> 로 결을 고르고, 업체 색은 이 CSS 뒤에 :root{--paper;--ink;--accent}만 덮어쓴다.
+   첫 화면 배치는 <header class="hero" data-hero="full|split|stack">. 규칙: .claude/skills/franchise-site/premium.md */
+
+/* ── 공통 값 ── */
+:root {
+  --text: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.05, .7, .1, 1);       /* 들어올 때(감속) */
+  --ease-out: cubic-bezier(.3, 0, .8, .15);   /* 나갈 때 */
+  --pad: clamp(20px, 5vw, 72px);           /* 화면 가장자리 여백 */
+  --gap: clamp(40px, 7vw, 120px);          /* 두 칸 사이 */
+  --sec: clamp(96px, 12vw, 160px);         /* 구역 위아래 여백(조사: 휴대폰 96·PC 160 안팎) */
+  --radius: 0px;
+  /* 글씨 크기 6단: 휴대폰(360px) 비율 1.2 → PC(1440px) 1.25로 한 단씩(조사 1장 3번). 이 밖의 크기는 쓰지 않는다 */
+  --t-small: clamp(13.3px, 0.828rem + 0.025vw, 13.6px);   /* -1단 */
+  --t-body: clamp(16px, 0.979rem + 0.093vw, 17px);        /* 0단 */
+  --t-lead: clamp(19.2px, 1.157rem + 0.190vw, 21.2px);    /* 1단 */
+  --t-h3: clamp(23px, 1.367rem + 0.326vw, 26.6px);        /* 2단 */
+  --t-h2: clamp(27.6px, 1.439rem + 1.283vw, 41.5px);      /* 휴대폰 3단 → PC 4단(휴대폰에서 큰 문장이 4줄 넘지 않게) */
+  --t-hero: clamp(39.8px, 1.629rem + 3.819vw, 81.1px);    /* 첫 화면 제목만 단을 건너뜀: 휴대폰 5단 → PC 7단 */
+}
+/* ── 결: 글꼴 짝·색 3개·제목 굵기 ── */
+[data-gyeol="quiet"] {   /* 고요한 명조형: 뷰티·에스테틱·학원 / 첫 화면 full */
+  --paper: #ECE8E3; --ink: #2A2421; --accent: #6E5442;
+  --display: 'Noto Serif KR', serif; --display-w: 300; --display-w2: 400;
+  --hero-lh: 1.22; --hero-ls: -0.03em;
+}
+[data-gyeol="solid"] {   /* 단단한 고딕형: 수리·시공·휴대폰 / 첫 화면 split */
+  --paper: #EDEEEC; --ink: #16191B; --accent: #3E6A86;
+  --display: var(--text); --display-w: 600; --display-w2: 600;
+  --hero-lh: 1.16; --hero-ls: -0.03em;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+[data-gyeol="warm"] {    /* 따뜻한 식당형: 음식점·카페 / 첫 화면 stack */
+  --paper: #F4EEE4; --ink: #2A211C; --accent: #A2472A;
+  --display: 'Gowun Batang', serif; --display-w: 400; --display-w2: 700;
+  --hero-lh: 1.3; --hero-ls: -0.02em; --radius: 999px;
+  --t-hero: clamp(33.2px, 1.414rem + 2.933vw, 64.8px);   /* 휴대폰 4단 → PC 6단 */
+}
+/* 세 색에서 만드는 보조색(바탕 위 대비 5:1 이상) */
+:root { --soft: color-mix(in srgb, var(--ink) 72%, var(--paper)); --line: color-mix(in srgb, var(--ink) 16%, transparent); --on-photo: #F6F1EA; }
+
+/* ── 바탕 ── */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.75 var(--text); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }   /* width·height 속성이 있으면 그 높이가 남아 사진이 늘어난다(수원점 12-21) */
+a { color: inherit; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+.draft { height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--ink); color: var(--paper); font-size: var(--t-small); line-height: 30px; text-align: center; padding: 0 12px; }
+body:has(> .draft) { --draft-h: 30px; }   /* 안내 띠가 있으면 첫 화면을 그만큼 줄인다 */
+.need { background: #CFE0F5; color: #1E3550; padding: 1px 6px; font-size: var(--t-small); }   /* 업체 확인 필요(파란 메모) */
+
+/* ── 단추: 첫 화면 2개, 하단 막대 2개까지 ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; font: 500 var(--t-body)/1.2 var(--text); letter-spacing: -0.01em; padding: 16px 30px; border-radius: var(--radius); background: var(--ink); color: var(--paper); }   /* 누르는 곳 44px 이상(조사 7장) */
+.btn:hover { opacity: .86; }
+.btn.light { background: var(--paper); color: var(--ink); }
+.btn.line { background: none; color: inherit; border: 1px solid color-mix(in srgb, currentColor 60%, transparent); padding: 8px 18px; font-size: var(--t-small); }
+
+/* ── 첫 화면 ── */
+.hero { position: relative; min-height: calc(100svh - var(--draft-h, 0px)); min-height: max(calc(100svh - var(--draft-h, 0px)), 520px); overflow: hidden; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 22px; }
+.logo { display: block; text-decoration: none; font: var(--display-w2) var(--t-lead)/1 var(--display); letter-spacing: -0.02em; }
+.logo img { height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 32px; font-size: var(--t-small); }
+.top nav a:not(.btn) { text-decoration: none; opacity: .86; }
+.top nav a:hover { opacity: 1; }
+.hero-pic { display: block; position: relative; overflow: hidden; }
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { font: var(--display-w) var(--t-hero)/var(--hero-lh) var(--display); letter-spacing: var(--hero-ls); }
+.line { display: block; overflow: hidden; padding-bottom: .06em; }
+.line > span { display: block; text-wrap: balance; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-top: 28px; }
+.hero-foot p { max-width: 30em; opacity: .9; }
+
+/* full: 사진 한 장이 화면 가득, 글은 왼쪽 아래 (quiet) */
+.hero[data-hero="full"] { display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-photo); }
+.hero[data-hero="full"] .hero-pic { position: absolute; inset: 0; }
+.hero[data-hero="full"] .hero-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 40%, transparent) 0%, transparent 22%, transparent 38%, color-mix(in srgb, var(--ink) 40%, transparent) 62%, color-mix(in srgb, var(--ink) 80%, transparent) 100%); }
+.hero[data-hero="full"] .hero-text { position: relative; z-index: 5; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+
+/* split: 왼쪽 먹색 판에 글, 오른쪽 사진이 위아래 끝까지 (solid) */
+.hero[data-hero="split"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ink); color: var(--paper); }
+.hero[data-hero="split"] .top { color: var(--on-photo); }
+.hero[data-hero="split"] .hero-pic { grid-area: 1 / 2; }
+.hero[data-hero="split"] .hero-pic::after { content: ''; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent), transparent); }
+.hero[data-hero="split"] .hero-text { grid-area: 1 / 1; align-self: end; padding: 120px var(--pad) clamp(48px, 9vh, 96px); }
+.hero[data-hero="split"] .hero-foot { display: block; }
+.hero[data-hero="split"] .hero-foot .btn { margin-top: 32px; }
+
+/* stack: 종이 위 가운데 제목, 아래로 사진이 가로 끝까지 (warm) */
+.hero[data-hero="stack"] { display: flex; flex-direction: column; color: var(--ink); }
+.hero[data-hero="stack"] .top { position: relative; }
+.hero[data-hero="stack"] .hero-text { padding: clamp(8px, 3vh, 40px) var(--pad) clamp(32px, 6vh, 64px); text-align: center; }
+.hero[data-hero="stack"] .hero-foot { flex-direction: column; align-items: center; gap: 24px; margin-top: 22px; }
+.hero[data-hero="stack"] .hero-pic { flex: 1; min-height: 42svh; }
+
+/* ── 구역 ── */
+section { padding: var(--sec) max(var(--pad), calc((100% - 1320px) / 2)); }
+h2 { font: var(--display-w) var(--t-h2)/1.3 var(--display); letter-spacing: -0.03em; }
+h2 small { display: block; margin-top: 16px; font: 400 var(--t-body)/1.7 var(--text); letter-spacing: -0.01em; color: var(--soft); }
+.say { font: var(--display-w) var(--t-h2)/1.5 var(--display); letter-spacing: -0.025em; max-width: 14em; }
+h2, .say { text-wrap: balance; }
+.muted { color: var(--soft); }
+.lead { font-size: var(--t-lead); max-width: 30em; }
+.rule { border-top: 1px solid var(--line); }
+/* 두 칸: 글 + 사진(.cols), 고정 제목 + 목록(.side) */
+.cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: end; }
+.side { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--gap); }
+.side > :first-child { position: sticky; top: 80px; align-self: start; }
+/* 짧은 사실 3칸 */
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 48px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--t-small); color: var(--soft); }
+.facts dd { font: var(--display-w2) var(--t-h3)/1.4 var(--display); letter-spacing: -0.02em; }
+/* 이름·값·설명 목록(프로그램·메뉴·시공 종류) */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.list li:first-child { padding-top: 0; }
+.list b { font: var(--display-w2) var(--t-h3)/1.35 var(--display); letter-spacing: -0.02em; }
+.list em { font-style: normal; color: var(--accent); align-self: center; white-space: nowrap; }
+.list span { grid-column: 1 / -1; color: var(--soft); }
+/* 사진: 세로 4:5 한 장(.photo), 크기가 다른 두 장(.pair) */
+.photo { overflow: hidden; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo figcaption { margin-top: 14px; font-size: var(--t-small); color: var(--soft); }
+.pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.pair > :nth-child(2) { margin-top: clamp(80px, 14vw, 200px); }
+/* 어두운 구역(예약·오시는 길) */
+.dark { background: var(--ink); color: var(--paper); --soft: color-mix(in srgb, var(--paper) 64%, var(--ink)); --line: color-mix(in srgb, var(--paper) 20%, transparent); }
+.dark .btn { background: var(--paper); color: var(--ink); }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; }
+.info dt { color: var(--soft); }
+.ends { display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: end; justify-content: space-between; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+footer { padding: 40px var(--pad) 120px; font-size: var(--t-small); color: var(--soft); }
+
+/* ── 휴대폰 ── */
+.bar { display: none; }
+@media (max-width: 860px) {
+  .top nav a:not(.btn) { display: none; }
+  .logo img { height: 24px; }
+  .hero-foot .btn { display: none; }   /* 휴대폰 첫 화면 단추는 머리의 하나만, 지나면 하단 막대 */
+  .hero[data-hero="split"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56svh auto; }
+  .hero[data-hero="split"] .hero-pic { grid-area: 1 / 1; }
+  .hero[data-hero="split"] .hero-text { grid-area: 2 / 1; align-self: start; padding: 36px var(--pad) 48px; }
+  .cols, .side, .pair { grid-template-columns: minmax(0, 1fr); }
+  .side > :first-child { position: static; }
+  .pair > :nth-child(2) { margin-top: 0; width: 72%; margin-left: auto; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; }
+  .facts dd { font-size: var(--t-body); }   /* 세 칸 폭에서 '매일 10–22시'가 갈라지지 않게 */
+  .bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; position: fixed; z-index: 40; inset: auto 0 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); transform: translateY(110%); }
+  .bar.show { transform: none; }
+  .bar a { text-align: center; text-decoration: none; padding: 14px 0; font-weight: 500; border: 1px solid var(--ink); border-radius: var(--radius); }
+  .bar a:last-child { background: var(--ink); color: var(--paper); }
+}
+
+/* ── 움직임 3가지만, 움직임 줄이기를 켜지 않은 사람에게만 (조사 6·7장) ──
+   ① 첫 화면 등장 1번 ② 구역 제목이 아래에서 열림(data-reveal) ③ 사진이 아래에서 열림(data-wipe).
+   본문 문단·목록·숫자에는 붙이지 않는다. 시간: 큰 연출 0.7~1초, 화면 요소 0.2~0.4초. 곡선: 들어올 때 --ease, 나갈 때 --ease-out */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* 첫 화면 사진만 1.8초로 천천히 제자리(조사 6장 '아주 천천히 확대'는 관찰뿐, 수치는 우리 시작값) */
+  .js .hero-pic img { transform: scale(1.08); transition: transform 1.8s var(--ease); will-change: transform; }
+  .js .line > span { transform: translateY(105%); transition: transform 1s var(--ease) calc(.2s + var(--i, 0) * .12s); }
+  .js .hero-foot, .js .hero .top { opacity: 0; transition: opacity .8s var(--ease) .7s; }
+  .ready .hero-pic img, .ready .line > span { transform: none; }
+  .ready .hero-foot, .ready .hero .top { opacity: 1; }
+  .js [data-reveal] { clip-path: inset(100% 0 0 0); transform: translateY(.3em); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * .1s); }
+  .js [data-wipe] { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease) calc(var(--i, 0) * .1s); }
+  .js [data-reveal].in { clip-path: inset(-.5em); transform: none; }   /* 글자 아랫부분이 잘리지 않게 바깥으로 여유 */
+  .js [data-wipe].in { clip-path: inset(0); }
+  /* 구역 사진 확대(scale)·스크롤 따라 사진 움직이기는 넣지 않는다: 휴대폰에서 버벅이고 튕김(대표 12-21) */
+  .btn { transition: opacity .2s var(--ease); }
+  .bar { transition: transform .25s var(--ease-out); }
+  .bar.show { transition: transform .4s var(--ease); }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+
+<style>
+:root { --paper: #F1F2F3; --ink: #17191B; --accent: #C73500; --brand: #FF4B12; --yellow: #FFD21F; --side: max(var(--pad), calc((100% - 1240px) / 2)); --radius: 10px; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.phone { display: block; height: calc(var(--h) * var(--mm)); width: auto; overflow: visible; }
+.phone * { transition: fill .35s var(--ease); }
+
+/* 첫 화면: 벽 앞 진열대 */
+.hero { display: flex; flex-direction: column; }
+.hero .top { position: relative; padding-inline: var(--side); }
+.logo em { font-style: normal; color: var(--brand); }
+.top .btn { display: flex; font-size: var(--t-body); padding: 10px 18px; white-space: pre; }
+.hero-text { padding: clamp(20px, 5svh, 56px) var(--side) 0; display: grid; grid-template-columns: max-content minmax(0, 370px); justify-content: space-between; gap: 32px 48px; align-items: end; }
+.hero .hero-foot { display: block; margin: 0; }
+.hero-foot p { opacity: 1; color: var(--soft); }
+.hero-foot .btn { margin-top: 24px; }
+.shelf { --mm: min(.158vw, .232svh); margin-top: auto; padding-top: 36px; background: linear-gradient(to top, var(--brand) 0 76px, #FF7B4D 76px 82px, transparent 82px); }
+.shelf ul { display: flex; justify-content: space-between; align-items: end; list-style: none; margin: 0; padding: 0 var(--side); }
+.shelf a { display: flex; flex-direction: column; align-items: center; justify-content: end; text-decoration: none; }
+.shelf .phone { filter: drop-shadow(0 6px 5px rgb(23 25 27 / .28)); transition: transform .35s var(--ease); }
+.shelf a:hover .phone { transform: translateY(-10px); }
+.tag { display: flex; align-items: center; height: 44px; margin: 22px 0 16px; padding: 0 14px; background: var(--yellow); border-radius: 6px; font-weight: 600; white-space: nowrap; }
+
+/* 예상 월 요금 */
+#fee { background: #fff; padding-block: clamp(72px, 9vw, 120px); padding-inline: var(--side); }
+.calc { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 88px); margin-top: 48px; align-items: start; }
+.left { position: sticky; top: 20px; }
+.stage { --mm: min(1.5px, .19svh); position: relative; display: flex; justify-content: center; align-items: end; padding: 28px 20px 0; border-radius: 14px 14px 0 0; background: color-mix(in srgb, var(--c) 20%, var(--paper)); border-bottom: 14px solid var(--brand); transition: background-color .35s var(--ease); }
+.stage .phone { filter: drop-shadow(0 5px 5px rgb(23 25 27 / .3)); }
+.stage .front { margin-left: calc(var(--mm) * -26); }
+.stage .back { z-index: 1; }
+.bill { background: var(--paper); border-radius: 0 0 14px 14px; padding: 20px 24px 24px; }
+.bill h3 { font: 600 var(--t-lead)/1.4 var(--text); letter-spacing: -.02em; }
+.bill h3 + p { color: var(--soft); }
+.bill dl { margin-top: 12px; }
+.bill dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; color: var(--soft); }
+.bill dd { white-space: nowrap; }
+.bill dl > .sub { color: var(--ink); font-weight: 600; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.bill dl > .sum { color: var(--ink); align-items: baseline; font-weight: 600; }
+.bill .sum dd { font-size: var(--t-h2); line-height: 1.3; letter-spacing: -.03em; }
+.basis { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: #fff; font-size: var(--t-small); line-height: 1.6; }
+.basis b { font-weight: 600; }
+.basis.store { background: var(--yellow); }
+.eg { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--ink); color: #fff; font-size: var(--t-small); font-weight: 500; }
+.bill .btn, dialog .btn { width: 100%; margin-top: 14px; border: 0; cursor: pointer; }
+.fine { margin-top: 10px; font-size: var(--t-small); line-height: 1.6; color: var(--soft); }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset + fieldset { margin-top: 40px; }
+legend { padding: 0; font: 600 var(--t-lead)/1.4 var(--text); letter-spacing: -.02em; }
+legend + p { margin-top: 4px; color: var(--soft); }
+.opts { display: grid; gap: 10px; margin-top: 14px; }
+.opts label { position: relative; display: flex; align-items: center; min-height: 52px; padding: 10px 16px; border: 1px solid color-mix(in srgb, var(--ink) 30%, #fff); border-radius: var(--radius); cursor: pointer; line-height: 1.4; }
+.opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opts label:hover { border-color: var(--ink); }
+.opts label:has(:checked) { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); background: #FFF6F2; }
+.opts label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.models { --mm: .62px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.models label { flex-direction: column; justify-content: end; gap: 12px; padding: 18px 8px 12px; text-align: center; }
+.chips { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.chips label { justify-content: center; text-align: center; }
+.colors { display: flex; flex-wrap: wrap; }
+.colors label { gap: 10px; padding-right: 18px; }
+.colors i { width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(23 25 27 / .25); }
+.plans label { display: grid; grid-template-columns: 1.3fr .8fr auto; gap: 4px 16px; padding: 13px 16px; }
+.plans b { font-weight: 600; }
+.plans small { font-size: inherit; color: var(--soft); }
+.plans span { text-align: right; }
+.facts-note { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--soft); }
+.facts-note summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--ink); }
+.facts-note summary::after { content: '열기'; margin-left: 10px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.facts-note details[open] summary::after { content: '닫기'; }
+.facts-note ul { margin: 0; padding-left: 18px; }
+
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 920px; margin-top: 28px; padding: 16px 18px; border-radius: var(--radius); background: #E3EDF9; color: #1E3550; }
+.try p { flex: 1 1 100%; }
+.try b, #try-out { font-weight: 600; }
+#try-out:empty { display: none; }
+.try button { min-height: 44px; padding: 8px 16px; border: 1px solid #1E3550; border-radius: 8px; background: #fff; color: #1E3550; cursor: pointer; }
+.try button[aria-pressed="true"] { background: #1E3550; color: #fff; }
+
+/* 나머지 구역 */
+main > section { padding-inline: var(--side); }
+#rule { background: var(--yellow); --soft: #4A4216; --line: rgb(23 25 27 / .22); }
+#rule .list li { padding: 26px 0; }
+#rule .list li:first-child { padding-top: 0; }
+#rule .list li:last-child { border: 0; padding-bottom: 0; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; }
+.ways article { display: flex; flex-direction: column; align-items: start; padding-bottom: 28px; border-radius: 14px; background: #fff; overflow: hidden; }
+.ways h3 { margin: 24px 28px 0; font: 600 var(--t-h3)/1.35 var(--text); letter-spacing: -.02em; }
+.ways article > p { margin: 6px 28px 0; color: var(--soft); }
+.ways .btn { margin: 20px 28px 0; font-size: var(--t-body); padding: 10px 18px; }
+.scene { --mm: 1.15px; align-self: stretch; box-sizing: border-box; height: 246px; display: flex; justify-content: center; align-items: end; gap: clamp(10px, 1.6vw, 22px); padding: 32px 12px 0; background: #E3E5E8; border-bottom: 14px solid var(--brand); }
+.scene .phone { filter: drop-shadow(0 5px 5px rgb(23 25 27 / .28)); }
+.scene i { align-self: center; font-style: normal; font-size: var(--t-h3); }
+.scene > span { align-self: center; padding: 8px 12px; border-radius: 6px; background: #fff; font-weight: 600; white-space: nowrap; }
+.scene > .on { background: var(--yellow); }
+.also, .bring { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+.also dt, .bring dt { font-weight: 600; font-size: var(--t-lead); letter-spacing: -.02em; }
+.also dd, .bring dd { margin: 6px 0 0; color: var(--soft); }
+#steps { background: #fff; }
+.flow { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: n; }
+.flow li { counter-increment: n; position: relative; padding: 34px 28px 0 0; border-top: 6px solid var(--brand); }
+.flow li::before { content: counter(n); position: absolute; top: -23px; left: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 6px; background: var(--yellow); font-weight: 600; }
+.flow b { display: block; font: 600 var(--t-h3)/1.35 var(--text); letter-spacing: -.02em; }
+.flow span { display: block; margin-top: 8px; color: var(--soft); }
+.sub-h { margin-top: 64px; font: 600 var(--t-h3)/1.35 var(--text); letter-spacing: -.02em; }
+.bring { margin-top: 18px; padding: 28px 32px; border-radius: 14px; background: var(--paper); }
+#qa details { border-bottom: 1px solid var(--line); }
+#qa summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 68px; cursor: pointer; list-style: none; font-weight: 600; font-size: var(--t-lead); letter-spacing: -.02em; line-height: 1.45; }
+#qa summary::-webkit-details-marker { display: none; }
+#qa summary::after { content: '+'; flex: none; font-weight: 400; font-size: var(--t-h3); line-height: 1; }
+#qa details[open] summary::after { content: '−'; }
+#qa details p { max-width: 38em; padding: 0 0 24px; color: var(--soft); }
+#qa details a { color: var(--ink); text-underline-offset: 3px; }
+.spot { display: grid; place-items: center; margin-top: 36px; aspect-ratio: 4 / 3; border: 1px dashed color-mix(in srgb, var(--paper) 45%, transparent); border-radius: 14px; }
+.addr { font: 600 var(--t-h3)/1.45 var(--text); letter-spacing: -.02em; }
+.addr + p { margin-top: 6px; }
+#way .info { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+#way .side > :first-child { position: static; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+#way .acts .line { background: none; color: var(--paper); font-size: var(--t-body); padding: 16px 26px; }
+footer { padding-inline: var(--side); }
+footer p + p { margin-top: 8px; }
+
+/* 상담 신청 */
+dialog { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 28px; border: 0; border-radius: 16px; color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(23 25 27 / .55); }
+.dhead { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.dhead h3 { font: 600 var(--t-h3)/1.35 var(--text); letter-spacing: -.02em; }
+.close { flex: none; min-width: 44px; min-height: 44px; margin-right: -8px; border: 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.picked { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--paper); font-size: var(--t-small); line-height: 1.6; }
+.picked div { display: flex; justify-content: space-between; gap: 16px; }
+.picked dt { color: var(--soft); flex: none; }
+.picked dd { text-align: right; }
+.field { display: block; margin-top: 18px; font-weight: 600; }
+.field input { display: block; width: 100%; min-height: 50px; margin-top: 6px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--ink) 50%, #fff); border-radius: var(--radius); background: #fff; font-weight: 400; font-size: 16px; }
+[aria-invalid="true"] { border-color: var(--accent) !important; box-shadow: inset 0 0 0 1px var(--accent); }
+.err { color: var(--accent); font-size: var(--t-small); }
+.err:not(:empty) { margin-top: 4px; }
+dialog fieldset { margin-top: 18px; }
+dialog legend { font-size: var(--t-body); }
+dialog .opts { grid-template-columns: 1fr 1fr; margin-top: 6px; }
+.agree { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 16px; cursor: pointer; }
+.agree input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.nosend { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: #CFE0F5; color: #1E3550; font-weight: 600; }
+#done-t { margin-top: 12px; }
+.terms { font-size: var(--t-small); color: var(--soft); }
+.terms summary { cursor: pointer; min-height: 32px; }
+.terms ul { margin: 0; padding-left: 18px; }
+
+.bar .go { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 8px; }
+.bar .go a { background: none; color: var(--ink); }
+.bar .go .main { background: var(--ink); color: var(--paper); }
+.bar .now { display: none; grid-template-columns: 1fr auto; align-items: center; gap: 14px; }
+.bar.calc-on .go { display: none; }
+.bar.calc-on .now { display: grid; }
+.sum-now { line-height: 1.35; }
+.sum-now b { font-size: var(--t-lead); font-weight: 600; letter-spacing: -.02em; }
+.sum-now > span { display: block; font-size: var(--t-small); color: var(--soft); }
+.bar button { min-height: 50px; padding: 0 22px; border: 0; border-radius: var(--radius); background: var(--ink); color: #fff; font-weight: 500; }
+
+@media (min-width: 861px) and (max-height: 799px) { .shelf { --mm: min(.158vw, .195svh); } }
+@media (min-width: 861px) and (max-height: 680px) { .shelf { --mm: .145svh; } }
+@media (max-width: 860px) {
+  .top .wide { display: none; }
+  .hero-text { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 8px; }
+  .hero-foot .btn { display: inline-flex; margin-top: 18px; }
+  .shelf { --mm: min(.41vw, .19svh); padding-top: 28px; }
+  .shelf ul { overflow-x: auto; justify-content: start; gap: 22px; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; padding-top: 12px; }
+  .shelf ul::-webkit-scrollbar { display: none; }
+  .shelf li { flex: none; scroll-snap-align: start; }
+  .calc { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .left { display: contents; }
+  .stage { --mm: 1.12px; order: -1; border-bottom-width: 12px; }
+  .bill { order: 1; border-radius: 14px; }
+  .models { --mm: .5px; }
+  .models label { padding-inline: 4px; }
+  .plans label { grid-template-columns: 1fr auto; }
+  .plans small { grid-row: 2; }
+  .plans span:last-child { grid-row: 2; }
+  dialog { padding: 20px; }
+  .top nav { gap: 0; }
+  .bar { display: block; }
+  .try button { flex: 1 1 100%; }
+  .ways, .also, .bring { grid-template-columns: minmax(0, 1fr); }
+  .ways, .also { margin-top: 32px; gap: 20px; }
+  .sub-h { margin-top: 44px; }
+  .bring { margin-top: 14px; padding: 24px 20px; gap: 18px; }
+  .scene { --mm: 1px; height: 214px; }
+  .scene > span { padding: 6px 9px; font-size: var(--t-small); }
+  .flow { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .flow li { padding: 0 0 28px 60px; border-top: 0; }
+  .flow li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 40px; bottom: 0; width: 6px; background: var(--brand); }
+  .flow li::before { top: 0; }
+  .spot { margin-top: 24px; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 860px) and (max-height: 700px) { .shelf { --mm: min(.41vw, .15svh); padding-top: 12px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .shelf .phone { transform: translateY(-22px); opacity: 0; transition: transform .8s var(--ease) calc(.35s + var(--n) * .07s), opacity .4s linear calc(.35s + var(--n) * .07s); }
+  .ready .shelf .phone { transform: none; opacity: 1; }
+  .ready .shelf a:hover .phone { transform: translateY(-10px); transition: transform .35s var(--ease); }
+}
+</style>
+</head>
+<body>
+<p class="draft">브랜드리움이 만든 시안이며 공식 페이지가 아닙니다.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient><radialGradient id="glass" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#5a6b8c"/><stop offset=".34" stop-color="#1b2434"/><stop offset="1" stop-color="#07080a"/></radialGradient><symbol id="p-ip18pro" viewBox="0 0 288 600" data-h="150"><rect x="286" y="144" width="5.2" height="44" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="286" y="210" width="5.2" height="68" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="0" y="0" width="288" height="600" rx="46" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.6" y="3.6" width="280.8" height="592.8" rx="42.4" style="fill:var(--c)"/><rect x="36" y="184" width="216" height="376" rx="32" style="fill:color-mix(in srgb,var(--c) 95%,#fff)"/><rect x="3.6" y="3.6" width="280.8" height="592.8" rx="42.4" style="fill:url(#sheen)"/><rect x="10.8" y="11.6" width="266.4" height="144.8" rx="40" style="fill:color-mix(in srgb,var(--c) 70%,#000)"/><rect x="12.8" y="12.8" width="262.4" height="140" rx="38" style="fill:color-mix(in srgb,var(--c) 94%,#fff)"/><circle cx="58" cy="51.2" r="26.8" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="58" cy="51.2" r="23.048" style="fill:#0b0c0e"/><circle cx="58" cy="51.2" r="15.008" style="fill:url(#glass)"/><circle cx="52.64" cy="44.768" r="2.948" style="fill:#fff;opacity:.75"/><circle cx="58" cy="114.4" r="26.8" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="58" cy="114.4" r="23.048" style="fill:#0b0c0e"/><circle cx="58" cy="114.4" r="15.008" style="fill:url(#glass)"/><circle cx="52.64" cy="107.968" r="2.948" style="fill:#fff;opacity:.75"/><circle cx="122" cy="82.8" r="26.8" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="122" cy="82.8" r="23.048" style="fill:#0b0c0e"/><circle cx="122" cy="82.8" r="15.008" style="fill:url(#glass)"/><circle cx="116.64" cy="76.368" r="2.948" style="fill:#fff;opacity:.75"/><circle cx="236" cy="46" r="10.4" style="fill:#f4efe2"/><circle cx="236" cy="116" r="8.8" style="fill:#f4efe2"/></symbol><symbol id="f-ip18pro" viewBox="0 0 288 600" data-h="150"><rect x="0" y="0" width="288" height="600" rx="46" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.2" y="3.2" width="281.6" height="593.6" rx="42.8" style="fill:#0b0c0e"/><clipPath id="k-ip18pro"><rect x="10.4" y="10.4" width="267.2" height="579.2" rx="35.6"/></clipPath><g clip-path="url(#k-ip18pro)"><rect x="0" y="0" width="288" height="600" rx="0" style="fill:#FFD21F"/><circle cx="247.68" cy="432" r="178.56" style="fill:#FF4B12"/><circle cx="57.6" cy="600" r="144" style="fill:var(--c)"/></g><rect x="108" y="22.4" width="72" height="21.6" rx="10.8" style="fill:#0b0c0e"/></symbol><symbol id="p-ip17" viewBox="0 0 286 598.4" data-h="149.6"><rect x="284" y="143.616" width="5.2" height="44" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="284" y="209.44" width="5.2" height="68" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="0" y="0" width="286" height="598.4" rx="46" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.6" y="3.6" width="278.8" height="591.2" rx="42.4" style="fill:var(--c)"/><rect x="3.6" y="3.6" width="278.8" height="591.2" rx="42.4" style="fill:url(#sheen)"/><rect x="18" y="18.8" width="74.4" height="140.8" rx="37.2" style="fill:color-mix(in srgb,var(--c) 70%,#000)"/><rect x="20" y="20" width="70.4" height="136" rx="35.2" style="fill:color-mix(in srgb,var(--c) 88%,#000)"/><circle cx="55.2" cy="55.2" r="25.6" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="55.2" cy="55.2" r="22.016" style="fill:#0b0c0e"/><circle cx="55.2" cy="55.2" r="14.336" style="fill:url(#glass)"/><circle cx="50.08" cy="49.056" r="2.816" style="fill:#fff;opacity:.75"/><circle cx="55.2" cy="120.8" r="25.6" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="55.2" cy="120.8" r="22.016" style="fill:#0b0c0e"/><circle cx="55.2" cy="120.8" r="14.336" style="fill:url(#glass)"/><circle cx="50.08" cy="114.656" r="2.816" style="fill:#fff;opacity:.75"/><circle cx="118" cy="55.2" r="8.8" style="fill:#f4efe2"/></symbol><symbol id="f-ip17" viewBox="0 0 286 598.4" data-h="149.6"><rect x="0" y="0" width="286" height="598.4" rx="46" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.2" y="3.2" width="279.6" height="592" rx="42.8" style="fill:#0b0c0e"/><clipPath id="k-ip17"><rect x="10.4" y="10.4" width="265.2" height="577.6" rx="35.6"/></clipPath><g clip-path="url(#k-ip17)"><rect x="0" y="0" width="286" height="598.4" rx="0" style="fill:#FFD21F"/><circle cx="245.96" cy="430.848" r="177.32" style="fill:#FF4B12"/><circle cx="57.2" cy="598.4" r="143" style="fill:var(--c)"/></g><rect x="107" y="22.4" width="72" height="21.6" rx="10.8" style="fill:#0b0c0e"/></symbol><symbol id="p-s26u" viewBox="0 0 312 654.4" data-h="163.6"><rect x="310" y="157.056" width="5.2" height="44" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="310" y="229.04" width="5.2" height="68" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="0" y="0" width="312" height="654.4" rx="26" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.6" y="3.6" width="304.8" height="647.2" rx="22.4" style="fill:var(--c)"/><rect x="3.6" y="3.6" width="304.8" height="647.2" rx="22.4" style="fill:url(#sheen)"/><rect x="22" y="22.8" width="66.4" height="204.8" rx="33.2" style="fill:color-mix(in srgb,var(--c) 70%,#000)"/><rect x="24" y="24" width="62.4" height="200" rx="31.2" style="fill:color-mix(in srgb,var(--c) 88%,#000)"/><circle cx="55.2" cy="56" r="24.4" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="55.2" cy="56" r="20.984" style="fill:#0b0c0e"/><circle cx="55.2" cy="56" r="13.664" style="fill:url(#glass)"/><circle cx="50.32" cy="50.144" r="2.684" style="fill:#fff;opacity:.75"/><circle cx="55.2" cy="124" r="24.4" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="55.2" cy="124" r="20.984" style="fill:#0b0c0e"/><circle cx="55.2" cy="124" r="13.664" style="fill:url(#glass)"/><circle cx="50.32" cy="118.144" r="2.684" style="fill:#fff;opacity:.75"/><circle cx="55.2" cy="192" r="24.4" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="55.2" cy="192" r="20.984" style="fill:#0b0c0e"/><circle cx="55.2" cy="192" r="13.664" style="fill:url(#glass)"/><circle cx="50.32" cy="186.144" r="2.684" style="fill:#fff;opacity:.75"/><circle cx="118" cy="56" r="8" style="fill:#f4efe2"/><circle cx="118" cy="104" r="15.2" style="fill:#0b0c0e"/><circle cx="118" cy="160" r="15.2" style="fill:#0b0c0e"/></symbol><symbol id="f-s26u" viewBox="0 0 312 654.4" data-h="163.6"><rect x="0" y="0" width="312" height="654.4" rx="26" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.2" y="3.2" width="305.6" height="648" rx="22.8" style="fill:#0b0c0e"/><clipPath id="k-s26u"><rect x="10.4" y="10.4" width="291.2" height="633.6" rx="15.6"/></clipPath><g clip-path="url(#k-s26u)"><rect x="0" y="0" width="312" height="654.4" rx="0" style="fill:#FFD21F"/><circle cx="268.32" cy="471.168" r="193.44" style="fill:#FF4B12"/><circle cx="62.4" cy="654.4" r="156" style="fill:var(--c)"/></g><circle cx="156" cy="28" r="7.6" style="fill:#0b0c0e"/></symbol><symbol id="p-s26" viewBox="0 0 286.8 598.4" data-h="149.6"><rect x="284.8" y="143.616" width="5.2" height="44" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="284.8" y="209.44" width="5.2" height="68" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="0" y="0" width="286.8" height="598.4" rx="38" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.6" y="3.6" width="279.6" height="591.2" rx="34.4" style="fill:var(--c)"/><rect x="3.6" y="3.6" width="279.6" height="591.2" rx="34.4" style="fill:url(#sheen)"/><rect x="19.6" y="20.4" width="61.6" height="176.8" rx="30.8" style="fill:color-mix(in srgb,var(--c) 70%,#000)"/><rect x="21.6" y="21.6" width="57.6" height="172" rx="28.8" style="fill:color-mix(in srgb,var(--c) 88%,#000)"/><circle cx="50.4" cy="51.2" r="22" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="50.4" cy="51.2" r="18.92" style="fill:#0b0c0e"/><circle cx="50.4" cy="51.2" r="12.32" style="fill:url(#glass)"/><circle cx="46" cy="45.92" r="2.42" style="fill:#fff;opacity:.75"/><circle cx="50.4" cy="108" r="22" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="50.4" cy="108" r="18.92" style="fill:#0b0c0e"/><circle cx="50.4" cy="108" r="12.32" style="fill:url(#glass)"/><circle cx="46" cy="102.72" r="2.42" style="fill:#fff;opacity:.75"/><circle cx="50.4" cy="164.8" r="22" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="50.4" cy="164.8" r="18.92" style="fill:#0b0c0e"/><circle cx="50.4" cy="164.8" r="12.32" style="fill:url(#glass)"/><circle cx="46" cy="159.52" r="2.42" style="fill:#fff;opacity:.75"/><circle cx="104" cy="51.2" r="8" style="fill:#f4efe2"/></symbol><symbol id="f-s26" viewBox="0 0 286.8 598.4" data-h="149.6"><rect x="0" y="0" width="286.8" height="598.4" rx="38" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.2" y="3.2" width="280.4" height="592" rx="34.8" style="fill:#0b0c0e"/><clipPath id="k-s26"><rect x="10.4" y="10.4" width="266" height="577.6" rx="27.6"/></clipPath><g clip-path="url(#k-s26)"><rect x="0" y="0" width="286.8" height="598.4" rx="0" style="fill:#FFD21F"/><circle cx="246.648" cy="430.848" r="177.816" style="fill:#FF4B12"/><circle cx="57.36" cy="598.4" r="143.4" style="fill:var(--c)"/></g><circle cx="143.4" cy="28" r="7.6" style="fill:#0b0c0e"/></symbol><symbol id="p-flip8" viewBox="0 0 300.8 666.8" data-h="166.7"><rect x="298.8" y="160.032" width="5.2" height="44" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="298.8" y="233.38" width="5.2" height="68" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="0" y="0" width="300.8" height="666.8" rx="36" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.6" y="3.6" width="293.6" height="659.6" rx="32.4" style="fill:var(--c)"/><rect x="3.6" y="3.6" width="293.6" height="659.6" rx="32.4" style="fill:url(#sheen)"/><rect x="12" y="12" width="276.8" height="308" rx="26" style="fill:#101215"/><path d="M176 12H262.8a26 26 0 0 1 26 26V176Z" style="fill:#fff;opacity:.07"/><rect x="0" y="329.8" width="300.8" height="7.2" rx="0" style="fill:color-mix(in srgb,var(--c) 52%,#000)"/><circle cx="56" cy="272" r="24" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="56" cy="272" r="20.64" style="fill:#0b0c0e"/><circle cx="56" cy="272" r="13.44" style="fill:url(#glass)"/><circle cx="51.2" cy="266.24" r="2.64" style="fill:#fff;opacity:.75"/><circle cx="118" cy="272" r="24" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="118" cy="272" r="20.64" style="fill:#0b0c0e"/><circle cx="118" cy="272" r="13.44" style="fill:url(#glass)"/><circle cx="113.2" cy="266.24" r="2.64" style="fill:#fff;opacity:.75"/><circle cx="160" cy="272" r="7.2" style="fill:#f4efe2"/></symbol><symbol id="f-flip8" viewBox="0 0 300.8 666.8" data-h="166.7"><rect x="0" y="0" width="300.8" height="666.8" rx="36" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.2" y="3.2" width="294.4" height="660.4" rx="32.8" style="fill:#0b0c0e"/><clipPath id="k-flip8"><rect x="10.4" y="10.4" width="280" height="646" rx="25.6"/></clipPath><g clip-path="url(#k-flip8)"><rect x="0" y="0" width="300.8" height="666.8" rx="0" style="fill:#FFD21F"/><circle cx="258.688" cy="480.096" r="186.496" style="fill:#FF4B12"/><circle cx="60.16" cy="666.8" r="150.4" style="fill:var(--c)"/></g><circle cx="150.4" cy="28" r="7.6" style="fill:#0b0c0e"/></symbol><symbol id="p-a37" viewBox="0 0 312.8 651.6" data-h="162.9"><rect x="310.8" y="156.384" width="5.2" height="44" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="310.8" y="228.06" width="5.2" height="68" rx="2.4" style="fill:color-mix(in srgb,var(--c) 62%,#000)"/><rect x="0" y="0" width="312.8" height="651.6" rx="38" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.6" y="3.6" width="305.6" height="644.4" rx="34.4" style="fill:var(--c)"/><rect x="3.6" y="3.6" width="305.6" height="644.4" rx="34.4" style="fill:url(#sheen)"/><rect x="22" y="22.8" width="61.6" height="176.8" rx="30.8" style="fill:color-mix(in srgb,var(--c) 70%,#000)"/><rect x="24" y="24" width="57.6" height="172" rx="28.8" style="fill:color-mix(in srgb,var(--c) 88%,#000)"/><circle cx="52.8" cy="53.6" r="22" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="52.8" cy="53.6" r="18.92" style="fill:#0b0c0e"/><circle cx="52.8" cy="53.6" r="12.32" style="fill:url(#glass)"/><circle cx="48.4" cy="48.32" r="2.42" style="fill:#fff;opacity:.75"/><circle cx="52.8" cy="110.4" r="22" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="52.8" cy="110.4" r="18.92" style="fill:#0b0c0e"/><circle cx="52.8" cy="110.4" r="12.32" style="fill:url(#glass)"/><circle cx="48.4" cy="105.12" r="2.42" style="fill:#fff;opacity:.75"/><circle cx="52.8" cy="164" r="16" style="fill:color-mix(in srgb,var(--c) 55%,#000)"/><circle cx="52.8" cy="164" r="13.76" style="fill:#0b0c0e"/><circle cx="52.8" cy="164" r="8.96" style="fill:url(#glass)"/><circle cx="49.6" cy="160.16" r="1.76" style="fill:#fff;opacity:.75"/><circle cx="108" cy="53.6" r="8" style="fill:#f4efe2"/></symbol><symbol id="f-a37" viewBox="0 0 312.8 651.6" data-h="162.9"><rect x="0" y="0" width="312.8" height="651.6" rx="38" style="fill:color-mix(in srgb,var(--c) 68%,#000)"/><rect x="3.2" y="3.2" width="306.4" height="645.2" rx="34.8" style="fill:#0b0c0e"/><clipPath id="k-a37"><rect x="10.4" y="10.4" width="292" height="630.8" rx="27.6"/></clipPath><g clip-path="url(#k-a37)"><rect x="0" y="0" width="312.8" height="651.6" rx="0" style="fill:#FFD21F"/><circle cx="269.008" cy="469.152" r="193.936" style="fill:#FF4B12"/><circle cx="62.56" cy="651.6" r="156.4" style="fill:var(--c)"/></g><circle cx="156.4" cy="28" r="7.6" style="fill:#0b0c0e"/></symbol></defs></svg>
+<header class="hero">
+  <div class="top">
+    <a class="logo" href="#top" id="top" aria-label="휴대폰성지">휴대폰<em>성지</em></a>
+    <nav aria-label="주요 메뉴"><a href="#rule">매장 원칙</a><a href="#work">하는 일</a><a href="#steps">개통 순서</a><a href="#way">오시는 길</a>
+    <a class="btn line" href="tel:0507-1338-6520">전화<span class="wide"> 0507-1338-6520</span></a></nav>
+  </div>
+  <div class="hero-text">
+    <h1><span class="line"><span>기기값과 통신요금을</span></span><span class="line"><span>나눠서 안내하는</span></span><span class="line"><span>오산 휴대폰성지</span></span></h1>
+    <div class="hero-foot">
+      <p>기종과 요금제를 고르면 한 달 예상 금액이 나옵니다.<br>고른 조건 그대로 상담을 신청할 수 있습니다.</p>
+      <a class="btn" href="#fee">예상 월 요금 보기</a>
+    </div>
+  </div>
+  <nav class="shelf" aria-label="기종 고르기">
+    <ul>
+      <li><a href="#fee" data-model="ip18pro"><svg class="phone" style="--c:#4d1822;--h:150;--n:0" viewBox="0 0 288 600" aria-hidden="true"><use href="#p-ip18pro"/></svg><span class="tag">아이폰 18 프로</span></a></li>
+      <li><a href="#fee" data-model="ip17"><svg class="phone" style="--c:#a9bede;--h:149.6;--n:1" viewBox="0 0 286 598.4" aria-hidden="true"><use href="#p-ip17"/></svg><span class="tag">아이폰 17</span></a></li>
+      <li><a href="#fee" data-model="s26u"><svg class="phone" style="--c:#686884;--h:163.6;--n:2" viewBox="0 0 312 654.4" aria-hidden="true"><use href="#p-s26u"/></svg><span class="tag">갤럭시 S26 울트라</span></a></li>
+      <li><a href="#fee" data-model="s26"><svg class="phone" style="--c:#b3cbd9;--h:149.6;--n:3" viewBox="0 0 286.8 598.4" aria-hidden="true"><use href="#p-s26"/></svg><span class="tag">갤럭시 S26</span></a></li>
+      <li><a href="#fee" data-model="flip8"><svg class="phone" style="--c:#efc2e1;--h:166.7;--n:4" viewBox="0 0 300.8 666.8" aria-hidden="true"><use href="#p-flip8"/></svg><span class="tag">갤럭시 Z 플립8</span></a></li>
+      <li><a href="#fee" data-model="a37"><svg class="phone" style="--c:#d9cfe6;--h:162.9;--n:5" viewBox="0 0 312.8 651.6" aria-hidden="true"><use href="#p-a37"/></svg><span class="tag">갤럭시 A37</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section id="fee" aria-labelledby="fee-h">
+  <h2 id="fee-h" data-reveal>예상 월 요금<small>기기 할부금과 통신요금을 따로 계산하고 합계를 보여 드립니다.</small></h2>
+  <div class="try"><p><b>시안 확인용</b> 매장 가격은 넣은 날에만 보이고, 날짜가 지나면 저절로 '매장 할인 전 금액'으로 바뀝니다. 아래 두 단추로 비교해 보세요.</p>
+    <button type="button" data-try="1">매장 가격을 넣은 날(예시)</button><button type="button" data-try="0">넣지 않은 날</button>
+    <p id="try-out" class="num" aria-live="polite"></p></div>
+  <noscript><p>이 칸은 자바스크립트를 켜야 움직입니다. 전화 0507-1338-6520로 문의해 주세요.</p></noscript>
+  <div class="calc">
+    <div class="left">
+      <div class="stage" id="stage" aria-hidden="true">
+        <svg class="phone back"><use></use></svg>
+        <svg class="phone front"><use></use></svg>
+      </div>
+      <div class="bill" id="bill">
+        <h3 id="b-model"></h3>
+        <p id="b-join"></p>
+        <p class="basis" id="b-basis"></p>
+        <dl class="num">
+          <div><dt id="b-price-t"></dt><dd id="b-price"></dd></div>
+          <div><dt id="b-int-t"></dt><dd id="b-int"></dd></div>
+          <div class="sub"><dt>기기 월 할부금</dt><dd id="b-device"></dd></div>
+          <div><dt id="b-plan-t"></dt><dd id="b-plan"></dd></div>
+          <div><dt>요금 25% 할인(선택약정)</dt><dd id="b-off"></dd></div>
+          <div class="sub"><dt>월 통신요금</dt><dd id="b-tel"></dd></div>
+          <div class="sum"><dt id="b-sum-t"></dt><dd id="b-sum" aria-live="polite"></dd></div>
+        </dl>
+        <button class="btn" type="button" data-ask>이 조건으로 상담 신청</button>
+        <p class="fine">예상 금액이며 실제 금액은 상담 뒤 확정됩니다.</p>
+      </div>
+    </div>
+    <form id="pick" onsubmit="return false">
+      <fieldset><legend>기종</legend><div class="opts models" data-g="model"></div></fieldset>
+      <fieldset><legend>용량</legend><div class="opts chips" data-g="storage"></div></fieldset>
+      <fieldset><legend>색상</legend><div class="opts colors" data-g="color"></div></fieldset>
+      <fieldset><legend>개통할 통신사</legend><p><span class="need">취급 통신사는 확인 후 맞춤</span></p><div class="opts chips" data-g="carrier"></div></fieldset>
+      <fieldset><legend>가입 방법</legend><p>통신사를 옮기면 번호이동, 지금 통신사를 그대로 쓰면 기기변경입니다.</p><div class="opts chips" data-g="type"></div></fieldset>
+      <fieldset><legend>요금제</legend><p>필요 없는 요금제는 권하지 않습니다. 쓰시는 데이터에 맞춰 고르세요.</p><div class="opts plans num" data-g="plan"></div></fieldset>
+      <fieldset><legend>할부 기간</legend><div class="opts chips" data-g="months"></div></fieldset>
+      <p class="fine">요금 25% 할인 대신 통신사 공통지원금을 받는 방법도 있습니다. 두 방법의 차이는 상담에서 비교해 드립니다.</p>
+    </form>
+  </div>
+  <div class="facts-note">
+    <details><summary>금액 기준</summary>
+      <ul id="src"></ul>
+    </details>
+  </div>
+</section>
+
+<section id="rule" aria-labelledby="rule-h">
+  <div class="side">
+    <h2 id="rule-h" data-reveal>휴대폰성지가<br>지키는 원칙</h2>
+    <ul class="list">
+      <li><b>고객을 속여 팔지 않는다</b><span>고객이 다시 찾아오게 만드는 것이 저희의 영업입니다.</span></li>
+      <li><b>필요 없는 요금제는 권하지 않는다</b><span>판매보다 신뢰를 먼저 쌓습니다.</span></li>
+      <li><b>경쟁사를 비방하지 않는다</b><span>저희의 강점은 저희가 직접 증명합니다.</span></li>
+      <li><b>문제가 생기면 숨기지 않는다</b><span>약속한 내용은 끝까지 책임집니다.</span></li>
+      <li><b>전문가처럼 정확하게 안내한다</b><span>고객의 상황에 맞는 최선의 선택을 도와드립니다.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <h2 id="work-h" data-reveal>하는 일</h2>
+  <div class="ways">
+    <article>
+      <div class="scene" aria-hidden="true"><span>지금 통신사</span><i>→</i><svg class="phone" style="--c:#AABEDF;--h:149.6" viewBox="0 0 286 598.4" aria-hidden="true"><use href="#p-ip17"/></svg><i>→</i><span class="on">새 통신사</span></div>
+      <h3>번호이동</h3><p>쓰던 번호 그대로 통신사를 옮깁니다.</p>
+      <a class="btn line" href="#fee" data-type="번호이동">번호이동 요금 보기</a>
+    </article>
+    <article>
+      <div class="scene" aria-hidden="true"><svg class="phone" style="--c:#45474B;--h:162.9" viewBox="0 0 312.8 651.6" aria-hidden="true"><use href="#p-a37"/></svg><i>→</i><svg class="phone" style="--c:#EFC2E0;--h:166.7" viewBox="0 0 300.8 666.8" aria-hidden="true"><use href="#p-flip8"/></svg></div>
+      <h3>기기변경</h3><p>지금 통신사는 그대로 쓰고 휴대폰만 바꿉니다.</p>
+      <a class="btn line" href="#fee" data-type="기기변경">기기변경 요금 보기</a>
+    </article>
+  </div>
+  <dl class="also">
+    <div><dt>개통 상담</dt><dd>쓰시는 데이터와 예산을 듣고 기종과 요금제를 함께 고릅니다.</dd></div>
+    <div><dt>인터넷 + TV</dt><dd>휴대폰과 함께 집 인터넷과 TV 가입도 상담합니다.</dd></div>
+    <div><dt>개통 뒤 문의</dt><dd>개통한 다음에 생긴 궁금한 점도 매장에서 안내합니다.</dd></div>
+  </dl>
+</section>
+
+<section id="steps" aria-labelledby="steps-h">
+  <h2 id="steps-h" data-reveal>개통 순서와 준비물</h2>
+  <ol class="flow">
+    <li><b>조건 고르기</b><span>기종, 통신사, 요금제를 고르고 예상 월 요금을 확인합니다.</span></li>
+    <li><b>상담 신청</b><span>이름과 연락처를 남기면 고른 조건이 매장에 함께 전달됩니다.</span></li>
+    <li><b>금액 확정</b><span>그날의 매장 가격과 요금제 유지 조건을 안내받고 금액을 정합니다.</span></li>
+    <li><b>개통</b><span>계약서에서 기기값, 할부 기간, 요금제를 확인한 뒤 개통합니다.</span></li>
+  </ol>
+  <h3 class="sub-h">준비물</h3>
+  <dl class="bring">
+    <div><dt>본인이 방문할 때</dt><dd>본인 신분증</dd></div>
+    <div><dt>대리인이 방문할 때</dt><dd>본인과 대리인의 신분증</dd></div>
+    <div><dt>미성년자가 개통할 때</dt><dd>법정대리인 동의가 필요합니다. 서류는 방문 전에 전화로 확인해 주세요.</dd></div>
+  </dl>
+</section>
+
+<section id="qa" aria-labelledby="qa-h">
+  <div class="side">
+    <h2 id="qa-h" data-reveal>자주 묻는 질문</h2>
+    <div>
+      <details><summary>예상 월 요금이 실제 금액과 같나요?</summary><p>고른 기기값, 요금제, 할부 기간으로 계산한 예상 금액입니다. 매장 가격은 날마다 바뀌므로 실제 금액은 상담에서 확정됩니다.</p></details>
+      <details><summary>'매장 할인 전 금액'은 무슨 뜻인가요?</summary><p>통신사 출고가로 계산했다는 뜻입니다. 그날의 매장 가격이 올라와 있으면 매장 가격으로 계산합니다.</p></details>
+      <details><summary>요금 25% 할인은 기기값 할인인가요?</summary><p>아닙니다. 12개월이나 24개월 약정을 하고 통신요금에서 25%를 할인받는 제도(선택약정)입니다. 통신사 공통지원금을 받지 않을 때 신청할 수 있고, 약정 기간 안에 해지하면 할인반환금이 나올 수 있습니다.</p></details>
+      <details><summary>번호이동과 기기변경 중 어느 쪽이 유리한가요?</summary><p>기종과 통신사, 날짜에 따라 다릅니다. <a href="#fee">예상 월 요금</a>에서 가입 방법을 바꿔 비교할 수 있고, 매장 가격은 상담에서 비교해 드립니다.</p></details>
+      <details><summary>할부 이자는 얼마인가요?</summary><p>연 5.9%로 계산합니다. 기기값 100만 원을 24개월로 나누면 이자 총액은 62,624원입니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="way" class="dark" aria-labelledby="way-h">
+  <div class="side">
+    <div>
+      <h2 id="way-h" data-reveal>오시는 길</h2>
+      <p class="spot"><span class="need">실제 매장 사진을 넣을 자리</span></p>
+    </div>
+    <div>
+      <p class="addr">경기 오산시 오산로 67-1 1층 101호</p>
+      <p class="muted">리틀꼬마김밥 옆, 새마을금고 맞은편</p>
+      <dl class="info">
+        <dt>영업시간</dt><dd>매일 10:00–20:00</dd>
+        <dt>전화</dt><dd><a href="tel:0507-1338-6520">0507-1338-6520</a></dd>
+        <dt>주차</dt><dd><span class="need">확인 후 넣을 자리</span></dd>
+        <dt>카카오톡</dt><dd><span class="need">확인 후 넣을 자리</span></dd>
+      </dl>
+      <p class="acts"><a class="btn" href="https://map.naver.com/p/entry/place/2078758402" target="_blank" rel="noopener">네이버 지도에서 길찾기</a><a class="btn line" href="tel:0507-1338-6520">전화하기</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>휴대폰성지</b> · 경기 오산시 오산로 67-1 1층 101호 · 0507-1338-6520</p>
+  <p>사업자 정보 <span class="need">확인 후 넣을 자리</span> · 사전승낙서 <span class="need">확인 후 넣을 자리</span></p>
+  <p>기종 그림은 직접 그린 것으로 실제 제품과 다를 수 있습니다. 아이폰은 Apple Inc.의 상표, 갤럭시는 삼성전자의 상표입니다.</p>
+</footer>
+
+<div class="bar"><div class="go"><a href="tel:0507-1338-6520">전화</a><a class="main" href="#fee">요금 보기</a><a href="https://map.naver.com/p/entry/place/2078758402" target="_blank" rel="noopener">길찾기</a></div>
+  <div class="now"><p class="sum-now num"><b id="m-sum"></b><span id="m-parts"></span></p><button type="button" data-ask>상담 신청</button></div></div>
+
+<dialog id="ask" aria-labelledby="ask-h">
+  <form id="ask-form" novalidate>
+    <div class="dhead"><h3 id="ask-h">상담 신청</h3><button class="close" type="button" data-close>닫기</button></div>
+    <dl class="picked num" data-picked></dl>
+    <label class="field">이름<input id="f-name" name="name" autocomplete="name" maxlength="20" aria-describedby="e-name"></label><p class="err" id="e-name"></p>
+    <label class="field">연락처<input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" aria-describedby="e-tel"></label><p class="err" id="e-tel"></p>
+    <fieldset><legend>연락받을 시간</legend><div class="opts" id="f-when"></div></fieldset>
+    <label class="agree"><input type="checkbox" id="f-ok" aria-describedby="e-ok">개인정보 수집·이용에 동의합니다 (필수)</label><p class="err" id="e-ok"></p>
+    <details class="terms"><summary>동의 내용 보기</summary><ul>
+      <li>목적: 상담 신청 접수와 연락</li><li>항목: 이름, 연락처, 연락받을 시간, 고른 조건</li><li>보유 기간: 접수 후 1년이 지나면 파기합니다</li>
+      <li>동의하지 않을 수 있습니다. 다만 동의하지 않으면 신청을 받을 수 없습니다.</li></ul></details>
+    <button class="btn" type="submit">상담 신청</button>
+  </form>
+  <div id="ask-done" hidden>
+    <div class="dhead"><h3 tabindex="-1" id="done-h">상담 신청 완료 화면</h3><button class="close" type="button" data-close>닫기</button></div>
+    <p class="nosend">시안이라 실제로 접수되지는 않습니다.</p>
+    <p id="done-t"></p>
+    <dl class="picked num" data-picked></dl>
+  </div>
+</dialog>
+
+<!-- 금액 자료: data.json을 그대로 넣은 것. 뒤에 어드민 '오늘 시세표' 값으로 바꿀 자리 -->
+<script type="application/json" id="data">{"shop": {"name": ["휴대폰", "성지"], "region": "오산", "tel": "0507-1338-6520", "hours": "매일 10:00–20:00", "address": "경기 오산시 오산로 67-1 1층 101호", "near": "리틀꼬마김밥 옆, 새마을금고 맞은편", "map": "https://map.naver.com/p/entry/place/2078758402"}, "checked": "2026-12-30", "rate": {"planDiscount": 0.25, "installment": 0.059}, "months": [12, 24, 30, 36], "types": ["번호이동", "기기변경"], "carriers": [{"id": "SKT", "name": "SKT", "plans": [{"name": "라이트 39", "data": "6GB", "fee": 39000}, {"name": "라이트 55", "data": "15GB", "fee": 55000}, {"name": "라이트 69", "data": "110GB", "fee": 69000}, {"name": "베스트 89", "data": "무제한", "fee": 89000}]}, {"id": "KT", "name": "KT", "plans": [{"name": "베이직4GB", "data": "4GB", "fee": 37000}, {"name": "베이직14GB", "data": "14GB", "fee": 55000}, {"name": "베이직110GB", "data": "110GB", "fee": 69000}, {"name": "베이직80", "data": "무제한", "fee": 80000}]}, {"id": "LGU", "name": "LG유플러스", "plans": [{"name": "데이터플랜5GB", "data": "5GB", "fee": 37000}, {"name": "데이터플랜14GB", "data": "14GB", "fee": 55000}, {"name": "데이터플랜95GB", "data": "95GB", "fee": 68000}, {"name": "데이터플랜MAX", "data": "무제한", "fee": 85000}]}], "models": [{"id": "ip18pro", "name": "아이폰 18 프로", "storages": [{"name": "256GB", "price": 1991000}, {"name": "512GB", "price": 2299000}, {"name": "1TB", "price": 2893000}], "colors": [{"name": "버건디", "hex": "#4d1822"}, {"name": "글레이셔", "hex": "#e8f2fe"}, {"name": "실버", "hex": "#f7f7f7"}, {"name": "블랙", "hex": "#3c3c3c"}]}, {"id": "ip17", "name": "아이폰 17", "storages": [{"name": "256GB", "price": {"SKT": 1452000, "KT": 1287000, "LGU": 1452000}}, {"name": "512GB", "price": {"SKT": 1760000, "KT": 1584000, "LGU": 1760000}}], "colors": [{"name": "미스트 블루", "hex": "#a9bede"}, {"name": "라벤더", "hex": "#e8d8f2"}, {"name": "세이지", "hex": "#b9c69c"}, {"name": "화이트", "hex": "#fafafa"}, {"name": "블랙", "hex": "#4a4e51"}]}, {"id": "s26u", "name": "갤럭시 S26 울트라", "storages": [{"name": "256GB", "price": 1797400}, {"name": "512GB", "price": 2050400}], "colors": [{"name": "코발트 바이올렛", "hex": "#686884"}, {"name": "스카이 블루", "hex": "#b3cbd9"}, {"name": "화이트", "hex": "#f3f4f5"}, {"name": "블랙", "hex": "#494d53"}]}, {"id": "s26", "name": "갤럭시 S26", "storages": [{"name": "256GB", "price": {"SKT": 1403600, "KT": 1254000, "LGU": 1254000}}], "colors": [{"name": "스카이 블루", "hex": "#b3cbd9"}, {"name": "코발트 바이올렛", "hex": "#686884"}, {"name": "화이트", "hex": "#f3f4f5"}, {"name": "블랙", "hex": "#494d53"}]}, {"id": "flip8", "name": "갤럭시 Z 플립8", "storages": [{"name": "256GB", "price": 1683000}, {"name": "512GB", "price": 1936000}], "colors": [{"name": "핑크", "hex": "#efc2e1"}, {"name": "크림", "hex": "#f1f1ee"}, {"name": "그라파이트", "hex": "#5f6367"}]}, {"id": "a37", "name": "갤럭시 A37", "storages": [{"name": "128GB", "price": 598400}], "colors": [{"name": "라벤더", "hex": "#d9cfe6"}, {"name": "그레이그린", "hex": "#c3ccc1"}, {"name": "화이트", "hex": "#f2f3f2"}, {"name": "차콜", "hex": "#45474b"}]}], "today": [{"model": "flip8", "storage": "256GB", "carrier": "LGU", "type": "번호이동", "price": 1000000, "date": "오늘", "minFee": 85000, "note": "월 85,000원 이상 요금제 6개월 유지", "example": true}, {"model": "s26", "storage": "256GB", "carrier": "KT", "type": "기기변경", "price": 800000, "date": "오늘", "minFee": 69000, "note": "월 69,000원 이상 요금제 6개월 유지", "example": true}], "sources": [{"what": "출고가 SKT", "url": "https://shop.tworld.co.kr/notice"}, {"what": "출고가 KT", "url": "https://shop.kt.com/smart/supportAmtList.do"}, {"what": "출고가 LG유플러스", "url": "https://www.lguplus.com/mobile/financing-model"}, {"what": "요금제 SKT", "url": "https://www.tworld.co.kr/web/product/plan/list"}, {"what": "요금제 KT", "url": "https://product.kt.com/wDic/productDetail.do?ItemCode=1693"}, {"what": "요금제 LG유플러스", "url": "https://www.lguplus.com/mobile/plan/mplan/plan-all"}]}</script>
+<script>
+/* 계산 시작 (생성기가 이 부분을 떼어 시험값으로 확인한다) */
+// 원리금 균등, 1원 단위 반올림
+const installment = (price, months, yearly) => { const r = yearly / 12, k = (1 + r) ** months; return Math.round(price * r * k / (k - 1)); };
+const todayKST = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+function quote(data, pick, today) {
+  const model = data.models.find(m => m.id === pick.model), carrier = data.carriers.find(c => c.id === pick.carrier);
+  const plan = carrier.plans.find(p => p.name === pick.plan), s = model.storages.find(x => x.name === pick.storage);
+  const list = typeof s.price === 'number' ? s.price : s.price[carrier.id];   // 통신사마다 출고가가 다른 기종은 {통신사: 금액}
+  // 오늘 날짜의 매장 가격만 쓴다. 빈칸·글자·출고가보다 큰 값(잘못 적은 값)은 없는 것으로 본다. '오늘'은 예시 줄에만 통한다
+  const row = (data.today || []).find(t => t.model === model.id && t.storage === s.name && t.carrier === carrier.id && t.type === pick.type
+    && (t.date === today || (t.example && t.date === '오늘')) && Number.isInteger(t.price) && t.price >= 0 && t.price <= list);
+  const basis = !row ? 'list' : plan.fee >= (row.minFee || 0) ? 'store' : 'low';
+  const price = basis === 'store' ? row.price : list, months = +pick.months;
+  const device = installment(price, months, data.rate.installment), off = Math.round(plan.fee * data.rate.planDiscount), tel = plan.fee - off;
+  return { model, carrier, plan, row, basis, price, months, device, interest: device * months - price, off, tel, sum: device + tel };
+}
+/* 계산 끝 */
+
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent), $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const won = n => n.toLocaleString('ko-KR') + '원', today = todayKST(), dayText = `${+today.slice(5, 7)}월 ${+today.slice(8)}일`;
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const svg = (id, h, c) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); s.append(u); setPhone(s, id); s.classList.add('phone'); s.style.setProperty('--c', c); return s; };
+  const setPhone = (s, id) => { const y = document.getElementById(id); s.setAttribute('viewBox', y.getAttribute('viewBox')); s.style.setProperty('--h', y.dataset.h); s.firstElementChild.setAttribute('href', '#' + id); };
+  const m0 = D.models[0], c0 = D.carriers[0];
+  const pick = { model: m0.id, storage: m0.storages[0].name, color: m0.colors[0].name, carrier: c0.id, type: D.types[0], plan: c0.plans[1].name, months: '24' };
+  const eg0 = D.today.find(t => t.example), demo = () => ['model', 'storage', 'carrier', 'type'].every(k => pick[k] === eg0[k]) && carrier().plans.find(p => p.name === pick.plan).fee >= eg0.minFee;
+  const model = () => D.models.find(m => m.id === pick.model), carrier = () => D.carriers.find(c => c.id === pick.carrier);
+
+  const radios = (box, name, items, now, onpick) => box.replaceChildren(...items.map(([value, ...kids]) => {
+    const l = el('label'), i = el('input'); i.type = 'radio'; i.name = name; i.value = value; i.checked = value === now;
+    i.addEventListener('change', () => onpick(value)); l.append(i, ...kids); return l;
+  }));
+  const group = {
+    model: () => D.models.map(m => [m.id, svg('p-' + m.id, 0, m.colors[0].hex), el('span', m.name)]),
+    storage: () => model().storages.map(s => [s.name, el('span', s.name)]),
+    color: () => model().colors.map(c => { const i = el('i'); i.style.setProperty('--c', c.hex); return [c.name, i, el('span', c.name)]; }),
+    carrier: () => D.carriers.map(c => [c.id, el('span', c.name)]),
+    type: () => D.types.map(t => [t, el('span', t)]),
+    plan: () => carrier().plans.map(p => [p.name, el('b', p.name), el('small', '데이터 ' + p.data), el('span', '월 ' + won(p.fee))]),
+    months: () => D.months.map(m => [String(m), el('span', m + '개월')]),
+  };
+  const draw = g => radios($(`[data-g="${g}"]`), g, group[g](), pick[g], v => set(g, v));
+  function set(g, v) {
+    const tier = carrier().plans.findIndex(p => p.name === pick.plan);
+    pick[g] = v;
+    if (g === 'model') { pick.storage = model().storages[0].name; pick.color = model().colors[0].name; draw('storage'); draw('color'); }
+    if (g === 'carrier') { pick.plan = carrier().plans[Math.min(tier, carrier().plans.length - 1)].name; draw('plan'); }   // 통신사를 바꿔도 같은 자리의 요금제로
+    show();
+  }
+  let q, blank = false;   // blank: 시안 확인용 '넣지 않은 날'
+  function show() {
+    q = quote(blank ? { ...D, today: [] } : D, pick, today);
+    const isEg = q.basis === 'store' && q.row.example, eg = () => el('span', '예시', 'eg');
+    const text = (id, t) => { $(id).textContent = t; }, price = (id, t) => { text(id, t); if (isEg) $(id).append(eg()); }, hex = model().colors.find(c => c.name === pick.color).hex, st = $('#stage');
+    st.style.setProperty('--c', hex); setPhone(st.children[0], 'p-' + pick.model); setPhone(st.children[1], 'f-' + pick.model);
+    $('[name=model]:checked + svg').style.setProperty('--c', hex);
+    text('#b-model', `${q.model.name} ${pick.storage}`); text('#b-join', `${pick.color} · ${q.carrier.name} · ${pick.type}`);
+    price('#b-price-t', q.basis === 'store' ? '매장 기기값' : '출고가'); text('#b-price', won(q.price));
+    text('#b-int-t', `이자 총액(${q.months}개월, 연 ${+(D.rate.installment * 100).toFixed(2)}%)`); text('#b-int', won(q.interest)); text('#b-device', won(q.device));
+    text('#b-plan-t', q.plan.name.includes(q.plan.data) ? q.plan.name : `${q.plan.name} · ${q.plan.data}`); text('#b-plan', won(q.plan.fee)); text('#b-off', '-' + won(q.off)); text('#b-tel', won(q.tel)); price('#b-sum-t', '월 예상 합계'); text('#b-sum', won(q.sum));
+    price('#m-sum', `월 ${won(q.sum)}`); text('#m-parts', `기기 ${won(q.device)} + 통신 ${won(q.tel)}`);
+    const b = $('#b-basis'); b.className = 'basis' + (q.basis === 'store' ? ' store' : '');
+    b.replaceChildren(el('b', q.basis === 'store' ? `${dayText} 매장 가격 기준` : '매장 할인 전 금액'));
+    if (isEg) b.append(eg());
+    b.append(el('br'), q.basis === 'store' ? '조건: ' + q.row.note
+      : q.basis === 'low' ? `${dayText} 매장 가격은 월 ${won(q.row.minFee)} 이상 요금제부터 적용됩니다.` : '할인은 상담에서 안내합니다.');
+    if (q.basis === 'low' && q.row.example) b.append(eg());
+    text('#try-out', demo() ? `${q.model.name} ${pick.storage} · ${q.carrier.name} · ${pick.type} · ${q.months}개월: 월 ${won(q.sum)}${isEg ? ' (예시)' : ''}` : '');
+    $$('[data-try]').forEach(t => t.setAttribute('aria-pressed', demo() && !!+t.dataset.try === !blank));
+  }
+  // 신청에 붙는 조건(서버 lead의 extra, 12칸까지)
+  const egText = () => q.basis === 'store' && q.row.example ? ' (예시)' : '';
+  const extra = () => [['기종', q.model.name], ['용량', pick.storage], ['색상', pick.color], ['통신사', q.carrier.name], ['가입 방법', pick.type], ['요금제', `${q.plan.name} (월 ${won(q.plan.fee)})`],
+    ['할부', `${q.months}개월, 연 ${+(D.rate.installment * 100).toFixed(2)}%`], ['기기 월 할부금', won(q.device) + egText()], ['월 통신요금', won(q.tel)], ['월 예상 합계', won(q.sum) + egText()],
+    ['가격 기준', q.basis === 'store' ? `${today} 매장 가격 ${won(q.price)}${q.row.example ? ' (예시)' : ''}` : `출고가 ${won(q.price)}, 매장 할인 전`]];
+  Object.keys(group).forEach(draw); show();
+  $$('[data-try]').forEach(b => b.addEventListener('click', () => {
+    blank = !+b.dataset.try;
+    if (!demo()) { set('model', eg0.model); set('storage', eg0.storage); set('carrier', eg0.carrier); set('type', eg0.type); set('plan', carrier().plans.find(p => p.fee >= eg0.minFee).name); Object.keys(group).forEach(draw); }
+    show();
+  }));
+  $$('[data-type]').forEach(a => a.addEventListener('click', () => { set('type', a.dataset.type); draw('type'); }));
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => $('.bar').classList.toggle('calc-on', e.isIntersecting), { rootMargin: '-50% 0px -50% 0px' }).observe($('#fee'));
+  $$('.shelf a').forEach(a => a.addEventListener('click', () => { set('model', a.dataset.model); draw('model'); }));
+  $('#src').replaceChildren(...[`출고가와 요금제: 통신사 공식 페이지에서 ${D.checked} 확인. 출고가는 통신사마다 다를 수 있습니다.`, `요금 25% 할인: 선택약정 12개월 또는 24개월 약정 기준.`, `할부 이자: 연 ${+(D.rate.installment * 100).toFixed(2)}%, 원리금 균등 상환.`, `'예시' 표시가 있는 매장 가격은 화면 확인용 숫자이며 실제 판매 가격이 아닙니다.`].map(t => el('li', t)),
+    (() => { const li = el('li', '확인한 곳: '); D.sources.forEach((s, i) => { const a = el('a', s.what); a.href = s.url; a.rel = 'noopener nofollow'; a.target = '_blank'; li.append(i ? ', ' : '', a); }); return li; })());
+
+  const dlg = $('#ask'), form = $('#ask-form'), done = $('#ask-done'); let when = '언제든';
+  radios($('#f-when'), 'when', ['언제든', '오전 10–12시', '오후 12–5시', '저녁 5–8시'].map(t => [t, el('span', t)]), when, v => { when = v; });
+  $$('[data-ask]').forEach(b => b.addEventListener('click', () => {
+    form.hidden = false; done.hidden = true;
+    $$('[data-picked]').forEach(d => d.replaceChildren(...extra().map(([k, v]) => { const r = el('div'); r.append(el('dt', k), el('dd', v)); return r; })));
+    dlg.showModal(); dlg.scrollTop = 0;
+  }));
+  $$('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  $('#f-tel').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, -4)}-${d.slice(-4)}`; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [['name', $('#f-name').value.trim().length >= 2, '이름을 두 글자 이상 적어 주세요.'], ['tel', /^01[016789]-\d{3,4}-\d{4}$/.test($('#f-tel').value), '휴대폰 번호를 확인해 주세요. 예) 010-0000-0000'], ['ok', $('#f-ok').checked, '상담 신청을 받으려면 개인정보 수집·이용 동의가 필요합니다.']]
+      .filter(([k, ok, msg]) => { $('#e-' + k).textContent = ok ? '' : msg; $('#f-' + k).setAttribute('aria-invalid', !ok); return !ok; });
+    if (bad.length) return $('#f-' + bad[0][0]).focus();
+    // 시안: 보내지 않는다. 정식에서는 이 자리에서 lead로 이름·연락처·when·extra()를 보낸다
+    $('#done-t').textContent = `정식 사이트에서는 아래 조건이 매장에 전달되고, 매장이 ${when === '언제든' ? '확인한 뒤' : when + '에'} 연락드립니다.`;
+    form.reset(); when = '언제든'; $('#f-when input').checked = true; form.hidden = true; done.hidden = false; dlg.scrollTop = 0; $('#done-h').focus();
+  });
+})();
+</script>
+<script>
+/* 브랜드리움 고급형 틀 — 움직임 (2026-12-21). 생성기가 </body> 바로 앞 <script>에 그대로 넣는다(premium.py의 script()).
+   하는 일 세 가지뿐: ① 첫 화면 연출 한 번(.ready) ② [data-reveal]·[data-wipe] 덩어리가 화면에 들어오면 한 번(.in)
+   ③ 휴대폰 하단 막대는 첫 화면을 지나면 올라옴(.bar.show)
+   움직임 줄이기: CSS가 처음부터 다 보이게 둔다. 스크롤 따라 사진 움직이기는 휴대폰에서 버벅여 뺐다(대표 12-21). */
+(() => {
+  // 제목 줄마다 0.12초, 같은 구역 안 덩어리마다 0.1초 차례(--i)
+  document.querySelectorAll('.hero .line > span').forEach((s, i) => s.style.setProperty('--i', i));
+  const els = [...document.querySelectorAll('[data-reveal],[data-wipe]')], n = new Map();
+  els.forEach(el => { const s = el.closest('section,header,footer') || document.body, i = n.get(s) || 0; n.set(s, i + 1); el.style.setProperty('--i', i); });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  const hero = document.querySelector('.hero'), bar = document.querySelector('.bar');
+  if (hero && bar && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('show', e.intersectionRatio < .15), { threshold: [0, .15] }).observe(hero);
+  else if (bar) bar.classList.add('show');
+
+})();
+</script>
+
+</body>
+</html>
