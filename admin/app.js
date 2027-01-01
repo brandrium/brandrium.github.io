@@ -9,7 +9,7 @@ const won = n => fmt(n) + '원';
 // 큰 금액은 타일에서 줄여 쓴다: 6,377,453 → 637.7만원
 const wonS = n => { n = Math.round(+n || 0); return n >= 1e8 ? (n / 1e8).toFixed(n >= 1e9 ? 0 : 1) + '억원' : n >= 1e5 ? (n / 1e4).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + '만원' : won(n); };
 console.assert(wonS(6377453) === '637.7만원' && wonS(45000) === '45,000원' && wonS(123456789) === '1.2억원' && wonS(30000000) === '3000만원', 'wonS');
-const pct = (a, b) => (b ? (a / b * 100).toFixed(1) + '%' : '-');
+const pct = (a, b) => (b && a <= b ? (a / b * 100).toFixed(1) + '%' : '-'); // 방문 기록이 막힌 기기의 문의 때문에 100%가 넘으면 틀린 숫자라 보이지 않는다
 const D = 864e5;
 const kday = API.kday;
 const LS = API.LS;
@@ -18,7 +18,10 @@ const ST = { new: '새 문의', sent: '본사 전달', contacted: '상담 중', 
 const ST_AG = { new: '새 문의', sent: '확인함', contacted: '상담', meeting: '제안서', contract: '계약', open: '운영 시작', hold: '보류', invalid: '무효' };
 const ST_CL = { new: '새 신청', sent: '확인함', contacted: '안내함', meeting: '입금 기다림', contract: '등록 확정', open: '수료', hold: '보류', invalid: '취소' };
 const stOf = own => (own === '_class' ? ST_CL : own ? ST_AG : ST); // own = 우리 것('_agency' 광고 수주, '_class' 강의 신청), 업체 문의는 빈 값
+const ST_SITE = { new: '새 문의', sent: '확인함', contacted: '상담 중', meeting: '예약·견적', contract: '계약', open: '완료', hold: '보류', invalid: '무효' }; // 가맹모집이 아닌 업체 홈페이지
 const ours = l => l.site[0] === '_';
+const stFor = l => (ours(l) ? stOf(l.site) : (sites().find(x => x.id === l.site) || {}).kind === 'site' ? ST_SITE : ST);
+const leadHref = l => `#${l.site === '_class' ? 'class' : l.site === '_agency' ? 'agency' : 'leads'}?id=${encodeURIComponent(l.id)}`;
 const FLOW = ['new', 'sent', 'contacted', 'meeting', 'contract', 'open', 'hold', 'invalid'];
 const SRC = { ad: '네이버 광고', blog: '블로그', search: '검색', ai: 'AI 답변', sns: 'SNS', direct: '직접 방문', etc: '기타' };
 const WHERE = { blog: '블로그', place: '플레이스', web: '웹문서', ad: '광고' };
@@ -52,7 +55,7 @@ const S = { data: null, base: {}, openD: {}, err: '', sort: 'cost', adsPreview: 
 const isOwner = () => (API.me() || {}).role === 'owner';
 const pwValid = (pw, uid) => pw.length >= 8 && pw.length <= 64 && /[a-zA-Z]/.test(pw) && /\d/.test(pw) && pw !== uid; // 서버 pwOk_ 와 같은 규칙
 const sites = () => (S.data ? S.data.sites : []);
-const siteName = id => (id === '_agency' ? '회사 사이트' : id === '_class' ? '바이브코딩 강의' : (sites().find(s => s.id === id) || {}).name || id);
+const siteName = id => (id === '_agency' ? '브랜드리움' : id === '_class' ? '바이브코딩 강의' : (sites().find(s => s.id === id) || {}).name || id);
 const allIds = () => sites().map(s => s.id);
 
 function stats(ids, r) {
@@ -77,43 +80,44 @@ const perDay = (st, r, k) => r.days.map(d => st.daily.filter(x => x.d === d).red
 const leadsPerDay = (st, r) => r.days.map(d => st.list.filter(l => kday(l.ts) === d).length);
 const isLate = l => ['new', 'sent'].includes(l.status) && !l.contactedAt && Date.now() - l.ts > D && l.name !== '(파기)';
 
-/* ---------- 알림 목록 ---------- */
+/* ---------- 할 일(건수)과 확인할 것(업체별 안내) ---------- */
+function todos() {
+  const L = S.data.leads, n = f => L.filter(f).length, own = isOwner(), fresh = id => l => l.site === id && l.status === 'new';
+  return [
+    [n(fresh('_agency')), '브랜드리움 상담 신청', '건', '#agency?status=new', 'new'],
+    [n(l => !ours(l) && l.status === 'new'), own ? '업체로 온 새 문의' : '새 문의', '건', '#leads?status=new', 'new'],
+    [n(l => !ours(l) && isLate(l)), '하루 넘게 연락 안 한 문의', '건', '#leads?status=late', 'bad'],
+    [n(fresh('_class')), '강의 신청', '건', '#class?status=new', 'new'],
+    [works().filter(w => w.status === 'new').length, '확인할 과제', '개', '#class?tab=works&st=new', ''],
+    [(S.data.users || []).filter(u => u.status === 'pending').length, '승인 기다리는 계정', '개', '#users', ''],
+    [own ? (S.data.previews || []).filter(p => Date.now() - p.last < D).length : 0, '하루 안에 열어 본 시안', '곳', '#previews', '']
+  ].filter(x => x[0]);
+}
+// [급한 정도, 글, 주소, 단추 이름, 업체]
 function alerts() {
   const out = [], now = Date.now(), L = S.data.leads, t = today();
-  sites().filter(s => s.status !== 'paused').forEach(s => {
-    const late = L.filter(l => l.site === s.id && isLate(l)).length;
-    if (late) out.push(['bad', `${s.name}: 문의 ${late}건이 하루 넘게 본사 연락 기록이 없어요.`, `#leads?site=${s.id}&status=late`, '확인하기']);
+  if (isOwner()) sites().filter(s => s.status !== 'paused').forEach(s => {
     const dv = d => S.data.daily.filter(x => x.s === s.id && x.d === d).reduce((a, x) => a + x.view, 0);
     let before = 0;
     for (let i = 2; i < 16; i++) before += dv(addDays(t, -i));
-    if (before > 0 && dv(t) + dv(addDays(t, -1)) === 0) out.push(['warn', `${s.name}: 이틀째 방문 기록이 없어요. 사이트가 열리는지, 추적 코드가 붙어 있는지 확인하세요.`, `#sites?id=${s.id}`, '업체 보기']);
-    const chk = s.disclosureChecked ? Date.parse(s.disclosureChecked) : 0;
-    if (s.kind !== 'site' && (!chk || now - chk > 90 * D)) out.push(['warn', `${s.name}: 정보공개서 등록 확인이 ${chk ? '90일 넘었어요' : '없어요'}. 등록 전 본사는 모집 광고를 하지 않아요.`, `#sites?id=${s.id}&more=1`, '확인 기록하기']);
+    if (before >= 28 && dv(t) + dv(addDays(t, -1)) === 0) out.push(['warn', `${s.name}: 날마다 있던 방문이 이틀째 없어요. 사이트가 열리는지 확인하세요.`, `#sites?id=${s.id}`, '업체 보기', s.id]); // 하루 두 번도 안 열리던 곳은 이틀 비는 일이 흔해 알리지 않는다
     const r14 = range('14'), kw = {};
     S.data.ads.filter(a => a.site === s.id && a.d >= r14.from).forEach(a => { kw[a.kw] = (kw[a.kw] || 0) + (+a.cost || 0); });
     Object.keys(kw).filter(k => kw[k] >= 50000 && !L.some(l => l.site === s.id && l.src === 'ad' && l.kw === k && kday(l.ts) >= r14.from))
       .sort((a, b) => kw[b] - kw[a]).slice(0, 2)
-      .forEach(k => out.push(['warn', `${s.name}: '${k}' 키워드에 최근 14일 광고비 ${won(kw[k])}을 썼는데 문의가 없어요.`, `#exposure?site=${s.id}`, '키워드 보기']));
-    const miss = CHECKS.filter(([k]) => !(s.checks || {})[k]).length;
-    if (miss && s.kind !== 'site') out.push(['info', `${s.name}: 법규 점검표 ${miss}개가 비어 있어요.`, `#sites?id=${s.id}&more=1`, '점검표 열기']);
+      .forEach(k => out.push(['warn', `${s.name}: '${k}' 키워드에 최근 14일 광고비 ${won(kw[k])}을 썼는데 문의가 없어요.`, `#exposure?site=${s.id}`, '키워드 보기', s.id]));
+    if (s.kind === 'site') return;
+    const chk = s.disclosureChecked ? Date.parse(s.disclosureChecked) : 0, old = !chk || now - chk > 90 * D, miss = CHECKS.filter(([k]) => !(s.checks || {})[k]).length;
+    if (old || miss) out.push([old ? 'warn' : 'info', `${s.name}: ${[old && (chk ? '정보공개서를 확인한 지 90일이 넘었어요' : '정보공개서 등록을 아직 확인하지 않았어요'), miss && `법규 점검표 ${miss}개가 비어 있어요`].filter(Boolean).join('. ')}.`, `#sites?id=${s.id}&more=1`, '점검표 열기', s.id]);
   });
-  const nw = L.filter(l => !ours(l) && l.status === 'new').length;
-  if (nw) out.push(['info', `확인하지 않은 새 가맹 문의가 ${nw}건 있어요.`, '#leads?status=new', '문의함']);
-  const ag = L.filter(l => l.site === '_agency' && l.status === 'new').length;
-  if (ag) out.push(['info', `광고 수주 문의가 ${ag}건 새로 들어왔어요.`, '#agency', '광고 문의']);
-  const cl = L.filter(l => l.site === '_class' && l.status === 'new').length, wk = works().filter(w => w.status === 'new').length;
-  if (cl) out.push(['info', `강의 신청이 ${cl}건 새로 들어왔어요.`, '#class?status=new', '신청자 보기']);
-  if (wk) out.push(['info', `확인하지 않은 과제·작품이 ${wk}개 있어요.`, '#class?tab=works', '과제 보기']);
   const ret = S.data.retention || 365;
   const soon = L.filter(l => l.name !== '(파기)' && !['contract', 'open'].includes(l.status) && l.ts < now - (ret - 30) * D).length;
-  if (soon) out.push(['info', `30일 안에 개인정보가 자동으로 지워질 문의가 ${soon}건 있어요 (보관 ${ret}일).`, '#leads?status=all', '문의함']);
-  const pend = (S.data.users || []).filter(u => u.status === 'pending').length;
-  if (pend) out.push(['info', `가입 신청 ${pend}건이 승인을 기다려요.`, '#users', '계정 보기']);
+  if (soon) out.push(['info', `30일 안에 개인정보가 자동으로 지워질 문의가 ${soon}건 있어요(보관 ${ret}일).`, '#leads?status=all', '문의함', '']);
   const rank = { bad: 0, warn: 1, info: 2 };
-  return out.filter(a => isOwner() || !/^#(sites|agency|users|class)/.test(a[2])).sort((a, b) => rank[a[0]] - rank[b[0]]);
+  return out.sort((a, b) => rank[a[0]] - rank[b[0]]);
 }
 const ICON = { bad: '!', warn: '!', info: 'i' };
-const alertItem = ([lv, msg, href, act]) => `<li class="alert ${lv}"><span class="ic" aria-hidden="true">${ICON[lv]}</span><p><span class="sr">${lv === 'bad' ? '긴급' : lv === 'warn' ? '주의' : '안내'}: </span>${esc(msg)}<a href="${esc(href)}">${esc(act)}</a></p></li>`;
+const alertItem = ([lv, msg, href, act], inSite) => `<li class="alert ${lv}"><span class="ic" aria-hidden="true">${ICON[lv]}</span><p><span class="sr">${lv === 'bad' ? '긴급' : lv === 'warn' ? '주의' : '안내'}: </span>${esc(inSite === true ? msg.slice(msg.indexOf(': ') + 2) : msg)}<a href="${esc(href)}">${esc(act)}</a></p></li>`;
 
 /* ---------- 그래프 (한 색, 마우스를 올리면 값) ---------- */
 const niceMax = v => { if (v <= 4) return 4; const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= v); };
@@ -164,14 +168,26 @@ function drawChart(el, kind, days, vals, label, unit) {
   svg.addEventListener('pointerleave', () => { tip.hidden = true; $$('.cross,.dot', svg).forEach(z => z.setAttribute('visibility', 'hidden')); $$('.bar', svg).forEach(p => p.classList.remove('hl')); });
 }
 const spark = vals => { const m = Math.max(...vals, 1), w = 90, h = 24; return `<svg class="spark" width="${w}" height="${h}" aria-hidden="true"><polyline fill="none" stroke="var(--brand)" stroke-width="1.5" points="${vals.map((v, i) => `${(i * w / Math.max(1, vals.length - 1)).toFixed(1)},${(h - 2 - v / m * (h - 4)).toFixed(1)}`).join(' ')}"/></svg>`; };
-const hbars = (items, max) => { const m = max || Math.max(...items.map(i => i.v), 1); return `<div class="hbars">${items.map(i => `<div class="hbar"><span>${esc(i.label)}</span><i style="width:${(i.v / m * 100).toFixed(1)}%"></i><em><b>${fmt(i.v)}</b>${i.note ? ' · ' + esc(i.note) : ''}</em></div>`).join('')}</div>`; };
+const hbars = (items, max) => { const m = max || Math.max(...items.map(i => i.v), 1); return `<div class="hbars">${items.map(i => `<div class="hbar"><span>${esc(i.label)}</span><i style="width:${Math.min(100, i.v / m * 100).toFixed(1)}%"></i><em><b>${fmt(i.v)}</b>${i.note ? ' · ' + esc(i.note) : ''}</em></div>`).join('')}</div>`; };
 const dayTable = (r, cols) => `<details class="no-print"><summary class="btn sm">표로 보기</summary><div class="tw"><table><thead><tr><th>날짜</th>${cols.map(c => `<th class="n">${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${r.days.map((d, i) => `<tr><td>${longDay(d)}</td>${cols.map(c => `<td class="n">${fmt(c[1][i])}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table></div></details>`;
 
 /* ---------- 공통 조각 ---------- */
-const siteSelect = (name, cur, all = true) => `<select name="${name}" aria-label="업체 고르기">${all ? `<option value="all">전체 업체</option>` : ''}${sites().map(s => `<option value="${esc(s.id)}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
+const only = () => !isOwner() && sites().length === 1; // 볼 업체가 하나뿐인 계정: 업체 이름과 고르는 칸을 되풀이하지 않는다
+const byName = (a, b) => String(a.name).localeCompare(String(b.name), 'ko');
+// 고른 업체가 없으면 '업체 고르기'부터(엉뚱한 업체에 저장하지 않게)
+const siteSelect = (name, cur, all = true) => (only() ? `<input type="hidden" name="${name}" value="${esc(all ? 'all' : sites()[0].id)}">`
+  : `<select name="${name}" aria-label="업체 고르기">${all ? '<option value="all">전체 업체</option>' : sites().some(s => s.id === cur) ? '' : '<option value="" selected disabled>업체 고르기</option>'}${Object.entries(SITE_ST).map(([st, t]) => { const g = sites().filter(s => s.status === st).sort(byName); return g.length ? `<optgroup label="${t}">${g.map(s => `<option value="${esc(s.id)}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select>`);
+// 사이트에 그 칸이 실제로 있는 업체. 새 사이트에 소식·매장 칸을 넣으면 여기에도 더한다(빠지면 그 업체 계정에 메뉴가 안 보인다)
+const USES = { posts: ['applesquare-cheonan', 'ikidsart', 'ikidsband', 'lumibookclub', 'mkvision', 'thesoongyeol'], stores: ['gaonmilmyeon', 'dadamgol', 'cranepasta'] };
+const uses = (k, id) => !API.isLive() || USES[k].includes(id) || (S.data[k] || []).some(x => x.site === id) || (k === 'stores' && (S.data.menus || []).some(x => x.site === id));
+// 업체를 아직 안 골랐을 때
+function vPick(route, title, k) {
+  const list = f => `<div class="pick">${sites().filter(f).sort(byName).map(s => `<a class="btn" href="#${route}?site=${encodeURIComponent(s.id)}">${esc(s.name)}</a>`).join('')}</div>`, off = k ? sites().filter(s => !uses(k, s.id)).length : 0;
+  return `<div class="top"><div><h1>${title}</h1></div></div>${sites().length ? `<section class="panel"><h2>어느 업체를 볼까요?</h2>${list(s => !k || uses(k, s.id))}${off ? `<details class="more" style="margin:16px 0 0"><summary class="btn sm">사이트에 이 칸이 없는 업체 ${off}곳</summary><div style="margin-top:10px">${list(s => !uses(k, s.id))}</div></details>` : ''}</section>` : '<section class="panel muted">먼저 업체 메뉴에서 업체를 등록하세요.</section>'}`;
+}
 const periodBtns = (cur, opts = ['7', '30', 'month', 'prev']) => `<div class="row" role="group" aria-label="기간">${opts.map(p => `<button class="btn sm" type="button" data-period="${p}" aria-pressed="${p === cur}">${range(p).label}</button>`).join('')}</div>`;
 function delta(cur, prev, lowerBetter) {
-  if (!prev) return '<small>비교할 지난 기간 기록 없음</small>';
+  if (!prev || cur > prev * 10) return ''; // 지난 기간이 거의 비어 있으면 퍼센트가 뜻이 없다
   const c = (cur - prev) / prev * 100;
   if (Math.abs(c) < 0.5) return '<small>지난 기간과 같음</small>';
   const good = lowerBetter ? c < 0 : c > 0;
@@ -179,10 +195,10 @@ function delta(cur, prev, lowerBetter) {
 }
 // 숫자 이름 풀이: 타일 이름에 마우스를 올리면 보이고, '숫자 뜻 보기'를 누르면 휴대폰에서도 보인다
 const TERMS = {
-  '순방문': '같은 사람이 하루에 여러 번 와도 1명으로 센 방문자 수',
+  '방문자': '같은 사람이 하루에 여러 번 와도 1명으로 센 방문자 수',
   '페이지 조회': '사이트 페이지가 열린 횟수(같은 사람이 여러 번 보면 모두 셈)',
-  '문의 전환율': '순방문 중 문의를 남긴 사람의 비율',
-  '모바일 비율': '페이지 조회 중 휴대폰으로 본 비율',
+  '문의 남긴 비율': '방문자 중 문의를 남긴 사람의 비율',
+  '휴대폰 비율': '페이지 조회 중 휴대폰으로 본 비율',
   '광고 노출': '네이버 광고가 검색 결과에 보인 횟수',
   '클릭률': '광고가 보인 횟수 중 눌린 비율',
   '평균 노출 순위': '광고가 검색 결과에서 보인 평균 자리(1위가 맨 위)',
@@ -190,7 +206,7 @@ const TERMS = {
 };
 const kpi = (label, val, d) => `<div class="kpi"><span${TERMS[label] ? ` class="term" title="${esc(TERMS[label])}"` : ''}>${esc(label)}</span><b>${val}</b>${d || ''}</div>`;
 const terms = labels => `<details class="more terms no-print"><summary class="btn sm">숫자 뜻 보기</summary><dl>${labels.map(k => `<dt>${esc(k)}</dt><dd>${esc(TERMS[k])}</dd>`).join('')}</dl></details>`;
-const pill = (st, ag) => `<span class="pill ${st}">${stOf(ag)[st] || st}</span>`;
+const pill = l => `<span class="pill ${l.status}">${stFor(l)[l.status] || l.status}</span>`;
 const qs = () => new URLSearchParams(location.hash.split('?')[1] || '');
 const go = (route, params) => { const p = new URLSearchParams(params); location.hash = route + (p.toString() ? '?' + p : ''); };
 const hrefQ = patch => { const p = qs(); Object.entries(patch).forEach(([k, v]) => (v === '' || v == null ? p.delete(k) : p.set(k, v))); const r = location.hash.slice(1).split('?')[0] || 'home'; return '#' + r + (p.toString() ? '?' + p : ''); };
@@ -204,47 +220,42 @@ async function saving(btn, job) { const t = btn.textContent; btn.disabled = true
 
 /* ---------- 현황 ---------- */
 function vHome() {
-  const p = qs().get('p') || '30', r = range(p), pr = prevOf(r), ids = allIds();
-  const st = stats(ids, r), ps = stats(ids, pr);
-  const L = S.data.leads.filter(l => !ours(l)), recent = L.slice(0, 7);
-  const nNew = L.filter(l => l.status === 'new').length, nLate = L.filter(isLate).length;
-  const checks = alerts().filter(a => !/status=(late|new)$/.test(a[2])); // 새 문의·미연락은 위 칸이 대신 보여 준다
-  const tile = (n, label, href, cls) => (n ? `<a class="ti ${cls}" href="${href}"><span>${label}</span><b>${n}건</b><small>보기</small></a>` : `<div class="ti none"><span>${label}</span><b>없음</b></div>`);
-  return `<div class="top"><div><h1>현황</h1><p class="hint">관리 중인 가맹 사이트 ${sites().length}곳, ${r.label} (${md(r.from)}~${md(r.to)})</p></div>${periodBtns(p)}</div>
-  <section class="todo" aria-label="오늘 할 일">
-    ${tile(nNew, '새 문의', '#leads?status=new', 'new')}
-    ${tile(nLate, '하루 넘게 연락 기록 없음', '#leads?status=late', 'bad')}
-    ${checks.length ? `<button class="ti" type="button" id="checks" aria-expanded="${S.checksOpen}" aria-controls="checklist"><span>확인할 것</span><b>${checks.length}개</b><small>${S.checksOpen ? '접기' : '펼쳐 보기'}</small></button>` : '<div class="ti none"><span>확인할 것</span><b>없음</b></div>'}
-  </section>
-  ${checks.length ? `<ul class="alerts" id="checklist" ${S.checksOpen ? '' : 'hidden'}>${checks.map(alertItem).join('')}</ul>` : ''}
+  const p = qs().get('p') || '30', r = range(p), pr = prevOf(r), ids = allIds(), own = isOwner(), many = sites().length > 1;
+  const st = stats(ids, r), ps = stats(ids, pr), ad = st.cost || ps.cost, job = todos(), al = alerts(), show = S.checksOpen ? al : al.slice(0, 3);
+  const recent = S.data.leads.slice(0, 6), pv = own ? (S.data.previews || []).slice(0, 5) : [];
+  return `<div class="top"><div><h1>현황</h1><p class="hint">${longDay(today())}</p></div></div>
+  <section class="todo" aria-label="오늘 할 일">${job.map(([n, t, u, href, c]) => `<a class="ti ${c}" href="${href}"><span>${t}</span><b>${n}${u}</b></a>`).join('') || '<p class="ti none">새로 처리할 일이 없어요.</p>'}</section>
+  ${al.length ? `<section aria-labelledby="chk"><h2 id="chk">확인할 것 <span class="muted">${al.length}개</span></h2><ul class="alerts" id="checklist">${show.map(alertItem).join('')}</ul>${al.length > 3 ? `<p class="mored"><button class="btn sm" type="button" id="checks" aria-expanded="${S.checksOpen}" aria-controls="checklist">${S.checksOpen ? '접기' : `${al.length - 3}개 더 보기`}</button></p>` : ''}</section>` : ''}
+  <div class="top sub"><h2>${many ? '업체 사이트 전체' : '사이트 기록'} <span class="muted">${md(r.from)}~${md(r.to)}</span></h2>${periodBtns(p)}</div>
   <div class="kpis">
-    ${kpi('순방문', fmt(st.uv), delta(st.uv, ps.uv))}
-    ${kpi('가맹 문의', fmt(st.leads) + '건', delta(st.leads, ps.leads))}
-    ${kpi('문의 전환율', pct(st.leads, st.uv), '<small>순방문 중 문의 남긴 비율</small>')}
-    ${kpi('광고비', wonS(st.cost), delta(st.cost, ps.cost, true))}
-    ${kpi('문의 1건당 광고비', st.adLeads ? wonS(st.cost / st.adLeads) : '-', st.adLeads && ps.adLeads ? delta(st.cost / st.adLeads, ps.cost / ps.adLeads, true) : '<small>광고로 온 문의 기준</small>')}
-    ${kpi('계약', fmt(st.contract) + '건', `<small>이 기간 문의 중 · 오픈 ${st.open}건</small>`)}
+    ${kpi('방문자', fmt(st.uv) + '명', delta(st.uv, ps.uv))}${kpi('문의', fmt(st.leads) + '건', delta(st.leads, ps.leads))}${kpi('전화 누름', fmt(st.call) + '번', delta(st.call, ps.call))}${kpi('카톡 누름', fmt(st.kakao) + '번', delta(st.kakao, ps.kakao))}
+    ${ad ? kpi('광고비', wonS(st.cost), delta(st.cost, ps.cost, true)) + kpi('문의 1건당 광고비', st.adLeads ? wonS(st.cost / st.adLeads) : '-', st.adLeads && ps.adLeads ? delta(st.cost / st.adLeads, ps.cost / ps.adLeads, true) : '') : ''}
   </div>
-  ${terms(['순방문', '문의 전환율', '문의 1건당 광고비'])}
   <div class="grid2">
-    <section class="panel"><h2>최근 가맹 문의</h2><div class="tw"><table><tbody>${recent.map(l => `<tr class="click" data-href="#leads?id=${esc(l.id)}" tabindex="0"><td>${pill(l.status)}</td><td><b>${esc(l.name)}</b> <span class="muted">${esc(siteName(l.site))}</span><br><span class="muted">${SRC[l.src] || ''}${l.kw ? ` '${esc(l.kw)}'` : ''}</span></td><td class="n muted">${when(l.ts)}</td></tr>`).join('') || '<tr><td class="muted">아직 문의가 없어요.</td></tr>'}</tbody></table></div><p><a href="#leads">문의함 전체 보기</a></p></section>
-    <section class="panel funnel"><h2>문의가 계약까지 간 단계</h2><p class="hint" style="margin:-6px 0 14px">${r.label}에 들어온 문의 ${st.leads}건 기준</p>${hbars([{ label: '문의', v: st.leads }, { label: '상담 이상', v: st.talk, note: pct(st.talk, st.leads) }, { label: '미팅 이상', v: st.meet, note: pct(st.meet, st.leads) }, { label: '계약', v: st.contract, note: pct(st.contract, st.leads) }, { label: '오픈', v: st.open }], st.leads)}</section>
+    <section class="panel"><h2>최근 문의</h2>${recent.length ? `<ul class="rlist">${recent.map(l => `<li><a href="${esc(leadHref(l))}"><span class="g"><b>${esc(l.name)}</b> <span class="muted">${esc([many || ours(l) ? siteName(l.site) : l.region, SRC[l.src]].filter(Boolean).join(' · '))}</span></span>${pill(l)}<span class="muted nw">${when(l.ts)}</span></a></li>`).join('')}</ul><p class="mored"><a href="#leads?status=all">문의함 열기</a></p>` : '<p class="muted">아직 문의가 없어요.</p>'}</section>
+    ${pv.length ? `<section class="panel"><h2>최근 열어 본 시안</h2><ul class="rlist">${pv.map(x => `<li><a href="${PV}${esc(x.id)}/" target="_blank" rel="noopener"><span class="g"><b data-pv="${esc(x.id)}">${esc((S.pvName || {})[x.id] || x.id)}</b> <span class="muted">${fmt(x.n)}번</span></span><span class="muted nw">${when(x.last)}</span></a></li>`).join('')}</ul><p class="mored"><a href="#previews">시안 열람 열기</a></p></section>`
+    : `<section class="panel"><h2>하루 방문자</h2>${chart('line', r.days, perDay(st, r, 'uv'), '방문자', '명')}</section>`}
   </div>
-  ${sites().length < 2 ? '' : `<section class="panel" style="margin-top:16px"><h2>업체별</h2><div class="tw"><table><thead><tr><th>브랜드</th><th>순방문</th><th class="n">문의</th><th class="n">전환율</th><th class="n">광고비</th><th class="n">문의당 광고비</th><th class="n">미연락</th><th class="n">계약</th></tr></thead><tbody>
-  ${sites().map(s => { const x = stats([s.id], r), late = S.data.leads.filter(l => l.site === s.id && isLate(l)).length;
-    return `<tr class="click" data-href="#traffic?site=${esc(s.id)}&p=${p === 'month' || p === 'prev' ? '30' : p}" tabindex="0"><td><b>${esc(s.name)}</b> <span class="pill">${SITE_ST[s.status] || ''}</span><br><span class="muted">${esc(s.industry)}</span></td>
-    <td><div class="row">${spark(perDay(x, r, 'uv'))}<span>${fmt(x.uv)}</span></div></td><td class="n">${fmt(x.leads)}</td><td class="n">${pct(x.leads, x.uv)}</td><td class="n">${won(x.cost)}</td>
-    <td class="n">${x.adLeads ? won(x.cost / x.adLeads) : '-'}</td><td class="n">${late ? `<span class="tag">${late}건</span>` : '0'}</td><td class="n">${x.contract}</td></tr>`; }).join('')}
-  </tbody></table></div></section>`}`;
+  ${many ? homeSites(r, ad) : ''}`;
+}
+// 업체별: 이 기간에 기록이 있는 곳만 표로, 나머지는 이름만
+function homeSites(r, ad) {
+  const all = [...(isOwner() && API.isLive() ? [{ id: '_agency', name: '브랜드리움 회사 사이트' }] : []), ...sites()].map(s => ({ s, x: stats([s.id], r), late: S.data.leads.filter(l => l.site === s.id && isLate(l)).length }));
+  const has = o => o.x.uv || o.x.leads || o.late, on = all.filter(has).sort((a, b) => b.x.leads - a.x.leads || b.x.uv - a.x.uv), off = all.filter(o => !has(o)).map(o => o.s).sort(byName), nr = narrow();
+  const href = s => (s.id === '_agency' ? '#traffic?site=_agency' : isOwner() ? `#sites?id=${encodeURIComponent(s.id)}` : `#traffic?site=${encodeURIComponent(s.id)}`);
+  return `<section class="panel" style="margin-top:16px"><h2>업체별 기록</h2>${on.length ? `<div class="tw"><table><thead><tr><th>업체</th><th class="n">방문자</th><th class="n">문의</th><th class="n">전화</th><th class="n">카톡</th>${ad && !nr ? '<th class="n">광고비</th>' : ''}</tr></thead><tbody>
+  ${on.map(({ s, x, late }) => `<tr class="click" data-href="${esc(href(s))}"><td><a class="tl" href="${esc(href(s))}">${esc(s.name)}</a>${late ? `<span class="tag">연락 안 함 ${late}</span>` : ''}</td><td class="n">${nr ? '' : spark(perDay(x, r, 'uv'))}${fmt(x.uv)}</td><td class="n">${fmt(x.leads)}</td><td class="n">${fmt(x.call)}</td><td class="n">${fmt(x.kakao)}</td>${ad && !nr ? `<td class="n">${x.cost ? won(x.cost) : '-'}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p class="muted">이 기간에는 기록이 없어요.</p>'}
+  ${off.length ? `<p class="hint" style="margin-top:12px">기록이 없는 곳: ${off.map(s => `<a href="${esc(href(s))}">${esc(s.name)}</a>`).join(', ')}</p>` : ''}</section>`;
 }
 function bindHome() {
   const b = $('#checks');
   if (b) b.addEventListener('click', () => { S.checksOpen = !S.checksOpen; render(); $('#checks').focus(); });
+  namePreviews();
 }
 
-/* ---------- 문의함 (가맹 문의, 광고 수주 문의 함께 사용) ---------- */
+/* ---------- 문의함 (업체 문의, 브랜드리움 상담, 강의 신청이 함께 쓴다) ---------- */
 // 문의함 위 탭: [값, 이름]. 예전 링크의 status=new·late·all·단계 이름도 그대로 열린다
-const LEAD_TABS = [['new', '새 문의'], ['active', '처리 중'], ['late', '미연락'], ['won', '계약·오픈'], ['all', '전체']];
+const LEAD_TABS = [['active', '남은 문의'], ['new', '새 문의'], ['late', '연락 안 함'], ['won', '계약·완료'], ['all', '전체']];
 const leadIn = st => l => (st === 'all' ? true : st === 'active' ? ['new', 'sent', 'contacted', 'meeting'].includes(l.status) : st === 'late' ? isLate(l) : st === 'won' ? ['contract', 'open'].includes(l.status) : l.status === st);
 const NEXT = { new: 'sent', sent: 'contacted', contacted: 'meeting', meeting: 'contract', contract: 'open' };
 const MORE = 50; // 한 번에 그리는 문의 수(401건을 한꺼번에 그리면 PC 17,306px·휴대폰 35,520px였다)
@@ -262,21 +273,20 @@ function vLeads(agency) {
   const X = ag ? (l, k) => esc((l.extra || {})[k] || '-') : null;
   // '1~5곳'처럼 숫자일 때만 앞에 '가맹점'(직영점만·가맹 사업 안 함은 그대로 읽힘)
   const stores = l => { const v = (l.extra || {})['가맹점 수'] || ''; return esc(/곳/.test(v) ? '가맹점 ' + v : v || '-'); };
-  const tabs = LEAD_TABS.filter(([k]) => !(ag && k === 'late')).map(([k, t]) => `<a href="${esc(hrefQ({ status: k, id: '' }))}" ${k === fSt ? 'aria-current="true"' : ''}>${k === 'won' && ag ? (cls ? '등록·수료' : '계약·운영 시작') : cls && k === 'new' ? '새 신청' : t} <b>${base.filter(leadIn(k)).length}</b></a>`).join('');
+  const tabs = LEAD_TABS.filter(([k]) => !(ag && k === 'late')).map(([k, t]) => `<a href="${esc(hrefQ({ status: k, id: '' }))}" ${k === fSt ? 'aria-current="true"' : ''}>${k === 'won' && ag ? (cls ? '등록·수료' : '계약·운영 시작') : cls && k === 'new' ? '새 신청' : cls && k === 'active' ? '남은 신청' : t} <b>${base.filter(leadIn(k)).length}</b></a>`).join('');
   const none = '조건에 맞는 문의가 없어요. 위에서 단계나 기간을 바꿔 보세요.';
-  const late = l => (isLate(l) ? '<span class="tag">미연락</span>' : '');
+  const late = l => (isLate(l) ? '<span class="tag">연락 안 함</span>' : '');
   // 휴대폰: 표 대신 한 건씩 카드(표는 좁은 화면에서 글자가 한 자씩 끊겼다)
   const rows = narrow()
-    ? `<ul class="lcards">${shown.map(l => `<li class="lc click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><div class="l1"><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}<span class="muted">${ag ? X(l, cls ? '매장' : '브랜드') : esc(siteName(l.site))}</span><time class="muted" datetime="${new Date(l.ts).toISOString()}">${when(l.ts)}</time></div>
-        <div class="l2">${pill(l.status, ag)}${late(l)}<span class="muted">${cls ? X(l, '희망 회차') : ag ? `${stores(l)} · ${X(l, '원하는 서비스')}` : `${SRC[l.src] || ''}${l.region ? ' · ' + esc(l.region) : ''}`}</span></div></li>`).join('') || `<li class="muted lc">${none}</li>`}</ul>`
-    : `<div class="tw"><table><thead><tr><th>접수</th>${cls ? '<th>이름</th><th>연락처</th><th>매장</th><th>희망 회차</th>' : ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>원하는 서비스</th>' : '<th>브랜드</th><th>이름</th><th>연락처</th><th>지역</th><th>유입</th>'}<th>단계</th></tr></thead><tbody>
+    ? `<ul class="lcards">${shown.map(l => `<li class="lc click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><div class="l1"><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}<span class="muted">${ag ? X(l, cls ? '매장' : '브랜드') : only() ? '' : esc(siteName(l.site))}</span><time class="muted" datetime="${new Date(l.ts).toISOString()}">${when(l.ts)}</time></div>
+        <div class="l2">${pill(l)}${late(l)}<span class="muted">${cls ? X(l, '희망 회차') : ag ? `${stores(l)} · ${X(l, '원하는 서비스')}` : `${SRC[l.src] || ''}${l.region ? ' · ' + esc(l.region) : ''}`}</span>${telBtn(l)}</div></li>`).join('') || `<li class="muted lc">${none}</li>`}</ul>`
+    : `<div class="tw"><table><thead><tr><th>접수</th>${cls ? '<th>이름</th><th>연락처</th><th>매장</th><th>희망 회차</th>' : ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>원하는 서비스</th>' : (only() ? '' : '<th>업체</th>') + '<th>이름</th><th>연락처</th><th>지역</th><th>온 곳</th>'}<th>단계</th></tr></thead><tbody>
     ${shown.map(l => `<tr class="click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><td class="muted nw" title="${esc(fullTime(l.ts))}">${when(l.ts)}</td>
       ${cls ? `<td class="nw"><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td class="nw">${esc(telFmt(l.phone) || '-')}</td><td>${X(l, '매장')}</td><td>${X(l, '희망 회차')}</td>` : ag ? `<td class="nw"><b>${X(l, '브랜드')}</b></td><td class="nw">${esc(l.name)}</td><td class="nw">${X(l, '가맹점 수')}</td><td class="nw">${X(l, '정보공개서')}</td><td>${X(l, '원하는 서비스')}</td>`
-        : `<td>${esc(siteName(l.site))}</td><td><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td>${esc(telFmt(l.phone) || '-')}</td><td>${esc(l.region || '-')}</td><td>${SRC[l.src] || ''}${l.kw ? `<br><span class="muted">${esc(l.kw)}</span>` : ''}</td>`}
-      <td>${pill(l.status, ag)}${late(l)}</td></tr>`).join('') || `<tr><td colspan="7" class="muted">${none}</td></tr>`}
+        : `${only() ? '' : `<td>${esc(siteName(l.site))}</td>`}<td><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td>${esc(telFmt(l.phone) || '-')}</td><td>${esc(l.region || '-')}</td><td>${SRC[l.src] || ''}${l.kw ? `<br><span class="muted">${esc(l.kw)}</span>` : ''}</td>`}
+      <td>${pill(l)}${late(l)}</td></tr>`).join('') || `<tr><td colspan="7" class="muted">${none}</td></tr>`}
   </tbody></table></div>`;
-  return `<div class="top"><div><h1>${cls ? '강의' : ag ? '광고 수주 문의' : '문의함'}</h1><p class="hint">${cls ? '강의 쪽에서 신청한 사람이에요. 입금을 확인하면 등록 확정으로 바꾸고 수강 코드를 보내 주세요.' : ag ? '회사 사이트로 들어온 본사들의 광고 문의예요.' : '가맹 사이트에서 들어온 창업 문의예요.'}</p></div>
-    <div class="row no-print"><button class="btn" type="button" id="csv">엑셀로 내보내기 (${list.length}건)</button></div></div>${cls ? classTabs('') : ''}
+  return `<div class="top"><div><h1>${cls ? '강의 신청자' : ag ? '브랜드리움 상담' : isOwner() ? '업체 문의' : '문의함'}</h1><p class="hint">${cls ? '입금을 확인하면 등록 확정으로 바꾸고 수강 코드를 보내 주세요.' : ag ? '회사 사이트로 들어온 상담 신청이에요.' : isOwner() ? '업체 사이트로 들어온 문의예요.' : '사이트로 들어온 문의예요.'}</p></div></div>
   <nav class="seg no-print" aria-label="처리 단계">${tabs}</nav>
   <form class="row lf no-print" id="lf" role="search">
     ${ag ? '' : siteSelect('site', fSite)}
@@ -285,26 +295,29 @@ function vLeads(agency) {
     <button class="btn" type="submit">찾기</button>
   </form>
   <div class="split"><section class="panel">${rows}
-    ${rest > 0 ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" type="button" id="leadmore">${Math.min(MORE, rest)}건 더 보기 <span class="muted">(남은 ${rest}건)</span></button></div>` : ''}</section>
+    ${rest > 0 ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" type="button" id="leadmore">${Math.min(MORE, rest)}건 더 보기 <span class="muted">(남은 ${rest}건)</span></button></div>` : ''}
+    ${list.length ? `<p class="mored no-print"><button class="btn sm" type="button" id="csv">엑셀로 내보내기 (${list.length}건)</button></p>` : ''}</section>
   ${sel ? detail(sel, ag) : `<section class="panel detail ph muted" style="position:static">${cls ? '왼쪽에서 신청을' : '왼쪽에서 문의를'} 누르면 자세한 내용과 처리 단계가 여기 보여요.</section>`}</div>`;
 }
+const telOf = l => { const d = String(l.phone).replace(/\D/g, ''); return d.length >= 9 && l.name !== '(파기)' ? d : ''; };
+const telBtn = l => (telOf(l) ? `<a class="btn sm callb" href="tel:${telOf(l)}" aria-label="${esc(l.name)}에게 전화 걸기">전화</a>` : '');
 function detail(l, ag) {
-  const digits = String(l.phone).replace(/\D/g, ''), names = stOf(ag), nx = NEXT[l.status];
+  const digits = String(l.phone).replace(/\D/g, ''), names = stFor(l), nx = NEXT[l.status];
   const ex = Object.entries(l.extra || {}), memo = S.memoDraft[l.id] ?? l.memo;
   return `<section class="panel detail" aria-label="문의 상세"><div class="row" style="justify-content:space-between"><h2>${esc(l.name)} <span class="muted" style="font-weight:500">${esc(siteName(l.site))}</span></h2><button class="btn sm close" type="button" data-close>닫기</button></div>
-    <div class="dact">${nx ? `<button class="btn pri" type="button" data-st="${nx}">${esc(ro(names[nx]))} 넘기기</button>` : ''}${digits.length >= 9 && l.name !== '(파기)' ? '<button class="btn" type="button" data-call>전화 걸기</button>' : ''}</div>
-    <p class="row" style="margin:0 0 12px;gap:6px"><span class="muted">지금 단계</span>${pill(l.status, ag)}${isLate(l) ? '<span class="tag">하루 넘게 연락 기록 없음</span>' : ''}</p>
+    <div class="dact">${nx ? `<button class="btn pri" type="button" data-st="${nx}">${esc(ro(names[nx]))} 넘기기</button>` : ''}${!telOf(l) ? '' : narrow() ? `<a class="btn" href="tel:${digits}">전화 걸기</a><a class="btn" href="sms:${digits}">문자 쓰기</a>` : `<button class="btn" type="button" data-copy="${esc(telFmt(l.phone))}">번호 복사</button>`}</div>
+    <p class="row" style="margin:0 0 12px;gap:6px"><span class="muted">지금 단계</span>${pill(l)}${isLate(l) ? '<span class="tag">하루 넘게 연락 기록 없음</span>' : ''}</p>
     <dl><dt>접수</dt><dd>${esc(fullTime(l.ts))}</dd>
     <dt>연락처</dt><dd>${digits.length >= 9 ? `<a href="tel:${digits}">${esc(telFmt(l.phone))}</a>` : esc(telFmt(l.phone) || '-')}</dd>
     ${ag ? '' : `<dt>이름</dt><dd>${esc(l.name)}</dd><dt>지역</dt><dd>${esc(l.region || '-')}</dd>`}
     ${ex.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
-    <dt>유입</dt><dd>${SRC[l.src] || '-'}${l.kw ? ` · 키워드 '${esc(l.kw)}'` : ''} · ${l.dev === 'm' ? '모바일' : 'PC'}</dd>
+    <dt>온 곳</dt><dd>${SRC[l.src] || '-'}${l.kw ? ` · 키워드 '${esc(l.kw)}'` : ''} · ${l.dev === 'm' ? '휴대폰' : '컴퓨터'}</dd>
     <dt>동의</dt><dd>${esc(l.consent || '-')}</dd>
     ${l.dup ? '<dt>중복</dt><dd><span class="tag">최근 30일 안 같은 번호 문의 있음</span></dd>' : ''}</dl>
     <details class="more other" ${nx ? '' : 'open'}><summary class="btn sm">다른 단계로 바꾸기</summary>
     <div class="steps" role="group" aria-label="처리 단계 바꾸기">${FLOW.map(s => `<button class="btn sm" type="button" data-st="${s}" aria-pressed="${l.status === s}">${names[s]}</button>`).join('')}</div></details>
-    ${ag ? '' : `<label class="row" style="margin-bottom:12px"><input type="checkbox" data-contacted ${l.contactedAt ? 'checked' : ''}> 본사가 연락함 ${l.contactedAt ? `<span class="muted">(${esc(fullTime(l.contactedAt))}, 접수 후 ${((l.contactedAt - l.ts) / 36e5).toFixed(1)}시간)</span>` : ''}</label>`}
-    <label class="f">메모 <span class="muted" style="font-weight:500">쓰다 멈추면 저장돼요</span><textarea data-memo maxlength="1000" placeholder="통화 내용, 본사 전달 내용 등">${esc(memo)}</textarea></label>
+    ${ag ? '' : `<label class="row" style="margin-bottom:12px"><input type="checkbox" data-contacted ${l.contactedAt ? 'checked' : ''}> 연락함 ${l.contactedAt ? `<span class="muted">(${esc(fullTime(l.contactedAt))}, 접수 후 ${((l.contactedAt - l.ts) / 36e5).toFixed(1)}시간)</span>` : ''}</label>`}
+    <label class="f">메모 <span class="muted" style="font-weight:500">쓰다 멈추면 저장돼요</span><textarea data-memo maxlength="1000" placeholder="통화 내용, 약속한 날짜 등">${esc(memo)}</textarea></label>
     <p class="muted" id="saved" role="status" style="margin:6px 0 0;min-height:1.5em;font-size:13px"></p>
   </section>`;
 }
@@ -316,7 +329,7 @@ function bindLeads(agency) {
     f.addEventListener('submit', e => { e.preventDefault(); const d = new FormData(f); setQ({ site: d.get('site'), p: d.get('p'), q: d.get('q'), id: '' }); });
     $$('select', f).forEach(s => s.addEventListener('change', () => f.requestSubmit()));
   }
-  $$('.click[data-id]').forEach(tr => { const open = () => setQ({ id: tr.dataset.id }); tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
+  $$('.click[data-id]').forEach(tr => { const open = e => { if (e.target.closest('a')) return; setQ({ id: tr.dataset.id }); }; tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
   const mb = $('#leadmore');
   if (mb) mb.addEventListener('click', () => { const n = S.more.n; S.more.n += MORE; render(); ($('#leadmore') || $$('.click[data-id]')[n] || $('#main')).focus(); });
   const id = qs().get('id'), l = S.data.leads.find(x => x.id === id);
@@ -329,7 +342,7 @@ function bindLeads(agency) {
       render(); const s = $('#saved'); if (s) s.textContent = msg;
     } catch (e) { toast('저장하지 못했어요', errMsg(e)); }
   };
-  $$('[data-st]').forEach(b => b.addEventListener('click', () => save({ status: b.dataset.st }, `${stOf(agency)[b.dataset.st]} 단계로 바꿨어요.`)));
+  $$('[data-st]').forEach(b => b.addEventListener('click', () => save({ status: b.dataset.st }, `${stFor(l)[b.dataset.st]} 단계로 바꿨어요.`)));
   const c = $('[data-contacted]'); if (c) c.addEventListener('change', () => save({ contacted: c.checked }, '저장했어요.'));
   // 메모: 쓰다 1.5초 멈추거나 칸을 벗어나면 저장. 저장 전 글은 S.memoDraft 에 두어 화면을 다시 그려도 남는다
   const memo = $('[data-memo]'), ms = $('#saved');
@@ -346,20 +359,19 @@ function bindLeads(agency) {
   };
   memo.addEventListener('input', () => { S.memoDraft[l.id] = memo.value; ms.textContent = ''; clearTimeout(tm); tm = setTimeout(saveMemo, 1500); });
   memo.addEventListener('blur', saveMemo);
-  const call = $('[data-call]'); if (call) call.addEventListener('click', () => { location.href = 'tel:' + String(l.phone).replace(/\D/g, ''); });
   const cl = $('[data-close]'); if (cl) cl.addEventListener('click', () => setQ({ id: '' }));
 }
 function exportCsv(agency) {
-  if (!confirm(`이름과 연락처가 들어간 파일이에요. ${agency === '_class' ? '강의 안내에만 쓰고' : '해당 본사 담당자에게만 보내고'}, 다 쓰면 지워 주세요. 내보낼까요?`)) return;
+  if (!confirm(`이름과 연락처가 들어간 파일이에요. ${agency === '_class' ? '강의 안내에만 쓰고' : '해당 업체 담당자에게만 보내고'}, 다 쓰면 지워 주세요. 내보낼까요?`)) return;
   const ag = agency, q = qs(), fSite = q.get('site') || 'all';
   const list = S.data.leads.filter(l => (ag ? l.site === ag : !ours(l) && (fSite === 'all' || l.site === fSite)));
   const keys = [...new Set(list.flatMap(l => Object.keys(l.extra || {})))];
-  const head = ['번호', '접수', '브랜드', '이름', '연락처', '지역', ...keys, '유입', '키워드', '단계', '본사 연락', '메모'];
-  const rows = list.map(l => [l.id, new Date(l.ts).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }), siteName(l.site), l.name, telFmt(l.phone), l.region, ...keys.map(k => (l.extra || {})[k] || ''), SRC[l.src] || '', l.kw, stOf(ag)[l.status], l.contactedAt ? new Date(l.contactedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '', l.memo]);
+  const head = ['번호', '접수', '업체', '이름', '연락처', '지역', ...keys, '온 곳', '키워드', '단계', '연락한 때', '메모'];
+  const rows = list.map(l => [l.id, new Date(l.ts).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }), siteName(l.site), l.name, telFmt(l.phone), l.region, ...keys.map(k => (l.extra || {})[k] || ''), SRC[l.src] || '', l.kw, stFor(l)[l.status], l.contactedAt ? new Date(l.contactedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '', l.memo]);
   // 엑셀이 수식으로 읽지 않게 = + - @ 로 시작하는 칸은 앞에 ' 를 붙인다
   const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const blob = new Blob(['﻿' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' });
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${ag === '_class' ? '강의신청' : ag ? '광고문의' : '가맹문의'}_${fSite}_${today()}.csv` });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${ag === '_class' ? '강의신청' : ag ? '브랜드리움상담' : '문의'}_${fSite}_${today()}.csv` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
@@ -370,25 +382,25 @@ function vTraffic() {
   const src = {}; st.daily.forEach(x => Object.entries(x.src || {}).forEach(([k, v]) => { src[k] = (src[k] || 0) + v; }));
   const srcItems = Object.keys(SRC).filter(k => src[k]).sort((a, b) => src[b] - src[a]).map(k => { const nl = st.list.filter(l => l.src === k).length; return { label: SRC[k], v: src[k], note: `문의 ${nl}건, ${pct(nl, src[k])}` }; });
   const uv = perDay(st, r, 'uv'), ld = leadsPerDay(st, r);
-  return `<div class="top"><div><h1>유입</h1><p class="hint">사이트에 붙인 추적 코드가 센 방문이에요. 순방문은 같은 사람이 하루에 여러 번 와도 1명으로 셉니다.</p></div>
-    <div class="row">${siteSelect('site', site).replace('</select>', isOwner() ? `<option value="_agency" ${site === '_agency' ? 'selected' : ''}>회사 사이트(brandrium.kr)</option><option value="_class" ${site === '_class' ? 'selected' : ''}>강의 쪽</option></select>` : '</select>')}${periodBtns(p, ['7', '30', '90'])}</div></div>
+  return `<div class="top"><div><h1>방문자</h1><p class="hint">${only() ? esc(sites()[0].name) : site === 'all' ? '업체 사이트 전체' : esc(siteName(site))} · ${md(r.from)}~${md(r.to)}</p></div>
+    <div class="row">${siteSelect('site', site).replace('</select>', isOwner() ? `<option value="_agency" ${site === '_agency' ? 'selected' : ''}>브랜드리움 회사 사이트</option><option value="_class" ${site === '_class' ? 'selected' : ''}>강의 쪽</option></select>` : '</select>')}${periodBtns(p, ['7', '30', '90'])}</div></div>
   <div class="kpis">
-    ${kpi('순방문', fmt(st.uv), delta(st.uv, ps.uv))}${kpi('페이지 조회', fmt(st.view))}${kpi('문의', fmt(st.leads) + '건', delta(st.leads, ps.leads))}
-    ${kpi('문의 전환율', pct(st.leads, st.uv))}${kpi('전화 버튼', fmt(st.call) + '번')}${kpi('카톡 버튼', fmt(st.kakao) + '번')}${kpi('모바일 비율', pct(st.mobile, st.view))}
+    ${kpi('방문자', fmt(st.uv) + '명', delta(st.uv, ps.uv))}${kpi('페이지 조회', fmt(st.view))}${kpi('문의', fmt(st.leads) + '건', delta(st.leads, ps.leads))}
+    ${kpi('문의 남긴 비율', pct(st.leads, st.uv))}${kpi('전화 누름', fmt(st.call) + '번', delta(st.call, ps.call))}${kpi('카톡 누름', fmt(st.kakao) + '번', delta(st.kakao, ps.kakao))}${kpi('휴대폰 비율', pct(st.mobile, st.view))}
   </div>
-  ${terms(['순방문', '페이지 조회', '문의 전환율', '모바일 비율'])}
-  <section class="panel"><h2>하루 순방문</h2>${chart('line', r.days, uv, '순방문', '명')}</section>
-  <section class="panel"><h2>하루 문의</h2>${chart('bar', r.days, ld, '문의', '건')}${dayTable(r, [['순방문', uv], ['문의', ld]])}</section>
+  ${terms(['방문자', '페이지 조회', '문의 남긴 비율', '휴대폰 비율'])}
+  <section class="panel"><h2>하루 방문자</h2>${chart('line', r.days, uv, '방문자', '명')}</section>
+  <section class="panel"><h2>하루 문의</h2>${chart('bar', r.days, ld, '문의', '건')}${dayTable(r, [['방문자', uv], ['문의', ld]])}</section>
   <div class="grid2">
     <section class="panel"><h2>어디서 왔나</h2><p class="hint" style="margin:-6px 0 14px">페이지 조회 기준, 옆은 그 경로로 온 문의</p>${srcItems.length ? hbars(srcItems) : '<p class="muted">아직 기록이 없어요.</p>'}</section>
-    <section class="panel funnel"><h2>방문에서 계약까지</h2><p class="hint" style="margin:-6px 0 14px">어느 단계에서 많이 빠지는지 봅니다</p>${hbars([{ label: '순방문', v: st.uv }, { label: '폼 입력 시작', v: st.start, note: pct(st.start, st.uv) }, { label: '문의', v: st.leads, note: pct(st.leads, st.uv) }, { label: '상담 이상', v: st.talk, note: pct(st.talk, st.leads) + ' (문의 대비)' }, { label: '계약', v: st.contract }], st.uv)}</section>
+    ${st.start || st.leads ? `<section class="panel funnel"><h2>방문에서 문의까지</h2><p class="hint" style="margin:-6px 0 14px">어느 단계에서 많이 빠지는지 봅니다</p>${hbars([{ label: '방문자', v: st.uv }, { label: '신청서 쓰기 시작', v: st.start, note: pct(st.start, st.uv) }, { label: '문의', v: st.leads, note: pct(st.leads, st.uv) }, { label: '상담 이상', v: st.talk, note: '문의 중 ' + pct(st.talk, st.leads) }, { label: '계약', v: st.contract }], Math.max(st.uv, st.leads, st.start))}</section>` : ''}
   </div>`;
 }
 
-/* ---------- 노출 (광고 성과·검색 순위) ---------- */
+/* ---------- 검색·광고 (광고 성과·검색 순위) ---------- */
 function vExposure() {
-  const q = qs(), site = q.get('site') || allIds()[0] || 'all', p = q.get('p') || '30', r = range(p), ids = site === 'all' ? allIds() : [site];
-  const st = stats(ids, r), ps = stats(ids, prevOf(r));
+  const q = qs(), site = q.get('site') || S.site || 'all', p = q.get('p') || '30', r = range(p), ids = site === 'all' ? allIds() : [site];
+  const st = stats(ids, r), ps = stats(ids, prevOf(r)), any = st.ads.length || ps.ads.length;
   const kw = {};
   st.ads.forEach(a => { const o = kw[a.kw] || (kw[a.kw] = { kw: a.kw, imp: 0, clk: 0, cost: 0, rw: 0 }); o.imp += +a.imp || 0; o.clk += +a.clk || 0; o.cost += +a.cost || 0; o.rw += (+a.rank || 0) * (+a.imp || 0); });
   const rows = Object.values(kw).map(o => ({ ...o, leads: st.list.filter(l => l.src === 'ad' && l.kw === o.kw).length }));
@@ -398,29 +410,29 @@ function vExposure() {
   const latest = {};
   rk.forEach(x => { const k = x.site + '|' + x.kw + '|' + x.where; (latest[k] = latest[k] || []).push(x); });
   const th = (k, label) => `<th class="n"><button class="btn sm" type="button" data-sort="${k}" aria-pressed="${key === k}">${label}</button></th>`;
-  return `<div class="top"><div><h1>노출</h1><p class="hint">네이버 광고 보고서를 붙여 넣고, 검색 순위를 기록하면 문의와 이어서 봅니다.</p></div>
+  return `<div class="top"><div><h1>검색·광고</h1><p class="hint">네이버 광고 성과와 검색 순위예요.</p></div>
     <div class="row">${siteSelect('site', site)}${periodBtns(p, ['7', '30', '90'])}</div></div>
-  <div class="kpis">
+  ${any ? `<div class="kpis">
     ${kpi('광고 노출', fmt(st.imp), delta(st.imp, ps.imp))}${kpi('클릭', fmt(st.clk), delta(st.clk, ps.clk))}${kpi('클릭률', pct(st.clk, st.imp))}
     ${kpi('광고비', wonS(st.cost), delta(st.cost, ps.cost, true))}${kpi('평균 노출 순위', st.imp ? (st.rankW / st.imp).toFixed(1) + '위' : '-')}
     ${kpi('광고로 온 문의', fmt(st.adLeads) + '건')}${kpi('문의 1건당 광고비', st.adLeads ? wonS(st.cost / st.adLeads) : '-')}
   </div>
   ${terms(['광고 노출', '클릭률', '평균 노출 순위', '문의 1건당 광고비'])}
   <section class="panel"><h2>키워드별 성과</h2><div class="tw"><table><thead><tr><th><button class="btn sm" type="button" data-sort="kw" aria-pressed="${key === 'kw'}">키워드</button></th>${th('imp', '노출')}${th('clk', '클릭')}<th class="n">클릭률</th>${th('cost', '광고비')}<th class="n">평균 순위</th>${th('leads', '문의')}${th('cpl', '문의당 광고비')}</tr></thead><tbody>
-    ${rows.map(o => `<tr><td><b>${esc(o.kw)}</b>${o.cost >= 50000 && !o.leads ? '<span class="tag">문의 없음</span>' : ''}</td><td class="n">${fmt(o.imp)}</td><td class="n">${fmt(o.clk)}</td><td class="n">${pct(o.clk, o.imp)}</td><td class="n">${won(o.cost)}</td><td class="n">${o.imp ? (o.rw / o.imp).toFixed(1) : '-'}</td><td class="n">${o.leads}</td><td class="n">${o.leads ? won(o.cost / o.leads) : '-'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">이 기간 광고 기록이 없어요. 아래에서 네이버 광고 보고서를 붙여 넣으세요.</td></tr>'}
-  </tbody></table></div><p class="hint">문의 수는 사이트 추적 코드가 받은 키워드로 셉니다. 네이버 광고에서 '자동 추적 URL'을 켜 두어야 키워드가 잡혀요(설정 이름은 광고 관리 화면에서 확인 필요).</p></section>
+    ${rows.map(o => `<tr><td><b>${esc(o.kw)}</b>${o.cost >= 50000 && !o.leads ? '<span class="tag">문의 없음</span>' : ''}</td><td class="n">${fmt(o.imp)}</td><td class="n">${fmt(o.clk)}</td><td class="n">${pct(o.clk, o.imp)}</td><td class="n">${won(o.cost)}</td><td class="n">${o.imp ? (o.rw / o.imp).toFixed(1) : '-'}</td><td class="n">${o.leads}</td><td class="n">${o.leads ? won(o.cost / o.leads) : '-'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">이 기간에는 광고 기록이 없어요.</td></tr>'}
+  </tbody></table></div><p class="hint">문의 수는 광고를 눌러 들어온 사람이 남긴 문의만 셉니다.</p></section>` : '<section class="panel muted">이 기간에는 광고 기록이 없어요.</section>'}
   <div class="grid2">
     <section class="panel"><h2>검색 순위 기록</h2><div class="tw"><table><thead><tr><th>키워드</th><th>위치</th><th class="n">최근</th><th class="n">지난번</th><th>기록일</th></tr></thead><tbody>
       ${Object.values(latest).map(a => { const [c, b] = a; const ch = b && c.rank && b.rank ? b.rank - c.rank : 0; return `<tr><td>${esc(c.kw)}${site === 'all' ? ` <span class="muted">${esc(siteName(c.site))}</span>` : ''}</td><td>${WHERE[c.where] || ''}</td><td class="n"><b>${c.rank || '-'}위</b> ${ch ? `<small class="${ch > 0 ? 'up' : 'down'}">${ch > 0 ? '▲' + ch : '▼' + -ch}</small>` : ''}</td><td class="n">${b ? (b.rank || '-') + '위' : '-'}</td><td class="muted">${md(c.d)}</td></tr>`; }).join('') || '<tr><td colspan="5" class="muted">아직 기록이 없어요.</td></tr>'}
     </tbody></table></div>
-    ${isOwner() ? `<form id="rankf" class="form no-print" style="margin-top:14px"><label class="f">날짜<input type="date" name="d" value="${today()}" required></label><label class="f">업체${siteSelect('s', site, false)}</label><label class="f">키워드<input type="text" name="kw" maxlength="60" required></label><label class="f">위치<select name="where">${Object.entries(WHERE).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label><label class="f">순위<input type="number" name="rank" min="1" max="1000" required></label><div class="row" style="align-items:flex-end"><button class="btn pri">순위 기록</button></div></form><p class="err" id="rankerr" role="alert"></p>` : ''}</section>
-    ${isOwner() ? `<section class="panel no-print"><h2>광고 보고서 붙여 넣기</h2><p class="hint" style="margin:-6px 0 10px">네이버 광고 보고서를 엑셀로 열어 표를 통째로 복사해 붙여 넣으세요. 첫 줄에 '키워드, 노출수, 클릭수, 총비용' 같은 제목이 있어야 해요.</p>
+    ${isOwner() ? `<details class="more no-print" style="margin:14px 0 0" ${S.openD.rank ? 'open' : ''} data-keep="rank"><summary class="btn sm">순위 적기</summary><form id="rankf" class="form" style="margin-top:12px"><label class="f">날짜<input type="date" name="d" value="${today()}" required></label><label class="f">업체${siteSelect('s', site, false)}</label><label class="f">키워드<input type="text" name="kw" maxlength="60" required></label><label class="f">위치<select name="where">${Object.entries(WHERE).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label><label class="f">순위<input type="number" name="rank" min="1" max="1000" required></label><div class="row" style="align-items:flex-end"><button class="btn pri">순위 기록</button></div></form><p class="err" id="rankerr" role="alert"></p></details>` : ''}</section>
+    ${isOwner() ? `<section class="panel no-print"><h2>광고 보고서 가져오기</h2><details class="more" style="margin:0" ${S.openD.ads || S.adsPreview ? 'open' : ''} data-keep="ads"><summary class="btn sm">보고서 붙여 넣기</summary><p class="hint" style="margin:10px 0">네이버 광고 보고서를 엑셀로 열어 표를 통째로 복사해 붙여 넣으세요. 첫 줄에 '키워드, 노출수, 클릭수, 총비용' 같은 제목이 있어야 해요.</p>
       <form id="adsf"><div class="form"><label class="f">업체${siteSelect('s', site, false)}</label><label class="f">날짜 칸이 없을 때 쓸 날짜<input type="date" name="d" value="${addDays(today(), -1)}"></label></div>
       <label class="f" style="margin-top:10px">보고서 내용<textarea name="txt" placeholder="일별	키워드	노출수	클릭수	총비용(VAT포함,원)	평균노출순위"></textarea></label>
       <div class="row" style="margin-top:8px"><button class="btn" type="submit">미리 보기</button>${S.adsPreview ? `<button class="btn pri" type="button" id="adsgo">${S.adsPreview.length}줄 가져오기</button>` : ''}</div></form>
       <p class="err" id="adserr" role="alert"></p>
       ${S.adsPreview ? `<div class="tw"><table><thead><tr><th>날짜</th><th>키워드</th><th class="n">노출</th><th class="n">클릭</th><th class="n">비용</th><th class="n">순위</th></tr></thead><tbody>${S.adsPreview.slice(0, 6).map(a => `<tr><td>${esc(a.d)}</td><td>${esc(a.kw)}</td><td class="n">${fmt(a.imp)}</td><td class="n">${fmt(a.clk)}</td><td class="n">${won(a.cost)}</td><td class="n">${a.rank === '' ? '-' : esc(a.rank)}</td></tr>`).join('')}</tbody></table></div>${S.adsPreview.length > 6 ? `<p class="hint">그 밖에 ${S.adsPreview.length - 6}줄</p>` : ''}` : ''}
-    </section>` : ''}
+    </details></section>` : ''}
   </div>`;
 }
 // 붙여 넣은 표 읽기: 탭 또는 쉼표, 큰따옴표 칸 지원
@@ -450,6 +462,7 @@ function bindExposure() {
   const af = $('#adsf');
   af.addEventListener('submit', e => {
     e.preventDefault(); const d = new FormData(af);
+    if (!d.get('s')) { $('#adserr').textContent = '업체를 골라 주세요.'; return; }
     try { S.adsPreview = parseAds(d.get('txt'), d.get('s'), d.get('d')); if (!S.adsPreview.length) throw new Error('가져올 줄이 없어요. 날짜를 확인하세요.'); S.adsText = d.get('txt'); render(); }
     catch (err) { S.adsPreview = null; $('#adserr').textContent = err.message; }
   });
@@ -462,6 +475,7 @@ function bindExposure() {
   const rf = $('#rankf');
   rf.addEventListener('submit', async e => {
     e.preventDefault(); const d = new FormData(rf), rank = +d.get('rank');
+    if (!d.get('s')) { $('#rankerr').textContent = '업체를 골라 주세요.'; return; }
     if (!d.get('kw').trim() || !(rank >= 1)) { $('#rankerr').textContent = '키워드와 순위를 적어 주세요.'; return; }
     const r = { d: d.get('d'), s: d.get('s'), kw: d.get('kw').trim(), where: d.get('where'), rank };
     try { await API.addRank(r); S.data.ranks.push({ d: r.d, site: r.s, kw: r.kw, where: r.where, rank }); toast('순위를 기록했어요', `${r.kw} ${rank}위`); render(); refresh(); }
@@ -473,35 +487,49 @@ function bindExposure() {
 // monthlyFee는 이름만 옛것(시트 열 위치·서버와 맞춤), 뜻은 페이지 제작비
 const opened = id => (S.data ? S.data.leads : []).filter(l => l.site === id && l.status === 'open').length;
 // 표는 상태(정식 운영·시안·멈춤)로 묶고, 위 단추로 종류(가맹모집·업체 홈페이지)를 거른다
-const SITE_GROUPS = [['active', '정식 주소로 공개한 사이트, 최근 공개 순', 'launched'], ['pilot', '만드는 중이거나 대표님·원장님이 확인 중인 시안, 최근 시작 순', 'started'], ['paused', '', 'started']];
+const SITE_GROUPS = [['active', 'launched'], ['pilot', 'started'], ['paused', 'started']]; // [상태, 이 날짜가 최근인 순서]
 const shortUrl = u => String(u || '').replace(/^https?:\/\//, '').replace(/\/(index\.html)?$/, '');
 function vSites() {
-  const q = qs(), id = q.get('id'), fk = SITE_KIND[q.get('kind')] ? q.get('kind') : 'all';
-  const s = id === 'new' ? { id: '', status: 'pilot', kind: 'site', started: today(), checks: {} } : sites().find(x => x.id === id);
-  const list = sites().filter(x => fk === 'all' || x.kind === fk), kq = fk === 'all' ? '' : `kind=${fk}&`;
-  const tab = (k, t, n) => `<a href="#sites?kind=${k}" aria-current="${fk === k}">${t} <b>${n}</b></a>`;
+  const q = qs(), id = q.get('id'), s = sites().find(x => x.id === id);
+  if (id === 'new') return `<p class="back"><a href="#sites">← 업체 목록</a></p><div class="top"><div><h1>업체 추가</h1></div></div>${siteForm({ id: '', status: 'pilot', kind: 'site', started: today(), checks: {} }, true)}`;
+  if (s) return vSite(s);
+  const fk = SITE_KIND[q.get('kind')] ? q.get('kind') : 'all', list = sites().filter(x => fk === 'all' || (x.kind || 'franchise') === fk), r = range('30'), nr = narrow();
+  const tab = (k, t, n) => `<a href="#sites${k === 'all' ? '' : '?kind=' + k}" ${fk === k ? 'aria-current="true"' : ''}>${t} <b>${n}</b></a>`;
   const row = x => {
-    const fr = x.kind !== 'site', done = CHECKS.filter(([k]) => (x.checks || {})[k]).length, n = opened(x.id);
-    const age = x.status === 'pilot' && x.started ? `<span class="muted">${Math.round((Date.parse(today()) - Date.parse(x.started)) / D) + 1}일째</span>` : '-';
-    return `<tr class="click ${x.id === id ? 'sel' : ''}" data-href="#sites?${kq}id=${esc(x.id)}" tabindex="0"><td><b title="사이트 ID ${esc(x.id)}">${esc(x.name)}</b><br><span class="muted">${esc(x.industry || '')}</span></td><td>${x.kind ? `<span class="pill ${fr ? 'sent' : ''}">${SITE_KIND[x.kind]}</span>` : '-'}</td><td class="nw">${x.started ? md(x.started) : '-'}</td><td class="nw">${x.launched ? md(x.launched) : age}</td>
-      <td>${x.url ? `<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)} 사이트 새 창으로 열기">열기</a> <span class="muted">${esc(shortUrl(x.url))}</span>` : '<span class="muted">아직 없음</span>'}</td>
-      <td>${fr ? `${done === CHECKS.length ? '<span class="pill contract">점검 완료</span>' : `<span class="tag">점검표 ${done}/${CHECKS.length}</span>`} <span class="muted">정보공개서 ${x.disclosureChecked ? md(String(x.disclosureChecked)) : '없음'}${n ? ` · 새 가맹점 ${n}` : ''}</span>` : '<span class="muted">해당 없음</span>'}</td></tr>`;
+    const fr = x.kind !== 'site', done = CHECKS.filter(([k]) => (x.checks || {})[k]).length, n = opened(x.id), st = stats([x.id], r), href = `#sites?id=${encodeURIComponent(x.id)}`;
+    const age = x.status === 'pilot' && x.started ? `${Math.round((Date.parse(today()) - Date.parse(x.started)) / D) + 1}일째` : '-', day = x.launched && x.status !== 'pilot' ? md(x.launched) : age;
+    const tags = fr ? (done < CHECKS.length ? `<span class="tag">점검표 ${done}/${CHECKS.length}</span>` : '') + (n ? `<span class="pill open">새 가맹점 ${n}</span>` : '') : '';
+    const openBtn = x.url ? `<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.name)} 사이트 새 창으로 열기">사이트 열기</a>` : '<span class="muted">주소 없음</span>';
+    const key = esc([x.name, x.industry, x.id, x.hqName].join(' ').toLowerCase());
+    return nr ? `<li data-key="${key}" data-href="${esc(href)}" class="click"><span class="g"><a class="tl" href="${esc(href)}">${esc(x.name)}</a>${tags}<br><span class="muted">${esc([x.industry, day === '-' ? '' : x.status === 'pilot' ? day : day + ' 공개', `방문자 ${fmt(st.uv)}`, st.leads ? `문의 ${st.leads}` : ''].filter(Boolean).join(' · '))}</span></span>${x.url ? openBtn.replace('사이트 열기</a>', '열기</a>') : ''}</li>`
+      : `<tr class="click" data-key="${key}" data-href="${esc(href)}"><td><a class="tl" href="${esc(href)}">${esc(x.name)}</a>${tags}</td><td class="muted">${esc(x.industry || '-')}</td><td class="nw">${day}</td><td class="n">${fmt(st.uv)}</td><td class="n">${fmt(st.leads)}</td><td>${esc(x.hqName || '-')}</td><td class="nw">${openBtn}</td></tr>`;
   };
-  const groups = SITE_GROUPS.map(([st, hint, by]) => {
-    const g = list.filter(x => x.status === st).sort((a, b) => String(b[by] || '').localeCompare(String(a[by] || '')) || String(a.name).localeCompare(String(b.name)));
-    return g.length ? `<section class="panel"><h2>${SITE_ST[st]} <span class="muted">${g.length}곳</span></h2>${hint ? `<p class="hint" style="margin:-8px 0 10px">${hint}</p>` : ''}<div class="tw"><table><thead><tr><th>브랜드·업종</th><th>종류</th><th>시작</th><th>정식 공개</th><th>사이트</th><th>가맹 점검</th></tr></thead><tbody>
-      ${g.map(row).join('')}</tbody></table></div></section>` : '';
+  const groups = SITE_GROUPS.map(([st, by]) => {
+    const g = list.filter(x => x.status === st).sort((a, b) => String(b[by] || '').localeCompare(String(a[by] || '')) || byName(a, b));
+    return g.length ? `<section class="panel" data-group><h2>${SITE_ST[st]} <span class="muted">${g.length}곳</span></h2>${nr ? `<ul class="rlist sl">${g.map(row).join('')}</ul>` : `<div class="tw"><table class="fix"><colgroup><col><col style="width:16%"><col style="width:10%"><col style="width:11%"><col style="width:9%"><col style="width:13%"><col style="width:130px"></colgroup><thead><tr><th>업체</th><th>업종</th><th>${st === 'pilot' ? '진행' : '공개일'}</th><th class="n">30일 방문자</th><th class="n">문의</th><th>담당자</th><th>사이트</th></tr></thead><tbody>${g.map(row).join('')}</tbody></table></div>`}</section>` : '';
   }).join('');
-  return `<div class="top"><div><h1>업체</h1><p class="hint">브랜드리움이 만든 사이트를 상태별로 묶었어요. 줄을 누르면 아래에 그 업체 정보가 열려요.</p></div><a class="btn pri" href="#sites?id=new">업체 추가</a></div>
-  <nav class="seg" aria-label="종류로 거르기">${tab('all', '전체', sites().length)}${Object.entries(SITE_KIND).map(([k, t]) => tab(k, t, sites().filter(x => x.kind === k).length)).join('')}</nav>
-  ${groups || '<section class="panel muted">이 종류의 업체가 아직 없어요.</section>'}
-  ${s ? siteForm(s, id === 'new') : ''}`;
+  return `<div class="top"><div><h1>업체</h1></div><a class="btn pri" href="#sites?id=new">업체 추가</a></div>
+  <div class="row lf"><input type="search" id="siteq" value="${esc(S.siteQ || '')}" placeholder="업체 이름, 업종, 담당자" aria-label="업체 찾기"><nav class="seg" aria-label="종류로 거르기">${tab('all', '전체', sites().length)}${Object.entries(SITE_KIND).map(([k, t]) => tab(k, t, sites().filter(x => (x.kind || 'franchise') === k).length)).join('')}</nav></div>
+  ${groups || '<section class="panel muted">이 종류의 업체가 아직 없어요.</section>'}<p class="muted" id="sitenone" hidden>찾는 업체가 없어요. 이름을 짧게 적어 보세요.</p>`;
+}
+// 업체 한 곳: 이 업체로 할 수 있는 일을 한 화면에
+function vSite(s) {
+  const id = encodeURIComponent(s.id), x = stats([s.id], range('30')), px = stats([s.id], prevOf(range('30'))), nl = S.data.leads.filter(l => l.site === s.id).length, al = alerts().filter(a => a[4] === s.id);
+  const acc = (S.data.users || []).filter(u => u.role !== 'owner' && u.sites.includes(s.id)), tel = String(s.hqPhone || '').replace(/\D/g, '');
+  const menu = [[`#leads?site=${id}&status=all`, '문의', nl], ...(uses('posts', s.id) ? [[`#posts?site=${id}`, '소식', postsOf(s.id).length]] : []), ...(uses('stores', s.id) ? [[`#stores?site=${id}`, '매장·메뉴']] : []), ...(CONTENT[s.id] ? [[`#content?site=${id}`, '사이트 내용']] : []), [`#traffic?site=${id}`, '방문자'], [`#report?site=${id}`, '월간 리포트']];
+  return `<p class="back"><a href="#sites">← 업체 목록</a></p>
+  <div class="top"><div><h1>${esc(s.name)}</h1><p class="hint">${esc([SITE_ST[s.status], SITE_KIND[s.kind || 'franchise'], s.industry, s.launched && s.status !== 'pilot' ? md(s.launched) + ' 공개' : ''].filter(Boolean).join(' · '))}</p></div>${s.url ? `<div class="row"><a class="btn pri" href="${esc(s.url)}" target="_blank" rel="noopener">사이트 열기</a><button class="btn" type="button" data-copy="${esc(s.url)}">주소 복사</button></div>` : ''}</div>
+  <nav class="seg" aria-label="${esc(s.name)} 바로 가기">${menu.map(([h, t, n]) => `<a href="${esc(h)}">${t}${n ? ` <b>${n}</b>` : ''}</a>`).join('')}</nav>
+  ${al.length ? `<ul class="alerts">${al.filter(a => !a[2].startsWith('#sites') || a[2].includes('more=1')).map(a => alertItem(a, true)).join('')}</ul>` : ''}
+  <div class="kpis">${kpi('방문자', fmt(x.uv) + '명', delta(x.uv, px.uv) || '<small>최근 30일</small>')}${kpi('문의', fmt(x.leads) + '건', delta(x.leads, px.leads) || '<small>최근 30일</small>')}${kpi('전화 누름', fmt(x.call) + '번', delta(x.call, px.call) || '<small>최근 30일</small>')}${kpi('카톡 누름', fmt(x.kakao) + '번', delta(x.kakao, px.kakao) || '<small>최근 30일</small>')}</div>
+  <section class="panel"><h2>담당자와 계정</h2><dl class="info"><dt>담당자</dt><dd>${esc(s.hqName || '-')}</dd><dt>연락처</dt><dd>${tel.length >= 8 ? `<a href="tel:${tel}">${esc(telFmt(s.hqPhone))}</a> <button class="btn sm" type="button" data-copy="${esc(telFmt(s.hqPhone))}">복사</button>` : esc(s.hqPhone || '-')}</dd><dt>로그인 계정</dt><dd>${acc.map(u => `<a href="#users?id=${encodeURIComponent(u.id)}">${esc(u.id)}</a>${u.status === 'active' ? '' : ` (${USER_ST[u.status]})`}`).join(', ') || '아직 없음'}</dd></dl></section>
+  ${siteForm(s, false)}`;
 }
 function siteForm(s, isNew) {
   const v = k => esc(s[k] ?? '');
   const fr = (s.kind || 'franchise') !== 'site', ck = s.checks || {};
   /* 대표 12-23 "너무 어려운 정보입력창들이 너무 많아": 자주 쓰는 칸만 보이고 나머지는 '더 보기'에 접는다(현황판 법규 알림으로 들어오면 &more=1 로 펼침). 접힌 칸도 같이 저장돼 값이 지워지지 않는다 */
-  return `<form class="panel" id="sitef" novalidate><h2>${isNew ? '새 업체' : esc(s.name) + ' 정보'}</h2>
+  return `<form class="panel" id="sitef" novalidate><h2>${isNew ? '새 업체' : '업체 정보 고치기'}</h2>
   <div class="form">
     ${isNew ? `<label class="f">영문 이름 (주소에 쓰는 이름, 예: gaonmilmyeon)<input type="text" name="id" value="${v('id')}" pattern="[a-z0-9_-]{2,24}" required></label>` : `<input type="hidden" name="id" value="${v('id')}">`}
     <label class="f">업체 이름<input type="text" name="name" value="${v('name')}" maxlength="40" required></label>
@@ -529,12 +557,16 @@ function siteForm(s, isNew) {
       </div></fieldset>
   </details>
   <p class="err" id="siteerr" role="alert"></p>
-  <div class="ptb">${s.url ? `<a class="btn" href="${v('url')}" target="_blank" rel="noopener">사이트 열기</a>` : ''}${isNew ? '' : `<a class="btn" href="#traffic?site=${v('id')}">유입 보기</a><a class="btn" href="#report?site=${v('id')}">리포트</a>`}<button class="btn pri" type="submit" data-save>저장하기</button></div></form>`;
+  <div class="ptb"><button class="btn pri" type="submit" data-save>저장하기</button></div></form>`;
 }
 function bindSites() {
-  const f = $('#sitef'), sid = qs().get('id') || '';
-  if (sid !== S.siteShown) { S.siteShown = sid; if (f) setTimeout(() => f.scrollIntoView({ block: 'start' })); } // 표에서 업체를 누르면 아래 정보 칸이 보이게(메뉴를 옮길 때 맨 위로 올리는 것보다 뒤에)
+  const f = $('#sitef'), sq = $('#siteq');
+  if (sq) { // 찾기: 글자를 적는 대로 목록을 거른다
+    const find = () => { const k = (S.siteQ = sq.value).trim().toLowerCase(); let n = 0; $$('[data-key]').forEach(el => { el.hidden = !el.dataset.key.includes(k); n += !el.hidden; }); $$('[data-group]').forEach(g => { g.hidden = !$('[data-key]:not([hidden])', g); }); $('#sitenone').hidden = n > 0 || !k; };
+    sq.addEventListener('input', find); find();
+  }
   if (!f) return;
+  if (qs().get('more') && S.moreShown !== location.hash) { S.moreShown = location.hash; setTimeout(() => $('details.more', f).scrollIntoView({ block: 'start' })); } // '점검표 열기'로 들어오면 점검표가 보이게
   const kind = f.elements.kind;
   kind.addEventListener('change', () => { $('[data-legal]', f).hidden = kind.value === 'site'; });
   f.addEventListener('submit', async e => {
@@ -550,7 +582,7 @@ function bindSites() {
       await saving($('[data-save]', f), () => API.saveSite(site)); toast('저장했어요', site.name);
       const i = S.data.sites.findIndex(x => x.id === site.id);
       S.data.sites[i < 0 ? S.data.sites.length : i] = Object.assign({}, S.data.sites[i], site); // 전체를 다시 받는 4~7초를 기다리지 않게 화면부터 바꾼다
-      go('sites', Object.assign(SITE_KIND[qs().get('kind')] ? { kind: qs().get('kind') } : {}, { id: site.id })); render(); refresh();
+      go('sites', { id: site.id }); render(); refresh();
     }
     catch (er) { $('#siteerr').textContent = errMsg(er); }
   });
@@ -566,7 +598,7 @@ const isHttps = v => /^https:\/\//i.test(String(v || '').trim());
 const rowKey = () => Math.random().toString(36).slice(2, 10);
 const blankStore = () => ({ k: rowKey(), name: '', area: '', state: 'open', when: '', tag: '', place: '', kakao: '', photo: '', show: true });
 const blankMenu = () => ({ k: rowKey(), name: '', desc: '', price: '', tag: '', photo: '', show: true });
-const storeSite = () => { const ids = allIds(), q = qs().get('site'); return ids.includes(q) ? q : ids[0]; };
+const storeSite = () => { const ids = allIds(), q = qs().get('site'); return ids.includes(q) ? q : ids.length === 1 ? ids[0] : S.site; };
 // 두 목록은 줄 편집·사진 올리기·저장 부품을 같이 쓰고 이 표만 다르다. err: 서버 오류 이름 → [줄 안내, 포커스할 칸]
 const LISTS = {
   stores: { unit: '매장', count: '곳', max: 60, none: '아직 매장이 없어요.', blank: blankStore, fields: storeFields,
@@ -636,12 +668,13 @@ function listBody(kind, site) {
 }
 function vStores() {
   const site = storeSite();
-  if (!site) return '<div class="top"><div><h1>매장·메뉴</h1></div></div><section class="panel muted">먼저 업체 메뉴에서 업체를 등록하세요.</section>';
+  if (!site) return vPick('stores', '매장·메뉴', 'stores');
   const tab = qs().get('tab') === 'menus' ? 'menus' : 'stores';
   const others = allIds().filter(x => x !== site && ['stores', 'menus'].some(k => (S.drafts[k + ':' + x] || {}).dirty)).map(siteName);
   const tabs = [['stores', '매장'], ['menus', '대표 메뉴']].map(([k, t]) => { const d = draftOf(k, site); return `<a href="${esc(hrefQ({ tab: k === 'stores' ? '' : k }))}" ${k === tab ? 'aria-current="true"' : ''}>${t} <b>${d.list.length}</b>${d.dirty ? '<span class="tag">저장 안 함</span>' : ''}</a>`; }).join('');
-  return `<div class="top"><div><h1>매장·메뉴</h1><p class="hint">가맹 사이트에 나오는 지점 목록과 대표 메뉴예요. 줄의 '고치기'를 눌러 고친 뒤, 아래 '저장하기'를 눌러야 사이트에 반영돼요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
+  return `<div class="top"><div><h1>매장·메뉴</h1><p class="hint">고친 뒤 아래 '저장하기'를 눌러야 사이트에 반영돼요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
   ${others.length ? `<div class="alert warn" role="status"><span class="ic" aria-hidden="true">!</span><p>${esc(others.join(', '))} 매장·메뉴에 저장하지 않은 변경이 있어요. 위에서 다시 고르면 이어서 고칠 수 있어요.</p></div>` : ''}
+  ${uses('stores', site) ? '' : `<div class="alert warn"><span class="ic" aria-hidden="true">!</span><p>${esc(siteName(site))} 사이트에는 아직 이 칸이 없어요. 여기서 저장해도 사이트에 보이지 않아요.</p></div>`}
   <nav class="seg" aria-label="매장 또는 대표 메뉴">${tabs}</nav>
   ${tab === 'stores' ? `<section class="panel" id="stores"><h2 class="sr">매장</h2>
     <details class="more how"><summary class="btn sm">링크·사진 넣는 법</summary>
@@ -788,11 +821,12 @@ function postDraft(site, key) {
 }
 function vPosts() {
   const site = storeSite();
-  if (!site) return '<div class="top"><div><h1>소식</h1></div></div><section class="panel muted">먼저 업체 메뉴에서 업체를 등록하세요.</section>';
+  if (!site) return vPick('posts', '소식', 'posts');
   const key = qs().get('edit'), d = key && postDraft(site, key);
   if (d) return vPostEdit(d);
   const list = postsOf(site), sr = p => `<span class="sr"> (${esc(p.title)})</span>`;
-  return `<div class="top"><div><h1>소식</h1><p class="hint">업체 사이트의 '소식' 칸에 나오는 글이에요. 저장한 글은 하루 안에 사이트에 올라가요. 네이버 블로그를 연결한 사이트는 블로그 글도 함께 나와요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
+  return `<div class="top"><div><h1>소식</h1><p class="hint">저장한 글은 하루 안에 사이트 '소식' 칸에 올라가요.</p></div><div class="row">${siteSelect('site', site, false)}</div></div>
+  ${uses('posts', site) ? '' : `<div class="alert warn"><span class="ic" aria-hidden="true">!</span><p>${esc(siteName(site))} 사이트에는 아직 이 칸이 없어요. 여기서 저장해도 사이트에 보이지 않아요.</p></div>`}
   <section class="panel"><div class="row" style="margin-bottom:12px"><a class="btn pri" href="${esc(postHref(site, 'new'))}">새 글 쓰기</a><span class="muted" role="status">${list.length ? `글 ${list.length}개` : ''}</span></div>
   ${list.length ? `<ul class="plist">${list.map(p => `<li><span class="muted nw">${esc(p.date)}</span><span class="pt">${esc(p.title)}</span>${p.show ? '' : '<span class="pill">숨김</span>'}
     <span class="row"><a class="btn sm" href="${esc(postHref(site, p.id))}">고치기${sr(p)}</a><button class="btn sm" type="button" data-pact="show" data-id="${esc(p.id)}">${p.show ? '숨기기' : '공개하기'}${sr(p)}</button><button class="btn sm" type="button" data-pact="del" data-id="${esc(p.id)}">지우기${sr(p)}</button></span></li>`).join('')}</ul>` : `<p class="muted">아직 쓴 글이 없어요. '새 글 쓰기'를 눌러 첫 글을 써 보세요.</p>`}
@@ -1229,31 +1263,32 @@ function bindSheetEdit(site) {
 
 /* ---------- 월간 리포트 ---------- */
 function vReport() {
-  const q = qs(), site = q.get('site') || allIds()[0], t = today();
+  const q = qs(), site = q.get('site') || (allIds().length === 1 ? allIds()[0] : S.site), t = today();
+  if (!allIds().includes(site)) return vPick('report', '월간 리포트');
   const months = [...Array(6)].map((_, i) => addDays(t.slice(0, 8) + '01', -i * 28).slice(0, 7)).filter((m, i, a) => a.indexOf(m) === i);
   const m = q.get('m') || months[0], r = range(m), st = stats([site], r);
-  const s = sites().find(x => x.id === site) || {};
+  const s = sites().find(x => x.id === site) || {}, fr = s.kind !== 'site';
   const src = {}; st.daily.forEach(x => Object.entries(x.src || {}).forEach(([k, v]) => { src[k] = (src[k] || 0) + v; }));
   const kw = {}; st.ads.forEach(a => { const o = kw[a.kw] || (kw[a.kw] = { kw: a.kw, clk: 0, cost: 0 }); o.clk += +a.clk || 0; o.cost += +a.cost || 0; });
   const top = Object.values(kw).map(o => ({ ...o, leads: st.list.filter(l => l.src === 'ad' && l.kw === o.kw).length })).sort((a, b) => b.cost - a.cost).slice(0, 5);
   const hrs = st.list.filter(l => l.contactedAt).map(l => (l.contactedAt - l.ts) / 36e5).sort((a, b) => a - b);
   const med = hrs.length ? hrs[Math.floor(hrs.length / 2)] : null, in24 = hrs.filter(h => h <= 24).length;
   const noteKey = `yj_note_${site}_${m}`;
-  return `<div class="top no-print"><div><h1>월간 리포트</h1><p class="hint">본사에 보내는 한 장짜리 보고서예요. 개인정보는 넣지 않았어요. 인쇄 창에서 'PDF로 저장'을 고르면 파일이 됩니다.</p></div>
+  return `<div class="top no-print"><div><h1>월간 리포트</h1><p class="hint">한 달 기록을 한 장으로 모았어요. 개인정보는 들어 있지 않아요. 인쇄 창에서 'PDF로 저장'을 고르면 파일이 돼요.</p></div>
     <div class="row">${siteSelect('site', site, false)}<select name="m" aria-label="월">${months.map(x => `<option value="${x}" ${x === m ? 'selected' : ''}>${x.replace('-', '년 ')}월</option>`).join('')}</select><button class="btn pri" type="button" onclick="print()">인쇄 · PDF</button></div></div>
   <article class="report"><section class="panel">
-    <p class="hint">${esc(s.industry || '')} 가맹 모집 · ${r.from} ~ ${r.to}${r.to === t ? ' (오늘까지)' : ''}</p>
-    <h1>${esc(s.name || site)} ${+m.slice(5)}월 가맹 모집 리포트</h1>
-    <div class="big">${[['광고비', wonS(st.cost)], ['순방문', fmt(st.uv) + '명'], ['문의', st.leads + '건'], ['상담', st.talk + '건'], ['계약', st.contract + '건'], ['오픈', st.open + '건']].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
-    <p>문의 1건당 광고비 <b>${st.adLeads ? won(st.cost / st.adLeads) : '-'}</b>, 방문 중 문의 비율 <b>${pct(st.leads, st.uv)}</b>, 본사 첫 연락까지 걸린 시간(가운데 값) <b>${med == null ? '기록 없음' : med.toFixed(1) + '시간'}</b>, 24시간 안 연락 <b>${hrs.length ? in24 + '/' + hrs.length + '건' : '-'}</b>.</p>
+    <p class="hint">${esc(s.industry || '')} ${fr ? '가맹 모집' : '홈페이지'} · ${r.from} ~ ${r.to}${r.to === t ? ' (오늘까지)' : ''}</p>
+    <h1>${esc(s.name || site)} ${+m.slice(5)}월 ${fr ? '가맹 모집' : '홈페이지'} 리포트</h1>
+    <div class="big">${(fr ? [['광고비', wonS(st.cost)], ['방문자', fmt(st.uv) + '명'], ['문의', st.leads + '건'], ['상담', st.talk + '건'], ['계약', st.contract + '건'], ['오픈', st.open + '건']] : [['방문자', fmt(st.uv) + '명'], ['페이지 조회', fmt(st.view) + '번'], ['문의', st.leads + '건'], ['전화 누름', fmt(st.call) + '번'], ['카톡 누름', fmt(st.kakao) + '번'], ['휴대폰 비율', pct(st.mobile, st.view)]]).map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+    ${fr || st.list.length ? `<p>${st.cost ? `문의 1건당 광고비 <b>${st.adLeads ? won(st.cost / st.adLeads) : '-'}</b>, ` : ''}방문자 중 문의 비율 <b>${pct(st.leads, st.uv)}</b>, ${hrs.length ? `문의에 처음 연락하기까지 <b>${med.toFixed(1)}시간</b>(가운데 값), 24시간 안 연락 <b>${in24}/${hrs.length}건</b>.` : '연락한 기록은 아직 없어요.'}</p>` : ''}
   </section>
-  <section class="panel"><h2>하루 순방문</h2>${chart('line', r.days, perDay(st, r, 'uv'), '순방문', '명')}</section>
-  <div class="grid2">
+  <section class="panel"><h2>하루 방문자</h2>${chart('line', r.days, perDay(st, r, 'uv'), '방문자', '명')}</section>
+  <div class="${top.length ? 'grid2' : ''}">
     <section class="panel"><h2>어디서 왔나</h2>${hbars(Object.keys(SRC).filter(k => src[k]).sort((a, b) => src[b] - src[a]).map(k => ({ label: SRC[k], v: src[k], note: `문의 ${st.list.filter(l => l.src === k).length}건` })))}</section>
-    <section class="panel"><h2>광고비가 많이 든 키워드</h2><table><thead><tr><th>키워드</th><th class="n">클릭</th><th class="n">광고비</th><th class="n">문의</th></tr></thead><tbody>${top.map(o => `<tr><td>${esc(o.kw)}</td><td class="n">${fmt(o.clk)}</td><td class="n">${won(o.cost)}</td><td class="n">${o.leads}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">광고 기록 없음</td></tr>'}</tbody></table></section>
+    ${!top.length ? '' : `<section class="panel"><h2>광고비가 많이 든 키워드</h2><table><thead><tr><th>키워드</th><th class="n">클릭</th><th class="n">광고비</th><th class="n">문의</th></tr></thead><tbody>${top.map(o => `<tr><td>${esc(o.kw)}</td><td class="n">${fmt(o.clk)}</td><td class="n">${won(o.cost)}</td><td class="n">${o.leads}</td></tr>`).join('')}</tbody></table></section>`}
   </div>
-  <section class="panel"><h2>다음 달 계획과 본사 확인 요청</h2><div class="note-edit" contenteditable="true" data-note="${esc(noteKey)}" aria-label="다음 달 계획 적기">${esc(LS.get(noteKey) || '예: 문의 없는 키워드 2개 중지, 블로그 글 4편, 상담 후 미팅 전환을 위해 본사 설명회 날짜 공지')}</div>
-  <p class="hint">숫자는 추적 코드·네이버 광고 보고서·본사가 알려 준 상담 결과를 합친 것입니다. 계약 수는 이 달에 들어온 문의 기준이에요.</p></section></article>`;
+  <section class="panel"><h2>다음 달 계획과 확인 요청</h2><div class="note-edit" role="textbox" aria-multiline="true" contenteditable="true" data-note="${esc(noteKey)}" data-ph="${fr ? '여기를 눌러 적으세요. 예: 문의 없는 키워드 2개 중지, 블로그 글 4편' : '여기를 눌러 적으세요. 예: 소식 글 4편, 메뉴 사진 교체, 영업시간 확인'}" aria-label="다음 달 계획 적기">${esc(LS.get(noteKey) || '')}</div>
+  <p class="hint">${fr ? '숫자는 사이트 방문 기록, 네이버 광고 보고서, 본사가 알려 준 상담 결과를 합친 것입니다. 계약 수는 이 달에 들어온 문의 기준입니다.' : '숫자는 사이트 방문 기록으로 셌습니다. 같은 사람이 하루에 여러 번 와도 방문자 1명입니다.'}</p></section></article>`;
 }
 function bindReport() {
   $$('.top select').forEach(sel => sel.addEventListener('change', () => setQ({ [sel.name]: sel.value })));
@@ -1266,17 +1301,17 @@ const mailOn = () => Date.now() >= Date.parse('2026-12-28T00:00:00+09:00');
 const MAIL_RE = /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/;
 function vSettings() {
   const me = API.me() || {}, perm = 'Notification' in window ? Notification.permission : 'unsupported';
-  return `<div class="top"><div><h1>설정</h1></div></div>
-  ${API.isLive() ? `<section class="panel"><h2>내 계정</h2><p style="margin:0 0 14px">${esc(me.name)} · 아이디 <b>${esc(me.id)}</b> · ${me.role === 'owner' ? '최고 관리자(전체 업체)' : '업체 계정 · 볼 업체 ' + esc(me.sites.map(siteName).join(', ') || '없음')}</p>
-    ${me.role === 'owner' ? '<p class="hint" style="margin:-6px 0 14px">대표 비밀번호를 잊으면 어드민 주소 끝에 <b>#boot</b>를 붙여 열고, ADMIN_KEY로 다시 정해요.</p>' : ''}
-    ${me.role === 'client' && mailOn() ? `<form id="mailf" style="margin-bottom:20px"><h3 style="margin:0 0 4px;font-size:15px">알림 받을 메일</h3><p class="hint" style="margin:0 0 8px">새 문의가 들어오면 이 주소로 메일을 보내요. 비우면 메일을 보내지 않아요.</p><div class="row"><input type="email" name="email" autocomplete="email" maxlength="100" value="${esc(me.email || '')}" aria-label="알림 받을 메일"><button class="btn pri">저장</button></div><p class="err" id="mailerr" role="alert"></p></form>` : ''}
-    <form id="pwf"><h3 style="margin:0 0 8px;font-size:15px">비밀번호 바꾸기</h3>${pwFields('지금 비밀번호')}<div class="row"><button class="btn pri">비밀번호 바꾸기</button><button class="btn" type="button" id="slogout">로그아웃</button></div></form></section>`
-  : `<section class="panel"><h2>예시 화면</h2><p class="hint" style="margin:-6px 0 12px">가상 업체로 만든 예시예요. 실제 문의는 로그인해야 보여요.</p><button class="btn pri" type="button" id="todemo">로그인 화면으로</button></section>`}
-  <section class="panel"><h2>새 문의 알림</h2><p class="hint" style="margin:-6px 0 12px">이 화면을 열어 두면 ${API.isLive() ? '30초' : '8초'}마다 새 문의를 확인해 화면 오른쪽 아래에 알려요. 화면을 닫아도 메일 알림은 서버가 보냅니다.</p>
-    <div class="row"><button class="btn" type="button" id="perm" ${perm !== 'default' ? 'disabled' : ''}>${perm === 'granted' ? '브라우저 알림 켜짐' : perm === 'denied' ? '브라우저 알림이 막혀 있어요 (브라우저 설정에서 허용)' : perm === 'unsupported' ? '이 브라우저는 알림을 지원하지 않아요' : '브라우저 알림 켜기'}</button>
-    <label class="row"><input type="checkbox" id="sound" ${LS.get('yj_sound') === '1' ? 'checked' : ''}> 알림 소리</label><button class="btn" type="button" id="testnoti">알림 시험</button></div></section>
-  <section class="panel"><h2>개인정보</h2><p>문의 보관 기간: <b>${S.data ? S.data.retention : 365}일</b>. 지나면 서버가 매일 아침 이름·연락처·메모를 지웁니다(계약·오픈 건은 자문 후 정한 기간까지 보관).</p></section>
-  ${API.isLive() ? '' : `<section class="panel"><h2>예시 데이터</h2><p class="hint" style="margin:-6px 0 12px">가상 업체 7곳(솥담·잔뜩커피·고요서재·단정헤어·윤슬디테일링·등잔·바삭연구소)의 기록입니다. 시안 페이지에서 남긴 문의도 여기에 들어와요.</p><button class="btn" type="button" id="reseed">예시 데이터 처음부터 다시 만들기</button></section>`}`;
+  const live = API.isLive(), own = me.role === 'owner';
+  return `<div class="top"><div><h1>내 설정</h1>${live ? `<p class="hint">${esc(me.name)} · 아이디 ${esc(me.id)} · ${own ? '최고 관리자' : esc(me.sites.map(siteName).join(', ') || '볼 업체 없음')}</p>` : ''}</div>${live ? '<button class="btn" type="button" id="slogout">로그아웃</button>' : ''}</div>
+  ${live ? '' : `<section class="panel"><h2>예시 화면</h2><p class="hint" style="margin:-6px 0 12px">가상 업체로 만든 예시예요. 실제 문의는 로그인해야 보여요.</p><button class="btn pri" type="button" id="todemo">로그인 화면으로</button></section>`}
+  <section class="panel"><h2>새 문의 알림</h2>
+    ${live && !own && mailOn() ? `<form id="mailf" style="margin:0 0 18px"><label class="f" for="mailto">알림 받을 메일</label><div class="row" style="margin-top:4px"><input type="email" id="mailto" name="email" autocomplete="email" maxlength="100" value="${esc(me.email || '')}"><button class="btn pri">저장하기</button></div><p class="hint">새 문의가 오면 이 주소로 메일을 보내요. 비우면 보내지 않아요.</p><p class="err" id="mailerr" role="alert"></p></form>` : ''}
+    <div class="row"><button class="btn" type="button" id="perm" ${perm !== 'default' ? 'disabled' : ''}>${perm === 'granted' ? '화면 알림 켜짐' : perm === 'denied' ? '화면 알림이 막혀 있어요 (브라우저 설정에서 허용)' : perm === 'unsupported' ? '이 브라우저는 화면 알림을 쓸 수 없어요' : '화면 알림 켜기'}</button>
+    <label class="row"><input type="checkbox" id="sound" ${LS.get('yj_sound') === '1' ? 'checked' : ''}> 알림 소리</label><button class="btn" type="button" id="testnoti">알림 시험</button></div><p class="hint">화면 알림은 이 화면을 열어 둔 동안만 떠요. ${own || !live ? '메일 알림은 화면을 닫아도 와요.' : ''}</p></section>
+  ${live ? `<section class="panel"><h2>비밀번호</h2><details class="more" style="margin:0" ${S.openD.pw ? 'open' : ''} data-keep="pw"><summary class="btn sm">비밀번호 바꾸기</summary><form id="pwf" style="margin-top:14px;max-width:420px">${pwFields('지금 비밀번호')}<button class="btn pri">저장하기</button></form>
+    ${own ? '<p class="hint" style="margin-top:14px">대표 비밀번호를 잊으면 어드민 주소 끝에 <b>#boot</b>를 붙여 열고, ADMIN_KEY로 다시 정해요.</p>' : ''}</details></section>` : ''}
+  <section class="panel"><h2>개인정보 보관</h2><p style="margin:0">문의는 <b>${S.data ? S.data.retention : 365}일</b> 동안 보관하고, 지나면 이름·연락처·메모를 자동으로 지워요. 계약한 문의는 더 오래 남아요.</p></section>
+  ${live ? '' : `<section class="panel"><h2>예시 데이터</h2><p class="hint" style="margin:-6px 0 12px">가상 업체 7곳의 기록이에요. 시안 페이지에서 남긴 문의도 여기에 들어와요.</p><button class="btn" type="button" id="reseed">예시 데이터 다시 만들기</button></section>`}`;
 }
 function bindSettings() {
   const pf = $('#pwf'); if (pf) bindPw(pf, () => toast('비밀번호를 바꿨어요', '다음 로그인부터 새 비밀번호를 쓰세요.'));
@@ -1318,13 +1353,13 @@ function vGate(msg) {
     <label class="f">이름<input type="text" name="name" autocomplete="name" required maxlength="30"></label>
     <label class="f">연락처<input type="tel" name="phone" autocomplete="tel" required placeholder="010-0000-0000"></label>
     ${mailOn() ? '<label class="f">알림 받을 메일<input type="email" name="email" autocomplete="email" required maxlength="100" placeholder="새 문의 알림을 받을 주소"></label>' : ''}
-    <label class="f">브랜드<input type="text" name="brand" autocomplete="organization" required maxlength="40"></label>
+    <label class="f">업체 이름<input type="text" name="brand" autocomplete="organization" required maxlength="40"></label>
     <input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>`
     : m === 'boot' ? `<h1>최고 관리자 설정</h1><p class="hint">처음 한 번 대표 계정을 만들 때, 또는 대표 비밀번호를 잊었을 때 다시 정하는 곳이에요. ADMIN_KEY는 구글 앱스 스크립트의 프로젝트 설정 → 스크립트 속성에 있어요.</p>
     <div class="form1"><label class="f">ADMIN_KEY<input type="password" name="key" autocomplete="off" required></label>${uidField(true)}${newPwFields('새 비밀번호')}
     <label class="f">이름<input type="text" name="name" maxlength="30" placeholder="대표"></label></div>`
-    : `<h1>어드민 로그인</h1><p class="hint">로그인은 이 창을 닫으면 풀려요.</p>
-    <div class="form1">${uidField(false)}<label class="f">비밀번호<input type="password" name="pw" autocomplete="current-password" required maxlength="64"></label></div>`;
+    : `<h1>로그인</h1>
+    <div class="form1">${uidField(false)}<label class="f">비밀번호<input type="password" name="pw" autocomplete="current-password" required maxlength="64"></label><label class="row"><input type="checkbox" name="keep"> 이 기기에서 로그인 유지</label><p class="hint" style="margin:-6px 0 0">내 휴대폰이나 컴퓨터에서만 켜세요. 6시간 동안 쓰지 않으면 풀려요.</p></div>`;
   const btn = { login: '로그인', signup: '가입 신청 보내기', boot: '저장하기' }[m];
   return `<div class="gate"><form class="panel" id="gatef" data-mode="${m}">${m === 'boot' ? '' : `<div class="row" role="group" aria-label="로그인 또는 가입 신청" style="margin-bottom:16px">${tab('login')}${tab('signup')}</div>`}${body}
     <p class="err" role="alert">${esc(msg || '')}</p>${S.gateOk ? `<p class="ok" role="status">${esc(S.gateOk)}</p>` : ''}
@@ -1348,7 +1383,7 @@ function bindGate() {
     if (m === 'signup' && mailOn() && !MAIL_RE.test(String(d.email || '').trim())) { err.textContent = ERR.email; return; }
     btn.disabled = true; err.textContent = '';
     try {
-      if (m === 'login') { btn.textContent = '로그인하는 중…'; await API.login(d.uid, d.pw); S.err = ''; S.gateOk = ''; await refresh(true); return; }
+      if (m === 'login') { btn.textContent = '로그인하는 중…'; await API.login(d.uid, d.pw, !!d.keep); S.err = ''; S.gateOk = ''; await refresh(true); return; }
       if (m === 'signup') await API.signup({ uid: d.uid, pw: d.pw, name: d.name, phone: d.phone, brand: d.brand, email: String(d.email || '').trim(), hp: d.hp });
       else await API.bootstrap({ key: d.key, uid: d.uid, pw: d.pw, name: d.name });
       S.gate = 'login'; unboot(); S.gateOk = m === 'signup' ? '가입 신청을 보냈어요. 승인되면 로그인할 수 있어요.' : '저장했어요. 방금 정한 아이디로 로그인하세요.'; render();
@@ -1370,26 +1405,26 @@ const USER_ST = { pending: '승인 대기', active: '사용 중', blocked: '정�
 function vUsers() {
   const U = S.data.users || [], id = qs().get('id'), u = U.find(x => x.id === id), order = { pending: 0, active: 1, blocked: 2 };
   const list = U.slice().sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || b.created - a.created);
-  return `<div class="top"><div><h1>계정</h1><p class="hint">업체 대표님이 어드민 첫 화면에서 가입 신청을 하면 '승인 대기'로 들어와요. 승인하면서 볼 업체를 골라 주세요. 고른 업체의 새 문의는 그 계정의 알림 메일로도 가요.</p></div></div>
-  <section class="panel"><div class="tw"><table><thead><tr><th>상태</th><th>아이디</th><th>이름</th><th>브랜드</th><th>연락처</th><th>볼 업체</th><th>가입일</th><th>최근 로그인</th></tr></thead><tbody>
+  if (u) return `<p class="back"><a href="#users">← 계정 목록</a></p>${userForm(u)}`;
+  return `<div class="top"><div><h1>업체 계정</h1><p class="hint">업체 대표님이 로그인 화면에서 가입 신청을 하면 여기에 '승인 대기'로 들어와요. 눌러서 볼 업체를 고르고 승인하세요.</p></div></div>
+  <section class="panel"><div class="tw"><table><thead><tr><th>상태</th><th>아이디</th><th>이름</th><th>업체 이름</th><th>연락처</th><th>볼 업체</th><th>가입일</th><th>최근 로그인</th></tr></thead><tbody>
   ${list.map(x => `<tr class="click ${x.id === id ? 'sel' : ''}" data-href="#users?id=${esc(x.id)}" tabindex="0"><td><span class="pill ${x.status === 'pending' ? 'new' : ''}">${USER_ST[x.status] || esc(x.status)}</span></td><td><b>${esc(x.id)}</b>${x.role === 'owner' ? ' <span class="pill">최고 관리자</span>' : ''}</td><td>${esc(x.name)}</td><td>${esc(x.brand || '-')}</td><td>${esc(telFmt(x.phone) || '-')}</td><td>${x.role === 'owner' ? '전체' : esc(x.sites.map(siteName).join(', ') || '-')}</td><td class="muted">${x.created ? md(kday(x.created)) : '-'}</td><td class="muted">${x.lastLogin ? when(x.lastLogin) : '-'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">아직 계정이 없어요.</td></tr>'}
-  </tbody></table></div></section>
-  ${u ? userForm(u) : ''}`;
+  </tbody></table></div></section>`;
 }
 function userForm(u) {
   const mine = u.id === (API.me() || {}).id, pend = u.status === 'pending';
-  return `<form class="panel" id="userf"><h2>${esc(u.name)} <span class="muted">${esc(u.id)}</span></h2>
-  <p class="hint" style="margin:-6px 0 12px">연락처 ${esc(telFmt(u.phone) || '-')} · 브랜드 ${esc(u.brand || '-')} · 가입 ${u.created ? esc(fullTime(u.created)) : '-'}${u.temp ? ' · 임시 비밀번호 상태' : ''}</p>
+  return `<form class="panel" id="userf"><h1>${esc(u.name)} <span class="muted">${esc(u.id)}</span></h1>
+  <p class="hint" style="margin:4px 0 16px">연락처 ${esc(telFmt(u.phone) || '-')} · 업체 이름 ${esc(u.brand || '-')} · 가입 ${u.created ? esc(fullTime(u.created)) : '-'}${u.temp ? ' · 임시 비밀번호 상태' : ''}</p>
   <div class="form">
     <label class="f">상태<select name="status" ${mine ? 'disabled' : ''}>${Object.entries(USER_ST).map(([k, v]) => `<option value="${k}" ${u.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
     <label class="f">권한<select name="role" ${mine ? 'disabled' : ''}><option value="client" ${u.role === 'client' ? 'selected' : ''}>업체 계정 (고른 업체만)</option><option value="owner" ${u.role === 'owner' ? 'selected' : ''}>최고 관리자 (전체)</option></select></label>
     <label class="f">메모<input type="text" name="memo" maxlength="500" value="${esc(u.memo)}"></label>
     ${u.role !== 'owner' && (mailOn() || u.email) ? `<label class="f">알림 메일<input type="email" name="email" maxlength="100" value="${esc(u.email || '')}"></label>` : ''}
   </div>
-  ${u.role === 'owner' ? '' : `<fieldset class="sites"><legend>볼 업체</legend>${sites().map(s => `<label class="row"><input type="checkbox" name="sites" value="${esc(s.id)}" ${u.sites.includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('') || '<p class="muted">먼저 업체 메뉴에서 업체를 등록하세요.</p>'}</fieldset>`}
+  ${u.role === 'owner' ? '' : `<fieldset class="sites"><legend>볼 업체</legend>${sites().slice().sort(byName).map(s => `<label class="row"><input type="checkbox" name="sites" value="${esc(s.id)}" ${u.sites.includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('') || '<p class="muted">먼저 업체 메뉴에서 업체를 등록하세요.</p>'}</fieldset>`}
   <p class="err" id="usererr" role="alert"></p>
   ${S.tempPw && S.tempPw.id === u.id ? `<p class="ok" role="status">임시 비밀번호: <b>${esc(S.tempPw.t)}</b><br>이 메뉴를 떠나면 다시 볼 수 없어요. 업체 대표님께 전해 주세요. 로그인하면 새 비밀번호를 정하게 돼요.</p>` : ''}
-  <div class="row">${pend ? '<button class="btn pri" name="approve" value="1">승인하기</button><button class="btn">저장만</button>' : '<button class="btn pri">저장</button>'}${mine ? '' : '<button class="btn" type="button" id="resetpw">임시 비밀번호 만들기</button>'}</div></form>`;
+  <div class="row">${pend ? '<button class="btn pri" name="approve" value="1">승인하기</button><button class="btn">저장만</button>' : '<button class="btn pri">저장하기</button>'}${mine ? '' : '<button class="btn" type="button" id="resetpw">임시 비밀번호 만들기</button>'}</div></form>`;
 }
 function bindUsers() {
   const f = $('#userf'); if (!f) return;
@@ -1419,16 +1454,12 @@ function bindUsers() {
 /* ---------- 강의 (신청자 · 과제와 작품 · 강의 정보) ---------- */
 const works = () => (S.data && S.data.works) || [];
 const WORK_ST = { new: '확인 전', ok: '확인함', hide: '숨김' };
-function classTabs(cur) {
-  const n = S.data.leads.filter(l => l.site === '_class').length;
-  return `<nav class="seg no-print" aria-label="강의 메뉴">${[['', `신청자 <b>${n}</b>`], ['works', `과제와 작품 <b>${works().length}</b>`], ['info', '강의 정보']].map(([k, t]) => `<a href="#class${k ? '?tab=' + k : ''}" ${k === cur ? 'aria-current="true"' : ''}>${t}</a>`).join('')}</nav>`;
-}
 function vClass() { const t = qs().get('tab'); return t === 'works' ? vWorks() : t === 'info' ? vClassInfo() : vLeads('_class'); }
 function bindClass() { const t = qs().get('tab'); return t === 'works' ? bindWorks() : t === 'info' ? bindClassInfo() : bindLeads('_class'); }
 function vWorks() {
   const cur = qs().get('st') || 'all', list = works().filter(w => cur === 'all' || w.status === cur);
   const tabs = [['all', '전체'], ['new', '확인 전'], ['ok', '확인함'], ['hide', '숨김']].map(([k, t]) => `<a href="#class?tab=works&amp;st=${k}" ${k === cur ? 'aria-current="true"' : ''}>${t} <b>${k === 'all' ? works().length : works().filter(w => w.status === k).length}</b></a>`).join('');
-  return `<div class="top"><div><h1>강의</h1><p class="hint">수강생이 올린 과제와 작품이에요. 공개에 동의한 것만, '확인함'으로 바꾸면 게시판에 보여요.</p></div></div>${classTabs('works')}
+  return `<div class="top"><div><h1>과제와 작품</h1><p class="hint">수강생이 올린 과제와 작품이에요. 공개에 동의한 것만, '확인함'으로 바꾸면 게시판에 보여요.</p></div></div>
   <nav class="seg" aria-label="확인 상태">${tabs}</nav><p class="err" id="workerr" role="alert"></p>
   ${list.map(w => `<article class="panel work" data-w="${esc(w.id)}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(w.title)}</h2><span class="pill ${w.status === 'new' ? 'new' : w.status === 'ok' ? 'open' : ''}">${WORK_ST[w.status] || ''}</span></div>
     <p class="hint">${esc([w.kind, w.nick, w.biz].filter(Boolean).join(' · '))} · ${esc(fullTime(w.ts))} · ${w.open ? '공개 동의함' : '<b>강사만 보기</b>'}</p>
@@ -1460,7 +1491,7 @@ const classInfo = () => Object.assign({ state: 'ready', rounds: [], price: '', p
 function vClassInfo() {
   const d = S.classDraft = S.classDraft || JSON.parse(JSON.stringify(classInfo()));
   const f = (k, t, ph, hint = '') => `<label class="f">${t}<input type="text" name="${k}" value="${esc(d[k])}" placeholder="${esc(ph)}" maxlength="120">${hint ? `<small class="muted">${hint}</small>` : ''}</label>`;
-  return `<div class="top"><div><h1>강의</h1><p class="hint">저장하면 강의 소개와 신청 쪽에 5분 안에 보여요. 비워 둔 칸은 사이트에 '정해지면 안내'로 나와요.</p></div></div>${classTabs('info')}
+  return `<div class="top"><div><h1>강의 정보</h1><p class="hint">저장하면 강의 소개와 신청 쪽에 5분 안에 보여요. 비워 둔 칸은 사이트에 '정해지면 안내'로 나와요.</p></div></div>
   <form class="panel" id="classform" novalidate>
     <label class="f">모집 상태<select name="state">${[['ready', '준비 중 (개강 안내 신청만)'], ['open', '모집 중'], ['closed', '마감 (다음 기수 안내 신청만)']].map(([k, t]) => `<option value="${k}" ${k === d.state ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
     <h2 style="margin:20px 0 8px">회차</h2>
@@ -1503,12 +1534,16 @@ const PV = '../preview/';
 function vPreviews() {
   const all = S.data.previews || [], q = (qs().get('q') || '').trim().toLowerCase(), nm = S.pvName = S.pvName || {};
   const list = all.filter(p => !q || p.id.includes(q.replace(/^.*\/preview\/|\/.*$/g, '')) || (nm[p.id] || '').toLowerCase().includes(q));
-  return `<div class="top"><div><h1>시안 열람</h1><p class="hint">업체가 시안 링크를 열면 여기 나와요. 방금 연 곳부터 연락해 보세요. 우리 기기(어드민에 로그인한 기기)는 세지 않아요.</p></div></div>
+  return `<div class="top"><div><h1>시안 열람</h1><p class="hint">업체가 시안 링크를 열면 여기 나와요. 어드민에 로그인한 기기로 연 것은 세지 않아요.</p></div></div>
   <form class="row no-print" id="pvf" role="search" style="margin-bottom:14px"><input type="text" name="q" value="${esc(qs().get('q') || '')}" placeholder="업체 이름 또는 시안 주소" aria-label="시안 찾기" style="flex:1 1 240px"><button class="btn" type="submit">찾기</button></form>
   <section class="panel">${list.length ? `<ul class="plist">${list.slice(0, 100).map(p => `<li><span class="pt"><b data-pv="${esc(p.id)}">${esc(nm[p.id] || p.id)}</b><br><span class="muted">마지막 ${esc(when(p.last))} · 처음 ${esc(fullTime(p.first))}</span></span><span class="pill ${Date.now() - p.last < D ? 'new' : ''}">${fmt(p.n)}번 열어 봄</span><span class="row"><a class="btn sm" href="${PV}${esc(p.id)}/" target="_blank" rel="noopener">시안 열기</a></span></li>`).join('')}</ul>` : `<p class="muted" style="margin:0">${q ? '아직 열어 보지 않은 시안이에요.' : '아직 열어 본 기록이 없어요. 시안 링크를 보낸 뒤 업체가 열면 여기 나와요.'}</p>`}</section>`;
 }
 function bindPreviews() {
   $('#pvf').addEventListener('submit', e => { e.preventDefault(); setQ({ q: new FormData(e.target).get('q') }); });
+  namePreviews();
+}
+function namePreviews() {
+  S.pvName = S.pvName || {};
   // 업체 이름은 시안 제목에서 읽는다(이름 목록을 공개 파일로 두지 않으려고). 글만 받아 오므로 열람으로 세지 않는다
   $$('[data-pv]').forEach(async el => {
     const id = el.dataset.pv; if (S.pvName[id]) return;
@@ -1529,9 +1564,9 @@ function beep() {
   try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.12, a.currentTime); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.35); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.35); } catch (_) { /* 소리 못 내도 알림은 뜬다 */ }
 }
 function notify(l) {
-  const title = l.site === '_class' ? '새 강의 신청' : `새 ${l.site === '_agency' ? '광고 수주' : '가맹'} 문의 · ${siteName(l.site)}`;
+  const title = l.site === '_class' ? '새 강의 신청' : l.site === '_agency' ? '새 브랜드리움 상담 신청' : `새 문의 · ${siteName(l.site)}`;
   const body = `${l.name} · ${SRC[l.src] || ''}${l.kw ? ` '${l.kw}'` : ''}`;
-  toast(title, body, l.site === '_class' ? `#class?id=${l.id}` : l.site === '_agency' ? `#agency?id=${l.id}` : `#leads?id=${l.id}`);
+  toast(title, body, leadHref(l));
   beep();
   if ('Notification' in window && Notification.permission === 'granted' && document.hidden) { try { new Notification(title, { body, tag: l.id }); } catch (_) { /* 모바일 일부는 막힘 */ } }
 }
@@ -1550,15 +1585,30 @@ function checkNew(first) {
 /* ---------- 틀·이동 ---------- */
 const ERR = { c_state: '모집 상태를 골라 주세요.', c_rounds: '회차마다 이름과 일정을 적어 주세요.', login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.', email: '메일 주소를 확인해 주세요.', notices: '공지는 3개까지 띄울 수 있어요.', posters: '포스터는 6장까지 띄울 수 있어요.', c_long: '내용이 너무 길어요. 조금 줄여 주세요.' };
 const errMsg = e => ERR[e && e.message] || '처리하지 못했어요 (' + esc(e && e.message) + ')';
-const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], posts: ['소식', vPosts], content: ['사이트 내용', vContent], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads('_agency')], previews: ['시안 열람', vPreviews], class: ['강의', vClass], users: ['계정', vUsers], settings: ['설정', vSettings] };
-const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'content', 'report', 'settings']; // 업체 계정이 보는 메뉴
-const canSee = k => (k !== 'users' || API.isLive()) && (k !== 'content' || !!contentSite()) && (isOwner() || CLIENT_ROUTES.includes(k));
-// 왼쪽 메뉴 묶음(모든 ROUTES가 한 번씩 들어 있어야 한다). 이름 없는 묶음은 줄만 띄운다
-const GROUPS = [['매일', ['home', 'leads', 'agency', 'previews', 'class']], ['사이트 관리', ['content', 'stores', 'posts', 'sites']], ['성과', ['traffic', 'exposure', 'report']], ['', ['users', 'settings']]];
-console.assert(GROUPS.flatMap(g => g[1]).sort().join() === Object.keys(ROUTES).sort().join(), 'GROUPS');
-// 휴대폰 아래 탭 막대: 자주 쓰는 3개 + 전체 메뉴
-const ic = d => `<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const TABS = [['home', '현황', 'M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z'], ['leads', '문의함', 'M3 11h4l1 2h4l1-2h4M4.5 4.5h11L17 11v5H3v-5z'], ['posts', '소식', 'M5 3h10v14H5zM8 7h4M8 10h4M8 13h2']];
+const ROUTES = { home: ['현황', vHome], leads: ['업체 문의', () => vLeads(false)], agency: ['브랜드리움 상담', () => vLeads('_agency')], sites: ['업체', vSites], content: ['사이트 내용', vContent], posts: ['소식', vPosts], stores: ['매장·메뉴', vStores], traffic: ['방문자', vTraffic], exposure: ['검색·광고', vExposure], report: ['월간 리포트', vReport], previews: ['시안 열람', vPreviews], class: ['강의', vClass], settings: ['내 설정', vSettings], users: ['업체 계정', vUsers] };
+const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'content', 'report', 'settings']; // 업체 계정이 보는 화면
+// 업체 계정에는 쓸 수 있는 것만: 사이트에 없는 칸과 기록이 하나도 없는 검색·광고는 숨긴다
+const canSee = k => (k !== 'users' || API.isLive()) && (k !== 'content' || !!contentSite()) && (isOwner() || (CLIENT_ROUTES.includes(k) && (!USES[k] || allIds().some(id => uses(k, id))) && (k !== 'exposure' || S.data.ads.length + S.data.ranks.length > 0)));
+// 메뉴: [이름, 안에 든 화면(둘 이상이면 화면 위에 탭으로 나온다), 그림]. 모든 ROUTES가 한 번씩 들어 있어야 한다
+const MENU = [
+  ['현황', ['home'], 'M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z'],
+  ['문의함', ['leads', 'agency'], 'M3 11h4l1 2h4l1-2h4M4.5 4.5h11L17 11v5H3v-5z'],
+  ['업체', ['sites'], 'M4 9v8h12V9M3 9l1.5-5h11L17 9zM8 17v-4h4v4'],
+  ['성과', ['traffic', 'exposure', 'report'], 'M4 16V10M8 16V5M12 16V8M16 16v-4'],
+  ['사이트 관리', ['posts', 'stores', 'content'], 'M4 13.5V16h2.5L15.5 7 13 4.5zM11.5 6l2.500 2.5'],
+  ['시안 열람', ['previews'], 'M2.500 10S5 5 10 5s7.500 5 7.500 5-2.500 5-7.500 5-7.500-5-7.500-5zM10 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+  ['강의', ['class'], 'M2.500 8 10 4.500 17.500 8 10 11.500zM5.500 9.500V14c2.500 2 6.500 2 9 0V9.500'],
+  ['설정', ['settings', 'users'], 'M4 6h7M15 6h1M4 14h1M9 14h7M13 4v4M7 12v4']
+];
+console.assert(MENU.flatMap(g => g[1]).sort().join() === Object.keys(ROUTES).sort().join(), 'MENU');
+const ic = d => `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+// 화면 위 탭. 보고 있던 업체는 옆 탭으로 가도 그대로 이어진다
+function topTabs(route, badge) {
+  const ks = MENU.find(g => g[1].includes(route))[1].filter(canSee), t = qs().get('tab') || '';
+  const keep = S.site && ['content', 'posts', 'stores', 'traffic', 'exposure', 'report'].includes(route) ? '?site=' + encodeURIComponent(S.site) : '';
+  const list = route === 'class' ? [['', '신청자'], ['works', '과제와 작품'], ['info', '강의 정보']].map(([k, n]) => [`#class${k ? '?tab=' + k : ''}`, n, k === t, '']) : ks.length < 2 ? [] : ks.map(k => [`#${k}${k === 'content' && !CONTENT[S.site] ? '' : keep}`, ROUTES[k][0], k === route, badge(k)]);
+  return list.length ? `<nav class="tabs no-print" aria-label="화면 고르기">${list.map(([h, n, on, b]) => `<a href="${h}" ${on ? 'aria-current="page"' : ''}>${n}${b}</a>`).join('')}</nav>` : '';
+}
 const BIND = { home: bindHome, leads: () => bindLeads(false), agency: () => bindLeads('_agency'), previews: bindPreviews, class: bindClass, exposure: bindExposure, sites: bindSites, stores: bindStores, posts: bindPosts, content: bindContent, report: bindReport, users: bindUsers, settings: bindSettings };
 
 function render() {
@@ -1577,25 +1627,32 @@ function render() {
   const [title, view] = ROUTES[route];
   const cnt = { leads: S.data.leads.filter(l => !ours(l) && l.status === 'new').length, class: S.data.leads.filter(l => l.site === '_class' && l.status === 'new').length + works().filter(w => w.status === 'new').length, agency: S.data.leads.filter(l => l.site === '_agency' && l.status === 'new').length, users: (S.data.users || []).filter(u => u.status === 'pending').length };
   const badge = k => (cnt[k] ? `<span class="cnt" aria-label="${k === 'users' ? '승인 대기' : '새 문의'} ${cnt[k]}건">${cnt[k]}</span>` : '');
-  $('#nav').innerHTML = GROUPS.map(([g, ks]) => { const vis = ks.filter(canSee); return vis.length ? `<p class="ng${g ? '' : ' gap'}">${g}</p>` + vis.map(k => `<a href="#${k}" ${k === route ? 'aria-current="page"' : ''}>${ROUTES[k][0]}${badge(k)}</a>`).join('') : ''; }).join('');
-  const tabs = TABS.filter(([k]) => canSee(k)), open = document.body.classList.contains('navopen');
-  $('#tabbar').innerHTML = tabs.map(([k, t, d]) => `<a href="#${k}" ${k === route ? 'aria-current="page"' : ''}>${ic(d)}${t}${badge(k)}</a>`).join('')
-    + `<button type="button" id="navbtn" aria-expanded="${open}" aria-controls="nav" class="${tabs.some(([k]) => k === route) ? '' : 'on'}">${ic('M4 6h12M4 10h12M4 14h12')}전체 메뉴</button>`;
-  $('#navbtn').addEventListener('click', () => { const o = document.body.classList.toggle('navopen'); $('#navbtn').setAttribute('aria-expanded', o); if (o) { const a = $('#nav a[aria-current]') || $('#nav a'); if (a) a.focus(); } });
+  const here = qs().get('site'); if (allIds().includes(here)) S.site = here; else if (here === 'all') S.site = '';
+  const menu = MENU.map(([n, ks, d]) => ({ n, d, ks: ks.filter(canSee) })).filter(m => m.ks.length), open = document.body.classList.contains('navopen');
+  const sum = ks => { const n = ks.reduce((a, k) => a + (cnt[k] || 0), 0); return n ? `<span class="cnt" aria-label="새 일 ${n}개">${n}</span>` : ''; };
+  const item = m => `<a href="#${m.ks[0]}" ${m.ks.includes(route) ? 'aria-current="page"' : ''}>${ic(m.d)}<span>${m.n}</span>${sum(m.ks)}</a>`;
+  $('#nav').innerHTML = menu.map(item).join('');
+  // 휴대폰 아래 막대: 다섯 개까지는 그대로, 더 많으면 앞의 넷과 '전체 메뉴'
+  const bar = menu.length > 5 ? menu.slice(0, 4) : menu, rest = menu.slice(bar.length);
+  $('#tabbar').innerHTML = bar.map(item).join('') + (rest.length ? `<button type="button" id="navbtn" aria-expanded="${open}" aria-controls="nav" class="${rest.some(m => m.ks.includes(route)) ? 'on' : ''}">${ic('M4 6h12M4 10h12M4 14h12')}<span>전체 메뉴</span>${sum(rest.flatMap(m => m.ks))}</button>` : '');
+  if (rest.length) $('#navbtn').addEventListener('click', () => { const o = document.body.classList.toggle('navopen'); $('#navbtn').setAttribute('aria-expanded', o); if (o) { const a = $('#nav a[aria-current]') || $('#nav a'); if (a) a.focus(); } });
   pending.length = 0;
-  main.innerHTML = view();
+  main.innerHTML = topTabs(route, badge) + view();
   pending.forEach(f => f());
   document.title = `${cnt.leads + cnt.agency + cnt.class ? `(${cnt.leads + cnt.agency + cnt.class}) ` : ''}${title} · 브랜드리움 어드민`;
   $$('[data-period]').forEach(b => b.addEventListener('click', () => setQ({ p: b.dataset.period })));
   $$('.top select[name=site]').forEach(sel => sel.addEventListener('change', () => setQ({ site: sel.value })));
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('복사했어요', b.dataset.copy); } catch (_) { toast('복사하지 못했어요', b.dataset.copy); } }));
+  $$('details[data-keep]').forEach(d => d.addEventListener('toggle', () => { S.openD[d.dataset.keep] = d.open; })); // 30초마다 다시 그려도 펼친 칸이 접히지 않게
   /* 줄 안 링크(업체 주소)는 링크만 연다 */
-  $$('tr[data-href]').forEach(tr => { const open = e => { if (e.target.closest('a')) return; location.hash = tr.dataset.href; }; tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
+  $$('[data-href]').forEach(tr => { const open = e => { if (e.target.closest('a,button')) return; location.hash = tr.dataset.href; }; tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
   (BIND[route] || (() => {}))();
 }
 
 let pullNo = 0, firstWait = false;
 async function refresh(first) {
   if (API.needsLogin() || (API.me() || {}).temp) { S.data = null; render(); return; } // 로그인 전·임시 비밀번호 상태에서는 서버에 묻지 않는다
+  if (first && !S.data && !$('#main').children.length) $('#main').innerHTML = '<p class="gate muted" role="status">불러오는 중…</p>';
   const last = first && !S.data && API.last(); // 새로 고침: 이 탭에서 마지막으로 본 내용을 먼저 보여 주고 뒤에서 새로 받는다
   if (last) { S.data = last; render(); }
   const no = ++pullNo; first = firstWait = first || firstWait; // 처음 받기가 버려지면 다음 받기가 처음 몫(꼭 그리기)을 한다

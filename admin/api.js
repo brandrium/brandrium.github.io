@@ -1,6 +1,6 @@
 /* 어드민 데이터 연결.
    - 실제 모드(기본): 아래 SERVER(구글 앱스 스크립트)에서 읽고 쓴다. 아이디·비밀번호로 로그인하기 전엔 로그인 화면만 보인다.
-     로그인 표(토큰)와 내 정보는 sessionStorage 에만 둔다(창을 닫으면 지워짐).
+     로그인 표(토큰)와 내 정보는 sessionStorage 에 둔다(창을 닫으면 지워짐). '로그인 유지'를 켜면 표만 localStorage 에도 남긴다.
    - 예시 모드: 로그인 화면의 '예시 데이터로 보기'를 누르면(이 창을 닫을 때까지) 브라우저 안에 가상 업체 7곳의 예시 데이터를 만들어 쓴다.
      같은 브라우저에서 t.js 가 붙은 페이지(시안 등)에 남긴 방문·문의는 'yj_demo_inbox' 로 들어와 합쳐진다. */
 const API = (() => {
@@ -39,9 +39,9 @@ const API = (() => {
 
   /* ---------- 실제 모드 ---------- */
   const SERVER = 'https://script.google.com/macros/s/AKfycbwMH25zxMPfCee-ihvxvfSJadl7ax9w0LQVM45x92gpTD-hn07Op95IHHl4w7Oa7Vh88Q/exec'; // 회사 사이트 t.js 의 EP와 같은 값(build-company.sh가 검사)
-  const conn = () => ({ ep: SS.get('yj_demo') === '1' ? '' : LS.get('yj_ep') || SERVER, tok: SS.get('yj_tok') || '' });
+  const conn = () => ({ ep: SS.get('yj_demo') === '1' ? '' : LS.get('yj_ep') || SERVER, tok: SS.get('yj_tok') || LS.get('yj_keep') || '' }); // yj_keep: '로그인 유지'를 켠 기기에만 남는 로그인 표(문의 내용은 남기지 않는다)
   let primed = null; // 로그인 답에 같이 온 첫 화면 내용(다음 pull 이 한 번 쓴다)
-  const setSession = (tok, me) => { SS.set('yj_tok', tok); SS.set('yj_me', me ? JSON.stringify(me) : ''); if (!tok) { SS.set('yj_last', ''); primed = null; } if (me && me.role === 'owner') LS.set('yj_staff', '1'); }; // yj_staff: 이 기기가 시안을 열어도 '시안 열람'에 세지 않는다(pv.js)
+  const setSession = (tok, me) => { SS.set('yj_tok', tok); SS.set('yj_me', me ? JSON.stringify(me) : ''); if (!tok) { SS.set('yj_last', ''); LS.del('yj_keep'); primed = null; } if (me && me.role === 'owner') LS.set('yj_staff', '1'); }; // yj_staff: 이 기기가 시안을 열어도 '시안 열람'에 세지 않는다(pv.js)
   const myInfo = () => { try { return JSON.parse(SS.get('yj_me') || 'null'); } catch (_) { return null; } };
   async function call(op, rest) {
     const { ep, tok } = conn();
@@ -216,6 +216,7 @@ const API = (() => {
     async pull() {
       let d = primed; primed = null;
       if (!d) { const j = await call('pull'); SS.set('yj_me', JSON.stringify(j.me)); d = j.data; }
+      d.leads.sort((a, b) => b.ts - a.ts); // 서버는 들어온 순서로 준다. 새 문의가 위로
       SS.set('yj_last', JSON.stringify(d)); return d;
     },
     async setLead(id, patch) { await call('setLead', { id, patch }); },
@@ -242,7 +243,7 @@ const API = (() => {
     isLive, needsLogin: () => isLive() && !conn().tok, conn, SERVER,
     me: () => (isLive() ? myInfo() : { id: 'demo', name: '예시', role: 'owner', sites: [] }),
     setDemo(on) { SS.set('yj_demo', on ? '1' : ''); },
-    async login(uid, pw) { const j = await call('login', { uid, pw }); setSession(j.tok, j.me); primed = j.data || null; return j.me; },
+    async login(uid, pw, keep) { const j = await call('login', { uid, pw }); setSession(j.tok, j.me); if (keep) LS.set('yj_keep', j.tok); else LS.del('yj_keep'); primed = j.data || null; return j.me; },
     last() { try { return isLive() ? JSON.parse(SS.get('yj_last') || 'null') : null; } catch (_) { return null; } }, // 이 탭에서 마지막으로 받은 내용. 새로 고침 때 먼저 보여 준다(탭을 닫거나 로그아웃하면 지워진다)
     signup: f => call('signup', f),
     bootstrap: f => call('bootstrap', f),
