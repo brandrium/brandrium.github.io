@@ -14,7 +14,7 @@ const API = (() => {
     get: k => { try { return sessionStorage.getItem(k); } catch (_) { return mem['s:' + k] ?? null; } },
     set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (_) { mem['s:' + k] = v; } }
   };
-  const DB = 'yj_demo_db_v6', INBOX = 'yj_demo_inbox';
+  const DB = 'yj_demo_db_v7', INBOX = 'yj_demo_inbox';
   const EV_TYPES = ['view', 'start', 'call', 'kakao'];
   const SRCS = ['ad', 'blog', 'search', 'sns', 'direct', 'etc', 'ai'];
 
@@ -40,7 +40,8 @@ const API = (() => {
   /* ---------- 실제 모드 ---------- */
   const SERVER = 'https://script.google.com/macros/s/AKfycbwMH25zxMPfCee-ihvxvfSJadl7ax9w0LQVM45x92gpTD-hn07Op95IHHl4w7Oa7Vh88Q/exec'; // 회사 사이트 t.js 의 EP와 같은 값(build-company.sh가 검사)
   const conn = () => ({ ep: SS.get('yj_demo') === '1' ? '' : LS.get('yj_ep') || SERVER, tok: SS.get('yj_tok') || '' });
-  const setSession = (tok, me) => { SS.set('yj_tok', tok); SS.set('yj_me', me ? JSON.stringify(me) : ''); };
+  let primed = null; // 로그인 답에 같이 온 첫 화면 내용(다음 pull 이 한 번 쓴다)
+  const setSession = (tok, me) => { SS.set('yj_tok', tok); SS.set('yj_me', me ? JSON.stringify(me) : ''); if (!tok) { SS.set('yj_last', ''); primed = null; } if (me && me.role === 'owner') LS.set('yj_staff', '1'); }; // yj_staff: 이 기기가 시안을 열어도 '시안 열람'에 세지 않는다(pv.js)
   const myInfo = () => { try { return JSON.parse(SS.get('yj_me') || 'null'); } catch (_) { return null; } };
   async function call(op, rest) {
     const { ep, tok } = conn();
@@ -128,13 +129,19 @@ const API = (() => {
       .forEach(([ago, name, brand, stores, disc, svc, st], i) => leads.push({ id: kday(now - ago * D).slice(2).replace(/-/g, '') + '-a' + i, ts: now - ago * D, site: '_agency', name, phone: '0100000' + (2100 + i * 37),
         region: '', extra: { 브랜드: brand, '가맹점 수': stores, 정보공개서: disc, '원하는 서비스': svc }, src: i % 2 ? 'search' : 'ad', kw: i % 2 ? '' : '가맹 모집 마케팅', camp: '', dev: 'd',
         consent: 'agency-2026-12', status: st, statusAt: now - ago * D, contactedAt: st === 'new' ? '' : now - ago * D + 3 * 36e5, memo: '', dup: false }));
+    [[0.3, '한수강', '시험 카페', '1기'], [3, '두수강', '시험 미용실', '1기']].forEach(([ago, name, shop, round], i) => leads.push({ id: kday(now - ago * D).slice(2).replace(/-/g, '') + '-c' + i, ts: now - ago * D, site: '_class', name, phone: '0100000' + (3100 + i),
+      region: '', extra: { 매장: shop, '희망 회차': round }, src: 'sns', kw: '', camp: '', dev: 'm', consent: 'class-demo', status: i ? 'contract' : 'new', statusAt: now - ago * D, contactedAt: '', memo: '', dup: false }));
     sites.forEach(s => { Object.assign(s, { kind: 'franchise', started: kday(now - (s.start + 14) * D), launched: s.status === 'active' ? kday(now - s.start * D) : '' }); delete s.start; delete s.base; delete s.kws; });
     leads.sort((a, b) => b.ts - a.ts);
     // 대표 메뉴 예시. 가격이 매장마다 다른 메뉴는 가격을 비워 둔다
     const menus = [['sotdam', '전복 솥밥', '가마솥에 바로 지어 내는 대표 메뉴', '13,900원', '대표', true], ['sotdam', '반찬 정식', '저녁 손님이 많이 찾는 구성', '', '저녁', true],
       ['sotdam', '계절 솥밥', '철마다 바뀌는 재료', '', '준비 중', false], ['janttuk', '아메리카노', '', '1,500원', '대표', true], ['janttuk', '바닐라 라떼', '', '', '', true]]
       .map(([site, name, desc, price, tag, show]) => ({ site, name, desc, price, tag, photo: '', show }));
-    return { v: 1, sites, leads, daily, ads, ranks, menus, retention: 365 };
+    return { v: 1, sites, leads, daily, ads, ranks, menus, retention: 365,
+      contents: [{ site: '_class', key: 'class', val: { state: 'open', rounds: [{ name: '1기', when: '일정 예시', place: '장소 예시', seats: 8, full: false }], price: '', priceNote: '', by: '', note: '', refund: '', code: 'demo2701', tasks: ['1과제 가게 소개 정리', '2과제 첫 화면'] } }],
+      works: [{ id: 'demo-1', ts: now - 3 * 36e5, kind: '2과제 첫 화면', nick: '별님', biz: '카페', title: '우리 카페 첫 화면', url: 'https://example.com/cafe', body: '메뉴판 사진을 첫 화면에 넣고 싶은데 글씨가 잘 안 보여요.', photo: '', open: true, status: 'new', reply: '' },
+        { id: 'demo-2', ts: now - 2 * D, kind: '1과제 가게 소개 정리', nick: '초록', biz: '미용실', title: '가게 소개 세 문장', url: '', body: '예약제로 운영하는 1인 미용실입니다.', photo: '', open: false, status: 'ok', reply: '첫 문장을 예약 방법으로 시작해 보세요.' }],
+      previews: [{ id: 'demo-shop', n: 3, first: now - 2 * D, last: now - 20 * 6e4 }, { id: 'demo-hair', n: 1, first: now - 5 * D, last: now - 5 * D }] };
   }
 
   const load = () => { try { const db = JSON.parse(LS.get(DB) || 'null'); if (db && db.v === 1) return db; } catch (_) { /* 깨졌으면 새로 만든다 */ } const db = seed(); LS.set(DB, JSON.stringify(db)); return db; };
@@ -166,7 +173,7 @@ const API = (() => {
   }
 
   const demo = {
-    async pull() { const db = load(); absorb(db); return { now: Date.now(), retention: db.retention, sites: db.sites, leads: db.leads, daily: db.daily, ads: db.ads, ranks: db.ranks, stores: db.stores || [], menus: db.menus || [], posts: (db.posts || []).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)) }; },
+    async pull() { const db = load(); absorb(db); return { now: Date.now(), retention: db.retention, sites: db.sites, leads: db.leads, daily: db.daily, ads: db.ads, ranks: db.ranks, stores: db.stores || [], menus: db.menus || [], contents: db.contents || [], works: db.works || [], previews: db.previews || [], posts: (db.posts || []).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)) }; },
     async setLead(id, patch) {
       const db = load(), l = db.leads.find(x => x.id === id);
       if (!l) throw new Error('none');
@@ -199,11 +206,18 @@ const API = (() => {
     async savePost(site, post) { const db = load(), id = post.id || kday(Date.now()).replace(/-/g, '') + '-' + Math.random().toString(16).slice(2, 8); db.posts = (db.posts || []).filter(x => !(x.site === site && x.id === id)).concat([{ site, ...post, id }]); save(db); return id; },
     async delPost(site, id) { const db = load(); db.posts = (db.posts || []).filter(x => !(x.site === site && x.id === id)); save(db); },
     async saveContent() { throw new Error('demo'); }, // 예시 업체에는 '사이트 내용' 메뉴가 없다
-    async delContent() { throw new Error('demo'); }
+    async delContent() { throw new Error('demo'); },
+    async saveClass(val) { const db = load(); db.contents = (db.contents || []).filter(c => c.site !== '_class').concat({ site: '_class', key: 'class', val }); save(db); return val; },
+    async setWork(id, patch) { const db = load(); Object.assign((db.works || []).find(w => w.id === id) || {}, patch); save(db); },
+    async dropWork(id) { const db = load(); db.works = (db.works || []).filter(w => w.id !== id); save(db); }
   };
 
   const live = {
-    async pull() { const j = await call('pull'); SS.set('yj_me', JSON.stringify(j.me)); return j.data; },
+    async pull() {
+      let d = primed; primed = null;
+      if (!d) { const j = await call('pull'); SS.set('yj_me', JSON.stringify(j.me)); d = j.data; }
+      SS.set('yj_last', JSON.stringify(d)); return d;
+    },
     async setLead(id, patch) { await call('setLead', { id, patch }); },
     async saveSite(site) { await call('saveSite', { site }); },
     async importAds(rows) { return call('importAds', { rows }); },
@@ -216,7 +230,10 @@ const API = (() => {
     async savePost(site, post) { return (await call('savePost', { site, post })).id; },
     async delPost(site, id) { await call('delPost', { site, id }); },
     async saveContent(site, key, val) { return call('saveContent', { site, key, val }); },
-    async delContent(site, key) { await call('delContent', { site, key }); }
+    async delContent(site, key) { await call('delContent', { site, key }); },
+    async saveClass(val) { return (await call('saveClass', { val })).val; },
+    async setWork(id, patch) { await call('setWork', { id, ...patch }); },
+    async dropWork(id) { await call('dropWork', { id }); }
   };
 
   const isLive = () => !!conn().ep;
@@ -225,7 +242,8 @@ const API = (() => {
     isLive, needsLogin: () => isLive() && !conn().tok, conn, SERVER,
     me: () => (isLive() ? myInfo() : { id: 'demo', name: '예시', role: 'owner', sites: [] }),
     setDemo(on) { SS.set('yj_demo', on ? '1' : ''); },
-    async login(uid, pw) { const j = await call('login', { uid, pw }); setSession(j.tok, j.me); return j.me; },
+    async login(uid, pw) { const j = await call('login', { uid, pw }); setSession(j.tok, j.me); primed = j.data || null; return j.me; },
+    last() { try { return isLive() ? JSON.parse(SS.get('yj_last') || 'null') : null; } catch (_) { return null; } }, // 이 탭에서 마지막으로 받은 내용. 새로 고침 때 먼저 보여 준다(탭을 닫거나 로그아웃하면 지워진다)
     signup: f => call('signup', f),
     bootstrap: f => call('bootstrap', f),
     async setEmail(email) { if (!isLive()) throw new Error('demo'); await call('setEmail', { email }); const m = myInfo(); if (m) { m.email = email; SS.set('yj_me', JSON.stringify(m)); } },
@@ -238,6 +256,7 @@ const API = (() => {
     saveStores: (s, l) => impl().saveStores(s, l), saveMenus: (s, l) => impl().saveMenus(s, l), uploadPhoto: (s, d) => impl().uploadPhoto(s, d),
     savePost: (s, p) => impl().savePost(s, p), delPost: (s, i) => impl().delPost(s, i),
     saveContent: (s, k, v) => impl().saveContent(s, k, v), delContent: (s, k) => impl().delContent(s, k),
+    saveClass: v => impl().saveClass(v), setWork: (i, p) => impl().setWork(i, p), dropWork: i => impl().dropWork(i),
     LS, kday, _aggregate: aggregate, _seed: seed
   };
 })();

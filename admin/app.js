@@ -16,6 +16,9 @@ const LS = API.LS;
 
 const ST = { new: '새 문의', sent: '본사 전달', contacted: '상담 중', meeting: '미팅', contract: '계약', open: '오픈', hold: '보류', invalid: '무효' };
 const ST_AG = { new: '새 문의', sent: '확인함', contacted: '상담', meeting: '제안서', contract: '계약', open: '운영 시작', hold: '보류', invalid: '무효' };
+const ST_CL = { new: '새 신청', sent: '확인함', contacted: '안내함', meeting: '입금 기다림', contract: '등록 확정', open: '수료', hold: '보류', invalid: '취소' };
+const stOf = own => (own === '_class' ? ST_CL : own ? ST_AG : ST); // own = 우리 것('_agency' 광고 수주, '_class' 강의 신청), 업체 문의는 빈 값
+const ours = l => l.site[0] === '_';
 const FLOW = ['new', 'sent', 'contacted', 'meeting', 'contract', 'open', 'hold', 'invalid'];
 const SRC = { ad: '네이버 광고', blog: '블로그', search: '검색', ai: 'AI 답변', sns: 'SNS', direct: '직접 방문', etc: '기타' };
 const WHERE = { blog: '블로그', place: '플레이스', web: '웹문서', ad: '광고' };
@@ -49,7 +52,7 @@ const S = { data: null, base: {}, openD: {}, err: '', sort: 'cost', adsPreview: 
 const isOwner = () => (API.me() || {}).role === 'owner';
 const pwValid = (pw, uid) => pw.length >= 8 && pw.length <= 64 && /[a-zA-Z]/.test(pw) && /\d/.test(pw) && pw !== uid; // 서버 pwOk_ 와 같은 규칙
 const sites = () => (S.data ? S.data.sites : []);
-const siteName = id => (id === '_agency' ? '회사 사이트' : (sites().find(s => s.id === id) || {}).name || id);
+const siteName = id => (id === '_agency' ? '회사 사이트' : id === '_class' ? '바이브코딩 강의' : (sites().find(s => s.id === id) || {}).name || id);
 const allIds = () => sites().map(s => s.id);
 
 function stats(ids, r) {
@@ -94,17 +97,20 @@ function alerts() {
     const miss = CHECKS.filter(([k]) => !(s.checks || {})[k]).length;
     if (miss && s.kind !== 'site') out.push(['info', `${s.name}: 법규 점검표 ${miss}개가 비어 있어요.`, `#sites?id=${s.id}&more=1`, '점검표 열기']);
   });
-  const nw = L.filter(l => l.site !== '_agency' && l.status === 'new').length;
+  const nw = L.filter(l => !ours(l) && l.status === 'new').length;
   if (nw) out.push(['info', `확인하지 않은 새 가맹 문의가 ${nw}건 있어요.`, '#leads?status=new', '문의함']);
   const ag = L.filter(l => l.site === '_agency' && l.status === 'new').length;
   if (ag) out.push(['info', `광고 수주 문의가 ${ag}건 새로 들어왔어요.`, '#agency', '광고 문의']);
+  const cl = L.filter(l => l.site === '_class' && l.status === 'new').length, wk = works().filter(w => w.status === 'new').length;
+  if (cl) out.push(['info', `강의 신청이 ${cl}건 새로 들어왔어요.`, '#class?status=new', '신청자 보기']);
+  if (wk) out.push(['info', `확인하지 않은 과제·작품이 ${wk}개 있어요.`, '#class?tab=works', '과제 보기']);
   const ret = S.data.retention || 365;
   const soon = L.filter(l => l.name !== '(파기)' && !['contract', 'open'].includes(l.status) && l.ts < now - (ret - 30) * D).length;
   if (soon) out.push(['info', `30일 안에 개인정보가 자동으로 지워질 문의가 ${soon}건 있어요 (보관 ${ret}일).`, '#leads?status=all', '문의함']);
   const pend = (S.data.users || []).filter(u => u.status === 'pending').length;
   if (pend) out.push(['info', `가입 신청 ${pend}건이 승인을 기다려요.`, '#users', '계정 보기']);
   const rank = { bad: 0, warn: 1, info: 2 };
-  return out.filter(a => isOwner() || !/^#(sites|agency|users)/.test(a[2])).sort((a, b) => rank[a[0]] - rank[b[0]]);
+  return out.filter(a => isOwner() || !/^#(sites|agency|users|class)/.test(a[2])).sort((a, b) => rank[a[0]] - rank[b[0]]);
 }
 const ICON = { bad: '!', warn: '!', info: 'i' };
 const alertItem = ([lv, msg, href, act]) => `<li class="alert ${lv}"><span class="ic" aria-hidden="true">${ICON[lv]}</span><p><span class="sr">${lv === 'bad' ? '긴급' : lv === 'warn' ? '주의' : '안내'}: </span>${esc(msg)}<a href="${esc(href)}">${esc(act)}</a></p></li>`;
@@ -184,7 +190,7 @@ const TERMS = {
 };
 const kpi = (label, val, d) => `<div class="kpi"><span${TERMS[label] ? ` class="term" title="${esc(TERMS[label])}"` : ''}>${esc(label)}</span><b>${val}</b>${d || ''}</div>`;
 const terms = labels => `<details class="more terms no-print"><summary class="btn sm">숫자 뜻 보기</summary><dl>${labels.map(k => `<dt>${esc(k)}</dt><dd>${esc(TERMS[k])}</dd>`).join('')}</dl></details>`;
-const pill = (st, ag) => `<span class="pill ${st}">${(ag ? ST_AG : ST)[st] || st}</span>`;
+const pill = (st, ag) => `<span class="pill ${st}">${stOf(ag)[st] || st}</span>`;
 const qs = () => new URLSearchParams(location.hash.split('?')[1] || '');
 const go = (route, params) => { const p = new URLSearchParams(params); location.hash = route + (p.toString() ? '?' + p : ''); };
 const hrefQ = patch => { const p = qs(); Object.entries(patch).forEach(([k, v]) => (v === '' || v == null ? p.delete(k) : p.set(k, v))); const r = location.hash.slice(1).split('?')[0] || 'home'; return '#' + r + (p.toString() ? '?' + p : ''); };
@@ -200,7 +206,7 @@ async function saving(btn, job) { const t = btn.textContent; btn.disabled = true
 function vHome() {
   const p = qs().get('p') || '30', r = range(p), pr = prevOf(r), ids = allIds();
   const st = stats(ids, r), ps = stats(ids, pr);
-  const L = S.data.leads.filter(l => l.site !== '_agency'), recent = L.slice(0, 7);
+  const L = S.data.leads.filter(l => !ours(l)), recent = L.slice(0, 7);
   const nNew = L.filter(l => l.status === 'new').length, nLate = L.filter(isLate).length;
   const checks = alerts().filter(a => !/status=(late|new)$/.test(a[2])); // 새 문의·미연락은 위 칸이 대신 보여 준다
   const tile = (n, label, href, cls) => (n ? `<a class="ti ${cls}" href="${href}"><span>${label}</span><b>${n}건</b><small>보기</small></a>` : `<div class="ti none"><span>${label}</span><b>없음</b></div>`);
@@ -243,10 +249,10 @@ const leadIn = st => l => (st === 'all' ? true : st === 'active' ? ['new', 'sent
 const NEXT = { new: 'sent', sent: 'contacted', contacted: 'meeting', meeting: 'contract', contract: 'open' };
 const MORE = 50; // 한 번에 그리는 문의 수(401건을 한꺼번에 그리면 PC 17,306px·휴대폰 35,520px였다)
 function vLeads(agency) {
-  const q = qs(), ag = !!agency;
-  const fSite = ag ? '_agency' : q.get('site') || 'all', fSt = q.get('status') || 'active', fQ = (q.get('q') || '').trim(), fP = q.get('p') || 'all';
+  const q = qs(), ag = agency, cls = agency === '_class';
+  const fSite = ag ? agency : q.get('site') || 'all', fSt = q.get('status') || 'active', fQ = (q.get('q') || '').trim(), fP = q.get('p') || 'all';
   const from = fP === 'all' ? '' : range(fP).from;
-  const base = S.data.leads.filter(l => (ag ? l.site === '_agency' : l.site !== '_agency' && (fSite === 'all' || l.site === fSite)))
+  const base = S.data.leads.filter(l => (ag ? l.site === ag : !ours(l) && (fSite === 'all' || l.site === fSite)))
     .filter(l => !from || kday(l.ts) >= from)
     .filter(l => !fQ || String(l.name).includes(fQ) || String(l.phone).endsWith(fQ.replace(/\D/g, '') || '@'));
   const list = base.filter(leadIn(fSt)), fk = [ag, fSite, fSt, fQ, fP].join('|');
@@ -256,21 +262,21 @@ function vLeads(agency) {
   const X = ag ? (l, k) => esc((l.extra || {})[k] || '-') : null;
   // '1~5곳'처럼 숫자일 때만 앞에 '가맹점'(직영점만·가맹 사업 안 함은 그대로 읽힘)
   const stores = l => { const v = (l.extra || {})['가맹점 수'] || ''; return esc(/곳/.test(v) ? '가맹점 ' + v : v || '-'); };
-  const tabs = LEAD_TABS.filter(([k]) => !(ag && k === 'late')).map(([k, t]) => `<a href="${esc(hrefQ({ status: k, id: '' }))}" ${k === fSt ? 'aria-current="true"' : ''}>${k === 'won' && ag ? '계약·운영 시작' : t} <b>${base.filter(leadIn(k)).length}</b></a>`).join('');
+  const tabs = LEAD_TABS.filter(([k]) => !(ag && k === 'late')).map(([k, t]) => `<a href="${esc(hrefQ({ status: k, id: '' }))}" ${k === fSt ? 'aria-current="true"' : ''}>${k === 'won' && ag ? (cls ? '등록·수료' : '계약·운영 시작') : cls && k === 'new' ? '새 신청' : t} <b>${base.filter(leadIn(k)).length}</b></a>`).join('');
   const none = '조건에 맞는 문의가 없어요. 위에서 단계나 기간을 바꿔 보세요.';
   const late = l => (isLate(l) ? '<span class="tag">미연락</span>' : '');
   // 휴대폰: 표 대신 한 건씩 카드(표는 좁은 화면에서 글자가 한 자씩 끊겼다)
   const rows = narrow()
-    ? `<ul class="lcards">${shown.map(l => `<li class="lc click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><div class="l1"><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}<span class="muted">${ag ? X(l, '브랜드') : esc(siteName(l.site))}</span><time class="muted" datetime="${new Date(l.ts).toISOString()}">${when(l.ts)}</time></div>
-        <div class="l2">${pill(l.status, ag)}${late(l)}<span class="muted">${ag ? `${stores(l)} · ${X(l, '원하는 서비스')}` : `${SRC[l.src] || ''}${l.region ? ' · ' + esc(l.region) : ''}`}</span></div></li>`).join('') || `<li class="muted lc">${none}</li>`}</ul>`
-    : `<div class="tw"><table><thead><tr><th>접수</th>${ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>원하는 서비스</th>' : '<th>브랜드</th><th>이름</th><th>연락처</th><th>지역</th><th>유입</th>'}<th>단계</th></tr></thead><tbody>
+    ? `<ul class="lcards">${shown.map(l => `<li class="lc click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><div class="l1"><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}<span class="muted">${ag ? X(l, cls ? '매장' : '브랜드') : esc(siteName(l.site))}</span><time class="muted" datetime="${new Date(l.ts).toISOString()}">${when(l.ts)}</time></div>
+        <div class="l2">${pill(l.status, ag)}${late(l)}<span class="muted">${cls ? X(l, '희망 회차') : ag ? `${stores(l)} · ${X(l, '원하는 서비스')}` : `${SRC[l.src] || ''}${l.region ? ' · ' + esc(l.region) : ''}`}</span></div></li>`).join('') || `<li class="muted lc">${none}</li>`}</ul>`
+    : `<div class="tw"><table><thead><tr><th>접수</th>${cls ? '<th>이름</th><th>연락처</th><th>매장</th><th>희망 회차</th>' : ag ? '<th>브랜드</th><th>담당자</th><th>가맹점 수</th><th>정보공개서</th><th>원하는 서비스</th>' : '<th>브랜드</th><th>이름</th><th>연락처</th><th>지역</th><th>유입</th>'}<th>단계</th></tr></thead><tbody>
     ${shown.map(l => `<tr class="click ${sel && sel.id === l.id ? 'sel' : ''}" data-id="${esc(l.id)}" tabindex="0"><td class="muted nw" title="${esc(fullTime(l.ts))}">${when(l.ts)}</td>
-      ${ag ? `<td class="nw"><b>${X(l, '브랜드')}</b></td><td class="nw">${esc(l.name)}</td><td class="nw">${X(l, '가맹점 수')}</td><td class="nw">${X(l, '정보공개서')}</td><td>${X(l, '원하는 서비스')}</td>`
+      ${cls ? `<td class="nw"><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td class="nw">${esc(telFmt(l.phone) || '-')}</td><td>${X(l, '매장')}</td><td>${X(l, '희망 회차')}</td>` : ag ? `<td class="nw"><b>${X(l, '브랜드')}</b></td><td class="nw">${esc(l.name)}</td><td class="nw">${X(l, '가맹점 수')}</td><td class="nw">${X(l, '정보공개서')}</td><td>${X(l, '원하는 서비스')}</td>`
         : `<td>${esc(siteName(l.site))}</td><td><b>${esc(l.name)}</b>${l.dup ? '<span class="tag">중복</span>' : ''}</td><td>${esc(telFmt(l.phone) || '-')}</td><td>${esc(l.region || '-')}</td><td>${SRC[l.src] || ''}${l.kw ? `<br><span class="muted">${esc(l.kw)}</span>` : ''}</td>`}
       <td>${pill(l.status, ag)}${late(l)}</td></tr>`).join('') || `<tr><td colspan="7" class="muted">${none}</td></tr>`}
   </tbody></table></div>`;
-  return `<div class="top"><div><h1>${ag ? '광고 수주 문의' : '문의함'}</h1><p class="hint">${ag ? '회사 사이트로 들어온 본사들의 광고 문의예요.' : '가맹 사이트에서 들어온 창업 문의예요.'}</p></div>
-    <div class="row no-print"><button class="btn" type="button" id="csv">엑셀로 내보내기 (${list.length}건)</button></div></div>
+  return `<div class="top"><div><h1>${cls ? '강의' : ag ? '광고 수주 문의' : '문의함'}</h1><p class="hint">${cls ? '강의 쪽에서 신청한 사람이에요. 입금을 확인하면 등록 확정으로 바꾸고 수강 코드를 보내 주세요.' : ag ? '회사 사이트로 들어온 본사들의 광고 문의예요.' : '가맹 사이트에서 들어온 창업 문의예요.'}</p></div>
+    <div class="row no-print"><button class="btn" type="button" id="csv">엑셀로 내보내기 (${list.length}건)</button></div></div>${cls ? classTabs('') : ''}
   <nav class="seg no-print" aria-label="처리 단계">${tabs}</nav>
   <form class="row lf no-print" id="lf" role="search">
     ${ag ? '' : siteSelect('site', fSite)}
@@ -280,10 +286,10 @@ function vLeads(agency) {
   </form>
   <div class="split"><section class="panel">${rows}
     ${rest > 0 ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" type="button" id="leadmore">${Math.min(MORE, rest)}건 더 보기 <span class="muted">(남은 ${rest}건)</span></button></div>` : ''}</section>
-  ${sel ? detail(sel, ag) : `<section class="panel detail ph muted" style="position:static">왼쪽에서 문의를 누르면 자세한 내용과 처리 단계가 여기 보여요.</section>`}</div>`;
+  ${sel ? detail(sel, ag) : `<section class="panel detail ph muted" style="position:static">${cls ? '왼쪽에서 신청을' : '왼쪽에서 문의를'} 누르면 자세한 내용과 처리 단계가 여기 보여요.</section>`}</div>`;
 }
 function detail(l, ag) {
-  const digits = String(l.phone).replace(/\D/g, ''), names = ag ? ST_AG : ST, nx = NEXT[l.status];
+  const digits = String(l.phone).replace(/\D/g, ''), names = stOf(ag), nx = NEXT[l.status];
   const ex = Object.entries(l.extra || {}), memo = S.memoDraft[l.id] ?? l.memo;
   return `<section class="panel detail" aria-label="문의 상세"><div class="row" style="justify-content:space-between"><h2>${esc(l.name)} <span class="muted" style="font-weight:500">${esc(siteName(l.site))}</span></h2><button class="btn sm close" type="button" data-close>닫기</button></div>
     <div class="dact">${nx ? `<button class="btn pri" type="button" data-st="${nx}">${esc(ro(names[nx]))} 넘기기</button>` : ''}${digits.length >= 9 && l.name !== '(파기)' ? '<button class="btn" type="button" data-call>전화 걸기</button>' : ''}</div>
@@ -323,7 +329,7 @@ function bindLeads(agency) {
       render(); const s = $('#saved'); if (s) s.textContent = msg;
     } catch (e) { toast('저장하지 못했어요', errMsg(e)); }
   };
-  $$('[data-st]').forEach(b => b.addEventListener('click', () => save({ status: b.dataset.st }, `${(agency ? ST_AG : ST)[b.dataset.st]} 단계로 바꿨어요.`)));
+  $$('[data-st]').forEach(b => b.addEventListener('click', () => save({ status: b.dataset.st }, `${stOf(agency)[b.dataset.st]} 단계로 바꿨어요.`)));
   const c = $('[data-contacted]'); if (c) c.addEventListener('change', () => save({ contacted: c.checked }, '저장했어요.'));
   // 메모: 쓰다 1.5초 멈추거나 칸을 벗어나면 저장. 저장 전 글은 S.memoDraft 에 두어 화면을 다시 그려도 남는다
   const memo = $('[data-memo]'), ms = $('#saved');
@@ -344,16 +350,16 @@ function bindLeads(agency) {
   const cl = $('[data-close]'); if (cl) cl.addEventListener('click', () => setQ({ id: '' }));
 }
 function exportCsv(agency) {
-  if (!confirm('이름과 연락처가 들어간 파일이에요. 해당 본사 담당자에게만 보내고, 다 쓰면 지워 주세요. 내보낼까요?')) return;
+  if (!confirm(`이름과 연락처가 들어간 파일이에요. ${agency === '_class' ? '강의 안내에만 쓰고' : '해당 본사 담당자에게만 보내고'}, 다 쓰면 지워 주세요. 내보낼까요?`)) return;
   const ag = agency, q = qs(), fSite = q.get('site') || 'all';
-  const list = S.data.leads.filter(l => (ag ? l.site === '_agency' : l.site !== '_agency' && (fSite === 'all' || l.site === fSite)));
+  const list = S.data.leads.filter(l => (ag ? l.site === ag : !ours(l) && (fSite === 'all' || l.site === fSite)));
   const keys = [...new Set(list.flatMap(l => Object.keys(l.extra || {})))];
   const head = ['번호', '접수', '브랜드', '이름', '연락처', '지역', ...keys, '유입', '키워드', '단계', '본사 연락', '메모'];
-  const rows = list.map(l => [l.id, new Date(l.ts).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }), siteName(l.site), l.name, telFmt(l.phone), l.region, ...keys.map(k => (l.extra || {})[k] || ''), SRC[l.src] || '', l.kw, (ag ? ST_AG : ST)[l.status], l.contactedAt ? new Date(l.contactedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '', l.memo]);
+  const rows = list.map(l => [l.id, new Date(l.ts).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }), siteName(l.site), l.name, telFmt(l.phone), l.region, ...keys.map(k => (l.extra || {})[k] || ''), SRC[l.src] || '', l.kw, stOf(ag)[l.status], l.contactedAt ? new Date(l.contactedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '', l.memo]);
   // 엑셀이 수식으로 읽지 않게 = + - @ 로 시작하는 칸은 앞에 ' 를 붙인다
   const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const blob = new Blob(['﻿' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' });
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${ag ? '광고문의' : '가맹문의'}_${fSite}_${today()}.csv` });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${ag === '_class' ? '강의신청' : ag ? '광고문의' : '가맹문의'}_${fSite}_${today()}.csv` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
@@ -365,7 +371,7 @@ function vTraffic() {
   const srcItems = Object.keys(SRC).filter(k => src[k]).sort((a, b) => src[b] - src[a]).map(k => { const nl = st.list.filter(l => l.src === k).length; return { label: SRC[k], v: src[k], note: `문의 ${nl}건, ${pct(nl, src[k])}` }; });
   const uv = perDay(st, r, 'uv'), ld = leadsPerDay(st, r);
   return `<div class="top"><div><h1>유입</h1><p class="hint">사이트에 붙인 추적 코드가 센 방문이에요. 순방문은 같은 사람이 하루에 여러 번 와도 1명으로 셉니다.</p></div>
-    <div class="row">${siteSelect('site', site).replace('</select>', isOwner() ? `<option value="_agency" ${site === '_agency' ? 'selected' : ''}>회사 사이트(brandrium.kr)</option></select>` : '</select>')}${periodBtns(p, ['7', '30', '90'])}</div></div>
+    <div class="row">${siteSelect('site', site).replace('</select>', isOwner() ? `<option value="_agency" ${site === '_agency' ? 'selected' : ''}>회사 사이트(brandrium.kr)</option><option value="_class" ${site === '_class' ? 'selected' : ''}>강의 쪽</option></select>` : '</select>')}${periodBtns(p, ['7', '30', '90'])}</div></div>
   <div class="kpis">
     ${kpi('순방문', fmt(st.uv), delta(st.uv, ps.uv))}${kpi('페이지 조회', fmt(st.view))}${kpi('문의', fmt(st.leads) + '건', delta(st.leads, ps.leads))}
     ${kpi('문의 전환율', pct(st.leads, st.uv))}${kpi('전화 버튼', fmt(st.call) + '번')}${kpi('카톡 버튼', fmt(st.kakao) + '번')}${kpi('모바일 비율', pct(st.mobile, st.view))}
@@ -534,7 +540,7 @@ function bindSites() {
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f));
-    const err = !/^[a-z0-9_-]{2,24}$/.test(d.id) || d.id === '_agency' ? '영문 이름은 영문 소문자·숫자·-·_ 로 2~24자예요.' : !d.name.trim() ? '업체 이름을 적어 주세요.'
+    const err = !/^[a-z0-9_-]{2,24}$/.test(d.id) || d.id[0] === '_' ? '영문 이름은 영문 소문자·숫자·-·_ 로 2~24자예요.' : !d.name.trim() ? '업체 이름을 적어 주세요.'
       : qs().get('id') === 'new' && sites().some(x => x.id === d.id) ? '이미 있는 영문 이름이에요.' : d.notify && d.notify.split(',').some(x => x.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim())) ? '알림 메일 주소 형식을 확인하세요.' : '';
     if (err) { $('#siteerr').textContent = err; return; }
     const site = { id: d.id, name: d.name.trim(), industry: d.industry, url: d.url, hqName: d.hqName, hqPhone: d.hqPhone, notify: d.notify, disclosureNo: d.disclosureNo, disclosureChecked: d.disclosureChecked, contractStart: d.contractStart, monthlyFee: +d.monthlyFee || 0, status: d.status, memo: d.memo, checks: {},
@@ -1342,11 +1348,11 @@ function bindGate() {
     if (m === 'signup' && mailOn() && !MAIL_RE.test(String(d.email || '').trim())) { err.textContent = ERR.email; return; }
     btn.disabled = true; err.textContent = '';
     try {
-      if (m === 'login') { await API.login(d.uid, d.pw); S.err = ''; S.gateOk = ''; await refresh(true); return; }
+      if (m === 'login') { btn.textContent = '로그인하는 중…'; await API.login(d.uid, d.pw); S.err = ''; S.gateOk = ''; await refresh(true); return; }
       if (m === 'signup') await API.signup({ uid: d.uid, pw: d.pw, name: d.name, phone: d.phone, brand: d.brand, email: String(d.email || '').trim(), hp: d.hp });
       else await API.bootstrap({ key: d.key, uid: d.uid, pw: d.pw, name: d.name });
       S.gate = 'login'; unboot(); S.gateOk = m === 'signup' ? '가입 신청을 보냈어요. 승인되면 로그인할 수 있어요.' : '저장했어요. 방금 정한 아이디로 로그인하세요.'; render();
-    } catch (x) { err.textContent = errMsg(x); btn.disabled = false; }
+    } catch (x) { err.textContent = errMsg(x); btn.disabled = false; if (m === 'login') btn.textContent = '로그인'; }
   });
 }
 // 임시 비밀번호로 들어왔을 때: 새 비밀번호를 정해야 다른 화면이 열린다
@@ -1410,6 +1416,106 @@ function bindUsers() {
   });
 }
 
+/* ---------- 강의 (신청자 · 과제와 작품 · 강의 정보) ---------- */
+const works = () => (S.data && S.data.works) || [];
+const WORK_ST = { new: '확인 전', ok: '확인함', hide: '숨김' };
+function classTabs(cur) {
+  const n = S.data.leads.filter(l => l.site === '_class').length;
+  return `<nav class="seg no-print" aria-label="강의 메뉴">${[['', `신청자 <b>${n}</b>`], ['works', `과제와 작품 <b>${works().length}</b>`], ['info', '강의 정보']].map(([k, t]) => `<a href="#class${k ? '?tab=' + k : ''}" ${k === cur ? 'aria-current="true"' : ''}>${t}</a>`).join('')}</nav>`;
+}
+function vClass() { const t = qs().get('tab'); return t === 'works' ? vWorks() : t === 'info' ? vClassInfo() : vLeads('_class'); }
+function bindClass() { const t = qs().get('tab'); return t === 'works' ? bindWorks() : t === 'info' ? bindClassInfo() : bindLeads('_class'); }
+function vWorks() {
+  const cur = qs().get('st') || 'all', list = works().filter(w => cur === 'all' || w.status === cur);
+  const tabs = [['all', '전체'], ['new', '확인 전'], ['ok', '확인함'], ['hide', '숨김']].map(([k, t]) => `<a href="#class?tab=works&amp;st=${k}" ${k === cur ? 'aria-current="true"' : ''}>${t} <b>${k === 'all' ? works().length : works().filter(w => w.status === k).length}</b></a>`).join('');
+  return `<div class="top"><div><h1>강의</h1><p class="hint">수강생이 올린 과제와 작품이에요. 공개에 동의한 것만, '확인함'으로 바꾸면 게시판에 보여요.</p></div></div>${classTabs('works')}
+  <nav class="seg" aria-label="확인 상태">${tabs}</nav><p class="err" id="workerr" role="alert"></p>
+  ${list.map(w => `<article class="panel work" data-w="${esc(w.id)}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(w.title)}</h2><span class="pill ${w.status === 'new' ? 'new' : w.status === 'ok' ? 'open' : ''}">${WORK_ST[w.status] || ''}</span></div>
+    <p class="hint">${esc([w.kind, w.nick, w.biz].filter(Boolean).join(' · '))} · ${esc(fullTime(w.ts))} · ${w.open ? '공개 동의함' : '<b>강사만 보기</b>'}</p>
+    ${w.photo ? `<a href="${esc(bigPhoto(w.photo))}" target="_blank" rel="noopener"><img src="${esc(photoUrl(w.photo))}" alt="${esc(w.title)} 화면" loading="lazy" style="display:block;max-width:min(100%,320px);margin:12px 0;border:1px solid var(--line);border-radius:8px"></a>` : ''}
+    ${w.url ? `<p style="overflow-wrap:anywhere"><a href="${esc(w.url)}" target="_blank" rel="noopener nofollow">${esc(w.url)}</a></p>` : ''}
+    ${w.body ? `<p style="white-space:pre-wrap">${esc(w.body)}</p>` : ''}
+    <label class="f">강사 답글 <span class="muted" style="font-weight:500">올린 사람에게만 보여요</span><textarea data-reply maxlength="1000">${esc((S.reply || {})[w.id] ?? w.reply)}</textarea></label>
+    <div class="row" style="margin-top:10px"><button class="btn pri" type="button" data-wact="reply">${w.status === 'new' ? '확인하고 답글 저장' : '답글 저장'}</button>${w.status === 'new' ? '' : `<button class="btn" type="button" data-wact="${w.status === 'ok' ? 'hide' : 'ok'}">${w.status === 'ok' ? '숨기기' : '다시 보이기'}</button>`}<button class="btn" type="button" data-wact="del">지우기</button></div></article>`).join('') || '<section class="panel muted">아직 올라온 과제가 없어요. 수강생에게 수강 코드와 게시판 주소를 보내 주세요.</section>'}`;
+}
+function bindWorks() {
+  S.reply = S.reply || {};
+  $$('[data-w]').forEach(box => {
+    const w = works().find(x => x.id === box.dataset.w), ta = $('[data-reply]', box);
+    ta.addEventListener('input', () => { S.reply[w.id] = ta.value; });
+    $$('[data-wact]', box).forEach(b => b.addEventListener('click', async () => {
+      const a = b.dataset.wact;
+      if (a === 'del' && !confirm(`'${w.title}'을(를) 지울까요? 사진까지 지워지고 되돌릴 수 없어요.`)) return;
+      try {
+        await saving(b, async () => {
+          if (a === 'del') { await API.dropWork(w.id); S.data.works = works().filter(x => x !== w); }
+          else { const patch = a === 'reply' ? { reply: ta.value, ...(w.status === 'new' ? { status: 'ok' } : {}) } : { status: a }; await API.setWork(w.id, patch); Object.assign(w, patch); if (a === 'reply') delete S.reply[w.id]; }
+        });
+        pullNo++; toast(a === 'del' ? '지웠어요' : '저장했어요', a === 'reply' && w.open ? '게시판에는 5분 안에 보여요.' : ''); render();
+      } catch (e) { $('#workerr').textContent = errMsg(e); }
+    }));
+  });
+}
+const classInfo = () => Object.assign({ state: 'ready', rounds: [], price: '', priceNote: '', by: '', note: '', refund: '', code: '', tasks: [] }, ((S.data.contents || []).find(c => c.site === '_class' && c.key === 'class') || {}).val);
+function vClassInfo() {
+  const d = S.classDraft = S.classDraft || JSON.parse(JSON.stringify(classInfo()));
+  const f = (k, t, ph, hint = '') => `<label class="f">${t}<input type="text" name="${k}" value="${esc(d[k])}" placeholder="${esc(ph)}" maxlength="120">${hint ? `<small class="muted">${hint}</small>` : ''}</label>`;
+  return `<div class="top"><div><h1>강의</h1><p class="hint">저장하면 강의 소개와 신청 쪽에 5분 안에 보여요. 비워 둔 칸은 사이트에 '정해지면 안내'로 나와요.</p></div></div>${classTabs('info')}
+  <form class="panel" id="classform" novalidate>
+    <label class="f">모집 상태<select name="state">${[['ready', '준비 중 (개강 안내 신청만)'], ['open', '모집 중'], ['closed', '마감 (다음 기수 안내 신청만)']].map(([k, t]) => `<option value="${k}" ${k === d.state ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <h2 style="margin:20px 0 8px">회차</h2>
+    ${d.rounds.map((r, i) => `<fieldset class="row" data-r="${i}" style="border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px;align-items:flex-end"><legend class="sr">${i + 1}번째 회차</legend>
+      ${[['name', '이름', '1기', 30], ['when', '일정', '예: 1월 23일(토) 오후 2시~6시', 80], ['place', '장소', '예: 천안 불당동', 60], ['seats', '정원', '8', 4]].map(([k, t, ph, n]) => `<label class="f" style="flex:1 1 ${k === 'when' ? 240 : 110}px">${t}<input type="text" data-rf="${k}" value="${esc(r[k] || '')}" placeholder="${ph}" maxlength="${n}"></label>`).join('')}
+      <label class="row"><input type="checkbox" data-rf="full" ${r.full ? 'checked' : ''}> 마감</label><button class="btn sm" type="button" data-rdel="${i}">빼기</button></fieldset>`).join('')}
+    ${d.rounds.length < 6 ? '<button class="btn" type="button" id="radd">+ 회차 더하기</button>' : ''}
+    <div class="grid2" style="margin-top:20px">${f('price', '수강료', '예: 330,000원 (부가세 포함)')}<label class="f">신청 마감일<input type="date" name="by" value="${esc(d.by)}"></label></div>
+    <div style="margin-top:14px">${f('code', '수강 코드', '영문·숫자 6자 이상', '등록한 수강생에게만 알려 주세요. 이 코드가 있어야 과제를 올릴 수 있어요.')}</div>
+    <details class="more" style="margin-top:16px"><summary class="btn sm">환불 규정·과제 이름·안내 더 보기</summary><div style="display:grid;gap:14px;margin-top:12px">
+      <label class="f">과제 이름 (한 줄에 하나)<textarea name="tasks" placeholder="1과제 가게 소개 정리&#10;2과제 첫 화면 만들기">${esc(d.tasks.join('\n'))}</textarea></label>
+      ${f('priceNote', '수강료 아래 안내', '예: 교재와 음료 포함')}<label class="f">환불 규정<textarea name="refund" maxlength="800" placeholder="예: 수업 시작 전에 취소하면 전액을 돌려 드립니다.">${esc(d.refund)}</textarea><small class="muted">적어 두면 모집 중일 때 신청서에서 확인 표시를 받아요.</small></label><label class="f">강의 안내 한마디<textarea name="note" maxlength="300">${esc(d.note)}</textarea></label></div></details>
+    <p class="err" id="classerr" role="alert"></p><button class="btn pri" type="submit">저장하기</button></form>`;
+}
+function bindClassInfo() {
+  const fm = $('#classform'), d = S.classDraft;
+  const read = () => {
+    ['state', 'price', 'priceNote', 'by', 'note', 'refund', 'code'].forEach(k => { d[k] = fm.elements[k].value.trim(); });
+    d.tasks = fm.elements.tasks.value.split('\n').map(x => x.trim()).filter(Boolean);
+    $$('[data-r]', fm).forEach(b => $$('[data-rf]', b).forEach(i => { d.rounds[+b.dataset.r][i.dataset.rf] = i.type === 'checkbox' ? i.checked : i.value.trim(); }));
+  };
+  fm.addEventListener('input', read);
+  const add = $('#radd'); if (add) add.addEventListener('click', () => { read(); d.rounds.push({ name: `${d.rounds.length + 1}기`, when: '', place: '', seats: '', full: false }); render(); $(`[data-r="${d.rounds.length - 1}"] [data-rf=when]`).focus(); });
+  $$('[data-rdel]').forEach(b => b.addEventListener('click', () => { read(); d.rounds.splice(+b.dataset.rdel, 1); render(); }));
+  fm.addEventListener('submit', async e => {
+    e.preventDefault(); read();
+    const err = $('#classerr');
+    if (d.state === 'open' && !d.rounds.length) { err.textContent = '모집 중으로 바꾸려면 회차를 하나 이상 적어 주세요.'; return; }
+    if (d.code && d.code.replace(/\s/g, '').length < 6) { err.textContent = '수강 코드는 6자 이상으로 정해 주세요.'; fm.elements.code.focus(); return; }
+    try {
+      const val = await saving($('button[type=submit]', fm), () => API.saveClass(d));
+      S.data.contents = (S.data.contents || []).filter(c => !(c.site === '_class' && c.key === 'class')).concat({ site: '_class', key: 'class', val }); S.classDraft = null; pullNo++;
+      toast('저장했어요', '사이트에는 5분 안에 보여요.'); render();
+    } catch (er) { err.textContent = errMsg(er); }
+  });
+}
+
+/* ---------- 시안 열람: 업체가 시안 링크를 열어 봤는지 ---------- */
+const PV = '../preview/';
+function vPreviews() {
+  const all = S.data.previews || [], q = (qs().get('q') || '').trim().toLowerCase(), nm = S.pvName = S.pvName || {};
+  const list = all.filter(p => !q || p.id.includes(q.replace(/^.*\/preview\/|\/.*$/g, '')) || (nm[p.id] || '').toLowerCase().includes(q));
+  return `<div class="top"><div><h1>시안 열람</h1><p class="hint">업체가 시안 링크를 열면 여기 나와요. 방금 연 곳부터 연락해 보세요. 우리 기기(어드민에 로그인한 기기)는 세지 않아요.</p></div></div>
+  <form class="row no-print" id="pvf" role="search" style="margin-bottom:14px"><input type="text" name="q" value="${esc(qs().get('q') || '')}" placeholder="업체 이름 또는 시안 주소" aria-label="시안 찾기" style="flex:1 1 240px"><button class="btn" type="submit">찾기</button></form>
+  <section class="panel">${list.length ? `<ul class="plist">${list.slice(0, 100).map(p => `<li><span class="pt"><b data-pv="${esc(p.id)}">${esc(nm[p.id] || p.id)}</b><br><span class="muted">마지막 ${esc(when(p.last))} · 처음 ${esc(fullTime(p.first))}</span></span><span class="pill ${Date.now() - p.last < D ? 'new' : ''}">${fmt(p.n)}번 열어 봄</span><span class="row"><a class="btn sm" href="${PV}${esc(p.id)}/" target="_blank" rel="noopener">시안 열기</a></span></li>`).join('')}</ul>` : `<p class="muted" style="margin:0">${q ? '아직 열어 보지 않은 시안이에요.' : '아직 열어 본 기록이 없어요. 시안 링크를 보낸 뒤 업체가 열면 여기 나와요.'}</p>`}</section>`;
+}
+function bindPreviews() {
+  $('#pvf').addEventListener('submit', e => { e.preventDefault(); setQ({ q: new FormData(e.target).get('q') }); });
+  // 업체 이름은 시안 제목에서 읽는다(이름 목록을 공개 파일로 두지 않으려고). 글만 받아 오므로 열람으로 세지 않는다
+  $$('[data-pv]').forEach(async el => {
+    const id = el.dataset.pv; if (S.pvName[id]) return;
+    try { const t = new DOMParser().parseFromString(await (await fetch(PV + id + '/')).text(), 'text/html').title; if (t) { S.pvName[id] = t.split(/\s[|·]\s/)[0]; el.textContent = S.pvName[id]; } } catch (_) { /* 이름을 못 읽으면 주소 이름 그대로 */ }
+  });
+}
+
 /* ---------- 새 문의 알림 ---------- */
 function toast(title, body, href) {
   const t = document.createElement('div');
@@ -1423,9 +1529,9 @@ function beep() {
   try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.12, a.currentTime); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.35); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.35); } catch (_) { /* 소리 못 내도 알림은 뜬다 */ }
 }
 function notify(l) {
-  const title = `새 ${l.site === '_agency' ? '광고 수주' : '가맹'} 문의 · ${siteName(l.site)}`;
+  const title = l.site === '_class' ? '새 강의 신청' : `새 ${l.site === '_agency' ? '광고 수주' : '가맹'} 문의 · ${siteName(l.site)}`;
   const body = `${l.name} · ${SRC[l.src] || ''}${l.kw ? ` '${l.kw}'` : ''}`;
-  toast(title, body, l.site === '_agency' ? `#agency?id=${l.id}` : `#leads?id=${l.id}`);
+  toast(title, body, l.site === '_class' ? `#class?id=${l.id}` : l.site === '_agency' ? `#agency?id=${l.id}` : `#leads?id=${l.id}`);
   beep();
   if ('Notification' in window && Notification.permission === 'granted' && document.hidden) { try { new Notification(title, { body, tag: l.id }); } catch (_) { /* 모바일 일부는 막힘 */ } }
 }
@@ -1442,18 +1548,18 @@ function checkNew(first) {
 }
 
 /* ---------- 틀·이동 ---------- */
-const ERR = { login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.', email: '메일 주소를 확인해 주세요.', notices: '공지는 3개까지 띄울 수 있어요.', posters: '포스터는 6장까지 띄울 수 있어요.', c_long: '내용이 너무 길어요. 조금 줄여 주세요.' };
+const ERR = { c_state: '모집 상태를 골라 주세요.', c_rounds: '회차마다 이름과 일정을 적어 주세요.', login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.', email: '메일 주소를 확인해 주세요.', notices: '공지는 3개까지 띄울 수 있어요.', posters: '포스터는 6장까지 띄울 수 있어요.', c_long: '내용이 너무 길어요. 조금 줄여 주세요.' };
 const errMsg = e => ERR[e && e.message] || '처리하지 못했어요 (' + esc(e && e.message) + ')';
-const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], posts: ['소식', vPosts], content: ['사이트 내용', vContent], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads(true)], users: ['계정', vUsers], settings: ['설정', vSettings] };
+const ROUTES = { home: ['현황', vHome], leads: ['문의함', () => vLeads(false)], traffic: ['유입', vTraffic], exposure: ['노출', vExposure], sites: ['업체', vSites], stores: ['매장·메뉴', vStores], posts: ['소식', vPosts], content: ['사이트 내용', vContent], report: ['월간 리포트', vReport], agency: ['광고 수주 문의', () => vLeads('_agency')], previews: ['시안 열람', vPreviews], class: ['강의', vClass], users: ['계정', vUsers], settings: ['설정', vSettings] };
 const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'content', 'report', 'settings']; // 업체 계정이 보는 메뉴
 const canSee = k => (k !== 'users' || API.isLive()) && (k !== 'content' || !!contentSite()) && (isOwner() || CLIENT_ROUTES.includes(k));
 // 왼쪽 메뉴 묶음(모든 ROUTES가 한 번씩 들어 있어야 한다). 이름 없는 묶음은 줄만 띄운다
-const GROUPS = [['매일', ['home', 'leads', 'agency']], ['사이트 관리', ['content', 'stores', 'posts', 'sites']], ['성과', ['traffic', 'exposure', 'report']], ['', ['users', 'settings']]];
+const GROUPS = [['매일', ['home', 'leads', 'agency', 'previews', 'class']], ['사이트 관리', ['content', 'stores', 'posts', 'sites']], ['성과', ['traffic', 'exposure', 'report']], ['', ['users', 'settings']]];
 console.assert(GROUPS.flatMap(g => g[1]).sort().join() === Object.keys(ROUTES).sort().join(), 'GROUPS');
 // 휴대폰 아래 탭 막대: 자주 쓰는 3개 + 전체 메뉴
 const ic = d => `<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const TABS = [['home', '현황', 'M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z'], ['leads', '문의함', 'M3 11h4l1 2h4l1-2h4M4.5 4.5h11L17 11v5H3v-5z'], ['posts', '소식', 'M5 3h10v14H5zM8 7h4M8 10h4M8 13h2']];
-const BIND = { home: bindHome, leads: () => bindLeads(false), agency: () => bindLeads(true), exposure: bindExposure, sites: bindSites, stores: bindStores, posts: bindPosts, content: bindContent, report: bindReport, users: bindUsers, settings: bindSettings };
+const BIND = { home: bindHome, leads: () => bindLeads(false), agency: () => bindLeads('_agency'), previews: bindPreviews, class: bindClass, exposure: bindExposure, sites: bindSites, stores: bindStores, posts: bindPosts, content: bindContent, report: bindReport, users: bindUsers, settings: bindSettings };
 
 function render() {
   const main = $('#main'), me = API.me();
@@ -1469,7 +1575,7 @@ function render() {
   let route = location.hash.slice(1).split('?')[0] || 'home';
   if (!ROUTES[route] || !canSee(route)) route = 'home';
   const [title, view] = ROUTES[route];
-  const cnt = { leads: S.data.leads.filter(l => l.site !== '_agency' && l.status === 'new').length, agency: S.data.leads.filter(l => l.site === '_agency' && l.status === 'new').length, users: (S.data.users || []).filter(u => u.status === 'pending').length };
+  const cnt = { leads: S.data.leads.filter(l => !ours(l) && l.status === 'new').length, class: S.data.leads.filter(l => l.site === '_class' && l.status === 'new').length + works().filter(w => w.status === 'new').length, agency: S.data.leads.filter(l => l.site === '_agency' && l.status === 'new').length, users: (S.data.users || []).filter(u => u.status === 'pending').length };
   const badge = k => (cnt[k] ? `<span class="cnt" aria-label="${k === 'users' ? '승인 대기' : '새 문의'} ${cnt[k]}건">${cnt[k]}</span>` : '');
   $('#nav').innerHTML = GROUPS.map(([g, ks]) => { const vis = ks.filter(canSee); return vis.length ? `<p class="ng${g ? '' : ' gap'}">${g}</p>` + vis.map(k => `<a href="#${k}" ${k === route ? 'aria-current="page"' : ''}>${ROUTES[k][0]}${badge(k)}</a>`).join('') : ''; }).join('');
   const tabs = TABS.filter(([k]) => canSee(k)), open = document.body.classList.contains('navopen');
@@ -1479,7 +1585,7 @@ function render() {
   pending.length = 0;
   main.innerHTML = view();
   pending.forEach(f => f());
-  document.title = `${cnt.leads + cnt.agency ? `(${cnt.leads + cnt.agency}) ` : ''}${title} · 브랜드리움 어드민`;
+  document.title = `${cnt.leads + cnt.agency + cnt.class ? `(${cnt.leads + cnt.agency + cnt.class}) ` : ''}${title} · 브랜드리움 어드민`;
   $$('[data-period]').forEach(b => b.addEventListener('click', () => setQ({ p: b.dataset.period })));
   $$('.top select[name=site]').forEach(sel => sel.addEventListener('change', () => setQ({ site: sel.value })));
   /* 줄 안 링크(업체 주소)는 링크만 연다 */
@@ -1490,12 +1596,14 @@ function render() {
 let pullNo = 0, firstWait = false;
 async function refresh(first) {
   if (API.needsLogin() || (API.me() || {}).temp) { S.data = null; render(); return; } // 로그인 전·임시 비밀번호 상태에서는 서버에 묻지 않는다
+  const last = first && !S.data && API.last(); // 새로 고침: 이 탭에서 마지막으로 본 내용을 먼저 보여 주고 뒤에서 새로 받는다
+  if (last) { S.data = last; render(); }
   const no = ++pullNo; first = firstWait = first || firstWait; // 처음 받기가 버려지면 다음 받기가 처음 몫(꼭 그리기)을 한다
   try { const d = await API.pull(); if (no !== pullNo) return; firstWait = false; S.data = d; S.err = ''; checkNew(first); } // 저장 전에 출발해 늦게 온 답(옛 값)은 버린다
   catch (e) { if (no !== pullNo) return; firstWait = false; S.err = e.message; if (!S.data || ['auth', 'temp'].includes(e.message)) S.data = null; }
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
-  const route = location.hash.slice(1).split('?')[0], hold = ['settings', 'stores', 'content'].includes(route) || (route === 'posts' && qs().get('edit'));
-  if (first || (!typing && !hold)) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴·글쓰기 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
+  const route = location.hash.slice(1).split('?')[0], hold = ['settings', 'stores', 'content'].includes(route) || (route === 'posts' && qs().get('edit')) || (route === 'class' && qs().get('tab') === 'info');
+  if ((first && !last) || (!typing && !hold)) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴·글쓰기 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
 }
 
 let lastRoute = '';
