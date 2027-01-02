@@ -135,7 +135,7 @@ if (wf) {
     const got = await Promise.all(my.map(m => post({ a: 'myWork', id: m.id, key: m.key })));
     box.replaceChildren(...got.map((r, i) => {
       const li = el('li'), m = my[i], w = r.work;
-      if (!w) { li.append(el('b', '', m.title), el('div', 'small', r.error === 'network' ? '상태를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.' : '지워진 글입니다.')); return li; }
+      if (!w) { li.append(el('b', '', m.title), el('div', 'small', r.error !== 'none' ? '상태를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.' : '지워진 글입니다.')); return li; }
       li.append(el('b', '', w.title), el('div', 'small', `${w.kind} · ${w.status === 'new' ? '강사 확인 전' : w.status === 'hide' ? '게시판에서 내림' : w.open ? '게시판에 공개됨' : '확인함(강사만 보기)'}`));
       if (w.reply) li.append(el('p', 'reply', w.reply));
       const o = el('button', '', w.open ? '공개 멈추기' : '게시판에 공개하기'); o.type = 'button'; o.style.marginRight = '18px'; o.addEventListener('click', async () => { if (!w.open && !confirm('제목, 닉네임, 업종, 화면 사진, 주소, 설명을 수강생 작품 게시판에 공개할까요?')) return; o.disabled = true; await post({ a: 'openWork', id: m.id, key: m.key, open: !w.open }); list(); });

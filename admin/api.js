@@ -39,6 +39,7 @@ const API = (() => {
 
   /* ---------- 실제 모드 ---------- */
   const SERVER = 'https://script.google.com/macros/s/AKfycbwMH25zxMPfCee-ihvxvfSJadl7ax9w0LQVM45x92gpTD-hn07Op95IHHl4w7Oa7Vh88Q/exec'; // 회사 사이트 t.js 의 EP와 같은 값(build-company.sh가 검사)
+  if (/script\.google\.com/.test(LS.get('yj_ep') || '')) LS.del('yj_ep'); // 예전에 구글 주소를 저장해 둔 기기가 이사 뒤에도 옛 서버를 부르지 않게
   const conn = () => ({ ep: SS.get('yj_demo') === '1' ? '' : LS.get('yj_ep') || SERVER, tok: SS.get('yj_tok') || LS.get('yj_keep') || '' }); // yj_keep: '로그인 유지'를 켠 기기에만 남는 로그인 표(문의 내용은 남기지 않는다)
   let primed = null; // 로그인 답에 같이 온 첫 화면 내용(다음 pull 이 한 번 쓴다)
   const setSession = (tok, me) => { SS.set('yj_tok', tok); SS.set('yj_me', me ? JSON.stringify(me) : ''); if (!tok) { SS.set('yj_last', ''); LS.del('yj_keep'); primed = null; } if (me && me.role === 'owner') LS.set('yj_staff', '1'); }; // yj_staff: 이 기기가 시안을 열어도 '시안 열람'에 세지 않는다(pv.js)
