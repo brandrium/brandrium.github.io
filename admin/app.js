@@ -51,7 +51,7 @@ const prevOf = r => mk(addDays(r.from, -r.days.length), addDays(r.from, -1), '')
 console.assert(range('7').days.length === 7 && addDays('2026-12-31', 1) === '2027-01-01' && range('2026-02').days.length >= 28, 'range');
 
 /* ---------- 상태 ---------- */
-const S = { data: null, base: {}, openD: {}, err: '', sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {}, openAt: {}, memoDraft: {}, more: null, checksOpen: false };
+const S = { data: null, base: {}, openD: {}, err: '', sort: 'cost', adsPreview: null, gate: location.hash === '#boot' ? 'boot' : 'login', gateOk: '', tempPw: null, drafts: {}, openAt: {}, memoDraft: {}, memoFail: {}, form: null, who: '', more: null, checksOpen: false };
 const isOwner = () => (API.me() || {}).role === 'owner';
 const pwValid = (pw, uid) => pw.length >= 8 && pw.length <= 64 && /[a-zA-Z]/.test(pw) && /\d/.test(pw) && pw !== uid; // 서버 pwOk_ 와 같은 규칙
 const sites = () => (S.data ? S.data.sites : []);
@@ -335,29 +335,44 @@ function bindLeads(agency) {
   const id = qs().get('id'), l = S.data.leads.find(x => x.id === id);
   $('#csv') && $('#csv').addEventListener('click', () => exportCsv(agency));
   if (!l) return;
+  const say = (msg, bad) => { const s = $('#saved'); if (s && qs().get('id') === l.id) { s.textContent = msg; s.className = bad ? 'err' : 'muted'; } }; // 결과는 판 안에도 남긴다(알림은 4초 뒤 사라진다)
   const save = async (patch, msg) => {
     try {
       await API.setLead(l.id, patch); pullNo++; // 저장 전에 출발한 받기(옛 값)는 버린다
       Object.assign(l, patch.status ? { status: patch.status, statusAt: Date.now() } : {}, patch.contacted !== undefined ? { contactedAt: patch.contacted ? Date.now() : '' } : {});
-      render(); const s = $('#saved'); if (s) s.textContent = msg;
-    } catch (e) { toast('저장하지 못했어요', errMsg(e)); }
+      render(); say(msg);
+    } catch (e) {
+      const m = errMsg(e), box = $('[data-contacted]'); toast('저장하지 못했어요', m);
+      if (box && qs().get('id') === l.id) box.checked = !!l.contactedAt;
+      say('저장하지 못했어요. ' + m, true);
+    }
   };
   $$('[data-st]').forEach(b => b.addEventListener('click', () => save({ status: b.dataset.st }, `${stFor(l)[b.dataset.st]} 단계로 바꿨어요.`)));
   const c = $('[data-contacted]'); if (c) c.addEventListener('change', () => save({ contacted: c.checked }, '저장했어요.'));
   // 메모: 쓰다 1.5초 멈추거나 칸을 벗어나면 저장. 저장 전 글은 S.memoDraft 에 두어 화면을 다시 그려도 남는다
-  const memo = $('[data-memo]'), ms = $('#saved');
+  const memo = $('[data-memo]');
   let tm, last = l.memo;
   const saveMemo = async () => {
     clearTimeout(tm);
-    const v = memo.value; if (v === last) return;
-    last = v; if (ms.isConnected) ms.textContent = '메모 저장 중…';
+    const v = S.memoDraft[l.id]; if (v === undefined || v === last) return;
+    last = v; delete S.memoFail[l.id]; say('메모 저장 중…');
     try {
       await API.setLead(l.id, { memo: v }); pullNo++; l.memo = v;
       if (S.memoDraft[l.id] === v) delete S.memoDraft[l.id];
-      const m = $('#saved'); if (m && qs().get('id') === l.id) m.textContent = '메모를 저장했어요.';
-    } catch (e) { last = null; toast('메모를 저장하지 못했어요', errMsg(e)); }
+      delete S.memoFail[l.id];
+      say('메모를 저장했어요.');
+    } catch (e) {
+      const m = errMsg(e); last = null; if (!(l.id in S.memoDraft)) return; // 이어 쓴 글이 이미 저장됐다
+      S.memoFail[l.id] = '메모를 저장하지 못했어요. ' + m; toast('메모를 저장하지 못했어요', m); memoFailed();
+    }
   };
-  memo.addEventListener('input', () => { S.memoDraft[l.id] = memo.value; ms.textContent = ''; clearTimeout(tm); tm = setTimeout(saveMemo, 1500); });
+  const memoFailed = () => { // 다시 저장될 때까지 남는다(30초마다 다시 그려도)
+    say(S.memoFail[l.id], true);
+    const s = $('#saved'), b = document.createElement('button'); if (!s || qs().get('id') !== l.id) return;
+    Object.assign(b, { type: 'button', className: 'btn sm', textContent: '다시 저장', onclick: saveMemo }); b.dataset.resave = ''; s.append(' ', b);
+  };
+  if (S.memoFail[l.id]) memoFailed();
+  memo.addEventListener('input', () => { S.memoDraft[l.id] = memo.value; say(''); clearTimeout(tm); tm = setTimeout(saveMemo, 1500); });
   memo.addEventListener('blur', saveMemo);
   const cl = $('[data-close]'); if (cl) cl.addEventListener('click', () => setQ({ id: '' }));
 }
@@ -556,8 +571,7 @@ function siteForm(s, isNew) {
         ${CHECKS.map(([k, t]) => `<label class="f">${esc(t)}<input type="date" name="ck_${k}" value="${esc(ck[k] || '')}"></label>`).join('')}
       </div></fieldset>
   </details>
-  <p class="err" id="siteerr" role="alert"></p>
-  <div class="ptb"><button class="btn pri" type="submit" data-save>저장하기</button></div></form>`;
+  <div class="ptb"><p class="err" id="siteerr" role="alert"></p><button class="btn pri" type="submit" data-save>저장하기</button></div></form>`;
 }
 function bindSites() {
   const f = $('#sitef'), sq = $('#siteq');
@@ -595,6 +609,9 @@ const STORE_ST = { open: '운영 중', soon: '오픈 예정' };
 const LINKS = [['place', '네이버 플레이스 링크', 'https://naver.me/…', 'naverhelp'], ['kakao', '카카오맵 링크', 'https://place.map.kakao.com/…', 'kakaohelp']];
 const PHOTO_ERR = ['사진을 다시 올려 주세요.', 'up'];
 const isHttps = v => /^https:\/\//i.test(String(v || '').trim());
+const https = v => v.trim().replace(/^(http:\/\/)?(?=[\w가-힣-]+\.)/i, 'https://'); // 'naver.me/…'처럼 붙여 넣은 주소
+console.assert(['naver.me/a', 'http://naver.me/a', ' https://naver.me/a '].every(v => https(v) === 'https://naver.me/a') && https('') === '' && https('tel:010') === 'tel:010', 'https');
+const saveName = L => (L.src ? L.unit + ' 저장' : '저장하기'); // 사이트 내용 화면에는 저장 단추가 둘이라 이름을 나눈다
 const rowKey = () => Math.random().toString(36).slice(2, 10);
 const blankStore = () => ({ k: rowKey(), name: '', area: '', state: 'open', when: '', tag: '', place: '', kakao: '', photo: '', show: true });
 const blankMenu = () => ({ k: rowKey(), name: '', desc: '', price: '', tag: '', photo: '', show: true });
@@ -603,7 +620,7 @@ const storeSite = () => { const ids = allIds(), q = qs().get('site'); return ids
 const LISTS = {
   stores: { unit: '매장', count: '곳', max: 60, none: '아직 매장이 없어요.', blank: blankStore, fields: storeFields,
     err: { name: ['지점명을 적어 주세요.', 'name'], place: ['네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', 'place'], kakao: ['카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', 'kakao'], photo: PHOTO_ERR },
-    pick: ({ name, area, state, when, tag, place, kakao, photo, show }) => ({ name: name.trim(), area, state, when, tag, place: place.trim(), kakao: kakao.trim(), photo, show }),
+    pick: ({ name, area, state, when, tag, place, kakao, photo, show }) => ({ name: name.trim(), area, state, when, tag, place: https(place), kakao: https(kakao), photo, show }),
     sum: x => [x.area, x.state === 'soon' ? ('오픈 예정 ' + (x.when || '')).trim() : '', x.tag].filter(Boolean).join(' · '),
     save: (s, l) => API.saveStores(s, l) },
   menus: { unit: '메뉴', count: '개', max: 30, none: '아직 대표 메뉴가 없어요.', blank: blankMenu, fields: menuFields,
@@ -663,8 +680,7 @@ function listBody(kind, site) {
   const L = LISTS[kind], d = draftOf(kind, site), n = d.list.length, o = S.openAt[kind + ':' + site] ?? -1;
   return `${d.list.map((x, i) => rowBox(kind, x, i, n, i === o)).join('') || `<p class="muted">${L.none} 아래 '${L.unit} 추가'를 눌러 넣으세요.</p>`}
     ${n >= L.max ? `<p class="hint">${ERR[kind]}</p>` : ''}
-    <p class="err" data-err role="alert"></p>
-    <div class="ptb"><button class="btn" type="button" data-act="add" ${n >= L.max ? 'disabled' : ''}>+ ${L.unit} 추가</button><span data-state role="status" class="${d.dirty ? 'dirty' : 'muted'}">${d.dirty ? '저장하지 않은 변경이 있어요' : n ? `${L.unit} ${n}${L.count}` : ''}</span><button class="btn pri" type="button" data-save>저장하기</button></div>`;
+    <div class="ptb"><p class="err" data-err role="alert"></p><button class="btn" type="button" data-act="add" ${n >= L.max ? 'disabled' : ''}>+ ${L.unit} 추가</button><span data-state role="status" class="${d.dirty ? 'dirty' : 'muted'}">${d.dirty ? '저장하지 않은 변경이 있어요' : n ? `${L.unit} ${n}${L.count}` : ''}</span><button class="btn pri" type="button" data-save>${saveName(L)}</button></div>`;
 }
 function vStores() {
   const site = storeSite();
@@ -694,7 +710,7 @@ function bindList(kind) {
   const q = s => $(`#${kind} ${s}`); // 다시 그린 뒤에도 새 화면에서 찾도록 매번 찾는다
   const fsOf = k => q(`[data-k="${k}"]`);
   const rowOf = el => { const f = el.closest('[data-k]'); return f ? d.list.find(x => x.k === f.dataset.k) : null; };
-  const mark = () => { d.dirty = true; const s = q('[data-state]'); s.textContent = '저장하지 않은 변경이 있어요'; s.className = 'dirty'; };
+  const mark = () => { d.dirty = true; const s = q('[data-state]'); s.textContent = '저장하지 않은 변경이 있어요'; s.className = 'dirty'; q('[data-err]').textContent = ''; };
   // 칸 고르기: 그 줄을 펼친 뒤 찾는다(줄 번호로 찾아서, 다시 그려 초안이 새로 만들어져도 맞는 줄)
   const focusField = (i, f) => {
     if (S.openAt[ok] !== i) { S.openAt[ok] = i; render(); }
@@ -735,15 +751,20 @@ function bindList(kind) {
   });
   async function upload(x, input) {
     const msg = $('[data-upmsg]', input.closest('[data-k]'));
-    d.dirty = true; msg.textContent = '사진을 줄여서 올리는 중…';
+    d.dirty = true; d.busy = (d.busy || 0) + 1; msg.textContent = '사진을 줄여서 올리는 중…';
     try {
       const p = await (L.shrink || shrink)(input.files[0]), id = await API.uploadPhoto(site, p.data);
       x.photo = id; if (L.shrink) { x.w = p.w; x.h = p.h; }
-      render(); toast('사진을 올렸어요', '저장하기를 눌러야 사이트에 반영돼요.');
+      render(); toast('사진을 올렸어요', `'${saveName(L)}' 단추를 눌러야 사이트에 반영돼요.`);
       const fs = fsOf(x.k); if (fs) $('[data-up]', fs).focus();
-    } catch (er) { msg.textContent = ''; fail(`${d.list.indexOf(x) + 1}번째 ${L.unit} 사진: ${errMsg(er)}`); }
+    } catch (er) { msg.textContent = ''; fail(`${d.list.indexOf(x) + 1}번째 ${L.unit} 사진: ${errMsg(er)}`); } finally { d.busy--; }
   }
   q('[data-save]').addEventListener('click', async e => {
+    if (d.busy) { fail('사진이 올라가는 중이에요. 다 올라간 뒤 눌러 주세요.'); return; } // 지금 저장하면 사진이 빠진 채 저장된다
+    if (!d.dirty) {
+      const o = { notices: 'posters', posters: 'notices' }[kind], other = o && (S.drafts[o + ':' + site] || {}).dirty && LISTS[o];
+      fail(`${L.unit}에는 바뀐 것이 없어요.${other ? ` 고친 ${other.unit}는 '${saveName(other)}'을 눌러 주세요.` : ''}`); return;
+    }
     const blank = d.list.findIndex(x => !x.name.trim());
     if (blank >= 0) { fail(`${blank + 1}번째 ${L.unit}의 ${L.err.name[0]}`, blank, 'name'); return; }
     const list = d.list.map(L.pick);
@@ -751,7 +772,8 @@ function bindList(kind) {
     try {
       await saving(e.currentTarget, () => L.save(site, list));
       if (!L.src) S.data[kind] = (S.data[kind] || []).filter(x => x.site !== site).concat(list.map(x => ({ site, ...x })));
-      d.dirty = false; S.openAt[ok] = -1; toast('저장했어요', L.done || `${siteName(site)} ${L.unit} ${list.length}${L.count}`); render(); refresh();
+      d.dirty = !!d.busy || JSON.stringify(d.list.map(L.pick)) !== JSON.stringify(list); // 저장이 가는 사이 더 쓰거나 고른 사진은 아직 저장 전이다
+      S.openAt[ok] = -1; toast('저장했어요', L.done || `${siteName(site)} ${L.unit} ${list.length}${L.count}`); render(); refresh();
     } catch (er) {
       const r = L.err[er.message], row = r && er.i != null;
       fail(row ? `${er.i + 1}번째 ${L.unit}의 ${r[0]}` : errMsg(er), row ? er.i : null, row ? r[1] : null);
@@ -852,8 +874,7 @@ function vPostEdit(d) {
   <div class="row pmeta"><label class="f">날짜 (사이트에 보이는 날)<input type="date" data-p="date" value="${esc(d.date)}" required></label><label class="row"><input type="checkbox" data-p="show" ${d.show ? 'checked' : ''}> 공개 (사이트에 보이기)</label></div>
   <div class="ped" role="group" aria-label="본문">${d.blocks.map(blk).join('')}</div>
   <p class="hint">칸을 누르면 옮기기(↑↓)·빼기 버튼이 나와요. 글 칸에서 빈 줄을 넣으면 문단이 나뉘어요. 사진·소제목은 아래 버튼으로 쓰던 자리 뒤에 들어가요. 첫 사진이 소식 카드 사진이 돼요. 사진은 한 글에 ${POST_PHOTOS}장까지, 업체가 쓸 권리가 있는 사진만 올려 주세요.</p>
-  <p class="err" id="posterr" role="alert"></p>
-  <div class="ptb"><label class="btn">+ 사진 <small class="muted">${n}/${POST_PHOTOS}</small><input class="sr" type="file" accept="image/*" multiple data-pup ${n >= POST_PHOTOS ? 'disabled' : ''}></label><button class="btn" type="button" data-add="p">+ 글</button><button class="btn" type="button" data-add="h">+ 소제목</button><button class="btn pri" type="button" id="postsave">저장</button><span class="muted" role="status" id="poststate"></span></div></section>`;
+  <div class="ptb"><p class="err" id="posterr" role="alert"></p><label class="btn">+ 사진 <small class="muted">${n}/${POST_PHOTOS}</small><input class="sr" type="file" accept="image/*" multiple data-pup ${n >= POST_PHOTOS ? 'disabled' : ''}></label><button class="btn" type="button" data-add="p">+ 글</button><button class="btn" type="button" data-add="h">+ 소제목</button><button class="btn pri" type="button" id="postsave">저장</button><span class="muted" role="status" id="poststate"></span></div></section>`;
 }
 function bindPosts() {
   const site = storeSite(), err = t => { const m = $('#posterr'); if (m) m.textContent = t; };
@@ -949,7 +970,7 @@ function bindPosts() {
     }
     d.cur = c; d.busy = false;
     const f = ids.length ? add(ids.map(id => ({ t: 'img', id }))) : null;
-    if (ids.length && !fail) toast('사진을 넣었어요', '저장하기를 눌러야 사이트에 반영돼요.');
+    if (ids.length && !fail) toast('사진을 넣었어요', "'저장' 단추를 눌러야 사이트에 반영돼요.");
     redo(f, fail);
   });
   $('#postsave').addEventListener('click', async e => {
@@ -1109,7 +1130,7 @@ function textDraft(key, site) {
   if (d && (d.dirty || d.src === src)) return d;
   return (S.drafts[id] = { dirty: false, src, v: key === 'schools' ? Object.fromEntries(SUBJ.map(s => [s, src[s].join('\n')])) : JSON.parse(JSON.stringify(src)) });
 }
-const saveBar = (d, t) => `<p class="err" data-err role="alert"></p><div class="ptb"><span data-state role="status" class="${d.dirty ? 'dirty' : 'muted'}">${d.dirty ? '저장하지 않은 변경이 있어요' : ''}</span><button class="btn pri" type="button" data-save>${t}</button></div>`;
+const saveBar = (d, t) => `<div class="ptb"><p class="err" data-err role="alert"></p><span data-state role="status" class="${d.dirty ? 'dirty' : 'muted'}">${d.dirty ? '저장하지 않은 변경이 있어요' : ''}</span><button class="btn pri" type="button" data-save>${t}</button></div>`;
 function vSheets(site) {
   const list = sheetsOf(site), d = textDraft('schools', site), sr = x => `<span class="sr"> (${esc(sheetName(x.v))})</span>`;
   return `<section class="panel" id="sheets"><h2>내신 분석지</h2><p class="hint" style="margin:-6px 0 12px">${NEXT_DAY} 시험 문제나 교과서 지문은 그대로 옮기지 말고, 분석한 내용만 적어 주세요.</p>
@@ -1166,8 +1187,7 @@ function vSheetEdit(d) {
   ${group('items', '시험 문제는 그대로 옮기지 말고 어떤 문제였는지 설명해 주세요.', p => `<div class="form">${inp(p + 'no', '문항 번호', 12, '예: 10번')}${inp(p + 'pt', '배점 (비워도 됨)', 12, '예: 5점')}</div>${inp(p + 'title', '제목', 60, '예: 본문 내용과 맞는 문장을 모두 고르기')}${area(p + 'about', '어떤 문제였나', 3, '', 400)}${area(p + 'answer', '해설', 4, '', 1000)}${area(p + 'note', '강사의 코멘트', 4, '', 1000)}`)}
   ${group('solutions', "질문 하나에 단계와 설명을 적어요. 단계는 한 줄에 '이름: 설명'으로 적어 주세요.", p => `${inp(p + 'q', '질문', 60)}${area(p + 'steps', '단계', 4, '본문 익히기: 해석과 어휘 정리', 800)}${area(p + 'text', '설명 (줄을 바꾸면 문단이 나뉘어요)', 5, '', 1500)}`)}
   ${group('program', '다음 시험 준비 안내에 나오는 칸이에요.', p => `${inp(p + 'title', '제목', 40)}${area(p + 'lines', '내용 (한 줄에 하나씩)', 4)}`)}
-  <p class="err" data-err role="alert"></p>
-  <div class="ptb"><label class="row"><input type="checkbox" data-v="show" ${f.show ? 'checked' : ''}> 사이트에 보이기</label><span class="muted" data-state role="status"></span><button class="btn pri" type="button" data-save>저장하기</button></div></section>`;
+  <div class="ptb"><p class="err" data-err role="alert"></p><label class="row"><input type="checkbox" data-v="show" ${f.show ? 'checked' : ''}> 사이트에 보이기</label><span class="muted" data-state role="status"></span><button class="btn pri" type="button" data-save>저장하기</button></div></section>`;
 }
 
 function bindContent() {
@@ -1383,7 +1403,7 @@ function bindGate() {
     if (m === 'signup' && mailOn() && !MAIL_RE.test(String(d.email || '').trim())) { err.textContent = ERR.email; return; }
     btn.disabled = true; err.textContent = '';
     try {
-      if (m === 'login') { btn.textContent = '로그인하는 중…'; await API.login(d.uid, d.pw, !!d.keep); S.err = ''; S.gateOk = ''; await refresh(true); return; }
+      if (m === 'login') { btn.textContent = '로그인하는 중…'; await API.login(d.uid, d.pw, !!d.keep); if (S.who && S.who !== (API.me() || {}).id) Object.assign(S, { drafts: {}, memoDraft: {}, memoFail: {}, reply: {}, postDraft: null, sheetDraft: null, classDraft: null }); S.err = ''; S.gateOk = ''; await refresh(true); return; }
       if (m === 'signup') await API.signup({ uid: d.uid, pw: d.pw, name: d.name, phone: d.phone, brand: d.brand, email: String(d.email || '').trim(), hp: d.hp });
       else await API.bootstrap({ key: d.key, uid: d.uid, pw: d.pw, name: d.name });
       S.gate = 'login'; unboot(); S.gateOk = m === 'signup' ? '가입 신청을 보냈어요. 승인되면 로그인할 수 있어요.' : '저장했어요. 방금 정한 아이디로 로그인하세요.'; render();
@@ -1556,7 +1576,11 @@ function toast(title, body, href) {
   const t = document.createElement('div');
   t.className = 'toast';
   t.innerHTML = `<div><b>${esc(title)}</b><span>${esc(body)}</span></div>${href ? `<a class="btn sm" href="${esc(href)}">보기</a>` : ''}`;
-  $('#toasts').append(t);
+  const box = $('#toasts'); box.append(t);
+  requestAnimationFrame(() => { // 화면을 내려 저장 줄이 위에 와 있으면 그 아래로 비킨다
+    box.style.top = ''; const a = box.getBoundingClientRect(), b = $$('.ptb').map(x => x.getBoundingClientRect()).find(x => x.bottom > a.top && x.top < a.bottom);
+    if (b) box.style.top = b.bottom + 8 + 'px';
+  });
   setTimeout(() => t.remove(), href ? 12000 : 4000);
 }
 function beep() {
@@ -1584,7 +1608,21 @@ function checkNew(first) {
 
 /* ---------- 틀·이동 ---------- */
 const ERR = { c_state: '모집 상태를 골라 주세요.', c_rounds: '회차마다 이름과 일정을 적어 주세요.', login: '아이디나 비밀번호가 맞지 않아요.', auth: '로그인이 풀렸어요. 다시 로그인해 주세요.', temp: '임시 비밀번호 상태예요. 다시 로그인해서 새 비밀번호를 정해 주세요.', locked: '여러 번 틀려 잠시 잠겼어요. 15분 뒤 다시 해 보세요.', pending: '아직 승인 전이에요. 승인되면 로그인할 수 있어요.', blocked: '사용이 멈춘 계정이에요. 담당자에게 문의해 주세요.', taken: '이미 있는 아이디예요. 다른 아이디를 써 주세요.', uid: '아이디는 영문 소문자·숫자·_ 로 4~20자예요.', pw: '비밀번호는 8자 이상, 영문과 숫자를 함께 써 주세요. 아이디와 같으면 안 돼요.', oldpw: '지금 비밀번호가 맞지 않아요.', key: 'ADMIN_KEY가 맞지 않아요.', owner: '이미 최고 관리자가 있어요. 그 아이디로만 비밀번호를 다시 정할 수 있어요.', perm: '이 기능은 최고 관리자만 쓸 수 있어요.', self: '내 계정은 정지하거나 업체 권한으로 바꿀 수 없어요.', rate: '잠시 후 다시 해 주세요.', invalid: '입력한 값을 확인해 주세요.', demo: '예시 화면에서는 할 수 없어요.', network: '서버에 닿지 않아요. 인터넷 연결을 확인하세요.', moved: '서버를 옮기고 있어요. 10분쯤 뒤에 이 화면을 새로 고침해 주세요.', id: '사이트 ID를 확인하세요.', site: '업체를 다시 골라 주세요.', stores: '매장은 60곳까지 넣을 수 있어요.', menus: '대표 메뉴는 30개까지 넣을 수 있어요.', name: '지점명을 적어 주세요.', place: '네이버 플레이스 링크는 네이버 지도 주소만 넣을 수 있어요.', kakao: '카카오맵 링크는 카카오맵 주소만 넣을 수 있어요.', photo: '사진을 다시 올려 주세요.', size: '사진이 너무 커요(1.5MB까지). 다른 사진을 골라 주세요.', type: 'JPG·PNG·WEBP 사진만 올릴 수 있어요.', img: '이 사진은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.', server: '서버에서 오류가 났어요. 잠시 후 다시 해 보세요.', title: '제목을 1~100자로 적어 주세요.', date: '날짜를 다시 골라 주세요.', body: '본문은 20,000자까지 쓸 수 있어요.', none: '찾지 못했어요. 새로고침해 보세요.', email: '메일 주소를 확인해 주세요.', notices: '공지는 3개까지 띄울 수 있어요.', posters: '포스터는 6장까지 띄울 수 있어요.', c_long: '내용이 너무 길어요. 조금 줄여 주세요.' };
-const errMsg = e => ERR[e && e.message] || '처리하지 못했어요 (' + esc(e && e.message) + ')';
+const errMsg = e => {
+  if (e instanceof Error && API.needsLogin()) setTimeout(relogin, 0, e.message, true); // 어느 화면이든 저장 실패는 여기를 지난다. 로그인이 풀린 것이면 로그인 화면으로
+  return ERR[e && e.message] || '처리하지 못했어요 (' + esc(e && e.message) + ')';
+};
+// 로그인이 풀렸을 때: 쓰던 글은 S.drafts 들에 남고, 그런 자리가 없는 폼은 칸 값을 적어 두었다가 다시 로그인하면 render 가 돌려놓는다
+const FORMS = '#sitef,#mailf', edited = () => $$(FORMS).find(f => f.dataset.dirty);
+document.addEventListener('input', e => { const f = e.target.closest(FORMS); if (f) f.dataset.dirty = 1; });
+function relogin(why, now) { // now: 저장하다 알았을 때. 아니면 쓰는 중에는 기다린다
+  if ($('#gatef') || (!now && typing())) return;
+  const f = edited();
+  if (f) S.form = { at: location.hash, who: S.who, vals: [...f.elements].map(e => e.value) };
+  const kept = S.form || S.classDraft || Object.keys(S.memoDraft).length || [S.postDraft, S.sheetDraft, ...Object.values(S.drafts)].some(d => d && d.dirty);
+  S.data = null; S.err = why; S.gate = 'login'; S.gateOk = kept ? '쓰던 글은 남아 있어요. 다시 로그인하면 이어서 할 수 있어요.' : ''; render();
+  $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0);
+}
 const ROUTES = { home: ['현황', vHome], leads: ['업체 문의', () => vLeads(false)], agency: ['브랜드리움 상담', () => vLeads('_agency')], sites: ['업체', vSites], content: ['사이트 내용', vContent], posts: ['소식', vPosts], stores: ['매장·메뉴', vStores], traffic: ['방문자', vTraffic], exposure: ['검색·광고', vExposure], report: ['월간 리포트', vReport], previews: ['시안 열람', vPreviews], class: ['강의', vClass], settings: ['내 설정', vSettings], users: ['업체 계정', vUsers] };
 const CLIENT_ROUTES = ['home', 'leads', 'traffic', 'exposure', 'stores', 'posts', 'content', 'report', 'settings']; // 업체 계정이 보는 화면
 // 업체 계정에는 쓸 수 있는 것만: 사이트에 없는 칸과 기록이 하나도 없는 검색·광고는 숨긴다
@@ -1647,8 +1685,12 @@ function render() {
   /* 줄 안 링크(업체 주소)는 링크만 연다 */
   $$('[data-href]').forEach(tr => { const open = e => { if (e.target.closest('a,button')) return; location.hash = tr.dataset.href; }; tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
   (BIND[route] || (() => {}))();
+  const k = S.form, f = k && k.at === location.hash && k.who === (me || {}).id && $(FORMS);
+  if (f) { k.vals.forEach((v, i) => { f.elements[i].value = v; }); if (f.elements.kind) f.elements.kind.dispatchEvent(new Event('change')); f.dataset.dirty = 1; }
+  S.form = null; S.who = (me || {}).id;
 }
 
+const typing = () => { const a = document.activeElement; return !!a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable); };
 let pullNo = 0, firstWait = false;
 async function refresh(first) {
   if (API.needsLogin() || (API.me() || {}).temp) { S.data = null; render(); return; } // 로그인 전·임시 비밀번호 상태에서는 서버에 묻지 않는다
@@ -1658,9 +1700,9 @@ async function refresh(first) {
   const no = ++pullNo; first = firstWait = first || firstWait; // 처음 받기가 버려지면 다음 받기가 처음 몫(꼭 그리기)을 한다
   try { const d = await API.pull(); if (no !== pullNo) return; firstWait = false; S.data = d; S.err = ''; checkNew(first); } // 저장 전에 출발해 늦게 온 답(옛 값)은 버린다
   catch (e) { if (no !== pullNo) return; firstWait = false; S.err = e.message; if (!S.data || ['auth', 'temp'].includes(e.message)) S.data = null; }
-  const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
+  if (API.needsLogin() && !(first && $('#gatef'))) { relogin(S.err); return; }
   const route = location.hash.slice(1).split('?')[0], hold = ['settings', 'stores', 'content'].includes(route) || (route === 'posts' && qs().get('edit')) || (route === 'class' && qs().get('tab') === 'info');
-  if ((first && !last) || (!typing && !hold)) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴·글쓰기 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
+  if ((first && !last) || (!typing() && !edited() && !hold)) render(); // 설정 화면은 입력 중이던 서버 주소가, 매장·메뉴·글쓰기 화면은 키보드로 쓰던 자리가 지워지지 않게 다시 그리지 않는다
 }
 
 let lastRoute = '';
@@ -1673,9 +1715,11 @@ window.addEventListener('hashchange', () => {
   if (r !== lastRoute) { lastRoute = r; $('#main').focus({ preventScroll: true }); window.scrollTo(0, 0); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('navopen')) { document.body.classList.remove('navopen'); const b = $('#navbtn'); if (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); } } });
+// 저장 줄의 단추를 눌러도 쓰던 칸에서 커서를 빼지 않는다. 휴대폰에서는 커서가 빠지는 순간 아래 막대가 나오며 저장 줄이 60px 밀려 첫 누름이 사라졌다
+document.addEventListener('mousedown', e => { if (e.target.closest('.ptb button,.ptb label')) e.preventDefault(); });
 let rt;
-window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const a = document.activeElement; if (!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render(); }, 200); });
-(function tick() { setTimeout(() => { if (!document.hidden && !API.needsLogin()) refresh(); tick(); }, API.isLive() ? 30000 : 8000); })(); // 간격을 매번 정한다: 예시 화면으로 열고 로그인해도 30초
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (API.needsLogin()) relogin('auth'); else if (!typing() && !edited()) render(); }, 200); });
+(function tick() { setTimeout(() => { if (API.needsLogin()) relogin('auth'); else if (!document.hidden) refresh(); tick(); }, API.isLive() ? 30000 : 8000); })(); // 간격을 매번 정한다: 예시 화면으로 열고 로그인해도 30초
 lastRoute = location.hash.slice(1).split('?')[0];
 $('#exitdemo').addEventListener('click', e => { e.preventDefault(); API.setDemo(false); refresh(true); });
 refresh(true);

@@ -203,11 +203,12 @@ tbody tr.sel{background:var(--brand-soft)}
 .lc .l2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13.5px}.lc .l2 .tag{margin-left:0}.lc .callb{margin-left:auto}
 
 /* 알림 토스트 */
-.toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:8px;z-index:20;max-width:min(380px,calc(100vw - 36px))}
+/* 위쪽에, 어떤 판보다 앞에: 아래에 두면 저장 줄을 덮거나 휴대폰 문의 판 뒤로 숨는다. 누름은 아래 단추로 지나간다 */
+.toasts{position:fixed;right:18px;top:calc(18px + env(safe-area-inset-top));display:grid;gap:8px;z-index:50;max-width:min(380px,calc(100vw - 36px));pointer-events:none}
 .toast{background:var(--ink);color:var(--panel);border-radius:12px;padding:12px 14px;box-shadow:0 8px 30px rgb(0 0 0 / .18);display:flex;gap:12px;align-items:center;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
 .toast b{display:block} .toast span{font-size:13px;opacity:.8}
-.toast .btn{background:var(--accent);color:#0f3a40;border:0;margin-left:auto}
-@keyframes pop{from{transform:translateY(16px) scale(.96);opacity:0}}
+.toast .btn{background:var(--accent);color:#0f3a40;border:0;margin-left:auto;pointer-events:auto}
+@keyframes pop{from{transform:translateY(-16px) scale(.96);opacity:0}}
 
 /* 로그인 */
 .gate{max-width:420px;margin:10vh auto;padding:0 16px}
@@ -244,6 +245,7 @@ fieldset.store legend{font-weight:750;padding:0 4px}
 .ptb label.btn{position:relative}
 .ptb label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .ptb #postsave,.ptb [data-save]{margin-left:auto}
+.ptb .err{flex-basis:100%;margin:0}.ptb .err:empty{display:none}
 .ptb [data-state]{font-size:13px}.dirty{color:var(--warn);font-weight:650}
 /* 매장·메뉴 접힌 줄 */
 .fold{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);margin:0 0 8px}
@@ -288,7 +290,6 @@ input[type=file]{max-width:100%;font-size:13.5px}
   .tabbar [aria-current=page],.tabbar .on,.tabbar [aria-expanded=true]{color:var(--brand)}
   .tabbar .cnt{position:absolute;top:6px;left:calc(50% + 8px);min-width:20px;line-height:18px;font-size:11.5px}
   main{padding-top:16px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-  .toasts{bottom:calc(72px + env(safe-area-inset-bottom))}
   .ptb{bottom:calc(60px + env(safe-area-inset-bottom))}
   .detail{z-index:40}
   /* 글자를 쓰는 동안엔 탭 막대를 숨겨 키보드 위 자리를 비운다 */
@@ -330,7 +331,7 @@ input[type=file]{max-width:100%;font-size:13.5px}
 <nav class="tabbar" id="tabbar" aria-label="자주 쓰는 메뉴"></nav>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <!-- ?v=는 고칠 때마다 날짜로 바꾼다(옛 파일이 캐시에 남아 화면과 코드가 엇갈리지 않게) -->
-<script src="api.js?v=20270102b"></script>
-<script src="app.js?v=20270102b"></script>
+<script src="api.js?v=20270102c"></script>
+<script src="app.js?v=20270102c"></script>
 </body>
 </html>
